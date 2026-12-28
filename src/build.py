@@ -126,11 +126,15 @@ FONTS='family=Familjen+Grotesk:wght@400;500;600;700&family=Geist+Mono:wght@400;5
 def write(out,title,desc,main,colour=None,root=None):
     r=lambda p: (root+p) if root is not None else rel(out,p)
     bar='' if out=='index.html' else f'<header class="bar g" style="background:{colour}"><a class="brand" href="{r("index.html")}">{WORD}</a>{nav(out) if root is None else nav("index.html").replace(chr(34)+"book/",chr(34)+root+"book/").replace(chr(34)+"reference/",chr(34)+root+"reference/").replace(chr(34)+"std/",chr(34)+root+"std/").replace(chr(34)+"examples/",chr(34)+root+"examples/")}</header>'
+    # Some hosts answer /book with the page of /book/, where its relative links would be wrong.
+    d=posixpath.dirname(out); slash=''
+    if d and posixpath.basename(out)=='index.html':
+        slash=f"<script>if(location.pathname.endsWith('/{d}'))location.replace(location.pathname+'/'+location.search+location.hash)</script>\n"
     page=f'''<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+{slash}<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{esc(title)}</title>
 <meta name="description" content="{esc(desc)}">
 <link rel="icon" href="{r('assets/favicon.ico')}">

@@ -27,7 +27,7 @@ $ python3 src/build.py --check-modules    # asks the compiler which modules exis
 
 ## Hosting
 
-[Railway](https://railway.com) serves this folder as it is, at tsootr.org. `Caddyfile` has the settings of the server. The generator doesn't run there, so commit the pages that it writes.
+[Railway](https://railway.com) serves this folder as it is, as a static site, at tsootr.org. The generator doesn't run there, so commit the pages that it writes.
 
 ## Licence
 
