@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Specialised collections: std/collections · Tsootr</title>
+<meta name="description" content="Collections for specific needs. List, Map and Set, in the prelude, cover most code; reach for these when you need ordering, a queue, a cache or a graph.">
+<link rel="icon" href="../assets/favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;600;700&family=Geist+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar g" style="background:#6db351"><a class="brand" href="../index.html"><svg class="word" viewBox="281 863 684 127" role="img" aria-label="Tsootr" fill="currentColor" fill-rule="evenodd"><path d="M281 865.3H421.1L403.5 886.9H359.5V988.7H331.9V886.9H281Z"/><path d="M508.4 891.4H437C421 891.4 404.9 900 404.9 921C404.9 937 415 946.3 434 948.6L470 953.2C478 954.2 482 956.5 482 961C482 966 478 968.8 470 968.8H405.2V988.7H474C492 988.7 512.1 979 512.1 961C512.1 946.5 497 937.6 484 935.9L443 930.4C436 929.4 432.9 926 432.9 921C432.9 915 437 911 446 911H498.1Z"/><path d="M558.6 889.9H608.3a36 36 0 0 1 36 36V952.9a36 36 0 0 1-36 36H558.6a36 36 0 0 1-36-36V925.9a36 36 0 0 1 36-36ZM565.9 910.7a16 16 0 0 0-16 16V952.9a16 16 0 0 0 16 16H601.5a16 16 0 0 0 16-16V926.7a16 16 0 0 0-16-16Z"/><path d="M695.4 889.9H745.1a36 36 0 0 1 36 36V952.9a36 36 0 0 1-36 36H695.4a36 36 0 0 1-36-36V925.9a36 36 0 0 1 36-36ZM702.7 910.7a16 16 0 0 0-16 16V952.9a16 16 0 0 0 16 16H738.3a16 16 0 0 0 16-16V926.7a16 16 0 0 0-16-16Z"/><path d="M803.1 863.7H830.8V890.4H876V911H830.8V952.5a16 16 0 0 0 16 16H876V988.7H837.1a34 34 0 0 1-34-34Z"/><path d="M964.2 889.9V910.7H937.5a16 16 0 0 0-16 16V988.7H893.9V925.9a36 36 0 0 1 36-36Z"/></svg></a><nav aria-label="Main"><a href="../book/index.html">Book</a><a href="../reference/index.html">Reference</a><a href="index.html" class=in>Standard library</a><a href="../examples/index.html">Examples</a><a href="https://github.com/tsootr/">GitHub</a></nav></header><div class="title" style="background:#6db351"><div class="g"><a class="up" href="index.html">Standard library</a><h1>Specialised collections: <code>std/collections</code></h1></div><svg preserveAspectRatio="xMidYMid slice" viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" fill="#f3d559"/><path d="M18 24V78A32 13 0 0 0 82 78V24Z" fill="#3a9bc8"/><path d="M18 42A32 13 0 0 0 82 42V60A32 13 0 0 1 18 60Z" fill="#fff"/><ellipse cx="50" cy="24" rx="32" ry="13" fill="#f4813e"/></svg></div>
+<div class="doc"><div class="side"><button class="menu" aria-expanded="false" aria-controls="side">All of standard library</button><nav id="side" aria-label="Standard library"><h2>Always there</h2><ul><li><a href="prelude.html">prelude</a></li><li><a href="str.html">str</a></li><li><a href="list.html">list</a></li><li><a href="map.html">map</a></li><li><a href="set.html">set</a></li><li><a href="iter.html">iter</a></li><li><a href="option-result.html">option-result</a></li><li><a href="task.html">task</a></li><li><a href="sync.html">sync</a></li></ul><h2>With an import</h2><ul><li><a href="collections.html" aria-current=page>std/collections <small>planned</small></a></li><li><a href="time.html">std/time <small>planned</small></a></li><li><a href="time-locale.html">std/time/locale <small>planned</small></a></li><li><a href="fs.html">std/fs</a></li><li><a href="io.html">std/io</a></li><li><a href="cli.html">std/cli</a></li><li><a href="term.html">std/term</a></li><li><a href="tui.html">std/tui <small>planned</small></a></li><li><a href="os.html">std/os</a></li><li><a href="net.html">std/net</a></li><li><a href="tls.html">std/tls <small>planned</small></a></li><li><a href="http.html">std/http</a></li><li><a href="json.html">std/json</a></li><li><a href="toml.html">std/toml <small>planned</small></a></li><li><a href="yaml.html">std/yaml <small>planned</small></a></li><li><a href="html.html">std/html <small>planned</small></a></li><li><a href="xml.html">std/xml <small>planned</small></a></li><li><a href="sql.html">std/sql <small>planned</small></a></li><li><a href="redis.html">std/redis <small>planned</small></a></li><li><a href="mail.html">std/mail <small>planned</small></a></li><li><a href="log.html">std/log <small>planned</small></a></li><li><a href="metrics.html">std/metrics <small>planned</small></a></li><li><a href="config.html">std/config <small>planned</small></a></li><li><a href="crypto.html">std/crypto <small>planned</small></a></li><li><a href="crypto-raw.html">std/crypto/raw <small>planned</small></a></li><li><a href="hash.html">std/hash</a></li><li><a href="uuid.html">std/uuid <small>planned</small></a></li><li><a href="image.html">std/image <small>planned</small></a></li><li><a href="compress.html">std/compress <small>planned</small></a></li><li><a href="archive.html">std/archive <small>planned</small></a></li><li><a href="wire.html">std/wire <small>planned</small></a></li><li><a href="encoding.html">std/encoding <small>planned</small></a></li><li><a href="math.html">std/math <small>planned</small></a></li><li><a href="simd.html">std/simd <small>planned</small></a></li><li><a href="gpu.html">std/gpu <small>planned</small></a></li><li><a href="gpu-ops.html">std/gpu/ops <small>planned</small></a></li><li><a href="unicode.html">std/unicode <small>planned</small></a></li><li><a href="regex.html">std/regex <small>planned</small></a></li><li><a href="interop.html">std/interop</a></li><li><a href="template.html">std/template</a></li><li><a href="testing.html">std/testing</a></li></ul></nav></div>
+<main id="main" class="text"><p class="warn"><b>This module is planned.</b> The compiler doesn’t include it yet. The page describes how it will work.</p><p class="intro">Collections for specific needs. <code>List</code>, <code>Map</code> and <code>Set</code>, in the prelude, cover most code; reach for these when you need ordering, a queue, a cache or a graph.</p><figure class="code"><pre tabindex="0"><code><i class="k">import</i> std/collections.{<i class="t">Deque</i>, <i class="t">PriorityQueue</i>, <i class="t">SortedMap</i>, <i class="t">SortedSet</i>, <i class="t">LruCache</i>, <i class="t">Arena</i>, <i class="t">Id</i>, <i class="t">BitSet</i>, <i class="t">SmallList</i>};</code></pre></figure>
+<figure class="code"><pre tabindex="0"><code><i class="k">mut</i> recent: <i class="t">LruCache</i>&lt;<i class="t">Str</i>, <i class="t">Int</i>&gt; = <i class="t">LruCache</i>.<i class="f">new</i>(<i class="n">2</i>);
+_ = recent.<i class="f">insert</i>(<i class="s">&quot;a&quot;</i>, <i class="n">1</i>);
+_ = recent.<i class="f">insert</i>(<i class="s">&quot;b&quot;</i>, <i class="n">2</i>);
+_ = recent.<i class="f">get</i>(<i class="s">&quot;a&quot;</i>);                       <i class="c">// &quot;a&quot; is now the most recently used</i>
+<i class="k">val</i> evicted = recent.<i class="f">insert</i>(<i class="s">&quot;c&quot;</i>, <i class="n">3</i>);       <i class="c">// the cache is full: &quot;b&quot; goes</i>
+<i class="f">println</i>(evicted);
+<i class="c">// Output: some((b, 2))</i></code></pre></figure>
+<p>Guide: <a href="../book/07-strings-and-collections.html">07 — Strings and collections</a> introduces the prelude collections; <a href="../book/06-memory.html#prefer-arenas-for-graphs">06</a> explains arenas.</p>
+<p>All of them are values with explicit, cheap <code>.copy()</code>, like <code>List</code> and <code>Map</code>, and implement <code>Iterable</code>, <code>Debug</code> and <code>Eq</code> when their items do.</p>
+<div class="tw"><table><thead>
+<tr>
+<th>Type</th>
+<th>Use it for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="#dequet"><code>Deque&lt;T&gt;</code></a></td>
+<td>a queue: add and remove at both ends in O(1)</td>
+</tr>
+<tr>
+<td><a href="#priorityqueuet"><code>PriorityQueue&lt;T&gt;</code></a></td>
+<td>always taking the smallest (or largest) item next</td>
+</tr>
+<tr>
+<td><a href="#sortedmapk-v-and-sortedsett"><code>SortedMap&lt;K, V&gt;</code>, <code>SortedSet&lt;T&gt;</code></a></td>
+<td>keys kept in order, range queries</td>
+</tr>
+<tr>
+<td><a href="#lrucachek-v"><code>LruCache&lt;K, V&gt;</code></a></td>
+<td>a size-limited cache that evicts the least recently used entry</td>
+</tr>
+<tr>
+<td><a href="#arenat-and-idt"><code>Arena&lt;T&gt;</code> and <code>Id&lt;T&gt;</code></a></td>
+<td>graphs and trees: nodes refer to each other by id</td>
+</tr>
+<tr>
+<td><a href="#bitset"><code>BitSet</code></a></td>
+<td>a compact set of small integers</td>
+</tr>
+<tr>
+<td><a href="#smalllistt-n"><code>SmallList&lt;T, N&gt;</code></a></td>
+<td>a list that stores up to <code>N</code> items without a heap allocation</td>
+</tr>
+</tbody>
+</table></div><h2 id="dequet"><code>Deque&lt;T&gt;</code></h2>
+<figure class="code"><pre tabindex="0"><code><i class="k">mut</i> jobs: <i class="t">Deque</i>&lt;<i class="t">Str</i>&gt; = <i class="t">Deque</i>.<i class="f">new</i>();
+jobs.<i class="f">push_back</i>(<i class="s">&quot;resize&quot;</i>);
+jobs.<i class="f">push_back</i>(<i class="s">&quot;upload&quot;</i>);
+jobs.<i class="f">push_front</i>(<i class="s">&quot;urgent&quot;</i>);                <i class="c">// jumps the queue</i>
+<i class="k">while</i> jobs.<i class="f">pop_front</i>() <i class="k">is</i> <i class="f">some</i>(job) { <i class="f">println</i>(job); }
+<i class="c">// Output:</i>
+<i class="c">// urgent</i>
+<i class="c">// resize</i>
+<i class="c">// upload</i></code></pre></figure>
+<div class="tw"><table><thead>
+<tr>
+<th>Signature</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Deque.new() -&gt; Deque&lt;T&gt;</code>, <code>Deque.with_capacity(n: Int) -&gt; Deque&lt;T&gt;</code></td>
+<td>an empty queue; with room for <code>n</code> items</td>
+</tr>
+<tr>
+<td><code>fn push_back(mut self, own x: T) -&gt; ()</code> / <code>fn push_front(mut self, own x: T) -&gt; ()</code></td>
+<td>adds at the back or the front, O(1)</td>
+</tr>
+<tr>
+<td><code>fn pop_back(mut self) -&gt; Option&lt;T&gt;</code> / <code>fn pop_front(mut self) -&gt; Option&lt;T&gt;</code></td>
+<td>removes from the back or the front; <code>none</code> when empty</td>
+</tr>
+<tr>
+<td><code>fn front(self) -&gt; Option&lt;T&gt;</code> / <code>fn back(self) -&gt; Option&lt;T&gt;</code></td>
+<td>the first or last item, without removing it</td>
+</tr>
+<tr>
+<td><code>fn len(self) -&gt; Int</code>, <code>fn is_empty(self) -&gt; Bool</code>, <code>fn clear(mut self) -&gt; ()</code></td>
+<td>the number of items; whether there are none; removes every item</td>
+</tr>
+<tr>
+<td><code>d[i]</code>, <code>fn get(self, i: Int) -&gt; Option&lt;T&gt;</code></td>
+<td>from the front</td>
+</tr>
+</tbody>
+</table></div><h2 id="priorityqueuet"><code>PriorityQueue&lt;T&gt;</code></h2>
+<p>Returns the <strong>smallest</strong> item first (by <code>Ord</code>). For largest first, wrap the item in <code>Reverse(x)</code>.</p>
+<div class="tw"><table><thead>
+<tr>
+<th>Signature</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>PriorityQueue.new() -&gt; PriorityQueue&lt;T&gt;</code></td>
+<td><code>T: Ord</code></td>
+</tr>
+<tr>
+<td><code>fn push(mut self, own x: T) -&gt; ()</code></td>
+<td>O(log n)</td>
+</tr>
+<tr>
+<td><code>fn pop(mut self) -&gt; Option&lt;T&gt;</code></td>
+<td>removes the smallest, O(log n)</td>
+</tr>
+<tr>
+<td><code>fn peek(self) -&gt; Option&lt;T&gt;</code></td>
+<td>the smallest item, without removing it</td>
+</tr>
+<tr>
+<td><code>fn len(self) -&gt; Int</code>, <code>fn is_empty(self) -&gt; Bool</code></td>
+<td>the number of items; whether there are none</td>
+</tr>
+</tbody>
+</table></div><figure class="code"><pre tabindex="0"><code><i class="k">mut</i> timers: <i class="t">PriorityQueue</i>&lt;(<i class="t">Duration</i>, <i class="t">Str</i>)&gt; = <i class="t">PriorityQueue</i>.<i class="f">new</i>();
+timers.<i class="f">push</i>((<i class="n">30s</i>, <i class="s">&quot;flush&quot;</i>));
+timers.<i class="f">push</i>((<i class="n">5s</i>, <i class="s">&quot;ping&quot;</i>));
+timers.<i class="f">push</i>((<i class="n">10s</i>, <i class="s">&quot;retry&quot;</i>));
+<i class="f">println</i>(timers.<i class="f">pop</i>());                    <i class="c">// the smallest first</i>
+<i class="k">mut</i> biggest: <i class="t">PriorityQueue</i>&lt;<i class="t">Reverse</i>&lt;<i class="t">Int</i>&gt;&gt; = <i class="t">PriorityQueue</i>.<i class="f">new</i>();
+<i class="k">for</i> n <i class="k">in</i> [<i class="n">3</i>, <i class="n">9</i>, <i class="n">4</i>] { biggest.<i class="f">push</i>(<i class="t">Reverse</i>(n)); }
+<i class="f">println</i>(biggest.<i class="f">pop</i>().<i class="f">map</i>(<i class="k">fn</i>(r) =&gt; r.<i class="n">0</i>));
+<i class="c">// Output:</i>
+<i class="c">// some((5s, ping))</i>
+<i class="c">// some(9)</i></code></pre></figure>
+<h2 id="sortedmapk-v-and-sortedsett"><code>SortedMap&lt;K, V&gt;</code> and <code>SortedSet&lt;T&gt;</code></h2>
+<p>Same methods as <a href="map.html"><code>Map</code></a> and <a href="set.html"><code>Set</code></a>, with keys kept in ascending order (<code>K: Ord</code>, no <code>Hash</code> needed), plus:</p>
+<div class="tw"><table><thead>
+<tr>
+<th>Signature</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>fn range(self, r: Range&lt;K&gt;) -&gt; Iter&lt;(K, V)&gt;</code></td>
+<td>entries with keys in <code>r</code>, in order</td>
+</tr>
+<tr>
+<td><code>fn first(self) -&gt; Option&lt;(K, V)&gt;</code> / <code>fn last(self) -&gt; Option&lt;(K, V)&gt;</code></td>
+<td>smallest / largest key</td>
+</tr>
+<tr>
+<td><code>fn floor(self, k: K) -&gt; Option&lt;(K, V)&gt;</code></td>
+<td>the largest key <code>&lt;= k</code></td>
+</tr>
+<tr>
+<td><code>fn ceiling(self, k: K) -&gt; Option&lt;(K, V)&gt;</code></td>
+<td>the smallest key <code>&gt;= k</code></td>
+</tr>
+<tr>
+<td><code>fn pop_first(mut self) -&gt; Option&lt;(K, V)&gt;</code> / <code>fn pop_last(mut self) -&gt; Option&lt;(K, V)&gt;</code></td>
+<td>removes and returns the entry with the smallest or largest key</td>
+</tr>
+</tbody>
+</table></div><p><code>SortedSet&lt;T&gt;</code> has the same methods without the values.</p>
+<figure class="code"><pre tabindex="0"><code><i class="k">mut</i> prices: <i class="t">SortedMap</i>&lt;<i class="t">Int</i>, <i class="t">Str</i>&gt; = <i class="t">SortedMap</i>.<i class="f">new</i>();
+prices[<i class="n">30</i>] = <i class="s">&quot;basic&quot;</i>;
+prices[<i class="n">10</i>] = <i class="s">&quot;free&quot;</i>;
+prices[<i class="n">90</i>] = <i class="s">&quot;pro&quot;</i>;
+<i class="f">println</i>(prices.<i class="f">range</i>(<i class="n">10..50</i>).<i class="f">collect</i>());
+<i class="f">println</i>(prices.<i class="f">floor</i>(<i class="n">50</i>));                <i class="c">// the largest key &lt;= 50</i>
+<i class="f">println</i>(prices.<i class="f">ceiling</i>(<i class="n">50</i>));
+<i class="c">// Output:</i>
+<i class="c">// [(10, free), (30, basic)]</i>
+<i class="c">// some((30, basic))</i>
+<i class="c">// some((90, pro))</i></code></pre></figure>
+<h2 id="lrucachek-v"><code>LruCache&lt;K, V&gt;</code></h2>
+<div class="tw"><table><thead>
+<tr>
+<th>Signature</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>LruCache.new(capacity: Int) -&gt; LruCache&lt;K, V&gt;</code></td>
+<td><code>K: Hash + Eq</code></td>
+</tr>
+<tr>
+<td><code>fn get(mut self, k: K) -&gt; Option&lt;V&gt;</code></td>
+<td>marks <code>k</code> as recently used, hence <code>mut</code></td>
+</tr>
+<tr>
+<td><code>fn peek(self, k: K) -&gt; Option&lt;V&gt;</code></td>
+<td>reads without updating the order</td>
+</tr>
+<tr>
+<td><code>fn insert(mut self, own k: K, own v: V) -&gt; Option&lt;(K, V)&gt;</code></td>
+<td>returns the evicted entry, if any</td>
+</tr>
+<tr>
+<td><code>fn remove(mut self, k: K) -&gt; Option&lt;V&gt;</code></td>
+<td>removes an entry, returning its value</td>
+</tr>
+<tr>
+<td><code>fn len(self) -&gt; Int</code>, <code>fn capacity(self) -&gt; Int</code></td>
+<td>the number of entries; the most it holds before evicting</td>
+</tr>
+</tbody>
+</table></div><p>To share a cache between tasks, wrap it: <code>Arc&lt;Mutex&lt;LruCache&lt;K, V&gt;&gt;&gt;</code> (<a href="sync.html">sync</a>).</p>
+<h2 id="arenat-and-idt"><code>Arena&lt;T&gt;</code> and <code>Id&lt;T&gt;</code></h2>
+<p>Values can't hold references to each other, so graph-shaped data stores its nodes in an arena and refers to them by <code>Id&lt;T&gt;</code>, a small plain number (<a href="../book/06-memory.html#prefer-arenas-for-graphs">06</a>).</p>
+<figure class="code"><pre tabindex="0"><code><i class="k">struct</i> <i class="t">Category</i> { name: <i class="t">Str</i>, parent: <i class="t">Option</i>&lt;<i class="t">Id</i>&lt;<i class="t">Category</i>&gt;&gt; }
+
+<i class="k">mut</i> cats: <i class="t">Arena</i>&lt;<i class="t">Category</i>&gt; = <i class="t">Arena</i>.<i class="f">new</i>();
+<i class="k">val</i> root = cats.<i class="f">add</i>(<i class="t">Category</i> { name: <i class="s">&quot;All&quot;</i>, parent: <i class="k">none</i> });
+<i class="k">val</i> books = cats.<i class="f">add</i>(<i class="t">Category</i> { name: <i class="s">&quot;Books&quot;</i>, parent: root });
+<i class="f">println</i>(cats[cats[books].parent ?? root].name);
+<i class="c">// Output: All</i></code></pre></figure>
+<div class="tw"><table><thead>
+<tr>
+<th>Signature</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Arena.new() -&gt; Arena&lt;T&gt;</code></td>
+<td>an empty arena</td>
+</tr>
+<tr>
+<td><code>fn add(mut self, own x: T) -&gt; Id&lt;T&gt;</code></td>
+<td>stores <code>x</code> and returns its id</td>
+</tr>
+<tr>
+<td><code>arena[id]</code></td>
+<td>projection: read, assign and pass with <code>&amp;</code>; panics if <code>id</code> was removed</td>
+</tr>
+<tr>
+<td><code>fn get(self, id: Id&lt;T&gt;) -&gt; Option&lt;T&gt;</code></td>
+<td>the value, or <code>none</code> if it was removed</td>
+</tr>
+<tr>
+<td><code>fn remove(mut self, id: Id&lt;T&gt;) -&gt; Option&lt;T&gt;</code></td>
+<td>the id is never reused</td>
+</tr>
+<tr>
+<td><code>fn len(self) -&gt; Int</code>, <code>fn iter(self) -&gt; Iter&lt;(Id&lt;T&gt;, T)&gt;</code></td>
+<td>the number of values; every value with its id, in the order they were added</td>
+</tr>
+</tbody>
+</table></div><p><code>Id&lt;T&gt;</code> is <code>Plain</code>, <code>Eq</code>, <code>Hash</code>, <code>Ord</code>, <code>Debug</code> and <code>Data</code>. An id from one arena can't be confused with an id of another item type.</p>
+<h2 id="bitset"><code>BitSet</code></h2>
+<div class="tw"><table><thead>
+<tr>
+<th>Signature</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>BitSet.new() -&gt; BitSet</code>, <code>BitSet.with_capacity(bits: Int) -&gt; BitSet</code></td>
+<td>an empty set; with room for the numbers below <code>bits</code></td>
+</tr>
+<tr>
+<td><code>fn insert(mut self, n: Int) -&gt; Bool</code> / <code>fn remove(mut self, n: Int) -&gt; Bool</code></td>
+<td><code>n &gt;= 0</code></td>
+</tr>
+<tr>
+<td><code>fn contains(self, n: Int) -&gt; Bool</code></td>
+<td>whether <code>n</code> is a member</td>
+</tr>
+<tr>
+<td><code>fn len(self) -&gt; Int</code></td>
+<td>number of members</td>
+</tr>
+<tr>
+<td><code>fn union</code>, <code>intersection</code>, <code>difference(self, other: BitSet) -&gt; BitSet</code></td>
+<td>the same combinations as on <a href="set.html#combining"><code>Set</code></a>, on whole words at a time</td>
+</tr>
+</tbody>
+</table></div><h2 id="smalllistt-n"><code>SmallList&lt;T, N&gt;</code></h2>
+<p>Has every method of <a href="list.html"><code>List</code></a>. The first <code>N</code> items are stored inside the value itself; it moves to the heap only when it grows beyond <code>N</code>. Useful for lists that are almost always short, such as the tags of a request.</p>
+<figure class="code"><pre tabindex="0"><code><i class="k">mut</i> tags: <i class="t">SmallList</i>&lt;<i class="t">Str</i>, <i class="n">4</i>&gt; = <i class="t">SmallList</i>.<i class="f">new</i>();
+tags.<i class="f">push</i>(<i class="s">&quot;api&quot;</i>);
+tags.<i class="f">push</i>(<i class="s">&quot;v2&quot;</i>);                          <i class="c">// still inline: no heap allocation</i>
+<i class="f">println</i>(tags.<i class="f">len</i>());
+<i class="c">// Output: 2</i></code></pre></figure>
+<h2 id="reverset"><code>Reverse&lt;T&gt;</code></h2>
+<p><code>Reverse(x)</code> inverts the ordering of <code>x</code>: <code>Reverse(2) &lt; Reverse(1)</code>. Use it with <code>PriorityQueue</code>, <code>sort_by_key</code> or <code>SortedMap</code> to get descending order.</p>
+<h2 id="see-also">See also</h2>
+<ul>
+<li><a href="list.html">list</a>, <a href="map.html">map</a> and <a href="set.html">set</a>, the prelude collections.</li>
+<li><a href="sync.html">sync</a> to share a collection between tasks.</li>
+<li><a href="../book/06-memory.html#prefer-arenas-for-graphs">06</a> for graphs without references.</li>
+</ul>
+<h2 id="design-rationale">Design rationale</h2>
+<ul>
+<li><strong>A small prelude, specialised types on import.</strong> <code>List</code>, <code>Map</code> and <code>Set</code> cover most code; the others have trade-offs (ordering, eviction, ids) a reader should notice, so an import names them.</li>
+<li><strong>Arenas instead of references between values.</strong> Values can't refer to each other (<a href="../book/06-memory.html#why-there-are-no-references-in-structs">06</a>). An arena with typed ids gives graphs and trees without shared mutable state, and an id from one arena can't be used by mistake for another kind of value.</li>
+<li><strong><code>LruCache.get</code> takes <code>mut self</code>.</strong> Reading updates the order of use, and the signature says so; <code>peek</code> reads without that effect.</li>
+</ul>
+<p class="edit"><a href="https://github.com/tsootr/std-docs/blob/main/collections.md">See this page on GitHub</a></p><nav class="step" aria-label="Previous and next"><a href="sync.html"><span>Previous</span>sync</a><a class="nx" href="time.html" style="background:#6db351"><span>Next</span>std/time</a></nav></main>
+<aside class="toc"><nav aria-label="On this page"><h2>On this page</h2><ul><li><a href="#dequet">Deque&lt;T&gt;</a></li><li><a href="#priorityqueuet">PriorityQueue&lt;T&gt;</a></li><li><a href="#sortedmapk-v-and-sortedsett">SortedMap&lt;K, V&gt; and SortedSet&lt;T&gt;</a></li><li><a href="#lrucachek-v">LruCache&lt;K, V&gt;</a></li><li><a href="#arenat-and-idt">Arena&lt;T&gt; and Id&lt;T&gt;</a></li><li><a href="#bitset">BitSet</a></li><li><a href="#smalllistt-n">SmallList&lt;T, N&gt;</a></li><li><a href="#reverset">Reverse&lt;T&gt;</a></li><li><a href="#see-also">See also</a></li><li><a href="#design-rationale">Design rationale</a></li></ul></nav></aside></div>
+<footer class="g ink"><span>Tsootr is open source under MIT or Apache 2.0, as you choose.</span><a href="https://github.com/tsootr/">github.com/tsootr</a></footer>
+</body></html>

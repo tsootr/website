@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>19. GPU programming · Tsootr</title>
+<meta name="description" content="A graphics processor (GPU) is a second processor with thousands of small cores. Each core is slower than a CPU core, but together they do the same computation on huge amounts of data far faster: multi">
+<link rel="icon" href="../assets/favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;600;700&family=Geist+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar g" style="background:#f3d559"><a class="brand" href="../index.html"><svg class="word" viewBox="281 863 684 127" role="img" aria-label="Tsootr" fill="currentColor" fill-rule="evenodd"><path d="M281 865.3H421.1L403.5 886.9H359.5V988.7H331.9V886.9H281Z"/><path d="M508.4 891.4H437C421 891.4 404.9 900 404.9 921C404.9 937 415 946.3 434 948.6L470 953.2C478 954.2 482 956.5 482 961C482 966 478 968.8 470 968.8H405.2V988.7H474C492 988.7 512.1 979 512.1 961C512.1 946.5 497 937.6 484 935.9L443 930.4C436 929.4 432.9 926 432.9 921C432.9 915 437 911 446 911H498.1Z"/><path d="M558.6 889.9H608.3a36 36 0 0 1 36 36V952.9a36 36 0 0 1-36 36H558.6a36 36 0 0 1-36-36V925.9a36 36 0 0 1 36-36ZM565.9 910.7a16 16 0 0 0-16 16V952.9a16 16 0 0 0 16 16H601.5a16 16 0 0 0 16-16V926.7a16 16 0 0 0-16-16Z"/><path d="M695.4 889.9H745.1a36 36 0 0 1 36 36V952.9a36 36 0 0 1-36 36H695.4a36 36 0 0 1-36-36V925.9a36 36 0 0 1 36-36ZM702.7 910.7a16 16 0 0 0-16 16V952.9a16 16 0 0 0 16 16H738.3a16 16 0 0 0 16-16V926.7a16 16 0 0 0-16-16Z"/><path d="M803.1 863.7H830.8V890.4H876V911H830.8V952.5a16 16 0 0 0 16 16H876V988.7H837.1a34 34 0 0 1-34-34Z"/><path d="M964.2 889.9V910.7H937.5a16 16 0 0 0-16 16V988.7H893.9V925.9a36 36 0 0 1 36-36Z"/></svg></a><nav aria-label="Main"><a href="index.html" class=in>Book</a><a href="../reference/index.html">Reference</a><a href="../std/index.html">Standard library</a><a href="../examples/index.html">Examples</a><a href="https://github.com/tsootr/">GitHub</a></nav></header><div class="title" style="background:#f3d559"><div class="g"><a class="up" href="index.html">Book</a><h1>19. GPU programming</h1></div><svg preserveAspectRatio="xMidYMid slice" viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" fill="#3a9bc8"/><path d="M52 52H90V90H52Z" fill="#f3d559"/><path d="M10 52H48V90H10Z" fill="#ef4430"/><path d="M31 10H69V48H31Z" fill="#f4813e"/><path d="M50 10V24M29 52V66M71 52V66" stroke="#3a9bc8" stroke-width="8"/></svg></div>
+<div class="doc"><div class="side"><button class="menu" aria-expanded="false" aria-controls="side">All of the book</button><nav id="side" aria-label="Book"><h2>Learning the language</h2><ul><li><a href="01-getting-started.html"><b>1</b>Getting started</a></li><li><a href="02-basics.html"><b>2</b>Basics</a></li><li><a href="03-control-flow.html"><b>3</b>Control flow</a></li><li><a href="04-functions.html"><b>4</b>Functions</a></li><li><a href="05-structs-and-enums.html"><b>5</b>Structs, enums and tuples</a></li><li><a href="06-memory.html"><b>6</b>Memory</a></li><li><a href="07-strings-and-collections.html"><b>7</b>Strings and collections</a></li><li><a href="08-errors.html"><b>8</b>Errors and optional values</a></li><li><a href="09-traits-and-generics.html"><b>9</b>Traits and generics</a></li></ul><h2>Building programs</h2><ul><li><a href="10-modules-and-packages.html"><b>10</b>Modules and packages</a></li><li><a href="11-testing.html"><b>11</b>Testing</a></li><li><a href="12-capabilities.html"><b>12</b>Capabilities</a></li><li><a href="13-concurrency.html"><b>13</b>Concurrency and parallelism</a></li><li><a href="14-building-a-web-service.html"><b>14</b>Building a web service</a></li></ul><h2>Advanced topics</h2><ul><li><a href="15-metaprogramming.html"><b>15</b>Metaprogramming</a></li><li><a href="16-contracts.html"><b>16</b>Contracts</a></li><li><a href="17-tooling-and-ai.html"><b>17</b>Tooling and AI-assisted development</a></li><li><a href="18-writing-libraries.html"><b>18</b>Writing libraries</a></li><li><a href="19-gpu-programming.html" aria-current=page><b>19</b>GPU programming</a></li></ul><h2>Projects</h2><ul><li><a href="20-project-link-shortener.html"><b>20</b>A link shortener</a></li><li><a href="21-project-log-analyzer.html"><b>21</b>A command-line log analyzer</a></li><li><a href="22-project-text-generation.html"><b>22</b>A text generation service</a></li></ul></nav></div>
+<main id="main" class="text"><p class="intro">A graphics processor (GPU) is a second processor with thousands of small cores. Each core is slower than a CPU core, but together they do the same computation on huge amounts of data far faster: multiplying the matrices of a language model, resizing thousands of images, scanning a large table. Running a large language model (LLM) at a useful speed is practically impossible without one.</p><p>Tsootr programs the GPU <strong>in Tsootr</strong>. A function marked <code>@kernel</code> runs on the GPU, and the compiler turns it into the native code of each GPU family: NVIDIA, AMD, Apple, Intel, Qualcomm and the GPUs of phones, and the GPU of a web browser. The same source runs on all of them, and the tests run on the CPU without any GPU. The runtime API is in <a href="../std/gpu.html">std/gpu</a>; ready-made operations for LLM inference (matrix products, attention, normalisation) are in <a href="../std/gpu-ops.html">std/gpu/ops</a>.</p>
+<p>There are two ways to write a kernel:</p>
+<ul>
+<li>a <strong>tile kernel</strong> (<code>@tile_kernel</code>) works on whole blocks of a matrix at a time: load a block, multiply blocks, store a block. It is the simpler style for machine-learning code, and it runs on every target, including <strong>NPUs</strong> (processors built only for neural networks, such as Huawei's Ascend), which have no threads in the GPU sense (<a href="#tile-kernels">tile kernels</a>);</li>
+<li>a <strong>thread kernel</strong> (<code>@kernel</code>) is written for one thread, which runs thousands of times at once. It gives full control, for irregular work, and runs on GPUs (<a href="#kernels">kernels</a>).</li>
+</ul>
+<figure class="code"><pre tabindex="0"><code><i class="k">import</i> std/gpu;
+<i class="k">import</i> std/gpu.{<i class="t">Buffer</i>, <i class="t">Grid</i>};
+
+<i class="c">/// out[i] = a * x[i] + y[i], one GPU thread per element.</i>
+<i class="k">@kernel</i>
+<i class="k">fn</i> <i class="f">scale_add</i>(a: <i class="t">Float32</i>, x: <i class="t">Buffer</i>&lt;<i class="t">Float32</i>&gt;, y: <i class="t">Buffer</i>&lt;<i class="t">Float32</i>&gt;, <i class="k">mut</i> out: <i class="t">Buffer</i>&lt;<i class="t">Float32</i>&gt;) -&gt; () {
+    <i class="k">val</i> i = gpu.<i class="f">thread_id</i>();
+    <i class="k">if</i> i &lt; out.<i class="f">len</i>() {
+        out[i] = a * x[i] + y[i];
+    }
+}</code></pre></figure>
+<p>A program that runs it:</p>
+<figure class="code"><pre tabindex="0"><code><i class="k">fn</i> <i class="f">main</i>() -&gt; () <i class="k">fails</i> <i class="t">Error</i> {
+    <i class="k">val</i> dev = <i class="k">try</i> gpu.<i class="f">best</i>();                       <i class="c">// the fastest GPU of the machine</i>
+    <i class="k">val</i> x = <i class="k">try</i> dev.<i class="f">upload</i>([<i class="n">1.0</i>, <i class="n">2.0</i>, <i class="n">3.0</i>]);
+    <i class="k">val</i> y = <i class="k">try</i> dev.<i class="f">upload</i>([<i class="n">10.0</i>, <i class="n">20.0</i>, <i class="n">30.0</i>]);
+    <i class="k">mut</i> out = <i class="k">try</i> dev.alloc&lt;<i class="t">Float32</i>&gt;(<i class="n">3</i>);
+    <i class="k">val</i> q = dev.<i class="f">queue</i>();
+    q.<i class="f">launch</i>(<i class="f">scale_add</i>(<i class="n">2.0</i>, x, y, &amp;out), grid: <i class="t">Grid</i>.<i class="f">threads</i>(<i class="n">3</i>));
+    <i class="f">println</i>(<i class="s">&quot;</i>{<i class="k">try</i> out.<i class="f">download</i>()}<i class="s">&quot;</i>);                <i class="c">// waits for the GPU</i>
+}
+<i class="c">// Output: [12.0, 24.0, 36.0]</i></code></pre></figure>
+<blockquote>
+<p>The exact rules of this chapter are in the reference: <a href="../reference/kernels.html">kernels</a>. Error codes are explained in <a href="../reference/diagnostics.html">diagnostics</a>.</p>
+</blockquote>
+<h2 id="how-a-gpu-runs-code">How a GPU runs code</h2>
+<p>A GPU program is a <strong>kernel</strong>: one function that the GPU runs many times at once, once per <strong>thread</strong>. Every thread runs the same code, and each one asks for its own number (<code>gpu.thread_id()</code>) to decide which part of the data it works on. To add two lists of a million numbers, you launch a million threads, and thread <code>i</code> adds element <code>i</code>.</p>
+<p>Threads are organised in three levels, because the hardware is:</p>
+<div class="tw"><table><thead>
+<tr>
+<th>Level</th>
+<th>What it is</th>
+<th>Typical size</th>
+<th>What its threads share</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>subgroup</strong></td>
+<td>threads that execute each instruction together, in lockstep</td>
+<td>32 (NVIDIA, Apple), 32 or 64 (AMD), 8 to 32 (Intel)</td>
+<td>they can exchange values directly, in one instruction</td>
+</tr>
+<tr>
+<td><strong>group</strong> (workgroup)</td>
+<td>threads that run on the same core cluster</td>
+<td>chosen at launch, up to 1024</td>
+<td>a small, fast <strong>shared memory</strong>, and barriers</td>
+</tr>
+<tr>
+<td><strong>grid</strong></td>
+<td>all the threads of one launch</td>
+<td>as many as the data needs</td>
+<td>only the GPU's main memory</td>
+</tr>
+</tbody>
+</table></div><p>The GPU has its own memory (except on Apple and other <em>integrated</em> GPUs, where CPU and GPU share it). Data is copied into <strong>buffers</strong> in GPU memory, kernels read and write those buffers, and results are copied back. Copies are slow compared with computation, so a program keeps data on the GPU as long as possible: model weights are uploaded once and used for every request.</p>
+<p>A launch doesn't wait: the CPU puts work in a <strong>queue</strong> and continues. The GPU runs the queue in order. A task waits only when it needs a result, and waiting parks the task, so the server keeps handling other requests (<a href="13-concurrency.html">13</a>).</p>
+<h2 id="kernels">Kernels</h2>
+<p>A kernel is a function marked <code>@kernel</code>. It is written in a subset of Tsootr that the GPU can run:</p>
+<ul>
+<li><strong>Parameters</strong> are <code>Buffer&lt;T&gt;</code> or <code>ReadBuffer&lt;T&gt;</code> (read), <code>mut Buffer&lt;T&gt;</code> (read and write), and plain values: numbers, <code>Bool</code>, <code>[T; N]</code> arrays and <code>@derive(Plain)</code> structs (<a href="05-structs-and-enums.html">05</a>). A parameter marked <code>comptime</code> must be a constant at the launch site; each distinct value compiles a separate, specialised kernel (tile sizes are the usual example).</li>
+<li><strong>The body</strong> can use local variables, <code>if</code>, <code>match</code>, loops, arithmetic and the math methods of the number types (<a href="../std/math.html">std/math</a>), and call ordinary functions that follow the same rules.</li>
+<li><strong>Not allowed:</strong> anything that allocates on the heap (<code>List</code>, <code>Str</code>, <code>Map</code> growth), capabilities (no I/O from the GPU), <a href="09-traits-and-generics.html#traits-as-types">traits as types</a>, recursion, closures stored beyond the call, <code>fails</code> and <code>try</code> (a kernel can't return an error; see <a href="#bounds-checks-overflow-and-panics">panics</a>). The compiler explains which rule a call breaks: <code>`format` allocates, which a kernel can't do</code>.</li>
+<li><strong>A kernel returns nothing.</strong> Results are written into <code>mut Buffer</code> parameters.</li>
+</ul>
+<p>Calling a kernel from CPU code doesn't run it. It checks the arguments like any call and produces a <em>launch description</em>, which <code>queue.launch</code> sends to the GPU with a grid:</p>
+<figure class="code"><pre tabindex="0"><code>q.<i class="f">launch</i>(<i class="f">scale_add</i>(<i class="n">2.0</i>, x, y, &amp;out), grid: <i class="t">Grid</i>.<i class="f">threads</i>(n, group: <i class="n">256</i>));</code></pre></figure>
+<p>Kernels are also ordinary functions for testing: under the CPU implementation of the <code>Gpu</code> capability, the same launch runs on the CPU (<a href="#testing-without-a-gpu">testing</a>).</p>
+<h2 id="inside-a-kernel">Inside a kernel</h2>
+<div class="tw"><table><thead>
+<tr>
+<th>Built-in</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>gpu.thread_id() -&gt; Int</code></td>
+<td>the thread's number in the grid, from 0; <code>gpu.thread_id2() -&gt; (Int, Int)</code> and <code>thread_id3()</code> for 2D and 3D grids</td>
+</tr>
+<tr>
+<td><code>gpu.group_id() -&gt; Int</code>, <code>gpu.local_id() -&gt; Int</code>, <code>gpu.group_size() -&gt; Int</code></td>
+<td>the group's number, the thread's number in its group, the group's size</td>
+</tr>
+<tr>
+<td><code>gpu.subgroup_id() -&gt; Int</code>, <code>gpu.lane() -&gt; Int</code>, <code>gpu.subgroup_size() -&gt; Int</code></td>
+<td>the same for the subgroup; a thread of a subgroup is a <em>lane</em></td>
+</tr>
+<tr>
+<td><code>gpu.shared&lt;[T; N]&gt;() -&gt; Shared&lt;[T; N]&gt;</code></td>
+<td>an array in the group's shared memory, one per group; indexed like an array</td>
+</tr>
+<tr>
+<td><code>gpu.barrier()</code></td>
+<td>waits until every thread of the group reaches this point, so that values written to shared memory before it are visible to all threads after it</td>
+</tr>
+</tbody>
+</table></div><h3 id="subgroup-and-group-operations">Subgroup and group operations</h3>
+<p>The threads of a subgroup can combine their values in a single step, without memory:</p>
+<div class="tw"><table><thead>
+<tr>
+<th>Signature</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>gpu.subgroup.sum(x: T) -&gt; T</code></td>
+<td>the sum of <code>x</code> over the subgroup, given to every lane; also <code>max</code>, <code>min</code>, <code>product</code></td>
+</tr>
+<tr>
+<td><code>gpu.subgroup.broadcast(x: T, lane: Int) -&gt; T</code></td>
+<td>the value of <code>x</code> in lane <code>lane</code></td>
+</tr>
+<tr>
+<td><code>gpu.subgroup.shuffle(x: T, lane: Int) -&gt; T</code></td>
+<td>the value of <code>x</code> in any lane, possibly different per lane</td>
+</tr>
+<tr>
+<td><code>gpu.subgroup.ballot(c: Bool) -&gt; UInt64</code></td>
+<td>one bit per lane where <code>c</code> is true</td>
+</tr>
+<tr>
+<td><code>gpu.subgroup.prefix_sum(x: T) -&gt; T</code></td>
+<td>the sum of <code>x</code> over this lane and every lower lane; <code>exclusive_sum</code> leaves out this lane. Compaction, histograms, sorting</td>
+</tr>
+<tr>
+<td><code>gpu.group.sum(x: T) -&gt; T</code></td>
+<td>the sum over the whole group (uses subgroup operations and shared memory); also <code>max</code>, <code>min</code>, <code>prefix_sum</code>, <code>exclusive_sum</code></td>
+</tr>
+</tbody>
+</table></div><h3 id="atomics">Atomics</h3>
+<p>An atomic operation reads, changes and writes one buffer element as a single step, so that two threads updating the same element don't lose an update: <code>out.atomic_add(i, x)</code>, <code>atomic_max</code>, <code>atomic_min</code>, <code>atomic_exchange</code>, <code>atomic_compare_exchange</code>, on <code>Int32</code>, <code>UInt32</code>, <code>Int64</code>, <code>UInt64</code> and <code>Float32</code> elements.</p>
+<h3 id="uniform-control-flow">Uniform control flow</h3>
+<p><code>gpu.barrier()</code>, the subgroup and group operations, and matrix tiles must be reached by <strong>every</strong> thread of the group (or subgroup) together. A barrier inside an <code>if</code> that depends on the thread's number would wait forever for the threads that skipped it. The compiler checks this: such an operation is only allowed where every condition around it has the same value for all threads of the group (it depends only on parameters, constants and <code>group_id()</code>). Otherwise it is a compile error that names the condition.</p>
+<h2 id="matrix-tiles">Matrix tiles</h2>
+<p>LLM inference spends most of its time multiplying matrices. Modern GPUs have <strong>matrix units</strong> that multiply small blocks of a matrix in one instruction, many times faster than ordinary arithmetic. Each vendor's units have different shapes and instructions; Tsootr offers one portable unit of work, the 16×16 tile:</p>
+<figure class="code"><pre tabindex="0"><code><i class="c">// One subgroup computes a 16×16 block of C = A × B (A is m×k, B is k×n, row-major;</i>
+<i class="c">// m, n and k are multiples of 16). Launched with one group of one subgroup per block.</i>
+<i class="k">@kernel</i>
+<i class="k">fn</i> <i class="f">matmul_tile</i>(a: <i class="t">Buffer</i>&lt;<i class="t">Float16</i>&gt;, b: <i class="t">Buffer</i>&lt;<i class="t">Float16</i>&gt;, <i class="k">mut</i> c: <i class="t">Buffer</i>&lt;<i class="t">Float32</i>&gt;, k: <i class="t">Int</i>, n: <i class="t">Int</i>) -&gt; () {
+    <i class="k">val</i> (row, col) = (gpu.<i class="f">group_id</i>() / (n / <i class="n">16</i>) * <i class="n">16</i>, gpu.<i class="f">group_id</i>() % (n / <i class="n">16</i>) * <i class="n">16</i>);
+    <i class="k">mut</i> acc = <i class="t">Tile16</i>&lt;<i class="t">Float32</i>&gt;.<i class="f">zero</i>();
+    <i class="k">for</i> step <i class="k">in</i> <i class="n">0..k</i> / <i class="n">16</i> {
+        <i class="k">val</i> ta = <i class="t">Tile16</i>&lt;<i class="t">Float16</i>&gt;.<i class="f">load</i>(a, at: row * k + step * <i class="n">16</i>, stride: k);
+        <i class="k">val</i> tb = <i class="t">Tile16</i>&lt;<i class="t">Float16</i>&gt;.<i class="f">load</i>(b, at: step * <i class="n">16</i> * n + col, stride: n);
+        acc = acc.<i class="f">mma</i>(ta, tb);                         <i class="c">// acc += ta × tb</i>
+    }
+    acc.<i class="f">store</i>(&amp;c, at: row * n + col, stride: n);
+}</code></pre></figure>
+<ul>
+<li>A tile is held by the whole subgroup together: each lane keeps a few of its 256 values. All lanes must take part (<a href="#uniform-control-flow">uniform control flow</a>).</li>
+<li>Input tiles hold <code>Float16</code>, <code>BFloat16</code> or <code>Int8</code>; accumulators hold <code>Float32</code> (or <code>Int32</code> for <code>Int8</code> inputs). <code>mma</code> means &quot;multiply and accumulate&quot;.</li>
+<li>In a <a href="#tile-kernels">tile kernel</a>, <code>tile.dot</code> does the same on tiles of any compile-time size, without managing subgroups; <code>Tile16</code> is the thread-kernel building block.</li>
+<li>The compiler maps tiles to the matrix units of each target: tensor cores on NVIDIA, matrix cores on AMD, XMX on Intel, simdgroup matrices on Apple, cooperative-matrix instructions on Vulkan. Where a unit is smaller than 16×16, several are combined; where there is none (older GPUs, WebGPU today), ordinary arithmetic computes the same result.</li>
+</ul>
+<h2 id="tile-kernels">Tile kernels</h2>
+<p>Most machine-learning code works on blocks: a matrix product is computed block by block, a softmax row by row. A tile kernel describes the work of <strong>one program</strong> on whole blocks, called <em>tiles</em>, and leaves it to the compiler to spread each tile over threads, vector units and matrix units. A launch runs many programs at once; each one asks for its number (<code>tile.program_id(axis)</code>) to know which block of the output it computes.</p>
+<figure class="code"><pre tabindex="0"><code><i class="k">import</i> std/gpu/ops.{<i class="t">Tensor</i>};
+
+<i class="c">/// C = A × B. Each program computes one bm × bn block of C.</i>
+<i class="k">@tile_kernel</i>
+<i class="k">fn</i> <i class="f">matmul</i>(a: <i class="t">Tensor</i>&lt;<i class="t">Float16</i>&gt;, b: <i class="t">Tensor</i>&lt;<i class="t">Float16</i>&gt;, <i class="k">mut</i> c: <i class="t">Tensor</i>&lt;<i class="t">Float32</i>&gt;,
+          <i class="k">comptime</i> bm: <i class="t">Int</i>, <i class="k">comptime</i> bn: <i class="t">Int</i>, <i class="k">comptime</i> bk: <i class="t">Int</i>) -&gt; () {
+    <i class="k">val</i> row = tile.<i class="f">program_id</i>(<i class="n">0</i>) * bm;
+    <i class="k">val</i> col = tile.<i class="f">program_id</i>(<i class="n">1</i>) * bn;
+    <i class="k">mut</i> acc = <i class="t">Tile</i>&lt;<i class="t">Float32</i>&gt;.<i class="f">zeros</i>([bm, bn]);
+    <i class="k">for</i> k <i class="k">in</i> (<i class="n">0..a.shape</i>()[<i class="n">1</i>]).<i class="f">step_by</i>(bk) {
+        <i class="k">val</i> ta = tile.<i class="f">load</i>(a, at: [row, k], shape: [bm, bk]);   <i class="c">// a bm × bk block of A</i>
+        <i class="k">val</i> tb = tile.<i class="f">load</i>(b, at: [k, col], shape: [bk, bn]);
+        acc = tile.<i class="f">dot</i>(ta, tb, acc);                             <i class="c">// acc += ta × tb</i>
+    }
+    tile.<i class="f">store</i>(&amp;c, at: [row, col], acc);
+}
+
+<i class="c">/// Each row of `out` becomes softmax(row of `x`): positive weights adding up to 1.</i>
+<i class="k">@tile_kernel</i>
+<i class="k">fn</i> <i class="f">softmax_rows</i>(x: <i class="t">Tensor</i>&lt;<i class="t">Float32</i>&gt;, <i class="k">mut</i> out: <i class="t">Tensor</i>&lt;<i class="t">Float32</i>&gt;, <i class="k">comptime</i> cols: <i class="t">Int</i>) -&gt; () {
+    <i class="k">val</i> row = tile.<i class="f">program_id</i>(<i class="n">0</i>);
+    <i class="k">val</i> v = tile.<i class="f">load</i>(x, at: [row, <i class="n">0</i>], shape: [<i class="n">1</i>, cols], pad: <i class="t">Float32</i>.<i class="t">NEG_INFINITY</i>);
+    <i class="k">val</i> e = (v - v.<i class="f">max</i>(axis: <i class="n">1</i>)).<i class="f">exp</i>();            <i class="c">// padding becomes exp(-∞) = 0</i>
+    tile.<i class="f">store</i>(&amp;out, at: [row, <i class="n">0</i>], e / e.<i class="f">sum</i>(axis: <i class="n">1</i>));
+}</code></pre></figure>
+<figure class="code"><pre tabindex="0"><code>q.<i class="f">launch</i>(<i class="f">matmul</i>(a, b, &amp;c, <i class="n">64</i>, <i class="n">64</i>, <i class="n">32</i>), grid: <i class="t">Grid</i>.<i class="f">programs</i>(m.<i class="f">div_ceil</i>(<i class="n">64</i>), n.<i class="f">div_ceil</i>(<i class="n">64</i>)));
+q.<i class="f">launch</i>(<i class="f">softmax_rows</i>(x, &amp;out, <i class="n">1024</i>), grid: <i class="t">Grid</i>.<i class="f">programs</i>(rows));</code></pre></figure>
+<h3 id="rules-and-operations">Rules and operations</h3>
+<ul>
+<li><strong>Parameters</strong> are <code>Tensor&lt;T&gt;</code> (read), <code>mut Tensor&lt;T&gt;</code> (written) from <a href="../std/gpu-ops.html#tensors">gpu/ops</a>, plain values, and <code>comptime</code> parameters (<a href="04-functions.html#compile-time-parameters">04</a>). The rest of the <a href="#kernels">kernel rules</a> apply: no heap, no capabilities, no <code>fails</code>.</li>
+<li><strong>Positions and shapes are fixed-size arrays</strong>, never lists, since a kernel can't allocate: <code>at: [row, k]</code> is an <code>[Int; 2]</code>. Inside a kernel, a tensor has a fixed number of dimensions (its <em>rank</em>): <code>t.shape()</code> returns an <code>[Int; R]</code> and <code>t.dim(i)</code> one size. The kernel is compiled for the rank of the tensors it is launched with, like a <code>comptime</code> parameter, and launching it with another rank compiles another copy.</li>
+<li><strong>Tile shapes are compile-time constants</strong>, usually from <code>comptime</code> parameters. Combining tiles of incompatible shapes is a compile error that shows both shapes.</li>
+<li>A tile is a value: it can be stored in local variables, passed to functions and changed in loops.</li>
+</ul>
+<div class="tw"><table><thead>
+<tr>
+<th>Operation</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>tile.program_id(axis: Int) -&gt; Int</code>, <code>tile.programs(axis: Int) -&gt; Int</code></td>
+<td>this program's number, and how many there are, along an axis of the grid</td>
+</tr>
+<tr>
+<td><code>tile.load(t: Tensor&lt;T&gt;, at: [Int; R], comptime shape: [Int; R], pad: T = 0) -&gt; Tile&lt;T&gt;</code></td>
+<td>the block of <code>t</code> starting at <code>at</code>; elements outside <code>t</code> read as <code>pad</code></td>
+</tr>
+<tr>
+<td><code>tile.store(t: mut Tensor&lt;T&gt;, at: [Int; R], v: Tile&lt;T&gt;) -&gt; ()</code></td>
+<td>writes the block; elements that fall outside <code>t</code> are skipped</td>
+</tr>
+<tr>
+<td><code>tile.load_rows(t: Tensor&lt;T&gt;, rows: Tile&lt;Int32&gt;, col: Int, comptime width: Int) -&gt; Tile&lt;T&gt;</code></td>
+<td>gathers whole rows whose numbers come from data: the rows of an embedding table for a list of token ids, the pages of a KV cache from a page table. Rows outside <code>t</code> read as zeros</td>
+</tr>
+<tr>
+<td><code>t[i, j]</code>, <code>t[i, j] = x</code></td>
+<td>one element, read or written; bounds-checked like a buffer in a thread kernel. For small values the kernel needs one at a time: a sequence's length, an entry of a page table</td>
+</tr>
+<tr>
+<td><code>Tile&lt;T&gt;.zeros(shape)</code>, <code>Tile&lt;T&gt;.full(shape, x)</code>, <code>tile.arange(n) -&gt; Tile&lt;Int32&gt;</code></td>
+<td>new tiles; <code>arange(n)</code> is <code>[0, 1, …, n - 1]</code></td>
+</tr>
+<tr>
+<td><code>+ - * /</code>, unary <code>-</code>, comparisons as <code>lanes_lt</code>…</td>
+<td>element by element; a dimension of size 1 is repeated to match the other tile (<em>broadcasting</em>)</td>
+</tr>
+<tr>
+<td><code>exp</code>, <code>ln</code>, <code>sqrt</code>, <code>rsqrt</code>, <code>abs</code>, <code>sin</code>, <code>cos</code>, <code>tanh</code>, <code>erf</code>, <code>sigmoid</code>, <code>pow(b)</code>, <code>max(b)</code>, <code>min(b)</code>, <code>convert&lt;U&gt;()</code></td>
+<td>element by element. <code>convert</code> rounds to nearest and saturates for integer results</td>
+</tr>
+<tr>
+<td><code>bit_and</code>, <code>bit_or</code>, <code>bit_xor</code>, <code>shl(n)</code>, <code>shr(n)</code>, <code>bitcast&lt;U&gt;()</code></td>
+<td>element by element on integer tiles; <code>bitcast</code> sees the bits as another type of the same size (<code>UInt16</code> as <code>Float16</code>). Unpacking quantized weights</td>
+</tr>
+<tr>
+<td><code>tile.unpack4(v: Tile&lt;UInt8&gt;) -&gt; Tile&lt;UInt8&gt;</code></td>
+<td>splits each byte into its low and high 4 bits, doubling the last dimension: 4-bit weights</td>
+</tr>
+<tr>
+<td><code>fn sum(self, axis: Int) -&gt; Tile&lt;T&gt;</code>, <code>max</code>, <code>min</code>, <code>argmax</code>, <code>argmin</code></td>
+<td>reduces one dimension to size 1</td>
+</tr>
+<tr>
+<td><code>fn cumsum(self, axis: Int) -&gt; Tile&lt;T&gt;</code></td>
+<td>running sums along one dimension: top-p sampling, positions of selected elements</td>
+</tr>
+<tr>
+<td><code>tile.sort(v: Tile&lt;T&gt;, axis: Int, descending: Bool = false) -&gt; (Tile&lt;T&gt;, Tile&lt;Int32&gt;)</code></td>
+<td>sorts along one dimension, also giving each value's original position</td>
+</tr>
+<tr>
+<td><code>tile.topk(v: Tile&lt;T&gt;, comptime k: Int, axis: Int) -&gt; (Tile&lt;T&gt;, Tile&lt;Int32&gt;)</code></td>
+<td>the <code>k</code> largest values along one dimension and their positions, without a full sort</td>
+</tr>
+<tr>
+<td><code>tile.random(seed: UInt64, counter: Tile&lt;Int32&gt;) -&gt; Tile&lt;Float32&gt;</code></td>
+<td>uniform numbers in <code>[0, 1)</code>, one per element of <code>counter</code>; the same seed and counters give the same numbers on every device. Built on <code>std/gpu/rand.philox</code>, a counter-based generator written in Tsootr that thread kernels and CPU code can call too</td>
+</tr>
+<tr>
+<td><code>tile.dot(a: Tile&lt;T&gt;, b: Tile&lt;T&gt;, acc: Tile&lt;A&gt;) -&gt; Tile&lt;A&gt;</code></td>
+<td><code>acc + a × b</code> for an M × K and a K × N tile, on the matrix units; inputs <code>Float16</code>, <code>BFloat16</code>, <code>Int8</code> or <code>F8E4M3</code>, accumulator <code>Float32</code> or <code>Int32</code></td>
+</tr>
+<tr>
+<td><code>tile.scaled_dot(a: Tile&lt;T&gt;, a_scale: Tile&lt;S&gt;, b: Tile&lt;U&gt;, b_scale: Tile&lt;S&gt;, acc: Tile&lt;Float32&gt;) -&gt; Tile&lt;Float32&gt;</code></td>
+<td>the same for block-scaled formats (MXFP4, <code>Fp8Block</code>): each block of 32 values along K carries one scale. Uses the matrix units' scaled instructions where they exist, otherwise expands the blocks first</td>
+</tr>
+<tr>
+<td><code>tile.where(mask: Tile&lt;Bool&gt;, a: Tile&lt;T&gt;, b: Tile&lt;T&gt;) -&gt; Tile&lt;T&gt;</code></td>
+<td>per element, from <code>a</code> where <code>mask</code> is true, otherwise from <code>b</code></td>
+</tr>
+<tr>
+<td><code>fn reshape(self, shape)</code>, <code>fn transpose(self)</code>, <code>fn broadcast(self, shape)</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>tile.atomic_add(t: mut Tensor&lt;T&gt;, at: [Int; R], v: Tile&lt;T&gt;) -&gt; ()</code></td>
+<td>adds the block into <code>t</code>, safe when several programs add to the same elements</td>
+</tr>
+</tbody>
+</table></div><p>Quantized weights reach a tile kernel as a byte tensor (<code>QTensor.blocks()</code>, <a href="../std/gpu-ops.html#compressed-weights-qtensor">gpu/ops</a>). The kernel loads a tile of bytes, takes the scales out with <code>bitcast</code>, splits the 4-bit values with <code>unpack4</code>, and converts them before <code>tile.dot</code>; thread kernels can instead see the same bytes as <code>@repr(packed)</code> block structs with <code>Buffer.view</code> (<a href="05-structs-and-enums.html#memory-layout">05</a>).</p>
+<h3 id="how-tile-kernels-run">How tile kernels run</h3>
+<ul>
+<li><strong>On a GPU</strong>, each program becomes one group of threads. The compiler splits each tile across the threads of the group, uses shared memory and subgroup operations for reductions, and sends <code>tile.dot</code> to the matrix units.</li>
+<li><strong>On an NPU</strong> such as Huawei's Ascend, a processor core doesn't run thousands of threads: it runs one program that sends whole blocks to a matrix unit (16 × 16 × 16 multiplications in one step), to a vector unit (element-wise work and reductions), and copies blocks between the main memory and a small on-chip memory. A tile kernel maps onto this directly: each program runs on one core, <code>tile.dot</code> uses the matrix unit, the other operations use the vector unit, and the compiler turns loads and stores into block copies, overlapping the copy of the next block with the computation on the current one.</li>
+</ul>
+<p>The same source therefore runs on GPUs and NPUs. Thread kernels (<code>@kernel</code>) need threads, so they run only on GPUs: launching one on an NPU fails with <code>GpuError.Unsupported</code>, and <code>Feature.Threads</code> (<a href="../std/gpu.html#devices">gpu</a>) says which devices can run them.</p>
+<h3 id="safety-of-tile-kernels">Safety of tile kernels</h3>
+<ul>
+<li>Loads and stores are clipped to the tensor, so a tile kernel can't read or write outside a tensor, and there are no bounds-check panics for tiles.</li>
+<li>Stores whose position is computed from <code>program_id</code> and the tile shape (<code>at: [tile.program_id(0) * BM, …]</code> with a <code>[BM, …]</code> tile) are proven not to overlap between programs: such kernels are free of data races by proof. Other stores compile with the <code>gpu-unproven-write</code> warning and are checked by <code>CpuGpu</code> in tests; <code>tile.atomic_add</code> is always safe.</li>
+</ul>
+<h3 id="which-style-to-use">Which style to use</h3>
+<div class="tw"><table><thead>
+<tr>
+<th>Use a tile kernel (<code>@tile_kernel</code>) for</th>
+<th>Use a thread kernel (<code>@kernel</code>) for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>matrix products, attention, normalisation, softmax, element-wise work</td>
+<td>irregular work: scatter, histograms, sparse data, sorting</td>
+</tr>
+<tr>
+<td>code that must also run on NPUs</td>
+<td>algorithms that need control over each thread and subgroup</td>
+</tr>
+<tr>
+<td>most code: shorter, and race-free by proof in common cases</td>
+<td>code the tile operations can't express</td>
+</tr>
+</tbody>
+</table></div><p>The operations of <a href="../std/gpu-ops.html">gpu/ops</a> are written as tile kernels, so they run on every target.</p>
+<h2 id="using-features-of-one-gpu-family">Using features of one GPU family</h2>
+<p>GPUs differ: some have 8-bit float arithmetic, some don't; subgroup sizes differ. A kernel can test the target <strong>at compile time</strong> and keep a portable path for the others:</p>
+<figure class="code"><pre tabindex="0"><code><i class="k">if</i> <i class="k">comptime</i> gpu.<i class="f">target</i>().<i class="f">has</i>(.<i class="t">Fp8</i>) {
+    <i class="c">// 8-bit float path</i>
+} <i class="k">else</i> {
+    <i class="c">// Float16 path</i>
+}</code></pre></figure>
+<p><code>gpu.target()</code> describes the GPU family the kernel is being compiled for: its backend, its features and its subgroup size if fixed. There is no inline assembly: a new hardware feature becomes available through a new built-in.</p>
+<h2 id="safety-on-the-gpu">Safety on the GPU</h2>
+<p>The guarantees of Tsootr carry over, with one documented exception.</p>
+<h3 id="bounds-checks-overflow-and-panics">Bounds checks, overflow and panics</h3>
+<p>Indexing a buffer is bounds-checked and integer arithmetic panics on overflow, as on the CPU. A GPU can't unwind, so a thread that fails sets an error flag on the device and stops; the other threads finish. The next operation that waits on that queue fails with <code>GpuError.KernelPanicked</code>, which names the kernel, the thread and the reason (<code>index 4096 out of bounds for length 4096</code>). The bounds-check removal rules of <a href="18-writing-libraries.html#bounds-checks">18</a> apply: in the first example, the <code>if i &lt; out.len()</code> test removes the check on <code>out[i]</code>; the checks on <code>x[i]</code> and <code>y[i]</code> stay, because those buffers could be shorter.</p>
+<h3 id="buffers-and-the-cpu">Buffers and the CPU</h3>
+<p>The CPU never touches GPU memory directly: it uploads, downloads and launches through a queue. The runtime records which queued operations use each buffer, and orders them: a download waits for the kernels that write the buffer, and a kernel that reads a buffer waits for the upload. Dropping a buffer that queued work still uses frees it after that work. So there are no races between the CPU and the GPU, and no use of freed memory.</p>
+<h3 id="races-between-gpu-threads">Races between GPU threads</h3>
+<p>Two threads writing the same element in the same launch (or one writing while another reads) is a data race: the result depends on timing. The compiler <strong>proves</strong> the absence of races for the patterns that cover most kernels:</p>
+<ul>
+<li>each thread writes only elements whose index is computed from its own <code>thread_id()</code> in a way the compiler can show to be different for each thread (<code>out[i]</code>, <code>out[i * stride + j]</code> with <code>j &lt; stride</code>);</li>
+<li>writes through atomics;</li>
+<li>shared memory written and read in phases separated by <code>gpu.barrier()</code>, with each thread writing its own <code>local_id()</code> slot.</li>
+</ul>
+<p>A write the compiler can't prove compiles with the warning <code>gpu-unproven-write</code> (<a href="17-tooling-and-ai.html#lints">17</a>). The CPU implementation used by tests (<code>CpuGpu</code>) checks every such write at run time and fails the test on a race or a missing barrier. <strong>This is weaker than on the CPU</strong>, where data races are impossible: for GPU code that the compiler can't analyse, races are found by tests, not ruled out by the compiler. The <code>gpu-unproven-write</code> warnings show where to look.</p>
+<h2 id="testing-without-a-gpu">Testing without a GPU</h2>
+<p>GPU code needs the <code>Gpu</code> capability, like I/O needs <code>Fs</code> or <code>Net</code> (<a href="12-capabilities.html">12</a>). Tests hold no capabilities, so they provide one, usually <code>CpuGpu</code>:</p>
+<figure class="code"><pre tabindex="0"><code><i class="k">test</i> <i class="s">&quot;scale_add matches the CPU version&quot;</i> <i class="k">for</i> (xs: <i class="t">List</i>&lt;<i class="t">Float32</i>&gt;) <i class="k">in</i> any {
+    <i class="k">using</i> <i class="t">Gpu</i> = <i class="t">CpuGpu</i>.<i class="f">new</i>() {
+        <i class="k">val</i> dev = <i class="k">try</i> gpu.<i class="f">best</i>();
+        <i class="k">val</i> x = <i class="k">try</i> dev.<i class="f">upload</i>(xs);
+        <i class="k">mut</i> out = <i class="k">try</i> dev.alloc&lt;<i class="t">Float32</i>&gt;(xs.<i class="f">len</i>());
+        dev.<i class="f">queue</i>().<i class="f">launch</i>(<i class="f">scale_add</i>(<i class="n">2.0</i>, x, x, &amp;out), grid: <i class="t">Grid</i>.<i class="f">threads</i>(xs.<i class="f">len</i>()));
+        <i class="f">expect_eq</i>(<i class="k">try</i> out.<i class="f">download</i>(), xs.<i class="f">map</i>(<i class="k">fn</i>(v) =&gt; <i class="n">3.0</i> * v));
+    }
+}</code></pre></figure>
+<p><code>CpuGpu</code> runs every thread on the CPU, in a fixed, reproducible order, with every bounds check and race check active. It emulates subgroups of a chosen size (<code>CpuGpu.new(subgroup: 32)</code>), so code that assumes one size is caught by running the tests with another. <code>tsootr test --gpu=all</code> runs the same tests again on each real GPU backend of the machine (<a href="../reference/cli.html#tsootr-test-flags">CLI</a>).</p>
+<h2 id="targets">Targets</h2>
+<p>The compiler produces the GPU code itself; building needs no vendor toolkit. <code>tsootr.toml</code> lists the targets to include (<a href="10-modules-and-packages.html#packages">10</a>):</p>
+<figure class="code"><pre tabindex="0"><code>[gpu]
+targets = [&quot;cuda:sm_80&quot;, &quot;rocm:gfx1100&quot;, &quot;metal&quot;, &quot;vulkan&quot;, &quot;webgpu&quot;, &quot;ascend&quot;]</code></pre></figure>
+<div class="tw"><table><thead>
+<tr>
+<th>Target</th>
+<th>GPUs</th>
+<th>Code produced</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>cuda:&lt;arch&gt;</code></td>
+<td>NVIDIA</td>
+<td>PTX, loaded by the NVIDIA driver</td>
+</tr>
+<tr>
+<td><code>rocm:&lt;arch&gt;</code></td>
+<td>AMD</td>
+<td>AMDGPU code objects, loaded by HIP</td>
+</tr>
+<tr>
+<td><code>metal</code></td>
+<td>Apple</td>
+<td>Metal shading language source, generated by the compiler and compiled by the Metal framework when the kernels are first loaded</td>
+</tr>
+<tr>
+<td><code>vulkan</code></td>
+<td>every vendor with a Vulkan driver: Intel, AMD, NVIDIA, Qualcomm, Arm, …</td>
+<td>SPIR-V</td>
+</tr>
+<tr>
+<td><code>webgpu</code></td>
+<td>the GPU of a browser, through WebGPU</td>
+<td>WGSL; needs the browser target <code>wasm32-web</code>, which is still an open question (<a href="../reference/system-layer.html#per-platform">system layer</a>)</td>
+</tr>
+<tr>
+<td><code>ascend</code></td>
+<td>Huawei Ascend NPUs (Atlas A2, A3, Ascend 950)</td>
+<td>AscendNPU IR; tile kernels only</td>
+</tr>
+</tbody>
+</table></div><p>Every code generator is part of the Tsootr compiler, and every driver is called from the standard library, which is written in Tsootr (<a href="../reference/system-layer.html#per-platform">system layer</a>). Two targets end in source or intermediate code that the vendor's software finishes on the user's machine: Metal (generated Metal source, compiled by the Metal framework, which is part of the operating system) and Ascend (below). Neither needs code written by hand in another language.</p>
+<p>At run time, the program picks the best backend of the machine: the vendor's own (CUDA, HIP, Metal) when its driver is installed, otherwise Vulkan. <code>vulkan</code> is the portable fallback and the only target for Intel, Qualcomm and mobile GPUs.</p>
+<p><strong>Ascend.</strong> The compiler produces AscendNPU IR, the open intermediate form that Huawei publishes for its compiler. The last step, from that form to the NPU's machine code, is done by Huawei's compiler from the CANN software, which must be installed on the machine to run anything on an Ascend NPU. It runs when the program first loads its kernels on that machine, and the result is cached, so building still needs no vendor toolkit. This is the only target whose last compilation step is a vendor tool.</p>
+<p><strong>Other GPUs from Chinese vendors.</strong> GPUs with threads like other GPUs are reached through <code>vulkan</code> when the vendor ships a Vulkan driver (Moore Threads does). Vendors whose software is compatible with CUDA or HIP only at the source-code level (Hygon, MetaX, Biren and others) are not covered by the <code>cuda</code> and <code>rocm</code> targets, which produce machine-level code; native targets for them are an open question (<a href="https://github.com/tsootr/bootstrap/blob/main/docs/internals/research/design-and-research.md#chinese-accelerators">design and research</a>). NPUs of other vendors (Cambricon, Enflame) could be added through tile kernels, if their vendor publishes a compiler entry point as Huawei does. The drivers are loaded when the program starts; a program built with GPU targets still starts on a machine without a GPU, and <code>gpu.best()</code> fails with <code>NoDevice</code> (<a href="../std/gpu.html#devices">std/gpu</a>).</p>
+<h2 id="design-rationale">Design rationale</h2>
+<ul>
+<li><strong>Kernels in Tsootr, compiled per vendor.</strong> The alternatives were studied in detail (<a href="https://github.com/tsootr/bootstrap/blob/main/docs/internals/research/design-and-research.md#research-gpu-compute-december-2026">design and research</a>). A portable API layer such as OpenCL lacks Apple support and access to matrix units; a single portable path through Vulkan works everywhere but gives up 10–35 % on NVIDIA; wrapping one vendor's platform excludes the others. Compiling one source to each vendor's native code gives native speed everywhere, as several recent systems have shown, and keeps one language for the whole program.</li>
+<li><strong>A subset, not a separate language.</strong> Kernels use the same syntax, types and math methods, and are tested with the same tools. The rules that differ (no heap, no capabilities, uniform barriers) all follow from what the hardware can do, and the compiler explains each one.</li>
+<li><strong>Two kernel styles.</strong> Tile kernels describe work at the level of blocks, which is how matrix units and NPUs work, and which lets the compiler prove the absence of races in most kernels. Thread kernels remain for irregular work that blocks can't express. The tile style follows tile-based kernel languages for GPUs, which also run on Ascend through Huawei's AscendNPU IR (<a href="https://github.com/tsootr/bootstrap/blob/main/docs/internals/research/design-and-research.md#chinese-accelerators">design and research</a>).</li>
+<li><strong>One portable tile size.</strong> 16×16 tiles can be built from the matrix units of every current vendor. Exposing each vendor's shapes would tie kernels to one family; a fixed portable size loses little, because the compiler composes the native instructions.</li>
+<li><strong>The race-freedom gap is stated, not hidden.</strong> Proving every GPU write disjoint would reject most real kernels (reductions, scatter, tiled algorithms). Proving the common patterns, warning on the rest and checking them in tests is the honest middle; it is listed among the open questions in <a href="https://github.com/tsootr/bootstrap/blob/main/docs/internals/research/design-and-research.md#known-risks-and-open-questions">design and research</a>.</li>
+<li><strong>A capability.</strong> The GPU is a device the program talks to, like the network. Making it a capability gives tests a CPU implementation with stronger checks than any real GPU, and makes it visible in <code>tsootr audit</code> which libraries use a GPU.</li>
+</ul>
+<p class="edit"><a href="https://github.com/tsootr/book/blob/main/19-gpu-programming.md">See this page on GitHub</a></p><nav class="step" aria-label="Previous and next"><a href="18-writing-libraries.html"><span>Previous</span>18. Writing libraries</a><a class="nx" href="20-project-link-shortener.html" style="background:#f3d559"><span>Next</span>20. A link shortener</a></nav></main>
+<aside class="toc"><nav aria-label="On this page"><h2>On this page</h2><ul><li><a href="#how-a-gpu-runs-code">How a GPU runs code</a></li><li><a href="#kernels">Kernels</a></li><li><a href="#inside-a-kernel">Inside a kernel</a></li><li><a href="#matrix-tiles">Matrix tiles</a></li><li><a href="#tile-kernels">Tile kernels</a></li><li><a href="#using-features-of-one-gpu-family">Using features of one GPU family</a></li><li><a href="#safety-on-the-gpu">Safety on the GPU</a></li><li><a href="#testing-without-a-gpu">Testing without a GPU</a></li><li><a href="#targets">Targets</a></li><li><a href="#design-rationale">Design rationale</a></li></ul></nav></aside></div>
+<footer class="g ink"><span>Tsootr is open source under MIT or Apache 2.0, as you choose.</span><a href="https://github.com/tsootr/">github.com/tsootr</a></footer>
+</body></html>

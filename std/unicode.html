@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Unicode text: std/unicode · Tsootr</title>
+<meta name="description" content="Operations that depend on how people read text rather than on bytes: user-perceived characters, normalisation, case-insensitive comparison and display width.">
+<link rel="icon" href="../assets/favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;600;700&family=Geist+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar g" style="background:#6db351"><a class="brand" href="../index.html"><svg class="word" viewBox="281 863 684 127" role="img" aria-label="Tsootr" fill="currentColor" fill-rule="evenodd"><path d="M281 865.3H421.1L403.5 886.9H359.5V988.7H331.9V886.9H281Z"/><path d="M508.4 891.4H437C421 891.4 404.9 900 404.9 921C404.9 937 415 946.3 434 948.6L470 953.2C478 954.2 482 956.5 482 961C482 966 478 968.8 470 968.8H405.2V988.7H474C492 988.7 512.1 979 512.1 961C512.1 946.5 497 937.6 484 935.9L443 930.4C436 929.4 432.9 926 432.9 921C432.9 915 437 911 446 911H498.1Z"/><path d="M558.6 889.9H608.3a36 36 0 0 1 36 36V952.9a36 36 0 0 1-36 36H558.6a36 36 0 0 1-36-36V925.9a36 36 0 0 1 36-36ZM565.9 910.7a16 16 0 0 0-16 16V952.9a16 16 0 0 0 16 16H601.5a16 16 0 0 0 16-16V926.7a16 16 0 0 0-16-16Z"/><path d="M695.4 889.9H745.1a36 36 0 0 1 36 36V952.9a36 36 0 0 1-36 36H695.4a36 36 0 0 1-36-36V925.9a36 36 0 0 1 36-36ZM702.7 910.7a16 16 0 0 0-16 16V952.9a16 16 0 0 0 16 16H738.3a16 16 0 0 0 16-16V926.7a16 16 0 0 0-16-16Z"/><path d="M803.1 863.7H830.8V890.4H876V911H830.8V952.5a16 16 0 0 0 16 16H876V988.7H837.1a34 34 0 0 1-34-34Z"/><path d="M964.2 889.9V910.7H937.5a16 16 0 0 0-16 16V988.7H893.9V925.9a36 36 0 0 1 36-36Z"/></svg></a><nav aria-label="Main"><a href="../book/index.html">Book</a><a href="../reference/index.html">Reference</a><a href="index.html" class=in>Standard library</a><a href="../examples/index.html">Examples</a><a href="https://github.com/tsootr/">GitHub</a></nav></header><div class="title" style="background:#6db351"><div class="g"><a class="up" href="index.html">Standard library</a><h1>Unicode text: <code>std/unicode</code></h1></div><svg preserveAspectRatio="xMidYMid slice" viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" fill="#f3d559"/><path d="M18 24V78A32 13 0 0 0 82 78V24Z" fill="#3a9bc8"/><path d="M18 42A32 13 0 0 0 82 42V60A32 13 0 0 1 18 60Z" fill="#fff"/><ellipse cx="50" cy="24" rx="32" ry="13" fill="#f4813e"/></svg></div>
+<div class="doc"><div class="side"><button class="menu" aria-expanded="false" aria-controls="side">All of standard library</button><nav id="side" aria-label="Standard library"><h2>Always there</h2><ul><li><a href="prelude.html">prelude</a></li><li><a href="str.html">str</a></li><li><a href="list.html">list</a></li><li><a href="map.html">map</a></li><li><a href="set.html">set</a></li><li><a href="iter.html">iter</a></li><li><a href="option-result.html">option-result</a></li><li><a href="task.html">task</a></li><li><a href="sync.html">sync</a></li></ul><h2>With an import</h2><ul><li><a href="collections.html">std/collections <small>planned</small></a></li><li><a href="time.html">std/time <small>planned</small></a></li><li><a href="time-locale.html">std/time/locale <small>planned</small></a></li><li><a href="fs.html">std/fs</a></li><li><a href="io.html">std/io</a></li><li><a href="cli.html">std/cli</a></li><li><a href="term.html">std/term</a></li><li><a href="tui.html">std/tui <small>planned</small></a></li><li><a href="os.html">std/os</a></li><li><a href="net.html">std/net</a></li><li><a href="tls.html">std/tls <small>planned</small></a></li><li><a href="http.html">std/http</a></li><li><a href="json.html">std/json</a></li><li><a href="toml.html">std/toml <small>planned</small></a></li><li><a href="yaml.html">std/yaml <small>planned</small></a></li><li><a href="html.html">std/html <small>planned</small></a></li><li><a href="xml.html">std/xml <small>planned</small></a></li><li><a href="sql.html">std/sql <small>planned</small></a></li><li><a href="redis.html">std/redis <small>planned</small></a></li><li><a href="mail.html">std/mail <small>planned</small></a></li><li><a href="log.html">std/log <small>planned</small></a></li><li><a href="metrics.html">std/metrics <small>planned</small></a></li><li><a href="config.html">std/config <small>planned</small></a></li><li><a href="crypto.html">std/crypto <small>planned</small></a></li><li><a href="crypto-raw.html">std/crypto/raw <small>planned</small></a></li><li><a href="hash.html">std/hash</a></li><li><a href="uuid.html">std/uuid <small>planned</small></a></li><li><a href="image.html">std/image <small>planned</small></a></li><li><a href="compress.html">std/compress <small>planned</small></a></li><li><a href="archive.html">std/archive <small>planned</small></a></li><li><a href="wire.html">std/wire <small>planned</small></a></li><li><a href="encoding.html">std/encoding <small>planned</small></a></li><li><a href="math.html">std/math <small>planned</small></a></li><li><a href="simd.html">std/simd <small>planned</small></a></li><li><a href="gpu.html">std/gpu <small>planned</small></a></li><li><a href="gpu-ops.html">std/gpu/ops <small>planned</small></a></li><li><a href="unicode.html" aria-current=page>std/unicode <small>planned</small></a></li><li><a href="regex.html">std/regex <small>planned</small></a></li><li><a href="interop.html">std/interop</a></li><li><a href="template.html">std/template</a></li><li><a href="testing.html">std/testing</a></li></ul></nav></div>
+<main id="main" class="text"><p class="warn"><b>This module is planned.</b> The compiler doesn’t include it yet. The page describes how it will work.</p><p class="intro">Operations that depend on how people read text rather than on bytes: user-perceived characters, normalisation, case-insensitive comparison and display width.</p><figure class="code"><pre tabindex="0"><code><i class="k">import</i> std/unicode;</code></pre></figure>
+<p><strong>Why it matters.</strong> A single visible character can be several Unicode scalar values: <code>&quot;é&quot;</code> can be stored as one value (<code>U+00E9</code>) or as <code>e</code> followed by a combining accent (<code>U+0065 U+0301</code>). Both look the same and should usually be treated as equal, but their bytes differ. Emoji such as 👍🏽 or family emoji are also several values. Counting, truncating or comparing user text needs the functions below.</p>
+<figure class="code"><pre tabindex="0"><code><i class="k">@derive</i>(<i class="t">Error</i>, <i class="t">Debug</i>)
+<i class="k">enum</i> <i class="t">NameError</i> {
+    @{ msg: <i class="s">&quot;a name has at most </i>{max}<i class="s"> characters&quot;</i> }
+    <i class="t">TooLong</i>(max: <i class="t">Int</i>),
+}
+
+<i class="k">fn</i> <i class="f">display_name</i>(raw: <i class="t">Str</i>) -&gt; <i class="t">Str</i> <i class="k">fails</i> <i class="t">NameError</i> {
+    <i class="k">val</i> name = unicode.<i class="f">nfc</i>(raw.<i class="f">trim</i>());                       <i class="c">// one canonical form</i>
+    <i class="k">if</i> name.<i class="f">graphemes</i>().<i class="f">count</i>() &gt; <i class="n">40</i> { <i class="k">fail</i> .<i class="t">TooLong</i>(max: <i class="n">40</i>); }
+    name
+}
+
+<i class="k">val</i> composed = <i class="s">&quot;Zo\u</i>{<i class="t">EB</i>}<i class="s">&quot;</i>;                        <i class="c">// ë as one value</i>
+<i class="k">val</i> decomposed = <i class="s">&quot;Zoe\u</i>{<i class="n">308</i>}<i class="s">&quot;</i>;                    <i class="c">// e, then a combining accent</i>
+<i class="f">println</i>(composed == decomposed);
+<i class="f">println</i>(<i class="k">try</i> <i class="f">display_name</i>(<i class="s">&quot;  </i>{decomposed}<i class="s">  &quot;</i>) == composed);
+<i class="f">println</i>(<i class="s">&quot;</i>{decomposed.<i class="f">len</i>()}<i class="s"> bytes, </i>{decomposed.<i class="f">chars</i>().<i class="f">count</i>()}<i class="s"> values, </i>{decomposed.<i class="f">graphemes</i>().<i class="f">count</i>()}<i class="s"> characters&quot;</i>);
+<i class="c">// Output:</i>
+<i class="c">// false</i>
+<i class="c">// true</i>
+<i class="c">// 5 bytes, 4 values, 3 characters</i></code></pre></figure>
+<p>Guide: <a href="../book/07-strings-and-collections.html#str">07 — Strings and collections</a>.</p>
+<h2 id="functions">Functions</h2>
+<div class="tw"><table><thead>
+<tr>
+<th>Signature</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>fn graphemes(self) -&gt; Iter&lt;Str&gt;</code></td>
+<td>on <code>Str</code> (in the prelude): user-perceived characters</td>
+</tr>
+<tr>
+<td><code>unicode.truncate(s: Str, max: Int, ellipsis: Str = &quot;…&quot;) -&gt; Str</code></td>
+<td>at most <code>max</code> graphemes, never cutting one in half</td>
+</tr>
+<tr>
+<td><code>unicode.nfc(s: Str) -&gt; Str</code></td>
+<td>composed normal form: use it before storing or comparing user text</td>
+</tr>
+<tr>
+<td><code>unicode.nfd(s: Str) -&gt; Str</code>, <code>unicode.nfkc(s: Str) -&gt; Str</code>, <code>unicode.nfkd(s: Str) -&gt; Str</code></td>
+<td>other normal forms; <code>nfkc</code> also maps look-alike forms (<code>ﬁ</code> → <code>fi</code>)</td>
+</tr>
+<tr>
+<td><code>unicode.is_nfc(s: Str) -&gt; Bool</code></td>
+<td>whether <code>s</code> is already in composed normal form</td>
+</tr>
+<tr>
+<td><code>unicode.case_fold(s: Str) -&gt; Str</code></td>
+<td>for case-insensitive keys: handles <code>ß</code>/<code>SS</code> and other cases <code>to_lower</code> doesn't</td>
+</tr>
+<tr>
+<td><code>unicode.eq_ignore_case(a: Str, b: Str) -&gt; Bool</code></td>
+<td><code>case_fold</code> on both, then compare</td>
+</tr>
+<tr>
+<td><code>unicode.width(s: Str) -&gt; Int</code></td>
+<td>columns in a terminal (wide East Asian characters count 2)</td>
+</tr>
+<tr>
+<td><code>unicode.words(s: Str) -&gt; Iter&lt;Str&gt;</code></td>
+<td>word boundaries</td>
+</tr>
+<tr>
+<td><code>unicode.sentences(s: Str) -&gt; Iter&lt;Str&gt;</code></td>
+<td>sentence boundaries</td>
+</tr>
+<tr>
+<td><code>unicode.slugify(s: Str) -&gt; Str</code></td>
+<td><code>&quot;Crème Brûlée!&quot;</code> → <code>&quot;creme-brulee&quot;</code></td>
+</tr>
+<tr>
+<td><code>unicode.is_confusable(a: Str, b: Str) -&gt; Bool</code></td>
+<td>detects look-alike usernames (<code>paypal</code> / <code>pаypal</code> with a Cyrillic <code>а</code>)</td>
+</tr>
+<tr>
+<td><code>unicode.general_category(c: Char) -&gt; Category</code></td>
+<td>the Unicode category: <code>.UppercaseLetter</code>, <code>.DecimalNumber</code>, <code>.Symbol</code>, …</td>
+</tr>
+<tr>
+<td><code>unicode.script(c: Char) -&gt; Script</code></td>
+<td><code>Latin</code>, <code>Cyrillic</code>, <code>Han</code>, …</td>
+</tr>
+</tbody>
+</table></div><p>The Unicode data is embedded in the binary; <code>unicode.VERSION</code> gives its version.</p>
+<figure class="code"><pre tabindex="0"><code><i class="f">println</i>(unicode.<i class="f">slugify</i>(<i class="s">&quot;Crème Brûlée!&quot;</i>));
+<i class="f">println</i>(unicode.<i class="f">eq_ignore_case</i>(<i class="s">&quot;STRASSE&quot;</i>, <i class="s">&quot;straße&quot;</i>));
+<i class="f">println</i>(unicode.<i class="f">width</i>(<i class="s">&quot;日本&quot;</i>));
+<i class="f">println</i>(unicode.<i class="f">words</i>(<i class="s">&quot;Hello, world!&quot;</i>).<i class="f">collect</i>());
+<i class="c">// Output:</i>
+<i class="c">// creme-brulee</i>
+<i class="c">// true</i>
+<i class="c">// 4</i>
+<i class="c">// [Hello, world]</i></code></pre></figure>
+<h2 id="testing">Testing</h2>
+<p>Every function is pure and the data is embedded, so results are the same on every machine. Property tests can check invariants such as <code>unicode.nfc(unicode.nfc(s)) == unicode.nfc(s)</code> for any string (<a href="../book/11-testing.html">11</a>).</p>
+<h2 id="see-also">See also</h2>
+<ul>
+<li><a href="str.html">str</a> for byte-level operations, <code>chars()</code> and <code>graphemes()</code>.</li>
+<li><a href="time-locale.html">time-locale</a> for language-specific formatting.</li>
+<li><a href="regex.html">regex</a> for patterns over text.</li>
+</ul>
+<h2 id="design-rationale">Design rationale</h2>
+<ul>
+<li><strong>Bytes by default, people when asked.</strong> Most text handling (protocols, keys, logs) is about bytes, which is fast and exact. Operations that depend on how people read text are named for what they do, so a reader sees where that matters.</li>
+<li><strong>Normalise before storing.</strong> Two equal-looking names with different bytes cause duplicate accounts and failed lookups; one call at the boundary avoids it.</li>
+<li><strong>Embedded data.</strong> Unicode tables change with each Unicode version; embedding them makes results the same everywhere a binary runs.</li>
+</ul>
+<p class="edit"><a href="https://github.com/tsootr/std-docs/blob/main/unicode.md">See this page on GitHub</a></p><nav class="step" aria-label="Previous and next"><a href="gpu-ops.html"><span>Previous</span>std/gpu/ops</a><a class="nx" href="regex.html" style="background:#6db351"><span>Next</span>std/regex</a></nav></main>
+<aside class="toc"><nav aria-label="On this page"><h2>On this page</h2><ul><li><a href="#functions">Functions</a></li><li><a href="#testing">Testing</a></li><li><a href="#see-also">See also</a></li><li><a href="#design-rationale">Design rationale</a></li></ul></nav></aside></div>
+<footer class="g ink"><span>Tsootr is open source under MIT or Apache 2.0, as you choose.</span><a href="https://github.com/tsootr/">github.com/tsootr</a></footer>
+</body></html>

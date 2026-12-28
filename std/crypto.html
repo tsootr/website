@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cryptography: std/crypto · Tsootr</title>
+<meta name="description" content="Hashing, message authentication, encryption, password storage, secure random tokens and JSON Web Tokens. The module offers one recommended choice per task, with safe defaults, so that the obvious code">
+<link rel="icon" href="../assets/favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;600;700&family=Geist+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar g" style="background:#6db351"><a class="brand" href="../index.html"><svg class="word" viewBox="281 863 684 127" role="img" aria-label="Tsootr" fill="currentColor" fill-rule="evenodd"><path d="M281 865.3H421.1L403.5 886.9H359.5V988.7H331.9V886.9H281Z"/><path d="M508.4 891.4H437C421 891.4 404.9 900 404.9 921C404.9 937 415 946.3 434 948.6L470 953.2C478 954.2 482 956.5 482 961C482 966 478 968.8 470 968.8H405.2V988.7H474C492 988.7 512.1 979 512.1 961C512.1 946.5 497 937.6 484 935.9L443 930.4C436 929.4 432.9 926 432.9 921C432.9 915 437 911 446 911H498.1Z"/><path d="M558.6 889.9H608.3a36 36 0 0 1 36 36V952.9a36 36 0 0 1-36 36H558.6a36 36 0 0 1-36-36V925.9a36 36 0 0 1 36-36ZM565.9 910.7a16 16 0 0 0-16 16V952.9a16 16 0 0 0 16 16H601.5a16 16 0 0 0 16-16V926.7a16 16 0 0 0-16-16Z"/><path d="M695.4 889.9H745.1a36 36 0 0 1 36 36V952.9a36 36 0 0 1-36 36H695.4a36 36 0 0 1-36-36V925.9a36 36 0 0 1 36-36ZM702.7 910.7a16 16 0 0 0-16 16V952.9a16 16 0 0 0 16 16H738.3a16 16 0 0 0 16-16V926.7a16 16 0 0 0-16-16Z"/><path d="M803.1 863.7H830.8V890.4H876V911H830.8V952.5a16 16 0 0 0 16 16H876V988.7H837.1a34 34 0 0 1-34-34Z"/><path d="M964.2 889.9V910.7H937.5a16 16 0 0 0-16 16V988.7H893.9V925.9a36 36 0 0 1 36-36Z"/></svg></a><nav aria-label="Main"><a href="../book/index.html">Book</a><a href="../reference/index.html">Reference</a><a href="index.html" class=in>Standard library</a><a href="../examples/index.html">Examples</a><a href="https://github.com/tsootr/">GitHub</a></nav></header><div class="title" style="background:#6db351"><div class="g"><a class="up" href="index.html">Standard library</a><h1>Cryptography: <code>std/crypto</code></h1></div><svg preserveAspectRatio="xMidYMid slice" viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" fill="#f3d559"/><path d="M18 24V78A32 13 0 0 0 82 78V24Z" fill="#3a9bc8"/><path d="M18 42A32 13 0 0 0 82 42V60A32 13 0 0 1 18 60Z" fill="#fff"/><ellipse cx="50" cy="24" rx="32" ry="13" fill="#f4813e"/></svg></div>
+<div class="doc"><div class="side"><button class="menu" aria-expanded="false" aria-controls="side">All of standard library</button><nav id="side" aria-label="Standard library"><h2>Always there</h2><ul><li><a href="prelude.html">prelude</a></li><li><a href="str.html">str</a></li><li><a href="list.html">list</a></li><li><a href="map.html">map</a></li><li><a href="set.html">set</a></li><li><a href="iter.html">iter</a></li><li><a href="option-result.html">option-result</a></li><li><a href="task.html">task</a></li><li><a href="sync.html">sync</a></li></ul><h2>With an import</h2><ul><li><a href="collections.html">std/collections <small>planned</small></a></li><li><a href="time.html">std/time <small>planned</small></a></li><li><a href="time-locale.html">std/time/locale <small>planned</small></a></li><li><a href="fs.html">std/fs</a></li><li><a href="io.html">std/io</a></li><li><a href="cli.html">std/cli</a></li><li><a href="term.html">std/term</a></li><li><a href="tui.html">std/tui <small>planned</small></a></li><li><a href="os.html">std/os</a></li><li><a href="net.html">std/net</a></li><li><a href="tls.html">std/tls <small>planned</small></a></li><li><a href="http.html">std/http</a></li><li><a href="json.html">std/json</a></li><li><a href="toml.html">std/toml <small>planned</small></a></li><li><a href="yaml.html">std/yaml <small>planned</small></a></li><li><a href="html.html">std/html <small>planned</small></a></li><li><a href="xml.html">std/xml <small>planned</small></a></li><li><a href="sql.html">std/sql <small>planned</small></a></li><li><a href="redis.html">std/redis <small>planned</small></a></li><li><a href="mail.html">std/mail <small>planned</small></a></li><li><a href="log.html">std/log <small>planned</small></a></li><li><a href="metrics.html">std/metrics <small>planned</small></a></li><li><a href="config.html">std/config <small>planned</small></a></li><li><a href="crypto.html" aria-current=page>std/crypto <small>planned</small></a></li><li><a href="crypto-raw.html">std/crypto/raw <small>planned</small></a></li><li><a href="hash.html">std/hash</a></li><li><a href="uuid.html">std/uuid <small>planned</small></a></li><li><a href="image.html">std/image <small>planned</small></a></li><li><a href="compress.html">std/compress <small>planned</small></a></li><li><a href="archive.html">std/archive <small>planned</small></a></li><li><a href="wire.html">std/wire <small>planned</small></a></li><li><a href="encoding.html">std/encoding <small>planned</small></a></li><li><a href="math.html">std/math <small>planned</small></a></li><li><a href="simd.html">std/simd <small>planned</small></a></li><li><a href="gpu.html">std/gpu <small>planned</small></a></li><li><a href="gpu-ops.html">std/gpu/ops <small>planned</small></a></li><li><a href="unicode.html">std/unicode <small>planned</small></a></li><li><a href="regex.html">std/regex <small>planned</small></a></li><li><a href="interop.html">std/interop</a></li><li><a href="template.html">std/template</a></li><li><a href="testing.html">std/testing</a></li></ul></nav></div>
+<main id="main" class="text"><p class="warn"><b>This module is planned.</b> The compiler doesn’t include it yet. The page describes how it will work.</p><p class="intro">Hashing, message authentication, encryption, password storage, secure random tokens and JSON Web Tokens. The module offers <strong>one recommended choice per task</strong>, with safe defaults, so that the obvious code is also the secure code. Low-level primitives are in <code>std/crypto/raw</code> for protocols that need them.</p><figure class="code"><pre tabindex="0"><code><i class="k">import</i> std/crypto;
+<i class="k">import</i> std/crypto.{sha256, hmac, password, token, aead, jwt, totp, oidc};</code></pre></figure>
+<figure class="code"><pre tabindex="0"><code><i class="k">import</i> std/crypto.{<i class="t">PasswordHash</i>};
+
+<i class="k">struct</i> <i class="t">User</i> { email: <i class="t">Str</i>, password_hash: <i class="t">PasswordHash</i> }
+
+<i class="k">@derive</i>(<i class="t">Error</i>, <i class="t">Debug</i>)
+<i class="k">enum</i> <i class="t">AuthError</i> {
+    @{ msg: <i class="s">&quot;wrong email or password&quot;</i> }
+    <i class="t">WrongPassword</i>,
+}
+
+<i class="k">fn</i> <i class="f">register</i>(email: <i class="t">Str</i>, plain: <i class="t">Str</i>) -&gt; <i class="t">User</i> <i class="k">with</i> <i class="t">Rand</i> {
+    <i class="k">val</i> hash = password.<i class="f">hash</i>(plain);                <i class="c">// argon2id with a random salt</i>
+    <i class="t">User</i> { email: email, password_hash: hash }
+}
+
+<i class="k">fn</i> <i class="f">login</i>(user: <i class="t">User</i>, plain: <i class="t">Str</i>) -&gt; <i class="t">Str</i> <i class="k">fails</i> <i class="t">AuthError</i> <i class="k">with</i> <i class="t">Rand</i> {
+    <i class="k">if</i> !password.<i class="f">verify</i>(plain, user.password_hash) { <i class="k">fail</i> .<i class="t">WrongPassword</i>; }
+    token.<i class="f">url_safe</i>(<i class="n">32</i>)                              <i class="c">// the new session id</i>
+}
+
+<i class="k">val</i> ada = <i class="f">register</i>(<i class="s">&quot;ada@example.com&quot;</i>, <i class="s">&quot;correct horse battery&quot;</i>);
+<i class="f">println</i>((<i class="k">try</i> <i class="f">login</i>(ada, <i class="s">&quot;correct horse battery&quot;</i>)).<i class="f">len</i>());
+<i class="f">println</i>(<i class="f">login</i>(ada, <i class="s">&quot;guess&quot;</i>) <i class="k">catch</i> { e =&gt; <i class="s">&quot;</i>{e}<i class="s">&quot;</i> });
+<i class="f">println</i>(<i class="s">&quot;</i>{ada.password_hash}<i class="s">&quot;</i>);                    <i class="c">// hashes are redacted when shown</i>
+<i class="c">// Output:</i>
+<i class="c">// 43</i>
+<i class="c">// wrong email or password</i>
+<i class="c">// ***</i></code></pre></figure>
+<p>Guide: <a href="../book/14-building-a-web-service.html">14 — Building a web service</a> and <a href="../book/18-writing-libraries.html#constant-time-code">18 — Constant-time code</a>.</p>
+<h2 id="which-function-to-use">Which function to use</h2>
+<div class="tw"><table><thead>
+<tr>
+<th>Task</th>
+<th>Use</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>store a password</td>
+<td><code>password.hash</code>, <code>password.verify</code></td>
+<td>argon2id; never a plain hash</td>
+</tr>
+<tr>
+<td>a session id, API key, reset link</td>
+<td><code>token.url_safe(32)</code></td>
+<td>32 random bytes is plenty</td>
+</tr>
+<tr>
+<td>check that a message wasn't changed and comes from you</td>
+<td><code>hmac.sign</code>, <code>hmac.verify</code></td>
+<td>HMAC-SHA-256</td>
+</tr>
+<tr>
+<td>encrypt data at rest</td>
+<td><code>aead.encrypt</code>, <code>aead.decrypt</code></td>
+<td>XChaCha20-Poly1305</td>
+</tr>
+<tr>
+<td>a checksum or content id</td>
+<td><code>sha256</code></td>
+<td>not for passwords</td>
+</tr>
+<tr>
+<td>signed tokens for other services</td>
+<td><code>jwt.sign</code>, <code>jwt.verify</code></td>
+<td>short-lived, with an expiry; HS256 between your own services, Ed25519 or ES256 when others verify</td>
+</tr>
+<tr>
+<td>compare secrets</td>
+<td><code>crypto.equal</code></td>
+<td>takes the same time whether or not they match</td>
+</tr>
+<tr>
+<td>two-factor codes from an authenticator app</td>
+<td><code>totp.new_secret</code>, <code>totp.verify</code></td>
+<td>6 digits, 30 seconds</td>
+</tr>
+<tr>
+<td>&quot;sign in with&quot; an identity provider</td>
+<td><code>oidc.Client</code></td>
+<td>OpenID Connect, with PKCE</td>
+</tr>
+</tbody>
+</table></div><h2 id="hashing">Hashing</h2>
+<div class="tw"><table><thead>
+<tr>
+<th>Signature</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>sha256(data: Bytes) -&gt; Digest</code></td>
+<td><code>data</code> can be a string literal, or <code>text.to_bytes()</code>; <code>sha512</code>, <code>blake3</code> have the same shape</td>
+</tr>
+<tr>
+<td><code>Sha256.new() -&gt; Sha256</code></td>
+<td>incremental: <code>fn update(mut self, data: Bytes) -&gt; ()</code>, <code>fn finish(own self) -&gt; Digest</code></td>
+</tr>
+<tr>
+<td><code>fn to_hex(self) -&gt; Str</code>, <code>fn to_bytes(self) -&gt; Bytes</code></td>
+<td>on <code>Digest</code></td>
+</tr>
+</tbody>
+</table></div><figure class="code"><pre tabindex="0"><code><i class="f">println</i>(<i class="f">sha256</i>(<i class="s">&quot;abc&quot;</i>).<i class="f">to_hex</i>());
+<i class="c">// Output: ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad</i></code></pre></figure>
+<h2 id="passwords">Passwords</h2>
+<div class="tw"><table><thead>
+<tr>
+<th>Signature</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>password.hash(plain: Str) -&gt; PasswordHash with Rand</code></td>
+<td>argon2id with recommended parameters and a random salt</td>
+</tr>
+<tr>
+<td><code>password.verify(plain: Str, hash: PasswordHash) -&gt; Bool</code></td>
+<td>constant time</td>
+</tr>
+<tr>
+<td><code>password.needs_rehash(hash: PasswordHash) -&gt; Bool</code></td>
+<td><code>true</code> if the hash used older parameters: rehash at the next login</td>
+</tr>
+<tr>
+<td><code>PasswordHash.parse(s: Str) -&gt; PasswordHash fails CryptoError</code></td>
+<td>from the stored text form</td>
+</tr>
+</tbody>
+</table></div><p><code>PasswordHash</code> stores as a string (<code>$argon2id$v=19$…</code>) and is redacted in <code>Show</code>/<code>Debug</code>.</p>
+<h2 id="random-tokens">Random tokens</h2>
+<div class="tw"><table><thead>
+<tr>
+<th>Signature</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>token.url_safe(bytes: Int) -&gt; Str with Rand</code></td>
+<td>base64url without padding</td>
+</tr>
+<tr>
+<td><code>token.hex(bytes: Int) -&gt; Str with Rand</code></td>
+<td><code>bytes</code> random bytes as lowercase hexadecimal (twice as many characters)</td>
+</tr>
+<tr>
+<td><code>token.bytes(n: Int) -&gt; Bytes with Rand</code></td>
+<td><code>n</code> random bytes, for keys and nonces</td>
+</tr>
+</tbody>
+</table></div><p><code>Rand</code> is a cryptographically secure generator in production (<a href="os.html#randomness-rand-capability-rand">os</a>); with <code>SeededRand</code> in tests, tokens are repeatable.</p>
+<h2 id="message-authentication">Message authentication</h2>
+<div class="tw"><table><thead>
+<tr>
+<th>Signature</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>hmac.sign(key: SecretKey, data: Bytes) -&gt; Bytes</code></td>
+<td>HMAC-SHA-256</td>
+</tr>
+<tr>
+<td><code>hmac.verify(key: SecretKey, data: Bytes, tag: Bytes) -&gt; Bool</code></td>
+<td>constant time</td>
+</tr>
+<tr>
+<td><code>crypto.equal(a: Bytes, b: Bytes) -&gt; Bool</code></td>
+<td>constant-time comparison</td>
+</tr>
+</tbody>
+</table></div><h2 id="encryption">Encryption</h2>
+<div class="tw"><table><thead>
+<tr>
+<th>Signature</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>SecretKey.generate() -&gt; SecretKey with Rand</code></td>
+<td>256 bits</td>
+</tr>
+<tr>
+<td><code>SecretKey.from_bytes(b: Bytes) -&gt; SecretKey fails CryptoError</code></td>
+<td>must be 32 bytes; redacted in <code>Show</code>/<code>Debug</code></td>
+</tr>
+<tr>
+<td><code>aead.encrypt(key: SecretKey, plain: Bytes, context: Bytes = b&quot;&quot;) -&gt; Bytes with Rand</code></td>
+<td>the result contains a random nonce; <code>context</code> is authenticated but not encrypted (a record id, for example)</td>
+</tr>
+<tr>
+<td><code>aead.decrypt(key: SecretKey, sealed: Bytes, context: Bytes = b&quot;&quot;) -&gt; Bytes fails CryptoError</code></td>
+<td>fails if the data or context was changed</td>
+</tr>
+</tbody>
+</table></div><figure class="code"><pre tabindex="0"><code><i class="k">import</i> std/crypto.{<i class="t">SecretKey</i>};
+
+<i class="k">val</i> key = <i class="t">SecretKey</i>.<i class="f">generate</i>();
+<i class="k">val</i> sealed = aead.<i class="f">encrypt</i>(key, <i class="s">b&quot;IBAN FR76 3000 6000&quot;</i>, context: <i class="s">b&quot;customer-42&quot;</i>);
+<i class="f">println</i>(<i class="k">try</i> <i class="t">Str</i>.<i class="f">from_utf8</i>(<i class="k">try</i> aead.<i class="f">decrypt</i>(key, sealed, context: <i class="s">b&quot;customer-42&quot;</i>)));
+<i class="f">println</i>(aead.<i class="f">decrypt</i>(key, sealed, context: <i class="s">b&quot;customer-43&quot;</i>).<i class="f">is_err</i>());   <i class="c">// moved to another record</i>
+<i class="c">// Output:</i>
+<i class="c">// IBAN FR76 3000 6000</i>
+<i class="c">// true</i></code></pre></figure>
+<h2 id="json-web-tokens">JSON Web Tokens</h2>
+<figure class="code"><pre tabindex="0"><code><i class="k">import</i> std/crypto.{<i class="t">JwtKey</i>, <i class="t">SecretKey</i>};
+
+<i class="k">@derive</i>(<i class="t">Data</i>)
+<i class="k">struct</i> <i class="t">Claims</i> { sub: <i class="t">Str</i>, role: <i class="t">Str</i> }
+
+<i class="k">val</i> signing_key = <i class="t">JwtKey</i>.<i class="f">hs256</i>(<i class="t">SecretKey</i>.<i class="f">generate</i>());
+<i class="k">val</i> t = jwt.<i class="f">sign</i>(<i class="t">Claims</i> { sub: <i class="s">&quot;user-7&quot;</i>, role: <i class="s">&quot;admin&quot;</i> }, key: signing_key, ttl: <i class="n">15m</i>);
+<i class="k">val</i> claims = <i class="k">try</i> jwt.verify&lt;<i class="t">Claims</i>&gt;(t, key: signing_key);     <i class="c">// checks signature, expiry and algorithm</i>
+<i class="f">println</i>(claims.role);
+<i class="f">sleep</i>(<i class="n">16m</i>);                                                    <i class="c">// the clock of doc examples is fake</i>
+<i class="f">println</i>(jwt.verify&lt;<i class="t">Claims</i>&gt;(t, key: signing_key) <i class="k">catch</i> { e =&gt; <i class="s">&quot;</i>{e}<i class="s">&quot;</i> }.<i class="f">starts_with</i>(<i class="s">&quot;token expired&quot;</i>));
+<i class="c">// Output:</i>
+<i class="c">// admin</i>
+<i class="c">// true</i></code></pre></figure>
+<div class="tw"><table><thead>
+<tr>
+<th>Signature</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>jwt.sign&lt;T: Data&gt;(claims: T, key: JwtKey, ttl: Duration) -&gt; Str with Clock</code></td>
+<td>adds <code>iat</code> and <code>exp</code></td>
+</tr>
+<tr>
+<td><code>jwt.verify&lt;T: Data&gt;(token: Str, key: JwtKey) -&gt; T fails JwtError with Clock</code></td>
+<td>only the key's algorithm is accepted</td>
+</tr>
+<tr>
+<td><code>JwtKey.hs256(secret: SecretKey) -&gt; JwtKey</code>, <code>JwtKey.ed25519(…)</code>, <code>JwtKey.es256(…)</code>, <code>JwtKey.from_jwks(json: Str) -&gt; List&lt;JwtKey&gt; fails JwtError</code></td>
+<td>a shared-secret key; public-key keys; the keys an identity provider publishes</td>
+</tr>
+</tbody>
+</table></div><h2 id="one-time-codes-totp">One-time codes (TOTP)</h2>
+<p>Time-based one-time passwords are the 6-digit codes that authenticator apps show for two-factor sign-in. The server and the app share a secret; each derives the code of the current 30-second window from it and the time.</p>
+<figure class="code"><pre tabindex="0"><code><i class="c">// Enrolment: show the QR code, then confirm with a first code before enabling.</i>
+<i class="k">val</i> secret = totp.<i class="f">new_secret</i>();
+<i class="k">val</i> uri = totp.<i class="f">uri</i>(secret, issuer: <i class="s">&quot;Shop&quot;</i>, account: <i class="s">&quot;ada@example.com&quot;</i>);
+<i class="f">println</i>(uri.<i class="f">starts_with</i>(<i class="s">&quot;otpauth://totp/Shop:ada%40example.com?secret=&quot;</i>));
+
+<i class="c">// Sign-in: each code is accepted once.</i>
+<i class="k">val</i> code = totp.<i class="f">code</i>(secret);                      <i class="c">// what the app shows now</i>
+<i class="k">val</i> step = totp.<i class="f">verify_step</i>(secret, code);
+<i class="f">println</i>(step.<i class="f">is_some</i>());
+<i class="f">println</i>(totp.<i class="f">verify</i>(secret, code, last_used: step));
+<i class="c">// Output:</i>
+<i class="c">// true</i>
+<i class="c">// true</i>
+<i class="c">// false</i></code></pre></figure>
+<p>The secret is stored encrypted with <code>aead.encrypt</code> (<a href="#encryption">encryption</a>), and the matched step with the user, so the same code can't be used twice.</p>
+<div class="tw"><table><thead>
+<tr>
+<th>Signature</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>totp.new_secret() -&gt; TotpSecret with Rand</code></td>
+<td>160 random bits; redacted in <code>Show</code>/<code>Debug</code>. Store it encrypted (<a href="#encryption">encryption</a>)</td>
+</tr>
+<tr>
+<td><code>TotpSecret.from_bytes(b: Bytes) -&gt; TotpSecret fails CryptoError</code></td>
+<td><code>fn to_bytes(self) -&gt; Bytes</code>, <code>fn to_base32(self) -&gt; Str</code> (for typing the secret in by hand)</td>
+</tr>
+<tr>
+<td><code>totp.uri(secret: TotpSecret, issuer: Str, account: Str) -&gt; Str</code></td>
+<td>the <code>otpauth://</code> link that authenticator apps read from a QR code</td>
+</tr>
+<tr>
+<td><code>totp.code(secret: TotpSecret) -&gt; Str with Clock</code></td>
+<td>the current code</td>
+</tr>
+<tr>
+<td><code>totp.verify(secret: TotpSecret, code: Str, last_used: Option&lt;Int&gt; = none, window: Int = 1) -&gt; Bool with Clock</code></td>
+<td>constant time; accepts the codes of <code>window</code> steps before and after the current one, for clock drift</td>
+</tr>
+<tr>
+<td><code>totp.verify_step(secret: TotpSecret, code: Str, last_used: Option&lt;Int&gt; = none, window: Int = 1) -&gt; Option&lt;Int&gt; with Clock</code></td>
+<td>the matched time step: store it as <code>last_used</code>, so each code works only once</td>
+</tr>
+</tbody>
+</table></div><p>Rate-limit code checks (<a href="http.html#middleware">http</a>): a 6-digit code can be guessed with enough attempts.</p>
+<h2 id="signing-in-with-an-identity-provider-openid-connect">Signing in with an identity provider (OpenID Connect)</h2>
+<p><code>oidc.Client</code> implements the browser sign-in flow of OpenID Connect, which identity providers (company directories, social accounts) offer: the user is sent to the provider, signs in there, and comes back with a code that the server exchanges for a verified identity. The client uses PKCE and checks <code>state</code> and <code>nonce</code>, so a stolen or replayed code can't be used.</p>
+<figure class="code"><pre tabindex="0"><code><i class="c">// in a web service: `cfg` and the `Auth` session type belong to the application</i>
+<i class="k">val</i> google = <i class="k">try</i> oidc.<i class="t">Client</i>.<i class="f">discover</i>(<i class="s">&quot;https://accounts.google.com&quot;</i>,
+    client_id: cfg.oidc_id, client_secret: cfg.oidc_secret,
+    redirect: <i class="s">url&quot;https://shop.example/auth/callback&quot;</i>);
+
+<i class="k">fn</i> <i class="f">start</i>(<i class="k">mut</i> session: <i class="t">Session</i>&lt;<i class="t">Auth</i>&gt;) -&gt; <i class="t">Response</i> <i class="k">with</i> <i class="t">Rand</i> {
+    <i class="k">val</i> (url, pending) = google.<i class="f">authorize</i>(scopes: [<i class="s">&quot;openid&quot;</i>, <i class="s">&quot;email&quot;</i>]);
+    session.data.pending = <i class="f">some</i>(pending);           <i class="c">// state, nonce and PKCE verifier</i>
+    <i class="t">Response</i>.<i class="f">redirect</i>(url.<i class="f">to_str</i>())
+}
+
+<i class="k">fn</i> <i class="f">callback</i>(req: <i class="t">Request</i>, <i class="k">mut</i> session: <i class="t">Session</i>&lt;<i class="t">Auth</i>&gt;) -&gt; <i class="t">Response</i> <i class="k">fails</i> oidc.<i class="t">Error</i> <i class="k">with</i> <i class="t">Net</i>, <i class="t">Clock</i> {
+    <i class="k">val</i> pending = session.data.pending.<i class="f">take</i>() ?? <i class="k">fail</i> oidc.<i class="t">Error</i>.<i class="t">NoPendingLogin</i>;
+    <i class="k">val</i> id = <i class="k">try</i> google.<i class="f">finish</i>(req.<i class="f">uri</i>(), pending);
+    session.<i class="f">renew</i>();
+    session.data.subject = <i class="f">some</i>(id.subject);
+    <i class="t">Response</i>.<i class="f">redirect</i>(<i class="s">&quot;/&quot;</i>)
+}</code></pre></figure>
+<div class="tw"><table><thead>
+<tr>
+<th>Signature</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>oidc.Client.discover(issuer: Str, client_id: Str, client_secret: Option&lt;Str&gt;, redirect: Url) -&gt; Client fails oidc.Error with Net</code></td>
+<td>reads the provider's configuration and signing keys from <code>{issuer}/.well-known/openid-configuration</code>; keys are refreshed when they rotate</td>
+</tr>
+<tr>
+<td><code>fn authorize(self, scopes: List&lt;Str&gt;, extra: Map&lt;Str, Str&gt; = [:]) -&gt; (Url, Pending) with Rand</code></td>
+<td>the URL to send the browser to, and the values to keep in the session until it comes back</td>
+</tr>
+<tr>
+<td><code>fn finish(self, callback: Uri, pending: Pending) -&gt; Identity fails oidc.Error with Net, Clock</code></td>
+<td>checks <code>state</code>, exchanges the code, verifies the ID token's signature, issuer, audience, expiry and nonce</td>
+</tr>
+<tr>
+<td><code>fn refresh(self, refresh_token: Str) -&gt; Tokens fails oidc.Error with Net</code></td>
+<td>new access token</td>
+</tr>
+</tbody>
+</table></div><p><code>Identity</code> has <code>subject: Str</code> (the provider's stable user id: use it, not the email, to find the user), <code>email: Option&lt;Str&gt;</code>, <code>email_verified: Bool</code>, <code>name: Option&lt;Str&gt;</code>, <code>claims: Json</code> (everything else) and <code>tokens: Tokens</code>. <code>Tokens</code> has <code>access: Str</code>, <code>refresh: Option&lt;Str&gt;</code> and <code>expires_at: Time</code>; tokens are redacted in <code>Show</code>/<code>Debug</code>. <code>Pending</code> is <code>Data</code>, so it can be stored in any session store.</p>
+<p>For server-to-server calls with no user present, <code>oidc.client_credentials(token_url: Url, client_id: Str, client_secret: Str, scopes: List&lt;Str&gt;) -&gt; Tokens fails oidc.Error with Net</code> gets an access token directly.</p>
+<h2 id="constant-time-operations">Constant-time operations</h2>
+<p>Code that handles secrets (keys, tokens, password hashes) can leak them through <strong>timing</strong>: if comparing a token stops at the first wrong byte, an attacker who measures response times learns how many leading bytes were right, and can guess the token one byte at a time. The same happens when a branch (<code>if</code>, <code>match</code>) or a list index depends on a secret value, because the processor takes different paths or touches different memory.</p>
+<p>The functions of <code>std/crypto/ct</code> take the same time whatever the values. The compiler guarantees that their results are computed without branches and without memory accesses that depend on the inputs, and it doesn't turn them back into branches when optimising. The functions above (<code>password.verify</code>, <code>hmac.verify</code>, <code>crypto.equal</code>) are built on them; use them directly when writing cryptographic code yourself (<a href="../book/18-writing-libraries.html#constant-time-code">18</a>).</p>
+<figure class="code"><pre tabindex="0"><code><i class="k">import</i> std/crypto/ct;
+
+<i class="k">val</i> stored = <i class="s">b&quot;a1b2c3d4&quot;</i>;
+<i class="k">val</i> given = <i class="s">b&quot;a1b2c3d5&quot;</i>;
+<i class="k">if</i> ct.<i class="f">eq</i>(stored, given).<i class="f">reveal</i>() { <i class="f">println</i>(<i class="s">&quot;match&quot;</i>); } <i class="k">else</i> { <i class="f">println</i>(<i class="s">&quot;no match&quot;</i>); }
+<i class="f">println</i>(ct.<i class="k">select</i>(ct.<i class="f">less</i>(<i class="n">3</i>, <i class="n">5</i>), <i class="n">10</i>, <i class="n">20</i>));
+<i class="c">// Output:</i>
+<i class="c">// no match</i>
+<i class="c">// 10</i></code></pre></figure>
+<div class="tw"><table><thead>
+<tr>
+<th>Signature</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ct.eq(a: Bytes, b: Bytes) -&gt; ct.Choice</code></td>
+<td>the inputs are equal; takes time proportional to the length only. Also for any integer type</td>
+</tr>
+<tr>
+<td><code>ct.less(a: T, b: T) -&gt; ct.Choice</code></td>
+<td><code>a &lt; b</code> for integers</td>
+</tr>
+<tr>
+<td><code>ct.is_zero(a: T) -&gt; ct.Choice</code></td>
+<td><code>a == 0</code> for integers, or every byte zero</td>
+</tr>
+<tr>
+<td><code>ct.select(c: ct.Choice, a: T, b: T) -&gt; T</code></td>
+<td><code>a</code> if <code>c</code> is true, otherwise <code>b</code>, without a branch; for integers, <code>[Byte; N]</code> and <code>Bytes</code> of equal length</td>
+</tr>
+<tr>
+<td><code>ct.lookup(table: [T; N], i: Int) -&gt; T</code></td>
+<td>reads <code>table[i]</code> by reading every entry, so the position read doesn't show</td>
+</tr>
+<tr>
+<td><code>fn and(self, o: Choice) -&gt; Choice</code>, <code>or</code>, <code>not</code></td>
+<td>combine results without branching</td>
+</tr>
+<tr>
+<td><code>fn reveal(self) -&gt; Bool</code></td>
+<td>turns the result into an ordinary <code>Bool</code>, at the point where branching on it is safe (usually the final answer)</td>
+</tr>
+</tbody>
+</table></div><p><code>ct.Choice</code> is a separate type so that a secret comparison can't be used in an <code>if</code> by accident: <code>if ct.eq(a, b) { … }</code> is a type error, <code>if ct.eq(a, b).reveal() { … }</code> says where the secret becomes public. The lint <code>secret-branch</code> warns when a value of a type marked <code>@secret</code> (such as <code>SecretKey</code>) is used in a condition or as an index.</p>
+<p><code>BigInt</code> from <a href="math.html#bigint">math</a> is not constant time; cryptographic libraries implement their field arithmetic on fixed-size integers with these functions.</p>
+<h2 id="building-blocks">Building blocks</h2>
+<p>Everything in this module is written in Tsootr. The few processor instructions it needs (AES, carry-less multiplication for GCM, SHA) come from <a href="crypto-raw.html">crypto/raw</a>, which also serves packages that implement other algorithms.</p>
+<h2 id="errors">Errors</h2>
+<figure class="code"><pre tabindex="0"><code><i class="c">// declared in std/crypto</i>
+<i class="k">@derive</i>(<i class="t">Error</i>, <i class="t">Debug</i>)
+<i class="k">enum</i> <i class="t">CryptoError</i> {
+    @{ msg: <i class="s">&quot;decryption failed: the data was changed or the key is wrong&quot;</i> }
+    <i class="t">DecryptFailed</i>,
+
+    @{ msg: <i class="s">&quot;invalid key: </i>{reason}<i class="s">&quot;</i> }
+    <i class="t">InvalidKey</i>(reason: <i class="t">Str</i>),
+
+    @{ msg: <i class="s">&quot;invalid password hash format&quot;</i> }
+    <i class="t">BadHash</i>,
+}
+
+<i class="k">@derive</i>(<i class="t">Error</i>, <i class="t">Problem</i>, <i class="t">Debug</i>)
+<i class="k">enum</i> <i class="t">Error</i> {                                   <i class="c">// oidc.Error</i>
+    @{ status: <i class="n">400</i>, msg: <i class="s">&quot;no sign-in in progress for this session&quot;</i> }
+    <i class="t">NoPendingLogin</i>,
+
+    @{ status: <i class="n">400</i>, msg: <i class="s">&quot;the sign-in response does not match the request (state)&quot;</i> }
+    <i class="t">StateMismatch</i>,
+
+    @{ status: <i class="n">401</i>, msg: <i class="s">&quot;the identity provider refused the sign-in: </i>{error}<i class="s">&quot;</i> }
+    <i class="t">Denied</i>(error: <i class="t">Str</i>, description: <i class="t">Option</i>&lt;<i class="t">Str</i>&gt;),
+
+    @{ status: <i class="n">401</i>, msg: <i class="s">&quot;invalid ID token: </i>{reason}<i class="s">&quot;</i> }
+    <i class="t">InvalidToken</i>(reason: <i class="t">Str</i>),
+
+    @{ status: <i class="n">502</i>, msg: <i class="s">&quot;could not reach the identity provider: </i>{cause}<i class="s">&quot;</i>, source: cause }
+    <i class="t">Provider</i>(cause: http.<i class="t">Error</i>),
+}
+
+<i class="k">@derive</i>(<i class="t">Error</i>, <i class="t">Problem</i>, <i class="t">Debug</i>)
+<i class="k">enum</i> <i class="t">JwtError</i> {
+    @{ status: <i class="n">401</i>, msg: <i class="s">&quot;malformed token&quot;</i> }
+    <i class="t">Malformed</i>,
+
+    @{ status: <i class="n">401</i>, msg: <i class="s">&quot;invalid token signature&quot;</i> }
+    <i class="t">BadSignature</i>,
+
+    @{ status: <i class="n">401</i>, msg: <i class="s">&quot;token expired at </i>{at}<i class="s">&quot;</i> }
+    <i class="t">Expired</i>(at: <i class="t">Time</i>),
+
+    @{ status: <i class="n">401</i>, msg: <i class="s">&quot;token not valid before </i>{at}<i class="s">&quot;</i> }
+    <i class="t">NotYetValid</i>(at: <i class="t">Time</i>),
+}</code></pre></figure>
+<h2 id="testing">Testing</h2>
+<p>With <code>SeededRand</code> (<a href="testing.html#fakes">testing</a>) keys, salts and tokens are repeatable, so a test can compare them; with <code>FakeClock</code>, token expiry and TOTP windows are tested without waiting:</p>
+<figure class="code"><pre tabindex="0"><code><i class="k">import</i> std/testing.{<i class="t">FakeClock</i>, <i class="t">SeededRand</i>};
+<i class="k">import</i> std/crypto.{<i class="t">JwtKey</i>, <i class="t">SecretKey</i>};
+
+<i class="k">test</i> <i class="s">&quot;tokens expire after their ttl&quot;</i> {
+    <i class="k">val</i> clock = <i class="t">FakeClock</i>.<i class="f">at</i>(<i class="s">&quot;2026-03-01T00:00:00Z&quot;</i>);
+    <i class="k">using</i> <i class="t">Rand</i> = <i class="t">SeededRand</i>.<i class="f">new</i>(<i class="n">7</i>), <i class="t">Clock</i> = clock {
+        <i class="k">val</i> key = <i class="t">JwtKey</i>.<i class="f">hs256</i>(<i class="t">SecretKey</i>.<i class="f">generate</i>());
+        <i class="k">val</i> t = jwt.<i class="f">sign</i>(<i class="t">Claims</i> { sub: <i class="s">&quot;u1&quot;</i>, role: <i class="s">&quot;user&quot;</i> }, key: key, ttl: <i class="n">15m</i>);
+        clock.<i class="f">advance</i>(<i class="n">16m</i>);
+        <i class="f">expect_err</i>(jwt.verify&lt;<i class="t">Claims</i>&gt;(t, key: key), .<i class="t">Expired</i>(..));
+    }
+}</code></pre></figure>
+<h2 id="see-also">See also</h2>
+<ul>
+<li><a href="crypto-raw.html">crypto-raw</a> for the primitives this module is built from.</li>
+<li><a href="tls.html">tls</a> for encrypted connections.</li>
+<li><a href="http.html#sessions">http</a> for sessions and CSRF protection, and <a href="hash.html">hash</a> for fast non-cryptographic hashes.</li>
+<li><a href="../book/18-writing-libraries.html#constant-time-code">18</a> for writing constant-time code.</li>
+</ul>
+<h2 id="design-rationale">Design rationale</h2>
+<ul>
+<li><strong>One recommended choice per task.</strong> Most security failures come from choosing or combining primitives, not from the primitives themselves. Offering one safe default per task (argon2id, XChaCha20-Poly1305, HMAC-SHA-256) makes the short code the safe code.</li>
+<li><strong>Secrets have their own types.</strong> <code>SecretKey</code>, <code>PasswordHash</code> and <code>TotpSecret</code> are redacted when shown, and <code>ct.Choice</code> can't be used in an <code>if</code> without <code>reveal()</code>, so leaks through logs and timing are visible in the code.</li>
+<li><strong>Written in Tsootr.</strong> The algorithms are ordinary code, checked like the rest of the program; only a handful of processor instructions come from <a href="crypto-raw.html">crypto-raw</a>.</li>
+<li><strong>Verification fixes the algorithm.</strong> <code>jwt.verify</code> accepts only the algorithm of the key it is given, which closes a class of attacks where a token chooses its own algorithm.</li>
+</ul>
+<p class="edit"><a href="https://github.com/tsootr/std-docs/blob/main/crypto.md">See this page on GitHub</a></p><nav class="step" aria-label="Previous and next"><a href="config.html"><span>Previous</span>std/config</a><a class="nx" href="crypto-raw.html" style="background:#6db351"><span>Next</span>std/crypto/raw</a></nav></main>
+<aside class="toc"><nav aria-label="On this page"><h2>On this page</h2><ul><li><a href="#which-function-to-use">Which function to use</a></li><li><a href="#hashing">Hashing</a></li><li><a href="#passwords">Passwords</a></li><li><a href="#random-tokens">Random tokens</a></li><li><a href="#message-authentication">Message authentication</a></li><li><a href="#encryption">Encryption</a></li><li><a href="#json-web-tokens">JSON Web Tokens</a></li><li><a href="#one-time-codes-totp">One-time codes (TOTP)</a></li><li><a href="#signing-in-with-an-identity-provider-openid-connect">Signing in with an identity provider (OpenID Connect)</a></li><li><a href="#constant-time-operations">Constant-time operations</a></li><li><a href="#building-blocks">Building blocks</a></li><li><a href="#errors">Errors</a></li><li><a href="#testing">Testing</a></li><li><a href="#see-also">See also</a></li><li><a href="#design-rationale">Design rationale</a></li></ul></nav></aside></div>
+<footer class="g ink"><span>Tsootr is open source under MIT or Apache 2.0, as you choose.</span><a href="https://github.com/tsootr/">github.com/tsootr</a></footer>
+</body></html>

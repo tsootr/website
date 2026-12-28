@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>15. Metaprogramming: comptime, derives and attributes · Tsootr</title>
+<meta name="description" content="Service code needs a lot of generated code: JSON and SQL mapping, validation, routing, OpenAPI schemas. Tsootr provides one metaprogramming mechanism: ordinary Tsootr code that runs at compile time, w">
+<link rel="icon" href="../assets/favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;600;700&family=Geist+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar g" style="background:#f3d559"><a class="brand" href="../index.html"><svg class="word" viewBox="281 863 684 127" role="img" aria-label="Tsootr" fill="currentColor" fill-rule="evenodd"><path d="M281 865.3H421.1L403.5 886.9H359.5V988.7H331.9V886.9H281Z"/><path d="M508.4 891.4H437C421 891.4 404.9 900 404.9 921C404.9 937 415 946.3 434 948.6L470 953.2C478 954.2 482 956.5 482 961C482 966 478 968.8 470 968.8H405.2V988.7H474C492 988.7 512.1 979 512.1 961C512.1 946.5 497 937.6 484 935.9L443 930.4C436 929.4 432.9 926 432.9 921C432.9 915 437 911 446 911H498.1Z"/><path d="M558.6 889.9H608.3a36 36 0 0 1 36 36V952.9a36 36 0 0 1-36 36H558.6a36 36 0 0 1-36-36V925.9a36 36 0 0 1 36-36ZM565.9 910.7a16 16 0 0 0-16 16V952.9a16 16 0 0 0 16 16H601.5a16 16 0 0 0 16-16V926.7a16 16 0 0 0-16-16Z"/><path d="M695.4 889.9H745.1a36 36 0 0 1 36 36V952.9a36 36 0 0 1-36 36H695.4a36 36 0 0 1-36-36V925.9a36 36 0 0 1 36-36ZM702.7 910.7a16 16 0 0 0-16 16V952.9a16 16 0 0 0 16 16H738.3a16 16 0 0 0 16-16V926.7a16 16 0 0 0-16-16Z"/><path d="M803.1 863.7H830.8V890.4H876V911H830.8V952.5a16 16 0 0 0 16 16H876V988.7H837.1a34 34 0 0 1-34-34Z"/><path d="M964.2 889.9V910.7H937.5a16 16 0 0 0-16 16V988.7H893.9V925.9a36 36 0 0 1 36-36Z"/></svg></a><nav aria-label="Main"><a href="index.html" class=in>Book</a><a href="../reference/index.html">Reference</a><a href="../std/index.html">Standard library</a><a href="../examples/index.html">Examples</a><a href="https://github.com/tsootr/">GitHub</a></nav></header><div class="title" style="background:#f3d559"><div class="g"><a class="up" href="index.html">Book</a><h1>15. Metaprogramming: <code>comptime</code>, derives and attributes</h1></div><svg preserveAspectRatio="xMidYMid slice" viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" fill="#3a9bc8"/><path d="M52 52H90V90H52Z" fill="#f3d559"/><path d="M10 52H48V90H10Z" fill="#ef4430"/><path d="M31 10H69V48H31Z" fill="#f4813e"/><path d="M50 10V24M29 52V66M71 52V66" stroke="#3a9bc8" stroke-width="8"/></svg></div>
+<div class="doc"><div class="side"><button class="menu" aria-expanded="false" aria-controls="side">All of the book</button><nav id="side" aria-label="Book"><h2>Learning the language</h2><ul><li><a href="01-getting-started.html"><b>1</b>Getting started</a></li><li><a href="02-basics.html"><b>2</b>Basics</a></li><li><a href="03-control-flow.html"><b>3</b>Control flow</a></li><li><a href="04-functions.html"><b>4</b>Functions</a></li><li><a href="05-structs-and-enums.html"><b>5</b>Structs, enums and tuples</a></li><li><a href="06-memory.html"><b>6</b>Memory</a></li><li><a href="07-strings-and-collections.html"><b>7</b>Strings and collections</a></li><li><a href="08-errors.html"><b>8</b>Errors and optional values</a></li><li><a href="09-traits-and-generics.html"><b>9</b>Traits and generics</a></li></ul><h2>Building programs</h2><ul><li><a href="10-modules-and-packages.html"><b>10</b>Modules and packages</a></li><li><a href="11-testing.html"><b>11</b>Testing</a></li><li><a href="12-capabilities.html"><b>12</b>Capabilities</a></li><li><a href="13-concurrency.html"><b>13</b>Concurrency and parallelism</a></li><li><a href="14-building-a-web-service.html"><b>14</b>Building a web service</a></li></ul><h2>Advanced topics</h2><ul><li><a href="15-metaprogramming.html" aria-current=page><b>15</b>Metaprogramming</a></li><li><a href="16-contracts.html"><b>16</b>Contracts</a></li><li><a href="17-tooling-and-ai.html"><b>17</b>Tooling and AI-assisted development</a></li><li><a href="18-writing-libraries.html"><b>18</b>Writing libraries</a></li><li><a href="19-gpu-programming.html"><b>19</b>GPU programming</a></li></ul><h2>Projects</h2><ul><li><a href="20-project-link-shortener.html"><b>20</b>A link shortener</a></li><li><a href="21-project-log-analyzer.html"><b>21</b>A command-line log analyzer</a></li><li><a href="22-project-text-generation.html"><b>22</b>A text generation service</a></li></ul></nav></div>
+<main id="main" class="text"><p class="intro">Service code needs a lot of generated code: JSON and SQL mapping, validation, routing, OpenAPI schemas. Tsootr provides <strong>one</strong> metaprogramming mechanism: ordinary Tsootr code that runs at compile time, with typed reflection. There are no text macros, no token macros and no external code generators.</p><blockquote>
+<p>The exact rules of this chapter are in the reference: <a href="../reference/attributes.html">compile-time code and attributes</a>. Error codes are explained in <a href="../reference/diagnostics.html">diagnostics</a>.</p>
+</blockquote>
+<h2 id="comptime-evaluation"><code>comptime</code> evaluation</h2>
+<figure class="code"><pre tabindex="0"><code><i class="k">val</i> <i class="t">TABLE</i>: [<i class="t">UInt32</i>; <i class="n">256</i>] = <i class="k">comptime</i> <i class="f">crc32_table</i>();
+
+<i class="k">fn</i> <i class="f">crc32_table</i>() -&gt; [<i class="t">UInt32</i>; <i class="n">256</i>] {
+    <i class="k">mut</i> t: [<i class="t">UInt32</i>; <i class="n">256</i>] = [<i class="n">0</i>; <i class="n">256</i>];
+    <i class="k">for</i> i <i class="k">in</i> <i class="n">0..256</i> {
+        <i class="k">mut</i> c = <i class="t">UInt32</i>(i);
+        <i class="k">for</i> _ <i class="k">in</i> <i class="n">0..8</i> {
+            c = <i class="k">if</i> c &amp; <i class="n">1</i> == <i class="n">1</i> { (c &gt;&gt; <i class="n">1</i>) ^ <i class="n">0xEDB88320</i> } <i class="k">else</i> { c &gt;&gt; <i class="n">1</i> };
+        }
+        t[i] = c;
+    }
+    t
+}
+
+<i class="f">println</i>(<i class="t">TABLE</i>[<i class="n">1</i>]);     <i class="c">// read from the table built by the compiler</i>
+<i class="c">// Output: 1996959894</i></code></pre></figure>
+<ul>
+<li><code>comptime expr</code> evaluates <code>expr</code> during compilation. Any function can run at compile time if it doesn't need capabilities. Compile-time code is <strong>pure and sandboxed</strong>: it has no I/O, except <code>comptime.embed_file(&quot;schema.sql&quot;)</code> and <code>comptime.embed_bytes(&quot;logo.png&quot;)</code>, which read files inside the package, as text and as bytes, and record them as build inputs.</li>
+<li>A <code>comptime fn</code> can be called only by code that runs during compilation. Write it for functions that look at types (<a href="#reflection">reflection</a>); any other function works in both places.</li>
+<li>The initialiser of a module-level <code>val</code> is implicitly <code>comptime</code>. Its value is read-only and lives as long as the program, so its type can't hold something that changes or is destroyed, such as a <code>Cell</code> or a file.</li>
+<li>A function parameter marked <code>comptime</code> receives a compile-time value, and the function is compiled once per value (<a href="04-functions.html#compile-time-parameters">04</a>); a generic can take a <code>comptime N: Int</code> length (<a href="09-traits-and-generics.html#length-parameters">09</a>).</li>
+<li><code>comptime assert(cond, msg)</code> checks a condition during compilation, typically on <code>comptime</code> parameters; a failure is a compile error at the call that caused it.</li>
+<li>Compile-time evaluation has a step budget (configurable) so builds can't hang.</li>
+</ul>
+<h2 id="reflection">Reflection</h2>
+<p>Inside <code>comptime</code> code, types are values of type <code>Type</code> and can be inspected:</p>
+<figure class="code"><pre tabindex="0"><code><i class="k">comptime</i> <i class="k">fn</i> <i class="f">field_names</i>(ty: <i class="t">Type</i>) -&gt; <i class="t">List</i>&lt;<i class="t">Str</i>&gt; {
+    ty.<i class="f">fields</i>().<i class="f">map</i>(<i class="k">fn</i>(f) =&gt; f.name)
+}
+
+<i class="k">val</i> <i class="t">USER_COLUMNS</i> = <i class="k">comptime</i> <i class="f">field_names</i>(<i class="t">User</i>);   <i class="c">// [&quot;id&quot;, &quot;email&quot;, &quot;name&quot;]</i>
+<i class="f">println</i>(<i class="t">USER_COLUMNS</i>.<i class="f">len</i>());
+<i class="c">// Output: 3</i></code></pre></figure>
+<div class="tw"><table><thead>
+<tr>
+<th>API</th>
+<th>Returns</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ty.name()</code></td>
+<td><code>&quot;User&quot;</code></td>
+</tr>
+<tr>
+<td><code>ty.kind()</code></td>
+<td><code>.Struct</code>, <code>.Enum</code>, <code>.Primitive</code>, …</td>
+</tr>
+<tr>
+<td><code>ty.fields()</code></td>
+<td>the fields of a struct: <code>f.name</code>, <code>f.ty</code>, <code>f.is_pub</code>, <code>f.has_default</code>, and <code>f.default()</code> for the code of its default value</td>
+</tr>
+<tr>
+<td><code>ty.variants()</code></td>
+<td>the variants of an enum: <code>v.name</code>, <code>v.fields</code>, and <code>v.pattern()</code> for the pattern that matches it</td>
+</tr>
+<tr>
+<td><code>ty.implements(Trait)</code></td>
+<td><code>Bool</code></td>
+</tr>
+<tr>
+<td><code>ty.attributes()</code></td>
+<td>the names of the attributes on the declaration</td>
+</tr>
+<tr>
+<td><code>ty.doc()</code>, <code>f.doc()</code>, <code>v.doc()</code></td>
+<td>the text of the <code>///</code> comment</td>
+</tr>
+</tbody>
+</table></div><p>Reflection is available <strong>only at compile time</strong>. Release builds keep no runtime type information besides what derives generate, so binaries stay small and the cost is predictable.</p>
+<h2 id="derives">Derives</h2>
+<p>A derive is a <code>comptime</code> function that receives a type and returns an <code>impl</code> as code. Write one with <code>quote</code>:</p>
+<figure class="code"><pre tabindex="0"><code><i class="c">/// A derive that generates `fn columns() -&gt; List&lt;Str&gt;` for SQL mapping.</i>
+<i class="k">pub</i> <i class="k">derive</i> <i class="t">Columns</i>(ty: <i class="t">Type</i>) -&gt; <i class="t">Impl</i>
+    attrs { column: <i class="t">Option</i>&lt;<i class="t">Str</i>&gt; = <i class="k">none</i>, skip: <i class="t">Bool</i> = <i class="k">false</i> }
+{
+    <i class="k">val</i> names = ty.<i class="f">fields</i>()
+        .<i class="f">filter</i>(<i class="k">fn</i>(f) =&gt; !f.<i class="f">has_attr</i>(<i class="s">&quot;skip&quot;</i>))
+        .<i class="f">map</i>(<i class="k">fn</i>(f) =&gt; f.<i class="f">attr</i>(<i class="s">&quot;column&quot;</i>) ?? f.name);
+    quote {
+        <i class="k">impl</i> <i class="t">Columns</i> <i class="k">for</i> {ty} {
+            <i class="k">fn</i> <i class="f">columns</i>() -&gt; <i class="t">List</i>&lt;<i class="t">Str</i>&gt; =&gt; {names};
+        }
+    }
+}
+
+<i class="k">@derive</i>(<i class="t">Columns</i>)
+<i class="k">struct</i> <i class="t">Customer</i> {
+    id: <i class="t">Int</i>,
+    <i class="k">@column</i>(<i class="s">&quot;email_address&quot;</i>) email: <i class="t">Str</i>,
+    <i class="k">@skip</i> cache: <i class="t">Option</i>&lt;<i class="t">Str</i>&gt;,
+}
+
+<i class="f">println</i>(<i class="t">Customer</i>.<i class="f">columns</i>().<i class="f">join</i>(<i class="s">&quot;, &quot;</i>));
+<i class="c">// Output: id, email_address</i></code></pre></figure>
+<ul>
+<li><code>quote { … }</code> is a piece of code, a value of type <code>Code</code>. <code>{expr}</code>, with no space after the <code>{</code>, inserts a value, a type or another piece of code into it. A <code>{</code> followed by a space or a line break is an ordinary brace. The generated code is <strong>type-checked like hand-written code</strong>, and errors point at both the derive and the use site.</li>
+<li>A string is inserted as a string literal. To insert a name, write <code>ident(…)</code>: <code>self.{ident(f.name)}</code> is <code>self.email</code> for the field <code>email</code>.</li>
+<li>On a type with type parameters, such as <code>Page&lt;T&gt;</code>, the compiler adds them to the <code>impl</code> block: <code>impl&lt;T: Columns&gt; Columns for Page&lt;T&gt;</code>.</li>
+<li><code>tsootr expand src/users.tsr</code> prints the code that each derive generated, so you can inspect it.</li>
+<li>Derives can only <em>add</em> <code>impl</code> blocks and associated items. They cannot rewrite or delete the code they are attached to. What you read is what runs.</li>
+</ul>
+<h2 id="attributes">Attributes</h2>
+<p>An attribute is written on the line above the declaration it annotates (an item, an enum variant, or a field of a struct or a variant). There are two equivalent spellings:</p>
+<ul>
+<li><strong>one attribute</strong>: <code>@name</code>, <code>@name(value)</code> or <code>@name(a, b: c)</code>;</li>
+<li><strong>an attribute block</strong>, several attributes at once: <code>@{ name, name: value, name: (a, b: c) }</code>.</li>
+</ul>
+<p><code>@{ inline, deprecated: &quot;use X&quot; }</code> is exactly <code>@inline @deprecated(&quot;use X&quot;)</code>, and <code>@{ data: (rename: &quot;customerId&quot;, default) }</code> is exactly <code>@data(rename: &quot;customerId&quot;, default)</code>. Both spellings can be mixed on one declaration, but each attribute name may appear only once. The formatter puts a block on its own line, and splits it into one entry per line when it is too long.</p>
+<p>Attributes read by the compiler itself:</p>
+<div class="tw"><table><thead>
+<tr>
+<th>Attribute</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>@derive(A, B)</code></td>
+<td>generate trait impls</td>
+</tr>
+<tr>
+<td><code>@repr(Int)</code>, <code>@repr(C)</code>, <code>@repr(packed)</code></td>
+<td>memory representation (<a href="05-structs-and-enums.html#memory-layout">05</a>)</td>
+</tr>
+<tr>
+<td><code>@inline</code>, <code>@inline(never)</code>, <code>@cold</code></td>
+<td>optimisation hints</td>
+</tr>
+<tr>
+<td><code>@kernel</code></td>
+<td>a thread kernel: the function runs on the GPU once per thread; it must follow the kernel rules (<a href="19-gpu-programming.html#kernels">19</a>)</td>
+</tr>
+<tr>
+<td><code>@tile_kernel</code></td>
+<td>a tile kernel: the function runs once per program on whole tiles; runs on GPUs and NPUs (<a href="19-gpu-programming.html#tile-kernels">19</a>)</td>
+</tr>
+<tr>
+<td><code>@tune(name: [values…], …)</code></td>
+<td>on a kernel with <code>comptime</code> parameters: measures each combination on first use per device and keeps the fastest (<a href="../std/gpu-ops.html#speed">gpu/ops</a>)</td>
+</tr>
+<tr>
+<td><code>@multiversion(levels: [...])</code></td>
+<td>compiles a function once per processor level and picks the fastest one the machine supports when the program starts (<a href="../std/simd.html#processor-levels-and-multiversion">simd</a>)</td>
+</tr>
+<tr>
+<td><code>@secret</code></td>
+<td>on a type: its values must not decide a branch or an index; checked by the <code>secret-branch</code> lint (<a href="../std/crypto.html#constant-time-operations">crypto</a>)</td>
+</tr>
+<tr>
+<td><code>@open</code></td>
+<td>on a <code>pub</code> struct: every field has the struct's visibility (<a href="05-structs-and-enums.html#field-visibility">05</a>)</td>
+</tr>
+<tr>
+<td><code>@deprecated(&quot;use X&quot;)</code></td>
+<td>warns where it is used</td>
+</tr>
+<tr>
+<td><code>@must_use</code></td>
+<td>ignoring the return value is an error</td>
+</tr>
+<tr>
+<td><code>@internal</code></td>
+<td>public for technical reasons only: <code>tsootr doc</code> leaves it out</td>
+</tr>
+<tr>
+<td><code>@tailrec</code></td>
+<td>the function calls itself without needing more memory (<a href="04-functions.html#recursion-and-tail-calls">04</a>)</td>
+</tr>
+<tr>
+<td><code>@test</code>-family: <code>@skip</code>, <code>@only</code>, <code>@slow</code>, <code>@integration</code>, <code>@timeout</code>, <code>@flaky</code>, <code>@cases</code>, <code>@deterministic</code></td>
+<td>see <a href="11-testing.html">11</a></td>
+</tr>
+<tr>
+<td><code>@extern(c, &quot;name&quot;)</code>, <code>@blocking</code></td>
+<td>interop (see <a href="../reference/interop.html">calling C</a>)</td>
+</tr>
+<tr>
+<td><code>@system</code>, <code>@extern_callback(c)</code></td>
+<td>the system layer; only in the standard library and the runtime (<a href="../reference/system-layer.html">system layer</a>)</td>
+</tr>
+</tbody>
+</table></div><h3 id="attributes-read-by-derives">Attributes read by derives</h3>
+<p>All other attributes are declared by derives. They are only valid on a type that lists that derive in <code>@derive(…)</code>, or on the variants and fields of such a type:</p>
+<div class="tw"><table><thead>
+<tr>
+<th>Derive</th>
+<th>Attributes it reads</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Data</code> (JSON, TOML, YAML)</td>
+<td>on fields: <code>data: (rename: &quot;x&quot;, skip, flatten, default)</code>, also on the type: <code>data: (tag: &quot;kind&quot;)</code> / <code>data: (untagged)</code></td>
+</tr>
+<tr>
+<td><code>Xml</code></td>
+<td>on fields: <code>xml: (rename: &quot;x&quot;, attribute, text, wrapper: &quot;items&quot;, skip, default, flatten)</code>, on the type: <code>xml: (rename: &quot;x&quot;, rename_all: &quot;PascalCase&quot;, namespace: &quot;uri&quot;, deny_unknown)</code></td>
+</tr>
+<tr>
+<td><code>Wire</code></td>
+<td>on fields and variants: <code>wire: n</code> (the field number, required); on the type: <code>wire: (reserved: [n, …], unknown: Variant)</code></td>
+</tr>
+<tr>
+<td><code>Row</code> (SQL)</td>
+<td>on fields: <code>sql: (column: &quot;x&quot;, primary_key)</code></td>
+</tr>
+<tr>
+<td><code>Validate</code></td>
+<td>on fields: <code>validate: (len: 1..100, email, range: 0..=150)</code></td>
+</tr>
+<tr>
+<td><code>Error</code></td>
+<td>on variants or the struct: <code>msg: Str</code> (required; a template using field names), <code>code: Str</code>, <code>source: Field</code></td>
+</tr>
+<tr>
+<td><code>Problem</code></td>
+<td>on variants or the struct: <code>status: Int = 500</code>, <code>private: List&lt;Field&gt; = []</code></td>
+</tr>
+</tbody>
+</table></div><figure class="code"><pre tabindex="0"><code><i class="k">@derive</i>(<i class="t">Error</i>, <i class="t">Problem</i>, <i class="t">Debug</i>)
+<i class="k">enum</i> <i class="t">ApiError</i> {
+    @{ status: <i class="n">404</i>, msg: <i class="s">&quot;item </i>{id}<i class="s"> not found&quot;</i> }
+    <i class="t">NotFound</i>(id: <i class="t">Int</i>),
+
+    @{ status: <i class="n">422</i>, msg: <i class="s">&quot;</i>{reason}<i class="s">&quot;</i> }
+    <i class="t">Invalid</i>(reason: <i class="t">Str</i>),
+}</code></pre></figure>
+<p><strong>A derive declares the attributes it reads</strong>, with their types and whether they are required, in an <code>attrs { … }</code> clause:</p>
+<figure class="code"><pre tabindex="0"><code><i class="k">pub</i> <i class="k">derive</i> <i class="t">Problem</i>(ty: <i class="t">Type</i>) -&gt; <i class="t">Impl</i>
+    attrs { status: <i class="t">Int</i> = <i class="n">500</i>, private: <i class="t">List</i>&lt;<i class="t">Field</i>&gt; = [] }
+{
+    <i class="k">val</i> arms = ty.<i class="f">variants</i>().<i class="f">map</i>(<i class="k">fn</i>(v) =&gt; quote {
+        {v.<i class="f">pattern</i>()} =&gt; {v.<i class="f">attr</i>(<i class="s">&quot;status&quot;</i>)},
+    });
+    quote {
+        <i class="k">impl</i> <i class="t">Problem</i> <i class="k">for</i> {ty} {
+            <i class="k">fn</i> <i class="f">status</i>(<i class="k">self</i>) -&gt; <i class="t">Int</i> { <i class="k">match</i> <i class="k">self</i> { {arms} } }
+        }
+    }
+}</code></pre></figure>
+<ul>
+<li><code>attrs { name: Type = default, … }</code> declares each attribute. An attribute without a default is required on every variant (or on the struct).</li>
+<li><code>v.attr(&quot;status&quot;)</code> reads a variant's value at compile time, <code>ty.attr(&quot;…&quot;)</code> a type's, and <code>f.attr(&quot;…&quot;)</code> a field's (as in the <code>Columns</code> example above). The value has the type that the clause declares, so <code>v.attr(&quot;status&quot;)</code> is an <code>Int</code>, and 500 where the attribute isn't written. A name that the clause doesn't declare is a compile error.</li>
+<li>An attribute of type <code>Field</code> (or <code>List&lt;Field&gt;</code>) names fields of the same variant, as in <code>source: cause</code> or <code>private: [since]</code>. The compiler checks that those fields exist.</li>
+<li>A <code>Bool</code> attribute written without a value is <code>true</code>, as <code>@skip</code> above. An attribute of type <code>Option&lt;T&gt;</code> is written with a value of type <code>T</code>, as <code>@column(&quot;email_address&quot;)</code>.</li>
+<li>An attribute with several values has the type of a struct, whose fields are the names:</li>
+</ul>
+<figure class="code"><pre tabindex="0"><code><i class="k">struct</i> <i class="t">OptionAttrs</i> { short: <i class="t">Option</i>&lt;<i class="t">Char</i>&gt; = <i class="k">none</i>, env: <i class="t">Option</i>&lt;<i class="t">Str</i>&gt; = <i class="k">none</i>, hidden: <i class="t">Bool</i> = <i class="k">false</i> }
+
+<i class="k">derive</i> <i class="t">Options</i>(ty: <i class="t">Type</i>) -&gt; <i class="t">Impl</i>
+    attrs { option: <i class="t">OptionAttrs</i> = <i class="t">OptionAttrs</i> {} }
+{
+    <i class="k">mut</i> text = <i class="s">&quot;&quot;</i>;
+    <i class="k">for</i> f <i class="k">in</i> ty.<i class="f">fields</i>() {
+        <i class="k">val</i> a = f.<i class="f">attr</i>(<i class="s">&quot;option&quot;</i>);
+        <i class="k">if</i> a.hidden { continue; }
+        text += <i class="s">&quot;--</i>{f.name}<i class="s"> </i>{a.short:?}<i class="s"> </i>{a.env:?}<i class="s"> </i>{f.<i class="f">doc</i>()}<i class="s">\n&quot;</i>;
+    }
+    quote { <i class="k">impl</i> <i class="t">Options</i> <i class="k">for</i> {ty} { <i class="k">fn</i> <i class="f">options</i>() -&gt; <i class="t">Str</i> =&gt; {text}; } }
+}
+
+<i class="k">@derive</i>(<i class="t">Options</i>)
+<i class="k">struct</i> <i class="t">Server</i> {
+    <i class="c">/// Port to listen on.</i>
+    <i class="k">@option</i>(short: <i class="s">&#x27;p&#x27;</i>, env: <i class="s">&quot;PORT&quot;</i>) port: <i class="t">Int</i> = <i class="n">8080</i>,
+    <i class="k">@option</i>(hidden) trace: <i class="t">Bool</i> = <i class="k">false</i>,
+}
+
+<i class="f">print</i>(<i class="t">Server</i>.<i class="f">options</i>());
+<i class="c">// Output: --port some(&#x27;p&#x27;) some(&quot;PORT&quot;) Port to listen on.</i></code></pre></figure>
+<p>An attribute that neither the compiler nor any listed derive reads is an error (<code>unused-attribute</code>), so typos never pass silently:</p>
+<figure class="code"><pre tabindex="0"><code><b class="e">error[E1301]</b>: unknown attribute `staus` on variant `NotFound`
+  --&gt; src/api.tsr:3:8
+   |
+ 3 |     @{ staus: 404, msg: &quot;item {id} not found&quot; }
+   |        ^^^^^ not read by any derive on `ApiError`
+<b class="h">   = help:</b> did you mean `status` (from `Problem`)?
+   = note: valid attributes here: msg, code, source (Error); status, private (Problem)</code></pre></figure>
+<h2 id="example-validation--json-in-one-declaration">Example: validation + JSON in one declaration</h2>
+<figure class="code"><pre tabindex="0"><code><i class="k">@derive</i>(<i class="t">Data</i>, <i class="t">Validate</i>, <i class="t">Debug</i>)
+<i class="k">struct</i> <i class="t">SignUp</i> {
+    <i class="k">@validate</i>(email)            email: <i class="t">Str</i>,
+    <i class="k">@validate</i>(len: <i class="n">8..128</i>)      password: <i class="t">Str</i>,
+    <i class="k">@validate</i>(range: <i class="n">13</i>..=<i class="n">150</i>)  age: <i class="t">Int</i>,
+    <i class="k">@data</i>(rename: <i class="s">&quot;marketingOptIn&quot;</i>, default)
+    marketing_opt_in: <i class="t">Bool</i>,
+}
+
+<i class="k">fn</i> <i class="f">handle_signup</i>(req: <i class="t">Request</i>) -&gt; <i class="t">Response</i>
+    <i class="k">fails</i> http.<i class="t">BadRequest</i>, <i class="t">ValidationFailed</i>
+{
+    <i class="k">val</i> body = <i class="k">try</i> req.json&lt;<i class="t">SignUp</i>&gt;();     <i class="c">// decodes and validates: 400 or 422 with every failing field</i>
+    <i class="t">Response</i>.<i class="f">text</i>(<i class="t">Status</i>.<i class="t">Created</i>, <i class="s">&quot;welcome </i>{body.email}<i class="s">&quot;</i>)
+}</code></pre></figure>
+<h2 id="template-literals">Template literals</h2>
+<p>A <strong>template literal</strong> is a string literal prefixed with a tag: <code>sql&quot;…&quot;</code>, <code>html&quot;…&quot;</code>, <code>url&quot;…&quot;</code>, <code>shell&quot;…&quot;</code>. The tag names a type that implements the <code>TemplateFormat</code> trait. The format decides, <strong>at compile time</strong>, how the literal's text is parsed and how each <code>{value}</code> is checked and inserted. The result is a typed value (<code>SqlTemplate</code>, <code>Html</code>, <code>Url</code>, …), never a plain <code>Str</code>, so a function that needs safe SQL or HTML can demand it in its signature.</p>
+<figure class="code"><pre tabindex="0"><code><i class="k">pub</i> <i class="k">trait</i> <i class="t">TemplateFormat</i> {
+    <i class="k">type</i> <i class="t">Output</i>;         <i class="c">// what a literal gives</i>
+    <i class="k">type</i> <i class="t">Plan</i>;           <i class="c">// what `parse` finds out about the text</i>
+    <i class="k">type</i> <i class="t">Value</i>: <i class="t">Copy</i>;    <i class="c">// what each `{value}` becomes</i>
+    <i class="k">comptime</i> <i class="k">fn</i> <i class="f">parse</i>(text: <i class="t">Str</i>, slots: <i class="t">List</i>&lt;<i class="t">Slot</i>&gt;) -&gt; <i class="t">Self</i>.<i class="t">Plan</i> <i class="k">fails</i> <i class="t">TemplateError</i>;
+    <i class="k">fn</i> <i class="f">build</i>(plan: <i class="t">Self</i>.<i class="t">Plan</i>, values: <i class="t">List</i>&lt;<i class="t">Self</i>.<i class="t">Value</i>&gt;) -&gt; <i class="t">Self</i>.<i class="t">Output</i>;
+}</code></pre></figure>
+<ul>
+<li><code>parse</code> runs inside the compiler. It receives the literal text without its values, and a <code>Slot</code> for each value: its place in the text, its static type and its format specifier. It checks the text (well-formed SQL placeholders, balanced HTML tags) and decides how every slot is handled: escaped, bound as a parameter, rejected. An error it returns is a compile error pointing into the literal.</li>
+<li><code>build</code> runs at run time with the values, following the plan. It does no parsing.</li>
+<li>A value whose type is <code>Value</code>, or converts to it with <code>From</code>, is passed as it is. Any other value is passed as text if <code>Value</code> implements <code>From&lt;Str&gt;</code>, and is a compile error if not.</li>
+<li>The tag is resolved like any name: <code>html</code> is in scope through <code>import std/html</code>. A library can define its own formats, such as <code>css&quot;…&quot;</code> or <code>graphql&quot;…&quot;</code>, by implementing the trait. <a href="../std/template.html">std/template</a> shows how.</li>
+</ul>
+<div class="tw"><table><thead>
+<tr>
+<th>Format</th>
+<th>Module</th>
+<th>Output</th>
+<th>Slots become</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>sql&quot;…&quot;</code></td>
+<td><a href="../std/sql.html">std/sql</a></td>
+<td><code>SqlTemplate</code></td>
+<td>bound parameters</td>
+</tr>
+<tr>
+<td><code>html&quot;…&quot;</code></td>
+<td><a href="../std/html.html">std/html</a></td>
+<td><code>Html</code></td>
+<td>values escaped for their position, or component calls</td>
+</tr>
+<tr>
+<td><code>xml&quot;…&quot;</code></td>
+<td><a href="../std/xml.html">std/xml</a></td>
+<td><code>XmlDoc</code></td>
+<td>values escaped for their position</td>
+</tr>
+<tr>
+<td><code>url&quot;…&quot;</code></td>
+<td><a href="../std/encoding.html#url">std/encoding</a></td>
+<td><code>Url</code></td>
+<td>percent-encoded parts</td>
+</tr>
+<tr>
+<td><code>term&quot;…&quot;</code></td>
+<td><a href="../std/term.html#styles-styled-and-term">std/term</a></td>
+<td><code>Styled</code></td>
+<td>styled values keep their style; other values become plain text, with control characters made visible</td>
+</tr>
+<tr>
+<td><code>re&quot;…&quot;</code></td>
+<td><a href="../std/regex.html#the-re-literal">std/regex</a></td>
+<td><code>Regex</code></td>
+<td>none: the pattern is checked and compiled at compile time</td>
+</tr>
+<tr>
+<td><code>shell&quot;…&quot;</code></td>
+<td><a href="../std/os.html#subprocesses-command-capability-process">std/os</a></td>
+<td><code>Command</code> arguments</td>
+<td>separate arguments, never parsed by a shell</td>
+</tr>
+</tbody>
+</table></div><h2 id="design-rationale">Design rationale</h2>
+<ul>
+<li><strong>One mechanism</strong> (Zig's <code>comptime</code>) instead of the three or four that C++ and Rust have (templates, constexpr, macro_rules, proc-macros, build scripts).</li>
+<li><strong>Typed, additive derives</strong> stay readable and keep IDEs and AI tools working: there is no hidden DSL whose syntax they have to guess, and <code>tsootr expand</code> shows the truth.</li>
+<li><strong>Sandboxed compile-time code</strong> keeps builds reproducible and safe (no network access during compilation).</li>
+</ul>
+<p class="edit"><a href="https://github.com/tsootr/book/blob/main/15-metaprogramming.md">See this page on GitHub</a></p><nav class="step" aria-label="Previous and next"><a href="14-building-a-web-service.html"><span>Previous</span>14. Building a web service</a><a class="nx" href="16-contracts.html" style="background:#f3d559"><span>Next</span>16. Contracts</a></nav></main>
+<aside class="toc"><nav aria-label="On this page"><h2>On this page</h2><ul><li><a href="#comptime-evaluation">comptime evaluation</a></li><li><a href="#reflection">Reflection</a></li><li><a href="#derives">Derives</a></li><li><a href="#attributes">Attributes</a></li><li><a href="#example-validation--json-in-one-declaration">Example: validation + JSON in one declaration</a></li><li><a href="#template-literals">Template literals</a></li><li><a href="#design-rationale">Design rationale</a></li></ul></nav></aside></div>
+<footer class="g ink"><span>Tsootr is open source under MIT or Apache 2.0, as you choose.</span><a href="https://github.com/tsootr/">github.com/tsootr</a></footer>
+</body></html>

@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>YAML: std/yaml · Tsootr</title>
+<meta name="description" content="Reading and writing YAML, common for deployment files, CI pipelines and configuration written by other tools. Types use the same @derive(Data) as JSON and TOML (json).">
+<link rel="icon" href="../assets/favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;600;700&family=Geist+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar g" style="background:#6db351"><a class="brand" href="../index.html"><svg class="word" viewBox="281 863 684 127" role="img" aria-label="Tsootr" fill="currentColor" fill-rule="evenodd"><path d="M281 865.3H421.1L403.5 886.9H359.5V988.7H331.9V886.9H281Z"/><path d="M508.4 891.4H437C421 891.4 404.9 900 404.9 921C404.9 937 415 946.3 434 948.6L470 953.2C478 954.2 482 956.5 482 961C482 966 478 968.8 470 968.8H405.2V988.7H474C492 988.7 512.1 979 512.1 961C512.1 946.5 497 937.6 484 935.9L443 930.4C436 929.4 432.9 926 432.9 921C432.9 915 437 911 446 911H498.1Z"/><path d="M558.6 889.9H608.3a36 36 0 0 1 36 36V952.9a36 36 0 0 1-36 36H558.6a36 36 0 0 1-36-36V925.9a36 36 0 0 1 36-36ZM565.9 910.7a16 16 0 0 0-16 16V952.9a16 16 0 0 0 16 16H601.5a16 16 0 0 0 16-16V926.7a16 16 0 0 0-16-16Z"/><path d="M695.4 889.9H745.1a36 36 0 0 1 36 36V952.9a36 36 0 0 1-36 36H695.4a36 36 0 0 1-36-36V925.9a36 36 0 0 1 36-36ZM702.7 910.7a16 16 0 0 0-16 16V952.9a16 16 0 0 0 16 16H738.3a16 16 0 0 0 16-16V926.7a16 16 0 0 0-16-16Z"/><path d="M803.1 863.7H830.8V890.4H876V911H830.8V952.5a16 16 0 0 0 16 16H876V988.7H837.1a34 34 0 0 1-34-34Z"/><path d="M964.2 889.9V910.7H937.5a16 16 0 0 0-16 16V988.7H893.9V925.9a36 36 0 0 1 36-36Z"/></svg></a><nav aria-label="Main"><a href="../book/index.html">Book</a><a href="../reference/index.html">Reference</a><a href="index.html" class=in>Standard library</a><a href="../examples/index.html">Examples</a><a href="https://github.com/tsootr/">GitHub</a></nav></header><div class="title" style="background:#6db351"><div class="g"><a class="up" href="index.html">Standard library</a><h1>YAML: <code>std/yaml</code></h1></div><svg preserveAspectRatio="xMidYMid slice" viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" fill="#f3d559"/><path d="M18 24V78A32 13 0 0 0 82 78V24Z" fill="#3a9bc8"/><path d="M18 42A32 13 0 0 0 82 42V60A32 13 0 0 1 18 60Z" fill="#fff"/><ellipse cx="50" cy="24" rx="32" ry="13" fill="#f4813e"/></svg></div>
+<div class="doc"><div class="side"><button class="menu" aria-expanded="false" aria-controls="side">All of standard library</button><nav id="side" aria-label="Standard library"><h2>Always there</h2><ul><li><a href="prelude.html">prelude</a></li><li><a href="str.html">str</a></li><li><a href="list.html">list</a></li><li><a href="map.html">map</a></li><li><a href="set.html">set</a></li><li><a href="iter.html">iter</a></li><li><a href="option-result.html">option-result</a></li><li><a href="task.html">task</a></li><li><a href="sync.html">sync</a></li></ul><h2>With an import</h2><ul><li><a href="collections.html">std/collections <small>planned</small></a></li><li><a href="time.html">std/time <small>planned</small></a></li><li><a href="time-locale.html">std/time/locale <small>planned</small></a></li><li><a href="fs.html">std/fs</a></li><li><a href="io.html">std/io</a></li><li><a href="cli.html">std/cli</a></li><li><a href="term.html">std/term</a></li><li><a href="tui.html">std/tui <small>planned</small></a></li><li><a href="os.html">std/os</a></li><li><a href="net.html">std/net</a></li><li><a href="tls.html">std/tls <small>planned</small></a></li><li><a href="http.html">std/http</a></li><li><a href="json.html">std/json</a></li><li><a href="toml.html">std/toml <small>planned</small></a></li><li><a href="yaml.html" aria-current=page>std/yaml <small>planned</small></a></li><li><a href="html.html">std/html <small>planned</small></a></li><li><a href="xml.html">std/xml <small>planned</small></a></li><li><a href="sql.html">std/sql <small>planned</small></a></li><li><a href="redis.html">std/redis <small>planned</small></a></li><li><a href="mail.html">std/mail <small>planned</small></a></li><li><a href="log.html">std/log <small>planned</small></a></li><li><a href="metrics.html">std/metrics <small>planned</small></a></li><li><a href="config.html">std/config <small>planned</small></a></li><li><a href="crypto.html">std/crypto <small>planned</small></a></li><li><a href="crypto-raw.html">std/crypto/raw <small>planned</small></a></li><li><a href="hash.html">std/hash</a></li><li><a href="uuid.html">std/uuid <small>planned</small></a></li><li><a href="image.html">std/image <small>planned</small></a></li><li><a href="compress.html">std/compress <small>planned</small></a></li><li><a href="archive.html">std/archive <small>planned</small></a></li><li><a href="wire.html">std/wire <small>planned</small></a></li><li><a href="encoding.html">std/encoding <small>planned</small></a></li><li><a href="math.html">std/math <small>planned</small></a></li><li><a href="simd.html">std/simd <small>planned</small></a></li><li><a href="gpu.html">std/gpu <small>planned</small></a></li><li><a href="gpu-ops.html">std/gpu/ops <small>planned</small></a></li><li><a href="unicode.html">std/unicode <small>planned</small></a></li><li><a href="regex.html">std/regex <small>planned</small></a></li><li><a href="interop.html">std/interop</a></li><li><a href="template.html">std/template</a></li><li><a href="testing.html">std/testing</a></li></ul></nav></div>
+<main id="main" class="text"><p class="warn"><b>This module is planned.</b> The compiler doesn’t include it yet. The page describes how it will work.</p><p class="intro">Reading and writing YAML, common for deployment files, CI pipelines and configuration written by other tools. Types use the same <code>@derive(Data)</code> as JSON and TOML (<a href="json.html#the-data-derive">json</a>).</p><figure class="code"><pre tabindex="0"><code><i class="k">import</i> std/yaml;</code></pre></figure>
+<p>Parsing is <strong>safe by default</strong>: values are never turned into types chosen by the document, <code>no</code> and <code>on</code> stay strings, and aliases can't be used to blow up memory. There is no option to turn these protections off.</p>
+<figure class="code"><pre tabindex="0"><code><i class="k">@derive</i>(<i class="t">Data</i>, <i class="t">Debug</i>)
+<i class="k">struct</i> <i class="t">Deployment</i> {
+    service: <i class="t">Str</i>,
+    replicas: <i class="t">Int</i> = <i class="n">1</i>,
+    env: <i class="t">Map</i>&lt;<i class="t">Str</i>, <i class="t">Str</i>&gt; = [:],
+    ports: <i class="t">List</i>&lt;<i class="t">Int</i>&gt;,
+}
+
+<i class="k">val</i> deploy = <i class="k">try</i> yaml.decode&lt;<i class="t">Deployment</i>&gt;(text);
+<i class="f">println</i>(<i class="s">&quot;</i>{deploy.service}<i class="s"> ×</i>{deploy.replicas}<i class="s"> </i>{deploy.env}<i class="s"> </i>{deploy.ports}<i class="s">&quot;</i>);
+<i class="c">// Output: billing ×3 [REGION: eu-west-1, COUNTRY: no] [8080, 9090]</i></code></pre></figure>
+<p>The document it reads:</p>
+<figure class="code"><pre tabindex="0"><code>service: billing
+replicas: 3
+env:
+  REGION: eu-west-1
+  COUNTRY: no          # the string &quot;no&quot;, not false
+ports: [8080, 9090]</code></pre></figure>
+<p>Guide: <a href="../book/14-building-a-web-service.html">14 — Building a web service</a> covers the formats a service reads.</p>
+<h2 id="functions">Functions</h2>
+<div class="tw"><table><thead>
+<tr>
+<th>Signature</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>yaml.decode&lt;T: Data&gt;(text: Str, options: YamlOptions = YamlOptions {}) -&gt; T fails YamlError</code></td>
+<td>exactly one document</td>
+</tr>
+<tr>
+<td><code>yaml.decode_all&lt;T: Data&gt;(text: Str, options: YamlOptions = YamlOptions {}) -&gt; List&lt;T&gt; fails YamlError</code></td>
+<td>a stream of documents separated by <code>---</code></td>
+</tr>
+<tr>
+<td><code>yaml.decode_reader&lt;T: Data&gt;(mut r: Reader, options: YamlOptions = YamlOptions {}) -&gt; T fails YamlError, IoError</code></td>
+<td>the same as <code>decode</code>, from a stream</td>
+</tr>
+<tr>
+<td><code>yaml.encode&lt;T: Data&gt;(value: T) -&gt; Str</code></td>
+<td>block style, strings quoted whenever they could be read as another type</td>
+</tr>
+<tr>
+<td><code>yaml.parse(text: Str) -&gt; yaml.Value fails YamlError</code></td>
+<td>into a dynamic value</td>
+</tr>
+</tbody>
+</table></div><h2 id="how-types-map-to-yaml">How types map to YAML</h2>
+<div class="tw"><table><thead>
+<tr>
+<th>Tsootr</th>
+<th>YAML</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Int</code>, <code>Float</code>, <code>Bool</code>, <code>Str</code></td>
+<td>scalars, read with the YAML 1.2 core schema: only <code>true</code>/<code>false</code> are booleans and only <code>null</code>/<code>~</code> are null</td>
+</tr>
+<tr>
+<td><code>Decimal</code>, <code>BigInt</code></td>
+<td>a plain number scalar with every digit, decoded from its text</td>
+</tr>
+<tr>
+<td>struct, <code>Map&lt;Str, V&gt;</code></td>
+<td>a mapping</td>
+</tr>
+<tr>
+<td><code>List&lt;T&gt;</code>, <code>Set&lt;T&gt;</code></td>
+<td>a sequence</td>
+</tr>
+<tr>
+<td><code>Option&lt;T&gt;</code></td>
+<td>the value, or <code>null</code>; a missing key decodes as <code>none</code></td>
+</tr>
+<tr>
+<td>enum without data</td>
+<td>its variant name as a string</td>
+</tr>
+<tr>
+<td>enum with data</td>
+<td>a mapping with the tag key, as in JSON</td>
+</tr>
+<tr>
+<td><code>Time</code>, <code>Date</code>, <code>Duration</code></td>
+<td>ISO 8601 strings (<code>Duration</code> also accepts <code>&quot;30s&quot;</code>)</td>
+</tr>
+<tr>
+<td><code>Bytes</code></td>
+<td>base64 string</td>
+</tr>
+</tbody>
+</table></div><p>A field of type <code>Str</code> accepts any scalar as written: <code>version: 1.10</code> decodes as <code>&quot;1.10&quot;</code>, not as the number 1.1. All <code>data: (…)</code> attributes apply as described in <a href="json.html#attributes">json</a>.</p>
+<h2 id="safety-and-limits">Safety and limits</h2>
+<ul>
+<li><strong>No types from tags.</strong> Tags such as <code>!!python/object</code> or custom <code>!Tag</code> are rejected with <code>TagNotAllowed</code>. The standard tags <code>!!str</code>, <code>!!int</code>, <code>!!float</code>, <code>!!bool</code>, <code>!!null</code>, <code>!!seq</code> and <code>!!map</code> are allowed.</li>
+<li><strong>YAML 1.2 core schema.</strong> <code>yes</code>, <code>no</code>, <code>on</code>, <code>off</code>, <code>y</code> and <code>n</code> are strings, and <code>012</code> is the number 12, not an octal.</li>
+<li><strong>Aliases are limited.</strong> Anchors (<code>&amp;base</code>) and aliases (<code>*base</code>) work, including merge keys (<code>&lt;&lt;: *base</code>), but the total size after expansion is limited, so a small document can't expand into gigabytes.</li>
+<li><strong>Duplicate keys</strong> in a mapping are an error, not silently overwritten.</li>
+</ul>
+<div class="tw"><table><thead>
+<tr>
+<th><code>YamlOptions</code> field</th>
+<th>Default</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>max_depth</code></td>
+<td>128</td>
+<td>nesting limit</td>
+</tr>
+<tr>
+<td><code>max_size</code></td>
+<td>10 MB</td>
+<td>input size limit</td>
+</tr>
+<tr>
+<td><code>max_alias_expansion</code></td>
+<td>100_000</td>
+<td>most nodes that aliases may produce in total</td>
+</tr>
+<tr>
+<td><code>max_documents</code></td>
+<td>1_000</td>
+<td>for <code>decode_all</code></td>
+</tr>
+</tbody>
+</table></div><h2 id="yamlvalue"><code>yaml.Value</code></h2>
+<figure class="code"><pre tabindex="0"><code><i class="c">// declared in std/yaml</i>
+<i class="k">enum</i> <i class="t">Value</i> { <i class="t">Null</i>, <i class="t">Bool</i>(<i class="t">Bool</i>), <i class="t">Int</i>(<i class="t">Int</i>), <i class="t">Float</i>(<i class="t">Float</i>), <i class="t">Str</i>(<i class="t">Str</i>), <i class="t">Seq</i>(<i class="t">List</i>&lt;<i class="t">Value</i>&gt;), <i class="t">Map</i>(<i class="t">Map</i>&lt;<i class="t">Str</i>, <i class="t">Value</i>&gt;) }</code></pre></figure>
+<div class="tw"><table><thead>
+<tr>
+<th>Signature</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>v[&quot;key&quot;]</code>, <code>v[0]</code></td>
+<td>never panics: a missing key or index gives <code>Value.Null</code></td>
+</tr>
+<tr>
+<td><code>fn as_str(self) -&gt; Option&lt;Str&gt;</code>, <code>as_int</code>, <code>as_float</code>, <code>as_bool</code>, <code>as_seq</code>, <code>as_map</code></td>
+<td>the content if the value has that kind, else <code>none</code></td>
+</tr>
+<tr>
+<td><code>fn decode&lt;T: Data&gt;(self) -&gt; T fails YamlError</code></td>
+<td>converts the value, or a part of it, to a typed value</td>
+</tr>
+<tr>
+<td><code>fn to_str(self) -&gt; Str</code></td>
+<td>writes it back as YAML; comments are not preserved</td>
+</tr>
+</tbody>
+</table></div><p>Mapping keys that aren't strings are converted to strings when parsed into a <code>Value</code>.</p>
+<h2 id="errors">Errors</h2>
+<figure class="code"><pre tabindex="0"><code><i class="c">// declared in std/yaml</i>
+<i class="k">@derive</i>(<i class="t">Error</i>, <i class="t">Debug</i>)
+<i class="k">enum</i> <i class="t">YamlError</i> {                                     <i class="c">// yaml.YamlError</i>
+    @{ msg: <i class="s">&quot;invalid YAML at line </i>{line}<i class="s">, column </i>{column}<i class="s">: </i>{reason}<i class="s">&quot;</i> }
+    <i class="t">Syntax</i>(line: <i class="t">Int</i>, column: <i class="t">Int</i>, reason: <i class="t">Str</i>),
+
+    @{ msg: <i class="s">&quot;expected </i>{expected}<i class="s"> at `</i>{path}<i class="s">` (line </i>{line}<i class="s">), found </i>{found}<i class="s">&quot;</i> }
+    <i class="t">WrongType</i>(path: <i class="t">Str</i>, line: <i class="t">Int</i>, expected: <i class="t">Str</i>, found: <i class="t">Str</i>),
+
+    @{ msg: <i class="s">&quot;missing key `</i>{key}<i class="s">` at `</i>{path}<i class="s">`&quot;</i> }
+    <i class="t">MissingKey</i>(path: <i class="t">Str</i>, key: <i class="t">Str</i>),
+
+    @{ msg: <i class="s">&quot;unknown key `</i>{key}<i class="s">` at `</i>{path}<i class="s">`&quot;</i> }
+    <i class="t">UnknownKey</i>(path: <i class="t">Str</i>, key: <i class="t">Str</i>),
+
+    @{ msg: <i class="s">&quot;duplicate key `</i>{key}<i class="s">` at line </i>{line}<i class="s">&quot;</i> }
+    <i class="t">DuplicateKey</i>(key: <i class="t">Str</i>, line: <i class="t">Int</i>),
+
+    @{ msg: <i class="s">&quot;tag </i>{tag}<i class="s"> is not allowed at line </i>{line}<i class="s">&quot;</i> }
+    <i class="t">TagNotAllowed</i>(tag: <i class="t">Str</i>, line: <i class="t">Int</i>),
+
+    @{ msg: <i class="s">&quot;document exceeds the </i>{limit}<i class="s"> limit&quot;</i> }
+    <i class="t">LimitExceeded</i>(limit: <i class="t">Str</i>),
+}</code></pre></figure>
+<h2 id="testing">Testing</h2>
+<p>Decoding is pure, so a test passes YAML text directly:</p>
+<figure class="code"><pre tabindex="0"><code><i class="k">test</i> <i class="s">&quot;on and no stay strings&quot;</i> {
+    <i class="k">val</i> env = <i class="k">try</i> yaml.decode&lt;<i class="t">Map</i>&lt;<i class="t">Str</i>, <i class="t">Str</i>&gt;&gt;(<i class="s">&quot;A: on\nB: no&quot;</i>);
+    <i class="f">expect_eq</i>(env[<i class="s">&quot;A&quot;</i>], <i class="f">some</i>(<i class="s">&quot;on&quot;</i>));
+}</code></pre></figure>
+<h2 id="see-also">See also</h2>
+<p><a href="json.html">json</a>, <a href="toml.html">toml</a>, <a href="config.html">config</a>.</p>
+<h2 id="design-rationale">Design rationale</h2>
+<ul>
+<li><strong>Safe by default, with no way out.</strong> YAML features that build arbitrary types, guess booleans from words, or expand aliases without limit have caused real security problems and surprising values. Parsing the document only into the declared type removes those problems; there is no option to bring them back.</li>
+<li><strong>The same derive as JSON and TOML.</strong> One configuration type reads from any of the three formats.</li>
+</ul>
+<p class="edit"><a href="https://github.com/tsootr/std-docs/blob/main/yaml.md">See this page on GitHub</a></p><nav class="step" aria-label="Previous and next"><a href="toml.html"><span>Previous</span>std/toml</a><a class="nx" href="html.html" style="background:#6db351"><span>Next</span>std/html</a></nav></main>
+<aside class="toc"><nav aria-label="On this page"><h2>On this page</h2><ul><li><a href="#functions">Functions</a></li><li><a href="#how-types-map-to-yaml">How types map to YAML</a></li><li><a href="#safety-and-limits">Safety and limits</a></li><li><a href="#yamlvalue">yaml.Value</a></li><li><a href="#errors">Errors</a></li><li><a href="#testing">Testing</a></li><li><a href="#see-also">See also</a></li><li><a href="#design-rationale">Design rationale</a></li></ul></nav></aside></div>
+<footer class="g ink"><span>Tsootr is open source under MIT or Apache 2.0, as you choose.</span><a href="https://github.com/tsootr/">github.com/tsootr</a></footer>
+</body></html>

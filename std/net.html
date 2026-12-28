@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Networking: std/net · Tsootr</title>
+<meta name="description" content="TCP and UDP sockets, DNS lookups and addresses. Most services never use this module directly: http and sql are built on it. Every operation needs the Net capability, so tests use FakeNet and never ope">
+<link rel="icon" href="../assets/favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;600;700&family=Geist+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar g" style="background:#6db351"><a class="brand" href="../index.html"><svg class="word" viewBox="281 863 684 127" role="img" aria-label="Tsootr" fill="currentColor" fill-rule="evenodd"><path d="M281 865.3H421.1L403.5 886.9H359.5V988.7H331.9V886.9H281Z"/><path d="M508.4 891.4H437C421 891.4 404.9 900 404.9 921C404.9 937 415 946.3 434 948.6L470 953.2C478 954.2 482 956.5 482 961C482 966 478 968.8 470 968.8H405.2V988.7H474C492 988.7 512.1 979 512.1 961C512.1 946.5 497 937.6 484 935.9L443 930.4C436 929.4 432.9 926 432.9 921C432.9 915 437 911 446 911H498.1Z"/><path d="M558.6 889.9H608.3a36 36 0 0 1 36 36V952.9a36 36 0 0 1-36 36H558.6a36 36 0 0 1-36-36V925.9a36 36 0 0 1 36-36ZM565.9 910.7a16 16 0 0 0-16 16V952.9a16 16 0 0 0 16 16H601.5a16 16 0 0 0 16-16V926.7a16 16 0 0 0-16-16Z"/><path d="M695.4 889.9H745.1a36 36 0 0 1 36 36V952.9a36 36 0 0 1-36 36H695.4a36 36 0 0 1-36-36V925.9a36 36 0 0 1 36-36ZM702.7 910.7a16 16 0 0 0-16 16V952.9a16 16 0 0 0 16 16H738.3a16 16 0 0 0 16-16V926.7a16 16 0 0 0-16-16Z"/><path d="M803.1 863.7H830.8V890.4H876V911H830.8V952.5a16 16 0 0 0 16 16H876V988.7H837.1a34 34 0 0 1-34-34Z"/><path d="M964.2 889.9V910.7H937.5a16 16 0 0 0-16 16V988.7H893.9V925.9a36 36 0 0 1 36-36Z"/></svg></a><nav aria-label="Main"><a href="../book/index.html">Book</a><a href="../reference/index.html">Reference</a><a href="index.html" class=in>Standard library</a><a href="../examples/index.html">Examples</a><a href="https://github.com/tsootr/">GitHub</a></nav></header><div class="title" style="background:#6db351"><div class="g"><a class="up" href="index.html">Standard library</a><h1>Networking: <code>std/net</code></h1></div><svg preserveAspectRatio="xMidYMid slice" viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" fill="#f3d559"/><path d="M18 24V78A32 13 0 0 0 82 78V24Z" fill="#3a9bc8"/><path d="M18 42A32 13 0 0 0 82 42V60A32 13 0 0 1 18 60Z" fill="#fff"/><ellipse cx="50" cy="24" rx="32" ry="13" fill="#f4813e"/></svg></div>
+<div class="doc"><div class="side"><button class="menu" aria-expanded="false" aria-controls="side">All of standard library</button><nav id="side" aria-label="Standard library"><h2>Always there</h2><ul><li><a href="prelude.html">prelude</a></li><li><a href="str.html">str</a></li><li><a href="list.html">list</a></li><li><a href="map.html">map</a></li><li><a href="set.html">set</a></li><li><a href="iter.html">iter</a></li><li><a href="option-result.html">option-result</a></li><li><a href="task.html">task</a></li><li><a href="sync.html">sync</a></li></ul><h2>With an import</h2><ul><li><a href="collections.html">std/collections <small>planned</small></a></li><li><a href="time.html">std/time <small>planned</small></a></li><li><a href="time-locale.html">std/time/locale <small>planned</small></a></li><li><a href="fs.html">std/fs</a></li><li><a href="io.html">std/io</a></li><li><a href="cli.html">std/cli</a></li><li><a href="term.html">std/term</a></li><li><a href="tui.html">std/tui <small>planned</small></a></li><li><a href="os.html">std/os</a></li><li><a href="net.html" aria-current=page>std/net</a></li><li><a href="tls.html">std/tls <small>planned</small></a></li><li><a href="http.html">std/http</a></li><li><a href="json.html">std/json</a></li><li><a href="toml.html">std/toml <small>planned</small></a></li><li><a href="yaml.html">std/yaml <small>planned</small></a></li><li><a href="html.html">std/html <small>planned</small></a></li><li><a href="xml.html">std/xml <small>planned</small></a></li><li><a href="sql.html">std/sql <small>planned</small></a></li><li><a href="redis.html">std/redis <small>planned</small></a></li><li><a href="mail.html">std/mail <small>planned</small></a></li><li><a href="log.html">std/log <small>planned</small></a></li><li><a href="metrics.html">std/metrics <small>planned</small></a></li><li><a href="config.html">std/config <small>planned</small></a></li><li><a href="crypto.html">std/crypto <small>planned</small></a></li><li><a href="crypto-raw.html">std/crypto/raw <small>planned</small></a></li><li><a href="hash.html">std/hash</a></li><li><a href="uuid.html">std/uuid <small>planned</small></a></li><li><a href="image.html">std/image <small>planned</small></a></li><li><a href="compress.html">std/compress <small>planned</small></a></li><li><a href="archive.html">std/archive <small>planned</small></a></li><li><a href="wire.html">std/wire <small>planned</small></a></li><li><a href="encoding.html">std/encoding <small>planned</small></a></li><li><a href="math.html">std/math <small>planned</small></a></li><li><a href="simd.html">std/simd <small>planned</small></a></li><li><a href="gpu.html">std/gpu <small>planned</small></a></li><li><a href="gpu-ops.html">std/gpu/ops <small>planned</small></a></li><li><a href="unicode.html">std/unicode <small>planned</small></a></li><li><a href="regex.html">std/regex <small>planned</small></a></li><li><a href="interop.html">std/interop</a></li><li><a href="template.html">std/template</a></li><li><a href="testing.html">std/testing</a></li></ul></nav></div>
+<main id="main" class="text"><p class="intro">TCP and UDP sockets, DNS lookups and addresses. Most services never use this module directly: <a href="http.html">http</a> and <a href="sql.html">sql</a> are built on it. Every operation needs the <code>Net</code> capability, so tests use <code>FakeNet</code> and never open a real connection.</p><figure class="code"><pre tabindex="0"><code><i class="k">import</i> std/net;
+<i class="k">import</i> std/net.{<i class="t">TcpListener</i>, <i class="t">TcpStream</i>, <i class="t">UdpSocket</i>, <i class="t">SocketAddr</i>, <i class="t">IpAddr</i>, <i class="t">IpNet</i>, <i class="t">NetError</i>};
+<i class="k">import</i> std/io.{<i class="t">IoError</i>, <i class="t">Read</i>, <i class="t">Write</i>};</code></pre></figure>
+<figure class="code"><figcaption>Not run</figcaption><pre tabindex="0"><code><i class="k">fn</i> <i class="f">echo_server</i>() -&gt; () <i class="k">fails</i> <i class="t">NetError</i> <i class="k">with</i> <i class="t">Net</i>, <i class="t">Log</i> {
+    <i class="k">val</i> listener = <i class="k">try</i> <i class="t">TcpListener</i>.<i class="f">bind</i>(<i class="s">&quot;0.0.0.0:7000&quot;</i>);
+    <i class="k">scope</i> {
+        <i class="k">loop</i> {
+            <i class="k">val</i> (conn, peer) = <i class="k">try</i> listener.<i class="f">accept</i>();
+            <i class="k">spawn</i> {
+                log.<i class="f">info</i>(<i class="s">&quot;connection from </i>{peer}<i class="s">&quot;</i>);
+                <i class="f">echo</i>(conn) <i class="k">catch</i> e { log.<i class="f">warn</i>(<i class="s">&quot;</i>{peer}<i class="s">: </i>{e}<i class="s">&quot;</i>); };
+            }
+        }
+    }
+}
+
+<i class="c">/// Sends each line back.</i>
+<i class="k">fn</i> <i class="f">echo</i>(<i class="k">own</i> conn: <i class="t">TcpStream</i>) -&gt; () <i class="k">fails</i> <i class="t">IoError</i>, <i class="t">Utf8Error</i> {
+    <i class="k">mut</i> (input, output) = conn.<i class="f">split</i>();
+    <i class="k">while</i> <i class="k">try</i> input.<i class="f">read_line</i>() <i class="k">is</i> <i class="f">some</i>(line) {
+        <i class="k">try</i> output.<i class="f">writeln</i>(line);
+        <i class="k">try</i> output.<i class="f">flush</i>();                          <i class="c">// the other side waits for it</i>
+    }
+}</code></pre></figure>
+<p>Guide: <a href="../book/12-capabilities.html#standard-capabilities">12 — The standard capabilities</a>; most network code goes through <a href="../book/14-building-a-web-service.html">14 — Building a web service</a>.</p>
+<p>Reads and writes suspend the task, not the thread: thousands of connections each in their own task are normal (<a href="../reference/runtime.html">runtime</a>). Each connection is an open file. A program raises its limit for open files as far as the user allows, which <code>ulimit -Hn</code> shows.</p>
+<h2 id="tcp">TCP</h2>
+<div class="tw"><table><thead>
+<tr>
+<th>Signature</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>TcpListener.bind(addr: Str) -&gt; TcpListener fails NetError with Net</code></td>
+<td>listens on <code>addr</code>; see <a href="#addresses-as-text">addresses as text</a></td>
+</tr>
+<tr>
+<td><code>fn accept(self) -&gt; (TcpStream, SocketAddr) fails NetError</code></td>
+<td>waits for the next connection. Several tasks may wait at the same time; each connection goes to one of them</td>
+</tr>
+<tr>
+<td><code>fn local_addr(self) -&gt; SocketAddr</code></td>
+<td>the actual port when bound to <code>:0</code></td>
+</tr>
+<tr>
+<td><code>TcpStream.connect(addr: Str) -&gt; TcpStream fails NetError with Net</code></td>
+<td>resolves the host name first, and tries its addresses one after the other</td>
+</tr>
+<tr>
+<td><code>TcpStream.connect_timeout(addr: Str, d: Duration) -&gt; TcpStream fails NetError, TimedOut with Net, Clock</code></td>
+<td>the same, giving up after <code>d</code></td>
+</tr>
+<tr>
+<td><code>fn reader(mut self) -&gt; Reader</code> / <code>fn writer(mut self) -&gt; Writer&lt;TcpWriter&gt;</code></td>
+<td>buffered streams (<a href="io.html">io</a>)</td>
+</tr>
+<tr>
+<td><code>fn split(own self) -&gt; (Reader, Writer&lt;TcpWriter&gt;)</code></td>
+<td>the reading and writing halves, usable at the same time (or by two tasks)</td>
+</tr>
+<tr>
+<td><code>fn local_addr(self) -&gt; SocketAddr</code>, <code>fn peer_addr(self) -&gt; SocketAddr</code></td>
+<td>the addresses of this end and of the other end</td>
+</tr>
+<tr>
+<td><code>fn set_nodelay(mut self, on: Bool) -&gt; ()</code></td>
+<td>sends small writes immediately. It is on from the start, because a <code>Writer</code> already collects small writes</td>
+</tr>
+<tr>
+<td><code>fn shutdown(mut self) -&gt; ()</code></td>
+<td>closes the writing side: the other end reads up to here, and then the end of the stream</td>
+</tr>
+<tr>
+<td><code>fn upgrade_tls(own self, cfg: tls.ClientConfig, host: Str) -&gt; TlsStream fails TlsError</code></td>
+<td>(<a href="tls.html">tls</a>)</td>
+</tr>
+</tbody>
+</table></div><p><code>TcpStream</code> implements <code>Read</code> and <code>Write</code> (<a href="io.html">io</a>). A <code>TcpWriter</code> is its writing half.</p>
+<ol>
+<li>A read waits until at least one byte has arrived, and returns what is there. 0 bytes are the end: the other end closed its writing side.</li>
+<li>A <code>Writer</code> sends when 64 KiB have collected, and at <code>flush</code>, <code>finish</code> and its end. Call <code>flush</code> before you wait for an answer.</li>
+<li>A connection is closed when its <code>TcpStream</code>, or both halves of <code>split</code>, are dropped. Dropping the writing half of <code>split</code> alone closes the writing side. Dropping a <code>Writer</code> that <code>writer()</code> returned closes nothing.</li>
+<li>A task that is cancelled while it waits in one of these functions stops there. To limit how long a read may take, put it into a <code>timeout</code> (<a href="task.html#functions">task</a>).</li>
+</ol>
+<h2 id="udp">UDP</h2>
+<div class="tw"><table><thead>
+<tr>
+<th>Signature</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>UdpSocket.bind(addr: Str) -&gt; UdpSocket fails NetError with Net</code></td>
+<td>a socket that sends and receives single datagrams on <code>addr</code></td>
+</tr>
+<tr>
+<td><code>fn local_addr(self) -&gt; SocketAddr</code></td>
+<td>the actual port when bound to <code>:0</code></td>
+</tr>
+<tr>
+<td><code>fn send_to(self, data: Bytes, to: SocketAddr) -&gt; () fails NetError</code></td>
+<td>sends one datagram; delivery isn't guaranteed</td>
+</tr>
+<tr>
+<td><code>fn recv_from(self) -&gt; (Bytes, SocketAddr) fails NetError</code></td>
+<td>waits for the next datagram and its sender</td>
+</tr>
+</tbody>
+</table></div><h2 id="addresses-and-dns">Addresses and DNS</h2>
+<div class="tw"><table><thead>
+<tr>
+<th>Signature</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>SocketAddr.new(ip: IpAddr, port: Int) -&gt; SocketAddr</code></td>
+<td>an address from its parts. A port outside <code>0..=65535</code> panics</td>
+</tr>
+<tr>
+<td><code>SocketAddr.parse(s: Str) -&gt; SocketAddr fails AddrParseError</code></td>
+<td><code>&quot;10.0.0.1:443&quot;</code>, <code>&quot;[::1]:80&quot;</code></td>
+</tr>
+<tr>
+<td><code>fn ip(self) -&gt; IpAddr</code>, <code>fn port(self) -&gt; Int</code></td>
+<td>on <code>SocketAddr</code></td>
+</tr>
+<tr>
+<td><code>IpAddr.parse(s: Str) -&gt; IpAddr fails AddrParseError</code></td>
+<td>IPv4 or IPv6</td>
+</tr>
+<tr>
+<td><code>IpAddr.v4(a: Byte, b: Byte, c: Byte, d: Byte) -&gt; IpAddr</code></td>
+<td>the IPv4 address <code>a.b.c.d</code></td>
+</tr>
+<tr>
+<td><code>IpAddr.v6(high: UInt, low: UInt) -&gt; IpAddr</code></td>
+<td>the IPv6 address with these upper and lower 64 bits</td>
+</tr>
+<tr>
+<td><code>fn is_loopback(self) -&gt; Bool</code>, <code>is_private</code>, <code>is_v4</code>, <code>is_v6</code></td>
+<td>on <code>IpAddr</code></td>
+</tr>
+<tr>
+<td><code>IpNet.parse(s: Str) -&gt; IpNet fails AddrParseError</code></td>
+<td>a range such as <code>&quot;10.0.0.0/8&quot;</code>; <code>ip in net</code> tests membership</td>
+</tr>
+<tr>
+<td><code>net.lookup(host: Str) -&gt; List&lt;IpAddr&gt; fails NetError with Net</code></td>
+<td>DNS resolution. The list isn't empty</td>
+</tr>
+</tbody>
+</table></div><p>All address types are <code>Plain</code>, <code>Eq</code>, <code>Hash</code>, <code>Ord</code>, <code>Show</code>, <code>Parse</code> and <code>Data</code> (as strings).</p>
+<ol>
+<li>An IPv6 address is shown in lower case, without leading zeros, and with <code>::</code> for the longest run of at least two groups that are 0, the first one if two are equally long.</li>
+<li>An IPv4 address that is written as IPv6, such as <code>::ffff:10.0.0.1</code>, is the IPv4 address. IPv4 addresses are ordered before IPv6 addresses.</li>
+<li>A number of an IPv4 address has no leading zeros: <code>010.0.0.1</code> isn't an address, because some programs read <code>010</code> as 8.</li>
+<li>In a range, the bits after the prefix are 0: <code>10.0.0.1/8</code> isn't a range.</li>
+<li>The private addresses are <code>10.0.0.0/8</code>, <code>172.16.0.0/12</code>, <code>192.168.0.0/16</code> and <code>fc00::/7</code>.</li>
+</ol>
+<figure class="code"><pre tabindex="0"><code><i class="k">val</i> addr = <i class="k">try</i> <i class="t">SocketAddr</i>.<i class="f">parse</i>(<i class="s">&quot;[::1]:8080&quot;</i>);
+<i class="f">println</i>(<i class="s">&quot;</i>{addr.<i class="f">ip</i>()}<i class="s"> </i>{addr.<i class="f">port</i>()}<i class="s"> </i>{addr.<i class="f">ip</i>().<i class="f">is_loopback</i>()}<i class="s">&quot;</i>);
+<i class="k">val</i> office = <i class="k">try</i> <i class="t">IpNet</i>.<i class="f">parse</i>(<i class="s">&quot;10.20.0.0/16&quot;</i>);
+<i class="f">println</i>(<i class="k">try</i> <i class="t">IpAddr</i>.<i class="f">parse</i>(<i class="s">&quot;10.20.3.4&quot;</i>) <i class="k">in</i> office);
+<i class="f">println</i>((<i class="k">try</i> <i class="t">IpAddr</i>.<i class="f">parse</i>(<i class="s">&quot;192.168.1.10&quot;</i>)).<i class="f">is_private</i>());
+<i class="c">// Output:</i>
+<i class="c">// ::1 8080 true</i>
+<i class="c">// true</i>
+<i class="c">// true</i></code></pre></figure>
+<h3 id="addresses-as-text">Addresses as text</h3>
+<p><code>bind</code> and <code>connect</code> take a host and a port, separated by <code>:</code>.</p>
+<ol>
+<li>The host is an IP address or a name. An IPv6 address is in brackets: <code>[::1]:80</code>.</li>
+<li>The port is a number from 0 to 65535. A text without a port fails with <code>BadAddr</code>.</li>
+<li><code>bind</code> without a host, such as <code>&quot;:8080&quot;</code>, listens on every interface, for IPv4 and IPv6. With the port 0, the system chooses a free one.</li>
+<li><code>connect</code> needs a host.</li>
+</ol>
+<h3 id="how-names-are-resolved">How names are resolved</h3>
+<ol>
+<li>An address as text is the result itself. <code>localhost</code>, and every name that ends in <code>.localhost</code>, is <code>127.0.0.1</code> and <code>::1</code>.</li>
+<li>Then <code>/etc/hosts</code> is searched.</li>
+<li>Then the servers in <code>/etc/resolv.conf</code> are asked, for IPv4 and IPv6 addresses. The entries <code>nameserver</code>, <code>search</code>, <code>domain</code>, and <code>ndots</code>, <code>timeout</code> and <code>attempts</code> in <code>options</code> are followed. Without the file, the server is <code>127.0.0.1</code>.</li>
+<li>The result has the IPv4 addresses first, so <code>connect</code> tries them first.</li>
+<li>Names consist of ASCII letters, digits, <code>-</code>, <code>_</code> and <code>.</code>. A name with other letters is written in the form that starts with <code>xn--</code>.</li>
+<li>Answers aren't kept: the next lookup asks again. Use a caching server on the machine if this matters.</li>
+<li>Other sources that a system can be set up to use, such as LDAP, are not asked.</li>
+</ol>
+<p>A failed lookup is <code>DnsFailed</code>.</p>
+<h2 id="errors">Errors</h2>
+<figure class="code"><pre tabindex="0"><code><i class="c">// declared in std/net</i>
+<i class="k">@derive</i>(<i class="t">Error</i>, <i class="t">Eq</i>, <i class="t">Debug</i>)
+<i class="k">enum</i> <i class="t">NetError</i> {
+    @{ msg: <i class="s">&quot;connection refused by </i>{addr}<i class="s">&quot;</i> }
+    <i class="t">Refused</i>(addr: <i class="t">Str</i>),
+
+    @{ msg: <i class="s">&quot;could not resolve </i>{host}<i class="s">&quot;</i> }
+    <i class="t">DnsFailed</i>(host: <i class="t">Str</i>),
+
+    @{ msg: <i class="s">&quot;address </i>{addr}<i class="s"> already in use&quot;</i> }
+    <i class="t">AddrInUse</i>(addr: <i class="t">Str</i>),
+
+    @{ msg: <i class="s">&quot;connection reset&quot;</i> }
+    <i class="t">Reset</i>,
+
+    @{ msg: <i class="s">&quot;invalid address </i>{addr:?}<i class="s">&quot;</i> }
+    <i class="t">BadAddr</i>(addr: <i class="t">Str</i>),
+
+    @{ msg: <i class="s">&quot;no room for another connection: </i>{detail}<i class="s">&quot;</i> }
+    <i class="t">Exhausted</i>(detail: <i class="t">Str</i>),        <i class="c">// too many open files, or too little memory: it can pass</i>
+
+    @{ msg: <i class="s">&quot;network error: </i>{detail}<i class="s">&quot;</i> }
+    <i class="t">Other</i>(detail: <i class="t">Str</i>),
+}
+
+<i class="k">@derive</i>(<i class="t">Error</i>, <i class="t">Eq</i>, <i class="t">Debug</i>)
+@{ msg: <i class="s">&quot;invalid address </i>{input:?}<i class="s">&quot;</i> }
+<i class="k">struct</i> <i class="t">AddrParseError</i> { input: <i class="t">Str</i> }</code></pre></figure>
+<p>Once a connection is open, reading and writing fail with <code>IoError</code> (<a href="io.html#errors">io</a>).</p>
+<h2 id="other-networks">Other networks</h2>
+<p><code>Net</code> has these methods. Another implementation gives them, and the functions above call the current one:</p>
+<figure class="code"><pre tabindex="0"><code><i class="c">// declared in std/net</i>
+<i class="k">capability</i> <i class="k">trait</i> <i class="t">Net</i> {
+    <i class="k">fn</i> <i class="f">listen</i>(<i class="k">self</i>, addr: <i class="t">Str</i>) -&gt; <i class="t">TcpListener</i> <i class="k">fails</i> <i class="t">NetError</i>;
+    <i class="k">fn</i> <i class="f">connect</i>(<i class="k">self</i>, addr: <i class="t">Str</i>) -&gt; <i class="t">TcpStream</i> <i class="k">fails</i> <i class="t">NetError</i>;
+    <i class="k">fn</i> <i class="f">bind_udp</i>(<i class="k">self</i>, addr: <i class="t">Str</i>) -&gt; <i class="t">UdpSocket</i> <i class="k">fails</i> <i class="t">NetError</i>;
+    <i class="k">fn</i> <i class="f">lookup</i>(<i class="k">self</i>, host: <i class="t">Str</i>) -&gt; <i class="t">List</i>&lt;<i class="t">IpAddr</i>&gt; <i class="k">fails</i> <i class="t">NetError</i>;
+}</code></pre></figure>
+<p><code>TcpStream.over(h)</code> makes a stream from a <code>StreamHandle</code>, <code>TcpListener.over(h)</code> a listener from a <code>ListenerHandle</code>, and <code>UdpSocket.over(h)</code> a socket from a <code>UdpHandle</code>:</p>
+<figure class="code"><pre tabindex="0"><code><i class="c">// declared in std/net</i>
+<i class="k">trait</i> <i class="t">StreamHandle</i>: <i class="t">Send</i> {
+    <i class="c">/// Up to `max` of the next bytes; none at the end.</i>
+    <i class="k">fn</i> <i class="f">read</i>(<i class="k">self</i>, max: <i class="t">Int</i>) -&gt; <i class="t">Bytes</i> <i class="k">fails</i> <i class="t">IoError</i>;
+    <i class="c">/// Writes all of `data`.</i>
+    <i class="k">fn</i> <i class="f">write</i>(<i class="k">self</i>, data: <i class="t">Bytes</i>) -&gt; () <i class="k">fails</i> <i class="t">IoError</i>;
+    <i class="c">/// Closes the writing side.</i>
+    <i class="k">fn</i> <i class="f">shutdown</i>(<i class="k">self</i>) -&gt; ();
+    <i class="k">fn</i> <i class="f">local_addr</i>(<i class="k">self</i>) -&gt; <i class="t">SocketAddr</i>;
+    <i class="k">fn</i> <i class="f">peer_addr</i>(<i class="k">self</i>) -&gt; <i class="t">SocketAddr</i>;
+    <i class="k">fn</i> <i class="f">set_nodelay</i>(<i class="k">self</i>, on: <i class="t">Bool</i>) -&gt; () {}
+    <i class="c">/// Closes the reading side: a task that waits for data gets the end.</i>
+    <i class="k">fn</i> <i class="f">stop_reading</i>(<i class="k">self</i>) -&gt; () {}
+}
+
+<i class="k">trait</i> <i class="t">ListenerHandle</i>: <i class="t">Send</i> {
+    <i class="k">fn</i> <i class="f">accept</i>(<i class="k">self</i>) -&gt; <i class="t">TcpStream</i> <i class="k">fails</i> <i class="t">NetError</i>;
+    <i class="k">fn</i> <i class="f">local_addr</i>(<i class="k">self</i>) -&gt; <i class="t">SocketAddr</i>;
+}
+
+<i class="k">trait</i> <i class="t">UdpHandle</i>: <i class="t">Send</i> {
+    <i class="k">fn</i> <i class="f">send_to</i>(<i class="k">self</i>, data: <i class="t">Bytes</i>, to: <i class="t">SocketAddr</i>) -&gt; () <i class="k">fails</i> <i class="t">NetError</i>;
+    <i class="k">fn</i> <i class="f">recv_from</i>(<i class="k">self</i>) -&gt; (<i class="t">Bytes</i>, <i class="t">SocketAddr</i>) <i class="k">fails</i> <i class="t">NetError</i>;
+    <i class="k">fn</i> <i class="f">local_addr</i>(<i class="k">self</i>) -&gt; <i class="t">SocketAddr</i>;
+}</code></pre></figure>
+<h2 id="testing">Testing</h2>
+<p><code>FakeNet</code> implements <code>Net</code> with in-memory hosts:</p>
+<div class="tw"><table><thead>
+<tr>
+<th>Signature</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>FakeNet.new() -&gt; FakeNet</code></td>
+<td>no host reachable</td>
+</tr>
+<tr>
+<td><code>fn respond(own self, route: Str, responses: List&lt;Response&gt;) -&gt; FakeNet</code></td>
+<td>scripted HTTP responses for <code>&quot;METHOD url&quot;</code>, returned in order (the last one repeats)</td>
+</tr>
+<tr>
+<td><code>fn serve(own self, addr: Str, handler: fn(own TcpStream) -&gt; ()) -&gt; FakeNet</code></td>
+<td>a server that answers one request for each connection</td>
+</tr>
+<tr>
+<td><code>fn fail(own self, host: Str, e: NetError) -&gt; FakeNet</code></td>
+<td>makes connections to <code>host</code> fail</td>
+</tr>
+<tr>
+<td><code>fn requests(self) -&gt; List&lt;RecordedRequest&gt;</code></td>
+<td>every HTTP request that a host of <code>respond</code> got, for assertions: <code>method: Method</code>, <code>url: Str</code> with the query, <code>headers: Headers</code>, <code>body: Bytes</code></td>
+</tr>
+</tbody>
+</table></div><ol>
+<li>A host exists when <code>serve</code>, <code>respond</code> or <code>bind</code> named it. It gets an address such as <code>10.0.0.1</code>. Another name fails with <code>DnsFailed</code>, and a port where nobody listens with <code>Refused</code>. <code>localhost</code> always exists.</li>
+<li>The handler of <code>serve</code> runs when the client reads the answer, or at the end of the connection if it never does. It gets everything that the client has sent until then. A handler that waits for more, although the client hasn't closed its writing side, panics: neither of them could go on.</li>
+<li>For a dialogue, <code>bind</code> a <code>TcpListener</code> under <code>FakeNet</code>, and let a task accept the connections, as a real server does. The address <code>&quot;:80&quot;</code> receives the connections to port 80 of every host.</li>
+<li>Datagrams between sockets of the same <code>FakeNet</code> arrive in order. One that is sent to a place without a socket is lost.</li>
+<li>The route of <code>respond</code> is the method and the whole address, with the query. Connections to an <code>https://</code> route count as secure. A request to such a host that has no route panics, and the message names it.</li>
+<li>A copy of a <code>FakeNet</code> is the same network.</li>
+</ol>
+<figure class="code"><pre tabindex="0"><code><i class="k">import</i> std/testing.{<i class="t">FakeNet</i>};
+
+<i class="k">fn</i> <i class="f">ask</i>(addr: <i class="t">Str</i>, question: <i class="t">Str</i>) -&gt; <i class="t">Str</i> <i class="k">fails</i> <i class="t">NetError</i>, <i class="t">IoError</i>, <i class="t">Utf8Error</i> <i class="k">with</i> <i class="t">Net</i> {
+    <i class="k">mut</i> (input, output) = (<i class="k">try</i> <i class="t">TcpStream</i>.<i class="f">connect</i>(addr)).<i class="f">split</i>();
+    <i class="k">try</i> output.<i class="f">write_str</i>(<i class="s">&quot;</i>{question}<i class="s">\n&quot;</i>);
+    _ = <i class="k">try</i> output.<i class="f">finish</i>();
+    (<i class="k">try</i> input.<i class="f">read_line</i>()) ?? <i class="s">&quot;&quot;</i>
+}
+
+<i class="k">test</i> <i class="s">&quot;the client reads one line back&quot;</i> {
+    <i class="k">val</i> fake = <i class="t">FakeNet</i>.<i class="f">new</i>().<i class="f">serve</i>(<i class="s">&quot;time.test:13&quot;</i>, <i class="k">fn</i>(conn) =&gt; {
+        <i class="k">mut</i> (input, output) = conn.<i class="f">split</i>();
+        _ = input.<i class="f">read_line</i>() <i class="k">catch</i> { _ =&gt; <i class="k">return</i> };
+        output.<i class="f">write_str</i>(<i class="s">&quot;12:00\n&quot;</i>) <i class="k">catch</i> { _ =&gt; <i class="k">return</i> };
+        _ = output.<i class="f">finish</i>() <i class="k">catch</i> { _ =&gt; <i class="k">return</i> };
+    });
+    <i class="k">using</i> <i class="t">Net</i> = fake {
+        <i class="f">expect_eq</i>(<i class="k">try</i> <i class="f">ask</i>(<i class="s">&quot;time.test:13&quot;</i>, <i class="s">&quot;now?&quot;</i>), <i class="s">&quot;12:00&quot;</i>);
+    }
+}</code></pre></figure>
+<p>A server that greets first and then answers each line needs a task:</p>
+<figure class="code"><pre tabindex="0"><code><i class="k">import</i> std/testing.{<i class="t">FakeNet</i>};
+
+<i class="k">fn</i> <i class="f">greet</i>(<i class="k">own</i> conn: <i class="t">TcpStream</i>) -&gt; () <i class="k">fails</i> <i class="t">IoError</i>, <i class="t">Utf8Error</i> {
+    <i class="k">mut</i> (input, output) = conn.<i class="f">split</i>();
+    <i class="k">try</i> output.<i class="f">writeln</i>(<i class="s">&quot;hello&quot;</i>);
+    <i class="k">try</i> output.<i class="f">flush</i>();
+    <i class="k">while</i> <i class="k">try</i> input.<i class="f">read_line</i>() <i class="k">is</i> <i class="f">some</i>(line) {
+        <i class="k">try</i> output.<i class="f">writeln</i>(<i class="s">&quot;you said </i>{line}<i class="s">&quot;</i>);
+        <i class="k">try</i> output.<i class="f">flush</i>();
+    }
+}
+
+<i class="k">test</i> <i class="s">&quot;the server greets and answers&quot;</i> {
+    <i class="k">using</i> <i class="t">Net</i> = <i class="t">FakeNet</i>.<i class="f">new</i>() {
+        <i class="k">val</i> listener = <i class="k">try</i> <i class="t">TcpListener</i>.<i class="f">bind</i>(<i class="s">&quot;chat.test:7000&quot;</i>);
+        <i class="k">scope</i> {
+            <i class="k">spawn</i> {
+                <i class="k">val</i> (conn, _) = <i class="k">try</i> listener.<i class="f">accept</i>();
+                <i class="k">try</i> <i class="f">greet</i>(conn);
+            };
+            <i class="k">mut</i> (input, output) = (<i class="k">try</i> <i class="t">TcpStream</i>.<i class="f">connect</i>(<i class="s">&quot;chat.test:7000&quot;</i>)).<i class="f">split</i>();
+            <i class="f">expect_eq</i>(<i class="k">try</i> input.<i class="f">read_line</i>(), <i class="f">some</i>(<i class="s">&quot;hello&quot;</i>));
+            <i class="k">try</i> output.<i class="f">writeln</i>(<i class="s">&quot;hi&quot;</i>);
+            _ = <i class="k">try</i> output.<i class="f">finish</i>();
+            <i class="f">expect_eq</i>(<i class="k">try</i> input.<i class="f">read_line</i>(), <i class="f">some</i>(<i class="s">&quot;you said hi&quot;</i>));
+        }
+    }
+}</code></pre></figure>
+<p>See <a href="../book/11-testing.html#fakes-through-capabilities">11</a> for a complete example with HTTP.</p>
+<h2 id="see-also">See also</h2>
+<ul>
+<li><a href="http.html">http</a> and <a href="sql.html">sql</a>, built on this module.</li>
+<li><a href="tls.html">tls</a> for encrypted connections.</li>
+<li><a href="io.html">io</a> for the <code>Reader</code> and <code>Writer</code> streams of a connection.</li>
+</ul>
+<h2 id="design-rationale">Design rationale</h2>
+<ul>
+<li><strong>The network is a capability.</strong> A function that opens connections says <code>with Net</code>, so a reader sees it in the signature and a test replaces the network with <code>FakeNet</code>.</li>
+<li><strong>Plain sockets, no callbacks.</strong> Each connection is ordinary sequential code in its own task; the runtime suspends the task while it waits (<a href="../reference/runtime.html">runtime</a>).</li>
+<li><strong>Addresses are values.</strong> <code>SocketAddr</code>, <code>IpAddr</code> and <code>IpNet</code> are parsed once and then compared, hashed and stored like numbers, which makes allow-lists (<code>ip in net</code>) simple and exact.</li>
+</ul>
+<p class="edit"><a href="https://github.com/tsootr/std-docs/blob/main/net.md">See this page on GitHub</a></p><nav class="step" aria-label="Previous and next"><a href="os.html"><span>Previous</span>std/os</a><a class="nx" href="tls.html" style="background:#6db351"><span>Next</span>std/tls</a></nav></main>
+<aside class="toc"><nav aria-label="On this page"><h2>On this page</h2><ul><li><a href="#tcp">TCP</a></li><li><a href="#udp">UDP</a></li><li><a href="#addresses-and-dns">Addresses and DNS</a></li><li><a href="#errors">Errors</a></li><li><a href="#other-networks">Other networks</a></li><li><a href="#testing">Testing</a></li><li><a href="#see-also">See also</a></li><li><a href="#design-rationale">Design rationale</a></li></ul></nav></aside></div>
+<footer class="g ink"><span>Tsootr is open source under MIT or Apache 2.0, as you choose.</span><a href="https://github.com/tsootr/">github.com/tsootr</a></footer>
+</body></html>

@@ -1,0 +1,10 @@
+# Working material, not part of the website
+/design/
+/proposals/
+
+__pycache__/
+
+# OS and editor files
+.DS_Store
+.idea/
+*.swp

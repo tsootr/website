@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Testing support: std/testing · Tsootr</title>
+<meta name="description" content="The assertion functions, the fake implementations of every standard capability, generators for property tests, snapshot helpers and throwaway databases. The assertion functions are available in every ">
+<link rel="icon" href="../assets/favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;600;700&family=Geist+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar g" style="background:#6db351"><a class="brand" href="../index.html"><svg class="word" viewBox="281 863 684 127" role="img" aria-label="Tsootr" fill="currentColor" fill-rule="evenodd"><path d="M281 865.3H421.1L403.5 886.9H359.5V988.7H331.9V886.9H281Z"/><path d="M508.4 891.4H437C421 891.4 404.9 900 404.9 921C404.9 937 415 946.3 434 948.6L470 953.2C478 954.2 482 956.5 482 961C482 966 478 968.8 470 968.8H405.2V988.7H474C492 988.7 512.1 979 512.1 961C512.1 946.5 497 937.6 484 935.9L443 930.4C436 929.4 432.9 926 432.9 921C432.9 915 437 911 446 911H498.1Z"/><path d="M558.6 889.9H608.3a36 36 0 0 1 36 36V952.9a36 36 0 0 1-36 36H558.6a36 36 0 0 1-36-36V925.9a36 36 0 0 1 36-36ZM565.9 910.7a16 16 0 0 0-16 16V952.9a16 16 0 0 0 16 16H601.5a16 16 0 0 0 16-16V926.7a16 16 0 0 0-16-16Z"/><path d="M695.4 889.9H745.1a36 36 0 0 1 36 36V952.9a36 36 0 0 1-36 36H695.4a36 36 0 0 1-36-36V925.9a36 36 0 0 1 36-36ZM702.7 910.7a16 16 0 0 0-16 16V952.9a16 16 0 0 0 16 16H738.3a16 16 0 0 0 16-16V926.7a16 16 0 0 0-16-16Z"/><path d="M803.1 863.7H830.8V890.4H876V911H830.8V952.5a16 16 0 0 0 16 16H876V988.7H837.1a34 34 0 0 1-34-34Z"/><path d="M964.2 889.9V910.7H937.5a16 16 0 0 0-16 16V988.7H893.9V925.9a36 36 0 0 1 36-36Z"/></svg></a><nav aria-label="Main"><a href="../book/index.html">Book</a><a href="../reference/index.html">Reference</a><a href="index.html" class=in>Standard library</a><a href="../examples/index.html">Examples</a><a href="https://github.com/tsootr/">GitHub</a></nav></header><div class="title" style="background:#6db351"><div class="g"><a class="up" href="index.html">Standard library</a><h1>Testing support: <code>std/testing</code></h1></div><svg preserveAspectRatio="xMidYMid slice" viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" fill="#f3d559"/><path d="M18 24V78A32 13 0 0 0 82 78V24Z" fill="#3a9bc8"/><path d="M18 42A32 13 0 0 0 82 42V60A32 13 0 0 1 18 60Z" fill="#fff"/><ellipse cx="50" cy="24" rx="32" ry="13" fill="#f4813e"/></svg></div>
+<div class="doc"><div class="side"><button class="menu" aria-expanded="false" aria-controls="side">All of standard library</button><nav id="side" aria-label="Standard library"><h2>Always there</h2><ul><li><a href="prelude.html">prelude</a></li><li><a href="str.html">str</a></li><li><a href="list.html">list</a></li><li><a href="map.html">map</a></li><li><a href="set.html">set</a></li><li><a href="iter.html">iter</a></li><li><a href="option-result.html">option-result</a></li><li><a href="task.html">task</a></li><li><a href="sync.html">sync</a></li></ul><h2>With an import</h2><ul><li><a href="collections.html">std/collections <small>planned</small></a></li><li><a href="time.html">std/time <small>planned</small></a></li><li><a href="time-locale.html">std/time/locale <small>planned</small></a></li><li><a href="fs.html">std/fs</a></li><li><a href="io.html">std/io</a></li><li><a href="cli.html">std/cli</a></li><li><a href="term.html">std/term</a></li><li><a href="tui.html">std/tui <small>planned</small></a></li><li><a href="os.html">std/os</a></li><li><a href="net.html">std/net</a></li><li><a href="tls.html">std/tls <small>planned</small></a></li><li><a href="http.html">std/http</a></li><li><a href="json.html">std/json</a></li><li><a href="toml.html">std/toml <small>planned</small></a></li><li><a href="yaml.html">std/yaml <small>planned</small></a></li><li><a href="html.html">std/html <small>planned</small></a></li><li><a href="xml.html">std/xml <small>planned</small></a></li><li><a href="sql.html">std/sql <small>planned</small></a></li><li><a href="redis.html">std/redis <small>planned</small></a></li><li><a href="mail.html">std/mail <small>planned</small></a></li><li><a href="log.html">std/log <small>planned</small></a></li><li><a href="metrics.html">std/metrics <small>planned</small></a></li><li><a href="config.html">std/config <small>planned</small></a></li><li><a href="crypto.html">std/crypto <small>planned</small></a></li><li><a href="crypto-raw.html">std/crypto/raw <small>planned</small></a></li><li><a href="hash.html">std/hash</a></li><li><a href="uuid.html">std/uuid <small>planned</small></a></li><li><a href="image.html">std/image <small>planned</small></a></li><li><a href="compress.html">std/compress <small>planned</small></a></li><li><a href="archive.html">std/archive <small>planned</small></a></li><li><a href="wire.html">std/wire <small>planned</small></a></li><li><a href="encoding.html">std/encoding <small>planned</small></a></li><li><a href="math.html">std/math <small>planned</small></a></li><li><a href="simd.html">std/simd <small>planned</small></a></li><li><a href="gpu.html">std/gpu <small>planned</small></a></li><li><a href="gpu-ops.html">std/gpu/ops <small>planned</small></a></li><li><a href="unicode.html">std/unicode <small>planned</small></a></li><li><a href="regex.html">std/regex <small>planned</small></a></li><li><a href="interop.html">std/interop</a></li><li><a href="template.html">std/template</a></li><li><a href="testing.html" aria-current=page>std/testing</a></li></ul></nav></div>
+<main id="main" class="text"><p class="intro">The assertion functions, the fake implementations of every standard capability, generators for property tests, snapshot helpers and throwaway databases. The assertion functions are available in every <code>test</code>, <code>fuzz</code> and <code>bench</code> body without <code>import</code>; the rest comes from <code>std/testing</code>:</p><figure class="code"><pre tabindex="0"><code><i class="k">import</i> std/testing;
+<i class="k">import</i> std/testing/gen;
+<i class="k">import</i> std/testing.{<i class="t">FakeClock</i>, <i class="t">FakeNet</i>, <i class="t">MemFs</i>, <i class="t">MapEnv</i>, <i class="t">SeededRand</i>, <i class="t">CaptureLog</i>, <i class="t">CaptureStdio</i>, <i class="t">FakeProcess</i>, <i class="t">Arbitrary</i>, <i class="t">Gen</i>};</code></pre></figure>
+<figure class="code"><pre tabindex="0"><code><i class="k">import</i> std/math.{<i class="t">Decimal</i>};
+
+<i class="k">fn</i> <i class="f">split_bill</i>(total: <i class="t">Decimal</i>, people: <i class="t">Int</i>) -&gt; <i class="t">List</i>&lt;<i class="t">Decimal</i>&gt; =&gt; total.<i class="f">allocate</i>(people);
+
+<i class="k">test</i> <i class="s">&quot;a bill is split into shares that add up&quot;</i> {
+    <i class="k">val</i> shares = <i class="f">split_bill</i>(<i class="n">100.00</i>, <i class="n">3</i>);
+    <i class="f">expect_eq</i>(shares, [<i class="n">33.34</i>, <i class="n">33.33</i>, <i class="n">33.33</i>]);
+    <i class="f">expect_eq</i>(shares.<i class="f">iter</i>().<i class="f">sum</i>(), <i class="n">100.00</i>);
+}
+
+<i class="k">test</i> <i class="s">&quot;no share is ever lost&quot;</i> <i class="k">for</i> (cents: <i class="t">Int</i>) <i class="k">in</i> gen.<i class="f">range</i>(<i class="n">0..1_000_000</i>) {
+    <i class="k">val</i> total = <i class="t">Decimal</i>.<i class="f">from</i>(cents).<i class="f">div</i>(<i class="n">100</i>, scale: <i class="n">2</i>);
+    <i class="k">for</i> n <i class="k">in</i> <i class="n">1..20</i> {
+        <i class="f">expect_eq</i>(<i class="f">split_bill</i>(total, n).<i class="f">iter</i>().<i class="f">sum</i>(), total);
+    }
+}
+
+<i class="k">test</i> <i class="s">&quot;the clock is fake&quot;</i> {
+    <i class="k">val</i> clock = <i class="t">FakeClock</i>.<i class="f">at</i>(<i class="s">&quot;2026-03-01T00:00:00Z&quot;</i>);
+    <i class="k">using</i> <i class="t">Clock</i> = clock {
+        clock.<i class="f">advance</i>(<i class="n">90m</i>);
+        <i class="f">expect_eq</i>(<i class="t">Time</i>.<i class="f">now</i>().<i class="f">to_rfc3339</i>(), <i class="s">&quot;2026-03-01T01:30:00Z&quot;</i>);
+    }
+}</code></pre></figure>
+<p><code>tsootr test</code> runs these blocks; the second is checked on many generated cases, and a failing one is shrunk to the smallest input that still fails.</p>
+<p>Guide, with test blocks, table tests, deterministic scheduling and the command line: <a href="../book/11-testing.html">11 — Testing</a>.</p>
+<h2 id="assertions">Assertions</h2>
+<div class="tw"><table><thead>
+<tr>
+<th>Signature</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>expect(cond: Bool) -&gt; ()</code></td>
+<td>on failure, shows the values inside <code>cond</code>; the test continues</td>
+</tr>
+<tr>
+<td><code>require(cond: Bool) -&gt; ()</code></td>
+<td>same, but stops the test</td>
+</tr>
+<tr>
+<td><code>expect_eq&lt;T: Eq + Debug&gt;(actual: T, expected: T) -&gt; ()</code></td>
+<td>structural diff of structs, lists, maps and multi-line strings</td>
+</tr>
+<tr>
+<td><code>expect_ne&lt;T: Eq + Debug&gt;(actual: T, unexpected: T) -&gt; ()</code></td>
+<td>the two values must differ</td>
+</tr>
+<tr>
+<td><code>expect_ok(call) -&gt; T</code></td>
+<td>the success value of a failing call, or fails the test with the error and its context chain</td>
+</tr>
+<tr>
+<td><code>expect_err(call, pattern) -&gt; ()</code></td>
+<td>the call must fail with an error matching <code>pattern</code>: <code>expect_err(parse(&quot;x&quot;), .Empty)</code></td>
+</tr>
+<tr>
+<td><code>expect_some&lt;T&gt;(opt: Option&lt;T&gt;) -&gt; T</code></td>
+<td>the value, or fails the test</td>
+</tr>
+<tr>
+<td><code>expect_none&lt;T: Debug&gt;(opt: Option&lt;T&gt;) -&gt; ()</code></td>
+<td>the option must be <code>none</code>; shows the value otherwise</td>
+</tr>
+<tr>
+<td><code>expect_match(value, pattern) -&gt; ()</code></td>
+<td><code>expect_match(res, ok(User { name: &quot;Ada&quot;, .. }))</code></td>
+</tr>
+<tr>
+<td><code>expect_image_eq(actual: Image, expected: Image, tolerance: Float = 0.0) -&gt; ()</code></td>
+<td>same size, and at most <code>tolerance</code> (0.0–1.0) of pixel difference; reports where they differ (<a href="image.html#testing">image</a>)</td>
+</tr>
+<tr>
+<td><code>expect_approx(a: Float, b: Float, tol: Float = 1e-9) -&gt; ()</code></td>
+<td>the floats must agree within the relative tolerance <code>tol</code> (<a href="math.html#comparing-and-checking">math</a>)</td>
+</tr>
+<tr>
+<td><code>expect_panics(f: fn() -&gt; () fails E, msg: Str = &quot;&quot;) -&gt; () fails E</code></td>
+<td><code>f</code> must panic with a message containing <code>msg</code></td>
+</tr>
+<tr>
+<td><code>expect_snapshot&lt;T: Debug&gt;(value: T) -&gt; ()</code></td>
+<td>compares with <code>__snapshots__/&lt;test name&gt;.snap</code>; <code>tsootr test --update-snapshots</code> accepts changes</td>
+</tr>
+<tr>
+<td><code>expect_contains(haystack, needle) -&gt; ()</code></td>
+<td>for <code>Str</code>, <code>List</code>, <code>Map</code>, <code>Set</code></td>
+</tr>
+<tr>
+<td><code>expect_equivalent&lt;Trait, Ids&gt;(left, right, calls: Int = 20, cases: Int = 100) -&gt; ()</code></td>
+<td>two implementations of a trait answer random sequences of calls in the same way (<a href="#comparing-two-implementations">below</a>)</td>
+</tr>
+</tbody>
+</table></div><p>A failing call passed directly to <code>expect_ok</code>, <code>expect_err</code>, <code>expect_eq</code>, <code>expect_ne</code> or <code>expect_match</code> doesn't need <code>try</code>: it is captured as a <code>Result</code> (<a href="../book/11-testing.html#assertions">11</a>). The exact rules are in the <a href="../reference/testing.html#assertions">reference</a>.</p>
+<h2 id="fakes">Fakes</h2>
+<p>Each standard capability has a fake. Provide them with <code>using</code>; a test that reaches a capability nobody provided doesn't compile (<a href="../book/12-capabilities.html">12</a>).</p>
+<div class="tw"><table><thead>
+<tr>
+<th>Fake</th>
+<th>Implements</th>
+<th>Main methods</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>FakeClock</code></td>
+<td><code>Clock</code></td>
+<td><code>FakeClock.at(rfc3339: Str)</code>, <code>FakeClock.epoch()</code>, <code>fn advance(self, d: Duration) -&gt; ()</code>, <code>fn set(self, t: Time) -&gt; ()</code>; <code>sleep</code> returns once the clock reaches the deadline, instantly when every task is waiting (<a href="#fake-time">below</a>). A copy is the same clock</td>
+</tr>
+<tr>
+<td><code>FakeNet</code></td>
+<td><code>Net</code></td>
+<td><code>respond(route, responses)</code>, <code>serve(addr, handler)</code>, <code>fail(host, error)</code>, <code>requests()</code> (<a href="net.html#testing">net</a>)</td>
+</tr>
+<tr>
+<td><code>MemFs</code></td>
+<td><code>Fs</code></td>
+<td><code>MemFs.new()</code>, <code>MemFs.with_files(files: Map&lt;Str, Str&gt;)</code>, <code>fn read_only(own self) -&gt; MemFs</code>, <code>fn files(self) -&gt; Map&lt;Path, Bytes&gt;</code>; a copy is the same file system</td>
+</tr>
+<tr>
+<td><code>MapEnv</code></td>
+<td><code>Env</code></td>
+<td><code>MapEnv.new(vars: Map&lt;Str, Str&gt; = [:], args: List&lt;Str&gt; = [])</code></td>
+</tr>
+<tr>
+<td><code>SeededRand</code></td>
+<td><code>Rand</code></td>
+<td><code>SeededRand.new(seed: Int)</code>: the same sequence on every run. A copy goes on with the same sequence</td>
+</tr>
+<tr>
+<td><code>CaptureLog</code> (<em>planned</em>)</td>
+<td><code>Log</code>, <code>Sink</code></td>
+<td><code>records()</code>, <code>contains(level, text)</code>; also usable as a sink of a real <code>Logger</code> (<a href="log.html#testing">log</a>)</td>
+</tr>
+<tr>
+<td><code>CaptureStdio</code></td>
+<td><code>Stdio</code></td>
+<td><code>CaptureStdio.new(stdin: Str = &quot;&quot;, terminal: Option&lt;TermSize&gt; = none, colors: ColorSupport = .None)</code>, <code>fn keys(own self, k: List&lt;Str&gt;) -&gt; CaptureStdio</code> (arrow keys and Space for prompts), <code>fn stdout(self) -&gt; Str</code>, <code>fn stderr(self) -&gt; Str</code>. With <code>terminal:</code> set, the program sees a terminal of that size (<a href="term.html#testing">term</a>); for full-screen apps use <code>tui.test</code> (<a href="tui.html#testing">tui</a>)</td>
+</tr>
+<tr>
+<td><code>FakeProcess</code> (<em>planned</em>)</td>
+<td><code>Process</code></td>
+<td><code>on(program, fn(List&lt;Str&gt;) -&gt; Output)</code>, <code>fn commands(self) -&gt; List&lt;List&lt;Str&gt;&gt;</code></td>
+</tr>
+<tr>
+<td><code>CpuGpu</code></td>
+<td><code>Gpu</code></td>
+<td><code>CpuGpu.new(subgroup: 32)</code>: runs kernels on the CPU with bounds, race and barrier checks (<a href="gpu.html#implementations">gpu</a>)</td>
+</tr>
+<tr>
+<td><code>CaptureMetrics</code></td>
+<td><code>Metrics</code></td>
+<td><code>counter(name, labels)</code>, <code>observations(name, labels)</code> (<a href="metrics.html#testing">metrics</a>)</td>
+</tr>
+</tbody>
+</table></div><p>Your own capability traits get a generated fake with <code>@derive(Fake)</code>: <code>FakeX.new()</code>, an <code>on_&lt;method&gt;(fn(…) =&gt; …)</code> setter per method, and a <code>calls.&lt;method&gt;</code> list recording every call (<a href="../book/11-testing.html#fakes-through-capabilities">11</a>).</p>
+<h3 id="fake-time">Fake time</h3>
+<ol>
+<li>A <code>FakeClock</code> stands still while a task can run. When every task waits, it goes on at once to the moment that the next one waits for: the end of a <code>sleep</code>, of a <code>timeout</code>, or of <code>after</code> in a <code>select</code>. With several fake clocks, the one whose next moment is nearest goes on, and the others stand still.</li>
+<li><code>advance(d)</code> moves it forward and wakes the tasks whose time has come. They run when the current task waits. A negative <code>d</code> is a panic.</li>
+<li><code>set(t)</code> moves it forward in the same way. When <code>t</code> is in the past, only <code>Time.now()</code> changes, as when the clock of a computer is corrected: <code>Instant</code> and the tasks that sleep see nothing of it.</li>
+<li>A task that waits for the network keeps the clock from going on for a moment (20 ms), so that an answer can arrive. <code>FakeNet</code> needs no such moment.</li>
+<li><code>FakeClock.at</code> takes a time in the format of RFC 3339, such as <code>&quot;2026-03-01T09:30:00Z&quot;</code> or <code>&quot;2026-03-01T10:30:00.5+01:00&quot;</code>, and panics on another text.</li>
+</ol>
+<figure class="code"><pre tabindex="0"><code><i class="k">import</i> std/testing.{<i class="t">FakeClock</i>};
+
+<i class="k">val</i> clock = <i class="t">FakeClock</i>.<i class="f">at</i>(<i class="s">&quot;2026-03-01T09:30:00Z&quot;</i>);
+<i class="k">using</i> <i class="t">Clock</i> = clock.<i class="f">copy</i>() {
+    <i class="k">val</i> start = <i class="t">Instant</i>.<i class="f">now</i>();
+    <i class="k">scope</i> {
+        <i class="k">spawn</i> { <i class="f">sleep</i>(<i class="n">2h</i>); <i class="f">println</i>(<i class="s">&quot;second, after </i>{start.<i class="f">elapsed</i>()}<i class="s">&quot;</i>); };
+        <i class="k">spawn</i> { <i class="f">sleep</i>(<i class="n">1h</i>); <i class="f">println</i>(<i class="s">&quot;first, after </i>{start.<i class="f">elapsed</i>()}<i class="s">&quot;</i>); };
+    }
+    clock.<i class="f">advance</i>(<i class="n">30m</i>);
+    <i class="f">println</i>(start.<i class="f">elapsed</i>());
+}
+<i class="c">// Output:</i>
+<i class="c">// first, after 1h</i>
+<i class="c">// second, after 2h</i>
+<i class="c">// 2h30m</i></code></pre></figure>
+<h2 id="throwaway-services">Throwaway services</h2>
+<div class="tw"><table><thead>
+<tr>
+<th>Signature</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>testing.postgres() -&gt; Db fails TestingError with Net, Env</code></td>
+<td>starts a PostgreSQL container (or reuses one started by <code>tsootr test</code>), creates a fresh database, and drops it when the <code>Db</code> is dropped</td>
+</tr>
+<tr>
+<td><code>testing.postgres(migrations: Path) -&gt; Db fails TestingError with Net, Env, Fs</code></td>
+<td>also applies the migrations</td>
+</tr>
+<tr>
+<td><code>testing.mysql() -&gt; Db fails TestingError with Net, Env</code>, <code>testing.mariadb() -&gt; Db fails TestingError with Net, Env</code></td>
+<td>the same with a MySQL or MariaDB server; both also accept <code>migrations: Path</code></td>
+</tr>
+<tr>
+<td><code>testing.redis() -&gt; Redis fails TestingError with Net, Env</code></td>
+<td>starts a Redis-compatible server in a container (or reuses one), with a fresh logical database, flushed when the <code>Redis</code> is dropped (<a href="redis.html#testing">redis</a>)</td>
+</tr>
+<tr>
+<td><code>testing.temp_dir() -&gt; TempDir fails FsError with Fs</code></td>
+<td>a real temporary directory, deleted at the end</td>
+</tr>
+<tr>
+<td><code>testing.free_port() -&gt; Int with Net</code></td>
+<td>an unused local port</td>
+</tr>
+</tbody>
+</table></div><p>To use a server that is already running instead of a container, set its URL in <code>TSOOTR_TEST_POSTGRES_URL</code>, <code>TSOOTR_TEST_MYSQL_URL</code>, <code>TSOOTR_TEST_MARIADB_URL</code> or <code>TSOOTR_TEST_REDIS_URL</code>.</p>
+<p>These are meant for <code>@integration</code> tests, which <code>tsootr test</code> runs only with <code>--integration</code>.</p>
+<h2 id="property-test-generators">Property-test generators</h2>
+<p><code>for (x: T) in any</code> uses the <code>Arbitrary</code> implementation of <code>T</code>. The types of the prelude have one, and <code>@derive(Arbitrary)</code> gives one to a struct or an enum whose parts have it. Generated floats are always finite. The rules of these tests are in the <a href="../reference/testing.html#property-tests">reference</a>.</p>
+<p>A <code>Gen&lt;T&gt;</code> makes values of the type <code>T</code>. The module <code>std/testing/gen</code> has the usual ones:</p>
+<div class="tw"><table><thead>
+<tr>
+<th>Signature</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>gen.range(r: Range&lt;Int&gt;) -&gt; Gen&lt;Int&gt;</code></td>
+<td><code>for (n: Int) in gen.range(1..100)</code></td>
+</tr>
+<tr>
+<td><code>gen.float(r: Range&lt;Float&gt;) -&gt; Gen&lt;Float&gt;</code></td>
+<td>floats in <code>r</code>, including both ends</td>
+</tr>
+<tr>
+<td><code>gen.str(len: Range&lt;Int&gt;, chars: Str = &quot;&quot;) -&gt; Gen&lt;Str&gt;</code></td>
+<td>texts with a number of characters in <code>len</code>: from <code>chars</code> if given, otherwise any Unicode</td>
+</tr>
+<tr>
+<td><code>gen.ascii(len: Range&lt;Int&gt;) -&gt; Gen&lt;Str&gt;</code></td>
+<td>printable ASCII strings with a length in <code>len</code></td>
+</tr>
+<tr>
+<td><code>gen.one_of(own xs: List&lt;T&gt;) -&gt; Gen&lt;T&gt;</code></td>
+<td>one of the given values, which are <code>Copy</code> and <code>Send</code></td>
+</tr>
+<tr>
+<td><code>gen.list(own g: Gen&lt;T&gt;, len: Range&lt;Int&gt;) -&gt; Gen&lt;List&lt;T&gt;&gt;</code></td>
+<td>lists of values from <code>g</code>, with a length in <code>len</code></td>
+</tr>
+<tr>
+<td><code>gen.option(own g: Gen&lt;T&gt;) -&gt; Gen&lt;Option&lt;T&gt;&gt;</code></td>
+<td><code>none</code> or a value from <code>g</code></td>
+</tr>
+</tbody>
+</table></div><p><code>Gen&lt;T&gt;</code> has these functions:</p>
+<div class="tw"><table><thead>
+<tr>
+<th>Signature</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>fn map&lt;U&gt;(own self, own f: fn(T) -&gt; U) -&gt; Gen&lt;U&gt;</code></td>
+<td>gives <code>f(x)</code> for each value <code>x</code></td>
+</tr>
+<tr>
+<td><code>fn filter(own self, own f: fn(T) -&gt; Bool) -&gt; Gen&lt;T&gt;</code></td>
+<td>only the values for which <code>f</code> holds. It panics when 100 values in a row don't; a <code>where</code> clause on the test is often simpler</td>
+</tr>
+<tr>
+<td><code>fn samples(self, n: Int, seed: Int = 0) -&gt; List&lt;T&gt;</code></td>
+<td><code>n</code> values, to see what a generator gives</td>
+</tr>
+<tr>
+<td><code>Gen.new(own make: fn(mut Source) -&gt; T) -&gt; Gen&lt;T&gt;</code></td>
+<td>a generator that builds each value with <code>make</code></td>
+</tr>
+</tbody>
+</table></div><p>The <code>Source</code> given to <code>make</code> has the choices:</p>
+<div class="tw"><table><thead>
+<tr>
+<th>Signature</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>fn any&lt;T: Arbitrary&gt;(mut self) -&gt; T</code></td>
+<td>any value of <code>T</code></td>
+</tr>
+<tr>
+<td><code>fn draw&lt;T&gt;(mut self, g: Gen&lt;T&gt;) -&gt; T</code></td>
+<td>a value of <code>g</code></td>
+</tr>
+<tr>
+<td><code>fn one_of(mut self, n: Int) -&gt; Int</code></td>
+<td>a number from 0 to <code>n - 1</code>, all equally often</td>
+</tr>
+<tr>
+<td><code>fn variant(mut self, simplest: Int, all: Int) -&gt; Int</code></td>
+<td>the number of a variant to build, from 0 to <code>all - 1</code>; deep inside other values one of the first <code>simplest</code>, so that a value that holds others of its type ends</td>
+</tr>
+<tr>
+<td><code>fn up_to(mut self, max: Int) -&gt; Int</code></td>
+<td>a number from 0 to <code>max</code>; 0, <code>max</code> and small numbers come more often</td>
+</tr>
+</tbody>
+</table></div><figure class="code"><pre tabindex="0"><code><i class="k">import</i> std/testing.{<i class="t">Arbitrary</i>, <i class="t">Gen</i>};
+<i class="k">import</i> std/testing/gen;
+
+<i class="k">@derive</i>(<i class="t">Eq</i>, <i class="t">Debug</i>)
+<i class="k">struct</i> <i class="t">Email</i>(<i class="t">Str</i>);
+
+<i class="k">impl</i> <i class="t">Arbitrary</i> <i class="k">for</i> <i class="t">Email</i> {
+    <i class="k">fn</i> <i class="f">arbitrary</i>() -&gt; <i class="t">Gen</i>&lt;<i class="t">Email</i>&gt; =&gt;
+        gen.<i class="f">str</i>(<i class="n">1..20</i>, chars: <i class="s">&quot;abcxyz019._&quot;</i>).<i class="f">map</i>(<i class="k">fn</i>(user) =&gt; <i class="t">Email</i>(<i class="s">&quot;</i>{user}<i class="s">@example.com&quot;</i>));
+}
+
+<i class="k">test</i> <i class="s">&quot;every generated email has one @&quot;</i> <i class="k">for</i> (e: <i class="t">Email</i>) <i class="k">in</i> any {
+    <i class="f">expect_eq</i>(e.<i class="n">0.count</i>(<i class="s">&quot;@&quot;</i>), <i class="n">1</i>);
+}</code></pre></figure>
+<p>When the parts of a value depend on each other, <code>Gen.new</code> builds them together:</p>
+<figure class="code"><pre tabindex="0"><code><i class="k">import</i> std/testing.{<i class="t">Arbitrary</i>, <i class="t">Gen</i>};
+<i class="k">import</i> std/testing/gen;
+
+<i class="k">@derive</i>(<i class="t">Debug</i>)
+<i class="k">struct</i> <i class="t">Span</i> { low: <i class="t">Int</i>, high: <i class="t">Int</i> }
+
+<i class="k">impl</i> <i class="t">Arbitrary</i> <i class="k">for</i> <i class="t">Span</i> {
+    <i class="k">fn</i> <i class="f">arbitrary</i>() -&gt; <i class="t">Gen</i>&lt;<i class="t">Span</i>&gt; =&gt; <i class="t">Gen</i>.<i class="f">new</i>(<i class="k">fn</i>(<i class="k">mut</i> s) {
+        <i class="k">val</i> low = s.<i class="f">draw</i>(gen.<i class="f">range</i>(<i class="n">0..1000</i>));
+        <i class="t">Span</i> { low, high: low + s.<i class="f">up_to</i>(<i class="n">50</i>) }
+    });
+}
+
+<i class="k">test</i> <i class="s">&quot;a span isn&#x27;t negative&quot;</i> <i class="k">for</i> (s: <i class="t">Span</i>) <i class="k">in</i> any {
+    <i class="f">expect</i>(s.low &lt;= s.high)
+}</code></pre></figure>
+<p>An input that fails is made smaller by making simpler choices: the generator runs again, and each of its numbers is lowered, or left out with the list item it belongs to. So a type or a generator needs no code for it, and a smaller input is always one that the generator can give. A choice of 0 should therefore stand for the simplest case, as in <code>match s.one_of(2) { 0 =&gt; .Leaf(s.any()), _ =&gt; .Node(s.any()) }</code>.</p>
+<h2 id="comparing-two-implementations">Comparing two implementations</h2>
+<p><code>expect_equivalent&lt;Trait, Ids&gt;(left, right)</code> checks that two implementations of a trait can replace each other, typically a fake and the production implementation. Guide: <a href="../book/11-testing.html#two-implementations-of-a-trait-expect_equivalent">11</a>.</p>
+<div class="tw"><table><thead>
+<tr>
+<th>Argument</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Trait</code></td>
+<td>the trait whose methods are called</td>
+</tr>
+<tr>
+<td><code>Ids</code></td>
+<td>the id types that each side generates itself: one type, or a tuple such as <code>(OrderId, UserId)</code>. Leave it out if there are none</td>
+</tr>
+<tr>
+<td><code>left</code>, <code>right</code></td>
+<td>functions without parameters that create each implementation. They are called again for every sequence, so each one starts from an empty state; they may fail, which fails the test</td>
+</tr>
+<tr>
+<td><code>calls</code></td>
+<td>the most calls in one sequence</td>
+</tr>
+<tr>
+<td><code>cases</code></td>
+<td>the number of sequences. Lower it when creating an implementation is slow, such as a new database each time</td>
+</tr>
+</tbody>
+</table></div><ul>
+<li><strong>Arguments</strong> are generated with <code>Arbitrary</code>, and calls that break a <code>requires</code> clause of the trait are skipped. A method that has a parameter type without <code>Arbitrary</code> can't be called: the test doesn't compile, and the error names the method.</li>
+<li><strong>Results</strong> are compared with <code>Eq</code>, and errors by their <code>code()</code>, because the details of an error (a driver's message, for example) may differ.</li>
+<li><strong>Ids</strong> of the types in <code>Ids</code> are paired in the order they first appear. A later call that takes such an id passes each side the id it returned itself. Some calls use an id that neither side has returned, to compare how a missing record is handled.</li>
+<li><strong>Order matters</strong> in a <code>List</code>. If the order of a query isn't part of the trait's promise, return a <code>Set</code>, or sort in both implementations.</li>
+<li><strong>Time</strong>: values that depend on the current time are equal only if both sides read it from <code>Clock</code> (<a href="time.html">time</a>), not from the database's own clock.</li>
+</ul>
+<p>Like every property test, it is shrunk and can be replayed with <code>--seed</code>. A test that passes has found no difference in the sequences it tried; it doesn't prove that there is none.</p>
+<h2 id="benchmarks">Benchmarks</h2>
+<p>Inside a <code>bench</code> block, <code>measure { … }</code> marks the measured part. <code>black_box(x)</code> stops the optimiser from removing a computation whose result is unused.</p>
+<figure class="code"><pre tabindex="0"><code><i class="k">bench</i> <i class="s">&quot;splitting a large bill&quot;</i> {
+    <i class="k">val</i> total: <i class="t">Decimal</i> = <i class="n">1_000_000.00</i>;
+    measure {
+        <i class="f">black_box</i>(<i class="f">split_bill</i>(total, <i class="n">7</i>));
+    }
+}</code></pre></figure>
+<h2 id="errors">Errors</h2>
+<figure class="code"><pre tabindex="0"><code><i class="c">// declared in std/testing</i>
+<i class="k">@derive</i>(<i class="t">Error</i>, <i class="t">Debug</i>)
+<i class="k">enum</i> <i class="t">TestingError</i> {
+    @{ msg: <i class="s">&quot;no container runtime found (install Docker or Podman, or set </i>{env}<i class="s">)&quot;</i> }
+    <i class="t">NoContainerRuntime</i>(env: <i class="t">Str</i>),
+
+    @{ msg: <i class="s">&quot;service </i>{name}<i class="s"> did not start: </i>{reason}<i class="s">&quot;</i> }
+    <i class="t">StartFailed</i>(name: <i class="t">Str</i>, reason: <i class="t">Str</i>),
+}</code></pre></figure>
+<h2 id="see-also">See also</h2>
+<ul>
+<li><a href="../book/11-testing.html">11</a> for the guide.</li>
+<li><a href="../book/12-capabilities.html">12</a> for how fakes replace capabilities with <code>using</code>.</li>
+<li><a href="https://github.com/tsootr/bootstrap/blob/main/docs/internals/specs/doc-tests.md">specs/doc-tests</a> for how the examples of this documentation are tested.</li>
+</ul>
+<h2 id="design-rationale">Design rationale</h2>
+<ul>
+<li><strong>Fakes for every capability.</strong> Every side effect goes through a capability, so every side effect has a fake: tests never touch the disk, the network or the real clock unless they ask for a throwaway service.</li>
+<li><strong>Assertions show values, not just failure.</strong> <code>expect</code> shows each sub-expression of a failed condition, and <code>expect_eq</code> shows a structural diff, so a failure says what differed without rerunning under a debugger.</li>
+<li><strong>Property tests are ordinary tests.</strong> <code>for … in any</code> turns a test into a property test with no separate framework; a failure is made small, and happens again on the next run.</li>
+<li><strong>Choices are made smaller, not values.</strong> If each type had to say which of its values are smaller, a type with an invariant would need code to keep it. The generator already knows the rules of its values.</li>
+</ul>
+<p class="edit"><a href="https://github.com/tsootr/std-docs/blob/main/testing.md">See this page on GitHub</a></p><nav class="step" aria-label="Previous and next"><a href="template.html"><span>Previous</span>std/template</a></nav></main>
+<aside class="toc"><nav aria-label="On this page"><h2>On this page</h2><ul><li><a href="#assertions">Assertions</a></li><li><a href="#fakes">Fakes</a></li><li><a href="#throwaway-services">Throwaway services</a></li><li><a href="#property-test-generators">Property-test generators</a></li><li><a href="#comparing-two-implementations">Comparing two implementations</a></li><li><a href="#benchmarks">Benchmarks</a></li><li><a href="#errors">Errors</a></li><li><a href="#see-also">See also</a></li><li><a href="#design-rationale">Design rationale</a></li></ul></nav></aside></div>
+<footer class="g ink"><span>Tsootr is open source under MIT or Apache 2.0, as you choose.</span><a href="https://github.com/tsootr/">github.com/tsootr</a></footer>
+</body></html>

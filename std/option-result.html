@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Option&lt;T&gt; and Result&lt;T, E&gt; · Tsootr</title>
+<meta name="description" content="Two prelude enums for values that may be missing or may hold a failure.">
+<link rel="icon" href="../assets/favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;600;700&family=Geist+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar g" style="background:#6db351"><a class="brand" href="../index.html"><svg class="word" viewBox="281 863 684 127" role="img" aria-label="Tsootr" fill="currentColor" fill-rule="evenodd"><path d="M281 865.3H421.1L403.5 886.9H359.5V988.7H331.9V886.9H281Z"/><path d="M508.4 891.4H437C421 891.4 404.9 900 404.9 921C404.9 937 415 946.3 434 948.6L470 953.2C478 954.2 482 956.5 482 961C482 966 478 968.8 470 968.8H405.2V988.7H474C492 988.7 512.1 979 512.1 961C512.1 946.5 497 937.6 484 935.9L443 930.4C436 929.4 432.9 926 432.9 921C432.9 915 437 911 446 911H498.1Z"/><path d="M558.6 889.9H608.3a36 36 0 0 1 36 36V952.9a36 36 0 0 1-36 36H558.6a36 36 0 0 1-36-36V925.9a36 36 0 0 1 36-36ZM565.9 910.7a16 16 0 0 0-16 16V952.9a16 16 0 0 0 16 16H601.5a16 16 0 0 0 16-16V926.7a16 16 0 0 0-16-16Z"/><path d="M695.4 889.9H745.1a36 36 0 0 1 36 36V952.9a36 36 0 0 1-36 36H695.4a36 36 0 0 1-36-36V925.9a36 36 0 0 1 36-36ZM702.7 910.7a16 16 0 0 0-16 16V952.9a16 16 0 0 0 16 16H738.3a16 16 0 0 0 16-16V926.7a16 16 0 0 0-16-16Z"/><path d="M803.1 863.7H830.8V890.4H876V911H830.8V952.5a16 16 0 0 0 16 16H876V988.7H837.1a34 34 0 0 1-34-34Z"/><path d="M964.2 889.9V910.7H937.5a16 16 0 0 0-16 16V988.7H893.9V925.9a36 36 0 0 1 36-36Z"/></svg></a><nav aria-label="Main"><a href="../book/index.html">Book</a><a href="../reference/index.html">Reference</a><a href="index.html" class=in>Standard library</a><a href="../examples/index.html">Examples</a><a href="https://github.com/tsootr/">GitHub</a></nav></header><div class="title" style="background:#6db351"><div class="g"><a class="up" href="index.html">Standard library</a><h1><code>Option&lt;T&gt;</code> and <code>Result&lt;T, E&gt;</code></h1></div><svg preserveAspectRatio="xMidYMid slice" viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" fill="#f3d559"/><path d="M18 24V78A32 13 0 0 0 82 78V24Z" fill="#3a9bc8"/><path d="M18 42A32 13 0 0 0 82 42V60A32 13 0 0 1 18 60Z" fill="#fff"/><ellipse cx="50" cy="24" rx="32" ry="13" fill="#f4813e"/></svg></div>
+<div class="doc"><div class="side"><button class="menu" aria-expanded="false" aria-controls="side">All of standard library</button><nav id="side" aria-label="Standard library"><h2>Always there</h2><ul><li><a href="prelude.html">prelude</a></li><li><a href="str.html">str</a></li><li><a href="list.html">list</a></li><li><a href="map.html">map</a></li><li><a href="set.html">set</a></li><li><a href="iter.html">iter</a></li><li><a href="option-result.html" aria-current=page>option-result</a></li><li><a href="task.html">task</a></li><li><a href="sync.html">sync</a></li></ul><h2>With an import</h2><ul><li><a href="collections.html">std/collections <small>planned</small></a></li><li><a href="time.html">std/time <small>planned</small></a></li><li><a href="time-locale.html">std/time/locale <small>planned</small></a></li><li><a href="fs.html">std/fs</a></li><li><a href="io.html">std/io</a></li><li><a href="cli.html">std/cli</a></li><li><a href="term.html">std/term</a></li><li><a href="tui.html">std/tui <small>planned</small></a></li><li><a href="os.html">std/os</a></li><li><a href="net.html">std/net</a></li><li><a href="tls.html">std/tls <small>planned</small></a></li><li><a href="http.html">std/http</a></li><li><a href="json.html">std/json</a></li><li><a href="toml.html">std/toml <small>planned</small></a></li><li><a href="yaml.html">std/yaml <small>planned</small></a></li><li><a href="html.html">std/html <small>planned</small></a></li><li><a href="xml.html">std/xml <small>planned</small></a></li><li><a href="sql.html">std/sql <small>planned</small></a></li><li><a href="redis.html">std/redis <small>planned</small></a></li><li><a href="mail.html">std/mail <small>planned</small></a></li><li><a href="log.html">std/log <small>planned</small></a></li><li><a href="metrics.html">std/metrics <small>planned</small></a></li><li><a href="config.html">std/config <small>planned</small></a></li><li><a href="crypto.html">std/crypto <small>planned</small></a></li><li><a href="crypto-raw.html">std/crypto/raw <small>planned</small></a></li><li><a href="hash.html">std/hash</a></li><li><a href="uuid.html">std/uuid <small>planned</small></a></li><li><a href="image.html">std/image <small>planned</small></a></li><li><a href="compress.html">std/compress <small>planned</small></a></li><li><a href="archive.html">std/archive <small>planned</small></a></li><li><a href="wire.html">std/wire <small>planned</small></a></li><li><a href="encoding.html">std/encoding <small>planned</small></a></li><li><a href="math.html">std/math <small>planned</small></a></li><li><a href="simd.html">std/simd <small>planned</small></a></li><li><a href="gpu.html">std/gpu <small>planned</small></a></li><li><a href="gpu-ops.html">std/gpu/ops <small>planned</small></a></li><li><a href="unicode.html">std/unicode <small>planned</small></a></li><li><a href="regex.html">std/regex <small>planned</small></a></li><li><a href="interop.html">std/interop</a></li><li><a href="template.html">std/template</a></li><li><a href="testing.html">std/testing</a></li></ul></nav></div>
+<main id="main" class="text"><p class="intro">Two prelude enums for values that may be missing or may hold a failure.</p><figure class="code"><pre tabindex="0"><code><i class="k">enum</i> <i class="t">Option</i>&lt;<i class="t">T</i>&gt; { <i class="f">some</i>(<i class="t">T</i>), <i class="k">none</i> }
+<i class="k">enum</i> <i class="t">Result</i>&lt;<i class="t">T</i>, <i class="t">E</i>&gt; { <i class="f">ok</i>(<i class="t">T</i>), <i class="f">err</i>(<i class="t">E</i>) }</code></pre></figure>
+<ul>
+<li><code>Option&lt;T&gt;</code> is a value that may be absent: <code>map[k]</code>, <code>list.get(i)</code>, <code>s.find(&quot;x&quot;)</code>. A plain <code>T</code> is wrapped automatically where an <code>Option&lt;T&gt;</code> is expected, so <code>return user;</code> works in a function returning <code>Option&lt;User&gt;</code>. An <code>Option&lt;T&gt;</code> is copied implicitly when <code>T</code> is, like <code>Option&lt;Int&gt;</code> (<a href="../book/06-memory.html#plain-types">plain types</a>).</li>
+<li><code>Result&lt;T, E&gt;</code> stores the outcome of a failing call <strong>as a value</strong>, to keep it, pass it around or send it to another task. Functions don't return <code>Result</code>: they declare <code>fails E</code> (<a href="../book/08-errors.html#failing-functions-fails">08</a>).</li>
+</ul>
+<p>There is no unwrap. To get the value out, handle absence or failure explicitly:</p>
+<div class="tw"><table><thead>
+<tr>
+<th>Situation</th>
+<th>Write</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>use a default</td>
+<td><code>opt ?? default</code></td>
+</tr>
+<tr>
+<td>stop when absent</td>
+<td><code>val x = opt ?? return;</code>, <code>?? continue</code>, <code>?? fail .NotFound</code></td>
+</tr>
+<tr>
+<td>branch</td>
+<td><code>if opt is some(x) { … }</code>, <code>guard opt is some(x) else { … }</code>, <code>match</code></td>
+</tr>
+<tr>
+<td>chain optional fields</td>
+<td><code>user?.address?.city</code></td>
+</tr>
+<tr>
+<td>absence is a bug</td>
+<td><code>opt ?? panic(&quot;reason&quot;)</code> (lint <code>panic-on-absence</code> asks for the reason)</td>
+</tr>
+<tr>
+<td>turn a <code>Result</code> back into a failing call</td>
+<td><code>try r.get()</code></td>
+</tr>
+</tbody>
+</table></div><figure class="code"><pre tabindex="0"><code><i class="k">val</i> ports = [<i class="s">&quot;web&quot;</i>: <i class="n">8080</i>, <i class="s">&quot;admin&quot;</i>: <i class="n">9000</i>];
+<i class="k">val</i> web = ports[<i class="s">&quot;web&quot;</i>] ?? <i class="n">80</i>;                       <i class="c">// a default</i>
+<i class="k">val</i> admin = ports[<i class="s">&quot;admin&quot;</i>].<i class="f">map</i>(<i class="k">fn</i>(p) =&gt; p + <i class="n">1</i>);     <i class="c">// still an Option</i>
+<i class="k">val</i> parsed = <i class="t">Result</i>.<i class="f">of</i>(<i class="k">fn</i>() =&gt; <i class="s">&quot;80x&quot;</i>.parse&lt;<i class="t">Int</i>&gt;()); <i class="c">// keep a failure as a value</i>
+<i class="f">println</i>(<i class="s">&quot;</i>{web}<i class="s"> </i>{admin}<i class="s"> </i>{parsed.<i class="f">is_err</i>()}<i class="s">&quot;</i>);
+<i class="c">// Output: 8080 some(9001) true</i></code></pre></figure>
+<p>Guide: <a href="../book/08-errors.html#optionals-optiont">08 — Errors and optionals</a>.</p>
+<h2 id="optiont-methods"><code>Option&lt;T&gt;</code> methods</h2>
+<div class="tw"><table><thead>
+<tr>
+<th>Signature</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>fn is_some(self) -&gt; Bool</code> / <code>fn is_none(self) -&gt; Bool</code></td>
+<td>whether a value is present; whether it is absent</td>
+</tr>
+<tr>
+<td><code>fn map&lt;U&gt;(own self, f: fn(own T) -&gt; U) -&gt; Option&lt;U&gt;</code></td>
+<td><code>some(f(x))</code> for <code>some(x)</code>, <code>none</code> for <code>none</code></td>
+</tr>
+<tr>
+<td><code>fn and_then&lt;U&gt;(own self, f: fn(own T) -&gt; Option&lt;U&gt;) -&gt; Option&lt;U&gt;</code></td>
+<td><code>f(x)</code> for <code>some(x)</code>, <code>none</code> for <code>none</code>: chains steps that may each be absent</td>
+</tr>
+<tr>
+<td><code>fn filter(own self, f: fn(T) -&gt; Bool) -&gt; Option&lt;T&gt;</code></td>
+<td><code>none</code> unless <code>f</code> is true</td>
+</tr>
+<tr>
+<td><code>fn map_or&lt;U&gt;(own self, own default: U, f: fn(own T) -&gt; U) -&gt; U</code></td>
+<td><code>f(x)</code> for <code>some(x)</code>, <code>default</code> for <code>none</code></td>
+</tr>
+<tr>
+<td><code>fn or(own self, own other: Option&lt;T&gt;) -&gt; Option&lt;T&gt;</code></td>
+<td><code>self</code> if present, else <code>other</code></td>
+</tr>
+<tr>
+<td><code>fn ok_or&lt;E&gt;(own self, own e: E) -&gt; Result&lt;T, E&gt;</code></td>
+<td><code>ok(x)</code> for <code>some(x)</code>, <code>err(e)</code> for <code>none</code></td>
+</tr>
+<tr>
+<td><code>fn or_fail&lt;E: Error&gt;(own self, own e: E) -&gt; T fails E</code></td>
+<td>same as <code>opt ?? fail e</code>, usable in a chain</td>
+</tr>
+<tr>
+<td><code>fn zip&lt;U&gt;(own self, own other: Option&lt;U&gt;) -&gt; Option&lt;(T, U)&gt;</code></td>
+<td>present only if both are</td>
+</tr>
+<tr>
+<td><code>fn take(mut self) -&gt; Option&lt;T&gt;</code></td>
+<td>moves the value out and leaves <code>none</code></td>
+</tr>
+<tr>
+<td><code>fn replace(mut self, own x: T) -&gt; Option&lt;T&gt;</code></td>
+<td>stores <code>x</code>, returns the old value</td>
+</tr>
+<tr>
+<td><code>fn iter(self) -&gt; Iter&lt;T&gt;</code></td>
+<td>zero or one value (<code>T: Copy</code>)</td>
+</tr>
+</tbody>
+</table></div><figure class="code"><pre tabindex="0"><code><i class="k">val</i> city: <i class="t">Option</i>&lt;<i class="t">Str</i>&gt; = <i class="f">some</i>(<i class="s">&quot;Paris&quot;</i>);
+<i class="f">println</i>(city.<i class="f">filter</i>(<i class="k">fn</i>(c) =&gt; c.<i class="f">len</i>() &gt; <i class="n">5</i>));
+<i class="f">println</i>(city.<i class="f">zip</i>(<i class="f">some</i>(<i class="n">75</i>)));
+<i class="f">println</i>(city.<i class="f">and_then</i>(<i class="k">fn</i>(c) =&gt; c.<i class="f">chars</i>().<i class="f">first</i>()));
+<i class="k">mut</i> slot = <i class="f">some</i>(<i class="n">3</i>);
+<i class="k">val</i> taken = slot.<i class="f">take</i>();
+<i class="f">println</i>(<i class="s">&quot;</i>{taken}<i class="s"> </i>{slot}<i class="s">&quot;</i>);
+<i class="c">// Output:</i>
+<i class="c">// none</i>
+<i class="c">// some((Paris, 75))</i>
+<i class="c">// some(P)</i>
+<i class="c">// some(3) none</i></code></pre></figure>
+<h2 id="resultt-e-methods"><code>Result&lt;T, E&gt;</code> methods</h2>
+<div class="tw"><table><thead>
+<tr>
+<th>Signature</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Result.of(f: fn() -&gt; T fails E) -&gt; Result&lt;T, E&gt;</code></td>
+<td>runs <code>f</code> and captures its outcome</td>
+</tr>
+<tr>
+<td><code>fn get(own self) -&gt; T fails E</code></td>
+<td>the value, or fails with the stored error</td>
+</tr>
+<tr>
+<td><code>fn is_ok(self) -&gt; Bool</code> / <code>fn is_err(self) -&gt; Bool</code></td>
+<td>which variant the result is</td>
+</tr>
+<tr>
+<td><code>fn ok(own self) -&gt; Option&lt;T&gt;</code> / <code>fn err(own self) -&gt; Option&lt;E&gt;</code></td>
+<td>the value or the error as an <code>Option</code>, dropping the other</td>
+</tr>
+<tr>
+<td><code>fn map&lt;U&gt;(own self, f: fn(own T) -&gt; U) -&gt; Result&lt;U, E&gt;</code></td>
+<td>applies <code>f</code> to the value of <code>ok</code>; an <code>err</code> is unchanged</td>
+</tr>
+<tr>
+<td><code>fn map_err&lt;F&gt;(own self, f: fn(own E) -&gt; F) -&gt; Result&lt;T, F&gt;</code></td>
+<td>applies <code>f</code> to the error of <code>err</code>; an <code>ok</code> is unchanged</td>
+</tr>
+<tr>
+<td><code>fn and_then&lt;U&gt;(own self, f: fn(own T) -&gt; Result&lt;U, E&gt;) -&gt; Result&lt;U, E&gt;</code></td>
+<td><code>f(x)</code> for <code>ok(x)</code>; an <code>err</code> is unchanged</td>
+</tr>
+<tr>
+<td><code>fn map_or&lt;U&gt;(own self, own default: U, f: fn(own T) -&gt; U) -&gt; U</code></td>
+<td><code>f(x)</code> for <code>ok(x)</code>, <code>default</code> for an <code>err</code></td>
+</tr>
+<tr>
+<td><code>Result.all(own rs: List&lt;Result&lt;T, E&gt;&gt;) -&gt; Result&lt;List&lt;T&gt;, E&gt;</code></td>
+<td>the first error, or every value</td>
+</tr>
+<tr>
+<td><code>Result.partition(own rs: List&lt;Result&lt;T, E&gt;&gt;) -&gt; (List&lt;T&gt;, List&lt;E&gt;)</code></td>
+<td>(every value, every error), each in order</td>
+</tr>
+</tbody>
+</table></div><figure class="code"><pre tabindex="0"><code><i class="k">val</i> inputs = [<i class="s">&quot;1&quot;</i>, <i class="s">&quot;x&quot;</i>, <i class="s">&quot;3&quot;</i>];
+<i class="k">val</i> results = inputs.<i class="f">map</i>(<i class="k">fn</i>(s) =&gt; <i class="t">Result</i>.<i class="f">of</i>(<i class="k">fn</i>() =&gt; s.parse&lt;<i class="t">Int</i>&gt;()));
+<i class="f">println</i>(<i class="t">Result</i>.<i class="f">all</i>(results.<i class="f">copy</i>()).<i class="f">is_ok</i>());        <i class="c">// stops at the first error</i>
+<i class="k">val</i> (good, bad) = <i class="t">Result</i>.<i class="f">partition</i>(results);
+<i class="f">println</i>(<i class="s">&quot;</i>{good}<i class="s"> and </i>{bad.<i class="f">len</i>()}<i class="s"> bad&quot;</i>);
+<i class="f">println</i>(<i class="k">try</i> inputs[<i class="n">0</i>].parse&lt;<i class="t">Int</i>&gt;() + <i class="n">1</i>);
+<i class="c">// Output:</i>
+<i class="c">// false</i>
+<i class="c">// [1, 3] and 1 bad</i>
+<i class="c">// 2</i></code></pre></figure>
+<h2 id="traits">Traits</h2>
+<p>Both implement <code>Eq</code>, <code>Ord</code>, <code>Hash</code>, <code>Debug</code>, <code>Copy</code>, <code>Data</code> and <code>Arbitrary</code> when their parts do. <code>Option&lt;T&gt;</code> implements <code>Default</code> (<code>none</code>); in JSON it is the value or <code>null</code>.</p>
+<h2 id="see-also">See also</h2>
+<ul>
+<li><a href="../book/08-errors.html">08</a> for <code>fails</code>, <code>try</code> and <code>catch</code>, and when to use <code>Option</code>, an error or a panic.</li>
+<li><a href="../reference/errors.html">errors</a> for the exact rules of <code>??</code>, <code>?.</code> and <code>try</code> on optional values.</li>
+</ul>
+<h2 id="design-rationale">Design rationale</h2>
+<ul>
+<li><strong>No unwrap.</strong> A method that panics on absence makes the risky choice the shortest one to type. With <code>??</code>, every place that gets a value out of an <code>Option</code> says what happens when it is absent; <code>?? panic(&quot;reason&quot;)</code> is still possible when absence would be a bug, and it carries the reason.</li>
+<li><strong><code>Result</code> is for storing, <code>fails</code> is for returning.</strong> Functions describe failure in their signature, where callers must handle it (<a href="../book/08-errors.html#failing-functions-fails">08</a>). <code>Result</code> exists for the cases where an outcome has to wait: collected in a list, sent to a task, retried later.</li>
+<li><strong>Automatic wrapping into <code>Option</code>.</strong> Writing <code>some(user)</code> on every return adds nothing; only <code>none</code> needs to be written, because it is the case a reader looks for.</li>
+</ul>
+<p class="edit"><a href="https://github.com/tsootr/std-docs/blob/main/option-result.md">See this page on GitHub</a></p><nav class="step" aria-label="Previous and next"><a href="iter.html"><span>Previous</span>iter</a><a class="nx" href="task.html" style="background:#6db351"><span>Next</span>task</a></nav></main>
+<aside class="toc"><nav aria-label="On this page"><h2>On this page</h2><ul><li><a href="#optiont-methods">Option&lt;T&gt; methods</a></li><li><a href="#resultt-e-methods">Result&lt;T, E&gt; methods</a></li><li><a href="#traits">Traits</a></li><li><a href="#see-also">See also</a></li><li><a href="#design-rationale">Design rationale</a></li></ul></nav></aside></div>
+<footer class="g ink"><span>Tsootr is open source under MIT or Apache 2.0, as you choose.</span><a href="https://github.com/tsootr/">github.com/tsootr</a></footer>
+</body></html>

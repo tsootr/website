@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Images: std/image · Tsootr</title>
+<meta name="description" content="Reading, transforming and writing images: checking uploads, making thumbnails and responsive sizes, fixing the orientation of phone photos, removing private metadata, and converting to modern formats ">
+<link rel="icon" href="../assets/favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;600;700&family=Geist+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar g" style="background:#6db351"><a class="brand" href="../index.html"><svg class="word" viewBox="281 863 684 127" role="img" aria-label="Tsootr" fill="currentColor" fill-rule="evenodd"><path d="M281 865.3H421.1L403.5 886.9H359.5V988.7H331.9V886.9H281Z"/><path d="M508.4 891.4H437C421 891.4 404.9 900 404.9 921C404.9 937 415 946.3 434 948.6L470 953.2C478 954.2 482 956.5 482 961C482 966 478 968.8 470 968.8H405.2V988.7H474C492 988.7 512.1 979 512.1 961C512.1 946.5 497 937.6 484 935.9L443 930.4C436 929.4 432.9 926 432.9 921C432.9 915 437 911 446 911H498.1Z"/><path d="M558.6 889.9H608.3a36 36 0 0 1 36 36V952.9a36 36 0 0 1-36 36H558.6a36 36 0 0 1-36-36V925.9a36 36 0 0 1 36-36ZM565.9 910.7a16 16 0 0 0-16 16V952.9a16 16 0 0 0 16 16H601.5a16 16 0 0 0 16-16V926.7a16 16 0 0 0-16-16Z"/><path d="M695.4 889.9H745.1a36 36 0 0 1 36 36V952.9a36 36 0 0 1-36 36H695.4a36 36 0 0 1-36-36V925.9a36 36 0 0 1 36-36ZM702.7 910.7a16 16 0 0 0-16 16V952.9a16 16 0 0 0 16 16H738.3a16 16 0 0 0 16-16V926.7a16 16 0 0 0-16-16Z"/><path d="M803.1 863.7H830.8V890.4H876V911H830.8V952.5a16 16 0 0 0 16 16H876V988.7H837.1a34 34 0 0 1-34-34Z"/><path d="M964.2 889.9V910.7H937.5a16 16 0 0 0-16 16V988.7H893.9V925.9a36 36 0 0 1 36-36Z"/></svg></a><nav aria-label="Main"><a href="../book/index.html">Book</a><a href="../reference/index.html">Reference</a><a href="index.html" class=in>Standard library</a><a href="../examples/index.html">Examples</a><a href="https://github.com/tsootr/">GitHub</a></nav></header><div class="title" style="background:#6db351"><div class="g"><a class="up" href="index.html">Standard library</a><h1>Images: <code>std/image</code></h1></div><svg preserveAspectRatio="xMidYMid slice" viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" fill="#f3d559"/><path d="M18 24V78A32 13 0 0 0 82 78V24Z" fill="#3a9bc8"/><path d="M18 42A32 13 0 0 0 82 42V60A32 13 0 0 1 18 60Z" fill="#fff"/><ellipse cx="50" cy="24" rx="32" ry="13" fill="#f4813e"/></svg></div>
+<div class="doc"><div class="side"><button class="menu" aria-expanded="false" aria-controls="side">All of standard library</button><nav id="side" aria-label="Standard library"><h2>Always there</h2><ul><li><a href="prelude.html">prelude</a></li><li><a href="str.html">str</a></li><li><a href="list.html">list</a></li><li><a href="map.html">map</a></li><li><a href="set.html">set</a></li><li><a href="iter.html">iter</a></li><li><a href="option-result.html">option-result</a></li><li><a href="task.html">task</a></li><li><a href="sync.html">sync</a></li></ul><h2>With an import</h2><ul><li><a href="collections.html">std/collections <small>planned</small></a></li><li><a href="time.html">std/time <small>planned</small></a></li><li><a href="time-locale.html">std/time/locale <small>planned</small></a></li><li><a href="fs.html">std/fs</a></li><li><a href="io.html">std/io</a></li><li><a href="cli.html">std/cli</a></li><li><a href="term.html">std/term</a></li><li><a href="tui.html">std/tui <small>planned</small></a></li><li><a href="os.html">std/os</a></li><li><a href="net.html">std/net</a></li><li><a href="tls.html">std/tls <small>planned</small></a></li><li><a href="http.html">std/http</a></li><li><a href="json.html">std/json</a></li><li><a href="toml.html">std/toml <small>planned</small></a></li><li><a href="yaml.html">std/yaml <small>planned</small></a></li><li><a href="html.html">std/html <small>planned</small></a></li><li><a href="xml.html">std/xml <small>planned</small></a></li><li><a href="sql.html">std/sql <small>planned</small></a></li><li><a href="redis.html">std/redis <small>planned</small></a></li><li><a href="mail.html">std/mail <small>planned</small></a></li><li><a href="log.html">std/log <small>planned</small></a></li><li><a href="metrics.html">std/metrics <small>planned</small></a></li><li><a href="config.html">std/config <small>planned</small></a></li><li><a href="crypto.html">std/crypto <small>planned</small></a></li><li><a href="crypto-raw.html">std/crypto/raw <small>planned</small></a></li><li><a href="hash.html">std/hash</a></li><li><a href="uuid.html">std/uuid <small>planned</small></a></li><li><a href="image.html" aria-current=page>std/image <small>planned</small></a></li><li><a href="compress.html">std/compress <small>planned</small></a></li><li><a href="archive.html">std/archive <small>planned</small></a></li><li><a href="wire.html">std/wire <small>planned</small></a></li><li><a href="encoding.html">std/encoding <small>planned</small></a></li><li><a href="math.html">std/math <small>planned</small></a></li><li><a href="simd.html">std/simd <small>planned</small></a></li><li><a href="gpu.html">std/gpu <small>planned</small></a></li><li><a href="gpu-ops.html">std/gpu/ops <small>planned</small></a></li><li><a href="unicode.html">std/unicode <small>planned</small></a></li><li><a href="regex.html">std/regex <small>planned</small></a></li><li><a href="interop.html">std/interop</a></li><li><a href="template.html">std/template</a></li><li><a href="testing.html">std/testing</a></li></ul></nav></div>
+<main id="main" class="text"><p class="warn"><b>This module is planned.</b> The compiler doesn’t include it yet. The page describes how it will work.</p><p class="intro">Reading, transforming and writing images: checking uploads, making thumbnails and responsive sizes, fixing the orientation of phone photos, removing private metadata, and converting to modern formats such as WebP and AVIF.</p><figure class="code"><pre tabindex="0"><code><i class="k">import</i> std/image;
+<i class="k">import</i> std/image.{<i class="t">Image</i>, <i class="t">Fit</i>, <i class="t">Output</i>, <i class="t">Color</i>};</code></pre></figure>
+<p>No capability is needed: the module works on <code>Bytes</code> and never touches files or the network. Read and write files with <a href="fs.html">fs</a>, and send images with <code>Response.bytes</code> (<a href="http.html#response">http</a>).</p>
+<p>Image decoders take complex, untrusted input, and in many languages they are a common source of security holes. The decoders here are written in Tsootr, so a malformed file can produce an error but never memory corruption, and size limits stop files built to exhaust memory.</p>
+<figure class="code"><pre tabindex="0"><code><i class="k">fn</i> <i class="f">thumbnail</i>(upload: <i class="t">Bytes</i>) -&gt; <i class="t">Bytes</i> <i class="k">fails</i> <i class="t">ImageError</i> {
+    <i class="k">val</i> img = <i class="k">try</i> image.<i class="f">decode</i>(upload);           <i class="c">// format detected from the content; limits applied</i>
+    img.<i class="f">auto_orient</i>()                             <i class="c">// phone photos are often stored sideways</i>
+        .<i class="f">resize</i>(.<i class="t">Cover</i>(<i class="n">400</i>, <i class="n">400</i>))                 <i class="c">// fill a 400×400 square, cropping the excess</i>
+        .<i class="f">encode</i>(.<i class="t">WebP</i>(quality: <i class="n">80</i>))               <i class="c">// location and camera data are removed by default</i>
+}
+
+<i class="k">val</i> photo = <i class="t">Image</i>.<i class="f">new</i>(<i class="n">1200</i>, <i class="n">800</i>, <i class="t">Color</i>.<i class="t">WHITE</i>).<i class="f">encode</i>(.<i class="t">Jpeg</i>());   <i class="c">// stands for an upload</i>
+<i class="k">val</i> info = <i class="k">try</i> image.<i class="f">probe</i>(<i class="k">try</i> <i class="f">thumbnail</i>(photo));
+<i class="f">println</i>(<i class="s">&quot;</i>{info.width}<i class="s">×</i>{info.height}<i class="s">&quot;</i>);
+<i class="c">// Output: 400×400</i></code></pre></figure>
+<p>Guide: <a href="../book/14-building-a-web-service.html">14 — Building a web service</a> for uploads; <a href="../examples/image/uploads.html">examples/image/uploads.tsr</a> is a complete upload handler.</p>
+<p>This module covers what web services need. It is not a graphics editor: drawing, text rendering, SVG and layers are left to packages.</p>
+<h2 id="probing-and-metadata">Probing and metadata</h2>
+<p>Reading the header is fast and doesn't decode any pixels. Use it to check an upload before doing any real work.</p>
+<div class="tw"><table><thead>
+<tr>
+<th>Signature</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>image.probe(b: Bytes) -&gt; Info fails ImageError</code></td>
+<td>the format and dimensions, from the header only</td>
+</tr>
+<tr>
+<td><code>image.metadata(b: Bytes) -&gt; Metadata fails ImageError</code></td>
+<td>camera metadata (EXIF), without decoding pixels</td>
+</tr>
+</tbody>
+</table></div><figure class="code"><pre tabindex="0"><code><i class="c">// declared in std/image</i>
+<i class="k">struct</i> <i class="t">Info</i> {
+    format: <i class="t">Format</i>,              <i class="c">// .Jpeg, .Png, .WebP, .Gif, .Avif, .Tiff, .Bmp</i>
+    width: <i class="t">Int</i>,
+    height: <i class="t">Int</i>,
+    has_alpha: <i class="t">Bool</i>,             <i class="c">// has transparency</i>
+    frames: <i class="t">Int</i>,                 <i class="c">// 1, or more for an animation</i>
+    orientation: <i class="t">Orientation</i>,    <i class="c">// how the camera says the picture must be rotated</i>
+}
+
+<i class="k">struct</i> <i class="t">Metadata</i> {
+    orientation: <i class="t">Orientation</i>,
+    taken_at: <i class="t">Option</i>&lt;<i class="t">DateTime</i>&gt;,
+    camera: <i class="t">Option</i>&lt;<i class="t">Str</i>&gt;,
+    gps: <i class="t">Option</i>&lt;<i class="t">GeoPoint</i>&gt;,       <i class="c">// latitude and longitude: often a person&#x27;s home</i>
+    icc_profile: <i class="t">Option</i>&lt;<i class="t">Bytes</i>&gt;,  <i class="c">// the colour profile</i>
+    exif: <i class="t">Map</i>&lt;<i class="t">Str</i>, <i class="t">Str</i>&gt;,         <i class="c">// every other EXIF field, by name</i>
+}</code></pre></figure>
+<h2 id="decoding">Decoding</h2>
+<div class="tw"><table><thead>
+<tr>
+<th>Signature</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>image.decode(b: Bytes, limits: Limits = Limits {}) -&gt; Image fails ImageError</code></td>
+<td>the first frame</td>
+</tr>
+<tr>
+<td><code>image.decode_reader(mut r: Reader, limits: Limits = Limits {}) -&gt; Image fails ImageError, IoError</code></td>
+<td>from a stream</td>
+</tr>
+<tr>
+<td><code>image.decode_animation(b: Bytes, limits: Limits = Limits {}) -&gt; Animation fails ImageError</code></td>
+<td>every frame (<a href="#animation">below</a>)</td>
+</tr>
+</tbody>
+</table></div><p>The format is always detected from the content, never from a file name or a <code>Content-Type</code> header, which the sender controls.</p>
+<div class="tw"><table><thead>
+<tr>
+<th><code>Limits</code> field</th>
+<th>Default</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>max_pixels</code></td>
+<td><code>50_000_000</code></td>
+<td>width × height; a tiny file can claim to be 100,000 × 100,000 pixels</td>
+</tr>
+<tr>
+<td><code>max_bytes</code></td>
+<td><code>50_000_000</code></td>
+<td>input size</td>
+</tr>
+<tr>
+<td><code>max_frames</code></td>
+<td><code>1_000</code></td>
+<td>for animations</td>
+</tr>
+</tbody>
+</table></div><p>Limits are checked from the header, before any memory is allocated for pixels.</p>
+<h2 id="formats">Formats</h2>
+<div class="tw"><table><thead>
+<tr>
+<th>Format</th>
+<th>Decode</th>
+<th>Encode</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>JPEG</td>
+<td>yes</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>PNG</td>
+<td>yes</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>WebP</td>
+<td>yes</td>
+<td>yes (lossy and lossless)</td>
+</tr>
+<tr>
+<td>GIF</td>
+<td>yes</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>AVIF</td>
+<td>yes</td>
+<td>with the <code>image-avif</code> feature, because the encoder is slow to compile and large</td>
+</tr>
+<tr>
+<td>TIFF, BMP</td>
+<td>yes</td>
+<td>no</td>
+</tr>
+</tbody>
+</table></div><p>Two common formats are deliberately absent:</p>
+<ul>
+<li><strong>HEIC/HEIF</strong> is not supported because of patent licensing. Phones can export JPEG instead, and browsers upload HEIC rarely.</li>
+<li><strong>SVG</strong> is not an image format but a document that can contain scripts and links to other files. Treat uploaded SVG files as untrusted HTML, or reject them.</li>
+</ul>
+<p>To enable AVIF encoding, add <code>std_features = [&quot;image-avif&quot;]</code> to the <code>[build]</code> table of <code>tsootr.toml</code> (<a href="../book/10-modules-and-packages.html#packages">10</a>).</p>
+<h2 id="image"><code>Image</code></h2>
+<p>An <code>Image</code> is a value: every operation returns a new image and leaves the original unchanged, so one decoded image can produce several sizes.</p>
+<div class="tw"><table><thead>
+<tr>
+<th>Signature</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Image.new(width: Int, height: Int, fill: Color) -&gt; Image</code></td>
+<td>an image of one colour</td>
+</tr>
+<tr>
+<td><code>Image.from_rgba(width: Int, height: Int, pixels: Bytes) -&gt; Image fails ImageError</code></td>
+<td>4 bytes per pixel, row by row</td>
+</tr>
+<tr>
+<td><code>fn width(self) -&gt; Int</code>, <code>fn height(self) -&gt; Int</code></td>
+<td>the size in pixels</td>
+</tr>
+<tr>
+<td><code>fn source_format(self) -&gt; Option&lt;Format&gt;</code></td>
+<td>the format it was decoded from</td>
+</tr>
+<tr>
+<td><code>fn resize(self, fit: Fit, filter: Filter = .Lanczos3, upscale: Bool = false) -&gt; Image</code></td>
+<td><a href="#resizing">below</a></td>
+</tr>
+<tr>
+<td><code>fn crop(self, x: Int, y: Int, width: Int, height: Int) -&gt; Image</code></td>
+<td>clamped to the image</td>
+</tr>
+<tr>
+<td><code>fn rotate(self, r: Rotation) -&gt; Image</code></td>
+<td><code>.Quarter</code> (90° clockwise), <code>.Half</code>, <code>.ThreeQuarters</code>: exact, no quality loss</td>
+</tr>
+<tr>
+<td><code>fn rotate_degrees(self, angle: Float, background: Color) -&gt; Image</code></td>
+<td>any angle; the corners are filled with <code>background</code></td>
+</tr>
+<tr>
+<td><code>fn flip_horizontal(self) -&gt; Image</code>, <code>fn flip_vertical(self) -&gt; Image</code></td>
+<td>a mirror image, left to right or top to bottom</td>
+</tr>
+<tr>
+<td><code>fn auto_orient(self) -&gt; Image</code></td>
+<td>applies the orientation recorded by the camera, then resets it</td>
+</tr>
+<tr>
+<td><code>fn grayscale(self) -&gt; Image</code></td>
+<td>the same image in shades of grey</td>
+</tr>
+<tr>
+<td><code>fn blur(self, radius: Float) -&gt; Image</code>, <code>fn sharpen(self, amount: Float) -&gt; Image</code></td>
+<td>a Gaussian blur with this radius in pixels; an unsharp mask of this strength</td>
+</tr>
+<tr>
+<td><code>fn adjust(self, brightness: Float = 0.0, contrast: Float = 0.0) -&gt; Image</code></td>
+<td>each from <code>-1.0</code> to <code>1.0</code></td>
+</tr>
+<tr>
+<td><code>fn overlay(self, top: Image, x: Int, y: Int, opacity: Float = 1.0) -&gt; Image</code></td>
+<td>draws <code>top</code> over this image: watermarks, badges</td>
+</tr>
+<tr>
+<td><code>fn pixel(self, x: Int, y: Int) -&gt; Option&lt;Color&gt;</code></td>
+<td><code>none</code> outside the image</td>
+</tr>
+<tr>
+<td><code>fn to_rgba(self) -&gt; Bytes</code></td>
+<td>the raw pixels, 4 bytes each (red, green, blue, alpha), row by row from the top left</td>
+</tr>
+<tr>
+<td><code>fn encode(self, o: Output, metadata: Keep = .ColorProfile) -&gt; Bytes</code></td>
+<td><a href="#encoding">below</a></td>
+</tr>
+</tbody>
+</table></div><p><code>Image</code> implements <code>Eq</code> (same size and pixels) and <code>Debug</code> (format and size, not the pixels).</p>
+<h2 id="resizing">Resizing</h2>
+<figure class="code"><pre tabindex="0"><code><i class="c">// declared in std/image</i>
+<i class="k">enum</i> <i class="t">Fit</i> {
+    <i class="t">Exact</i>(width: <i class="t">Int</i>, height: <i class="t">Int</i>),                              <i class="c">// stretched to exactly this size</i>
+    <i class="t">Contain</i>(width: <i class="t">Int</i>, height: <i class="t">Int</i>),                            <i class="c">// fits inside, keeping its proportions</i>
+    <i class="t">Cover</i>(width: <i class="t">Int</i>, height: <i class="t">Int</i>, gravity: <i class="t">Gravity</i> = .<i class="t">Center</i>),  <i class="c">// fills the box, the excess is cropped</i>
+    <i class="t">Width</i>(width: <i class="t">Int</i>),                                           <i class="c">// this width, height in proportion</i>
+    <i class="t">Height</i>(height: <i class="t">Int</i>),
+}</code></pre></figure>
+<p><code>Gravity</code> chooses which part <code>Cover</code> keeps: <code>.Center</code>, <code>.Top</code>, <code>.Bottom</code>, <code>.Left</code>, <code>.Right</code>. With <code>upscale: false</code> (the default), an image already smaller than the target is returned at its own size, never blown up and blurred.</p>
+<p><code>Filter</code> trades quality for speed: <code>.Lanczos3</code> (sharpest, default), <code>.Bilinear</code>, <code>.Nearest</code> (pixel art, fastest).</p>
+<figure class="code"><pre tabindex="0"><code><i class="k">val</i> upload = <i class="t">Image</i>.<i class="f">new</i>(<i class="n">2000</i>, <i class="n">1000</i>, <i class="t">Color</i>.<i class="t">BLACK</i>).<i class="f">encode</i>(.<i class="t">Png</i>());
+<i class="k">val</i> img = <i class="k">try</i> image.<i class="f">decode</i>(upload);
+<i class="k">val</i> sizes = [<i class="n">320</i>, <i class="n">640</i>, <i class="n">1280</i>].<i class="f">map</i>(<i class="k">fn</i>(w) =&gt; img.<i class="f">resize</i>(.<i class="t">Width</i>(w)).<i class="f">encode</i>(.<i class="t">WebP</i>()));
+<i class="f">println</i>(sizes.<i class="f">len</i>());
+<i class="f">println</i>([<i class="n">320</i>, <i class="n">640</i>, <i class="n">1280</i>].<i class="f">map</i>(<i class="k">fn</i>(w) =&gt; img.<i class="f">resize</i>(.<i class="t">Width</i>(w)).<i class="f">height</i>()));   <i class="c">// proportions kept</i>
+<i class="c">// Output:</i>
+<i class="c">// 3</i>
+<i class="c">// [160, 320, 640]</i></code></pre></figure>
+<h2 id="encoding">Encoding</h2>
+<figure class="code"><pre tabindex="0"><code><i class="c">// declared in std/image</i>
+<i class="k">enum</i> <i class="t">Output</i> {
+    <i class="t">Jpeg</i>(quality: <i class="t">Int</i> = <i class="n">85</i>, progressive: <i class="t">Bool</i> = <i class="k">true</i>),
+    <i class="t">Png</i>(compression: <i class="t">Int</i> = <i class="n">6</i>),                         <i class="c">// 0 (fastest) to 9 (smallest); always lossless</i>
+    <i class="t">WebP</i>(quality: <i class="t">Int</i> = <i class="n">80</i>, lossless: <i class="t">Bool</i> = <i class="k">false</i>),
+    <i class="t">Avif</i>(quality: <i class="t">Int</i> = <i class="n">60</i>),                           <i class="c">// with the `image-avif` feature</i>
+    <i class="t">Gif</i>,
+}</code></pre></figure>
+<div class="tw"><table><thead>
+<tr>
+<th>Signature</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>fn mime(self) -&gt; Str</code></td>
+<td>on <code>Output</code>: <code>&quot;image/webp&quot;</code>, … for the <code>Content-Type</code> header</td>
+</tr>
+<tr>
+<td><code>fn extension(self) -&gt; Str</code></td>
+<td><code>&quot;webp&quot;</code>, …</td>
+</tr>
+</tbody>
+</table></div><p><strong>Metadata is removed by default.</strong> Photos from phones often carry the GPS position where they were taken, and serving them as uploaded can reveal where a user lives. <code>metadata</code> controls what is kept:</p>
+<div class="tw"><table><thead>
+<tr>
+<th><code>Keep</code></th>
+<th>Kept</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>.None</code></td>
+<td>nothing</td>
+</tr>
+<tr>
+<td><code>.ColorProfile</code> (default)</td>
+<td>only the colour profile, so colours look the same</td>
+</tr>
+<tr>
+<td><code>.All</code></td>
+<td>everything, including location: only for images you produced yourself</td>
+</tr>
+</tbody>
+</table></div><p>Encoding a format without transparency (JPEG) from an image with transparency places it on white; call <code>overlay</code> on a background image first for another colour.</p>
+<h2 id="animation">Animation</h2>
+<p><code>image.decode</code> returns the first frame of an animated GIF or WebP, which is what a thumbnail needs. To keep the animation:</p>
+<div class="tw"><table><thead>
+<tr>
+<th>Signature</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>image.decode_animation(b: Bytes, limits: Limits = Limits {}) -&gt; Animation fails ImageError</code></td>
+<td>every frame of an animated GIF, WebP or AVIF, with its delay</td>
+</tr>
+<tr>
+<td><code>animation.frames: List&lt;Frame&gt;</code></td>
+<td>each <code>Frame</code> has <code>image: Image</code> and <code>delay: Duration</code></td>
+</tr>
+<tr>
+<td><code>animation.loops: Option&lt;Int&gt;</code></td>
+<td><code>none</code> for forever</td>
+</tr>
+<tr>
+<td><code>fn map(self, f: fn(Image) -&gt; Image) -&gt; Animation</code></td>
+<td>transforms every frame: <code>anim.map(fn(f) =&gt; f.resize(.Width(200)))</code></td>
+</tr>
+<tr>
+<td><code>fn encode(self, o: Output) -&gt; Bytes fails ImageError</code></td>
+<td><code>.Gif</code> or <code>.WebP(…)</code>; other formats fail with <code>Unsupported</code></td>
+</tr>
+</tbody>
+</table></div><h2 id="color"><code>Color</code></h2>
+<div class="tw"><table><thead>
+<tr>
+<th>Signature</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Color.rgb(r: Int, g: Int, b: Int) -&gt; Color</code></td>
+<td>each 0–255</td>
+</tr>
+<tr>
+<td><code>Color.rgba(r: Int, g: Int, b: Int, a: Int) -&gt; Color</code></td>
+<td>from components between 0 and 255; <code>a</code> is the opacity</td>
+</tr>
+<tr>
+<td><code>Color.hex(s: Str) -&gt; Option&lt;Color&gt;</code></td>
+<td><code>&quot;#ff8800&quot;</code>, <code>&quot;#f80&quot;</code>, <code>&quot;#ff880080&quot;</code></td>
+</tr>
+<tr>
+<td><code>Color.WHITE</code>, <code>Color.BLACK</code>, <code>Color.TRANSPARENT</code></td>
+<td>constants</td>
+</tr>
+<tr>
+<td><code>r</code>, <code>g</code>, <code>b</code>, <code>a</code></td>
+<td>fields</td>
+</tr>
+</tbody>
+</table></div><h2 id="cpu-work">CPU work</h2>
+<p>Decoding and resizing are CPU-heavy: a 24-megapixel photo takes tens of milliseconds. The runtime pauses long computations regularly so other requests keep being served (<a href="../book/13-concurrency.html#blocking-and-cpu-heavy-code">13</a>), but many uploads at once can still saturate every core. Limit how many are processed at the same time with a <a href="sync.html#semaphore"><code>Semaphore</code></a>, and spread a batch over all cores with <code>parallel for</code>:</p>
+<figure class="code"><pre tabindex="0"><code><i class="k">fn</i> <i class="f">variants</i>(img: <i class="t">Image</i>, widths: <i class="t">List</i>&lt;<i class="t">Int</i>&gt;) -&gt; <i class="t">List</i>&lt;<i class="t">Bytes</i>&gt; {
+    <i class="k">mut</i> out = <i class="t">List</i>&lt;<i class="t">Bytes</i>&gt;.<i class="f">with_len</i>(widths.<i class="f">len</i>());
+    <i class="k">parallel</i> <i class="k">for</i> i, w <i class="k">in</i> widths.<i class="f">enumerate</i>() {
+        out[i] = img.<i class="f">resize</i>(.<i class="t">Width</i>(w)).<i class="f">encode</i>(.<i class="t">WebP</i>());
+    }
+    out
+}</code></pre></figure>
+<h2 id="errors">Errors</h2>
+<figure class="code"><pre tabindex="0"><code><i class="c">// declared in std/image</i>
+<i class="k">@derive</i>(<i class="t">Error</i>, <i class="t">Debug</i>)
+<i class="k">enum</i> <i class="t">ImageError</i> {
+    @{ msg: <i class="s">&quot;not a recognised image format&quot;</i> }
+    <i class="t">UnknownFormat</i>,
+
+    @{ msg: <i class="s">&quot;</i>{format}<i class="s"> is not supported for this operation&quot;</i> }
+    <i class="t">Unsupported</i>(format: <i class="t">Str</i>),
+
+    @{ msg: <i class="s">&quot;corrupt image: </i>{reason}<i class="s">&quot;</i> }
+    <i class="t">Corrupt</i>(reason: <i class="t">Str</i>),
+
+    @{ msg: <i class="s">&quot;image is </i>{width}<i class="s">×</i>{height}<i class="s">, more than </i>{max_pixels}<i class="s"> pixels&quot;</i> }
+    <i class="t">TooLarge</i>(width: <i class="t">Int</i>, height: <i class="t">Int</i>, max_pixels: <i class="t">Int</i>),
+
+    @{ msg: <i class="s">&quot;image exceeds the </i>{limit}<i class="s"> limit&quot;</i> }
+    <i class="t">LimitExceeded</i>(limit: <i class="t">Str</i>),
+}</code></pre></figure>
+<h2 id="testing">Testing</h2>
+<ul>
+<li>Build test images with <code>Image.new(…)</code> and <code>overlay</code>, so tests need no files.</li>
+<li><code>expect_image_eq(actual, expected, tolerance: 0.01)</code> compares pixels and, on failure, reports the size difference or the share of pixels that differ (<a href="testing.html#assertions">testing</a>). A small tolerance absorbs lossy encoding.</li>
+<li><code>image.probe(output)</code> checks the format and size of encoded output cheaply.</li>
+<li><code>expect_snapshot(img)</code> stores the image as PNG next to the test and compares it on later runs.</li>
+</ul>
+<figure class="code"><pre tabindex="0"><code><i class="k">test</i> <i class="s">&quot;thumbnails are square and never larger than 400&quot;</i> {
+    <i class="k">val</i> photo = <i class="t">Image</i>.<i class="f">new</i>(<i class="n">1200</i>, <i class="n">800</i>, <i class="t">Color</i>.<i class="t">WHITE</i>).<i class="f">encode</i>(.<i class="t">Jpeg</i>());
+    <i class="k">val</i> info = <i class="f">expect_ok</i>(image.<i class="f">probe</i>(<i class="f">expect_ok</i>(<i class="f">thumbnail</i>(photo))));
+    <i class="f">expect_eq</i>((info.format, info.width, info.height), (.<i class="t">WebP</i>, <i class="n">400</i>, <i class="n">400</i>));
+}</code></pre></figure>
+<h2 id="see-also">See also</h2>
+<p><a href="fs.html">fs</a> to read and write files, <a href="http.html">http</a> for uploads (<code>req.multipart()</code>) and <code>Response.bytes</code>, <a href="io.html">io</a> for streams.</p>
+<h2 id="design-rationale">Design rationale</h2>
+<ul>
+<li><strong>Decoders written in Tsootr.</strong> Image decoders parse complex, hostile input; written in a memory-safe language, a malformed file causes an error, never memory corruption. Limits on pixels and frames stop files built to exhaust memory.</li>
+<li><strong>Private metadata is removed by default.</strong> Phone photos carry the place they were taken; encoding drops location and camera data unless code asks to keep it, so a profile picture doesn't publish someone's address.</li>
+<li><strong>No capability.</strong> The module works on <code>Bytes</code>, so image code is pure, runs in parallel without coordination, and is tested without files.</li>
+</ul>
+<p class="edit"><a href="https://github.com/tsootr/std-docs/blob/main/image.md">See this page on GitHub</a></p><nav class="step" aria-label="Previous and next"><a href="uuid.html"><span>Previous</span>std/uuid</a><a class="nx" href="compress.html" style="background:#6db351"><span>Next</span>std/compress</a></nav></main>
+<aside class="toc"><nav aria-label="On this page"><h2>On this page</h2><ul><li><a href="#probing-and-metadata">Probing and metadata</a></li><li><a href="#decoding">Decoding</a></li><li><a href="#formats">Formats</a></li><li><a href="#image">Image</a></li><li><a href="#resizing">Resizing</a></li><li><a href="#encoding">Encoding</a></li><li><a href="#animation">Animation</a></li><li><a href="#color">Color</a></li><li><a href="#cpu-work">CPU work</a></li><li><a href="#errors">Errors</a></li><li><a href="#testing">Testing</a></li><li><a href="#see-also">See also</a></li><li><a href="#design-rationale">Design rationale</a></li></ul></nav></aside></div>
+<footer class="g ink"><span>Tsootr is open source under MIT or Apache 2.0, as you choose.</span><a href="https://github.com/tsootr/">github.com/tsootr</a></footer>
+</body></html>

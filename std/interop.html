@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Calling C: std/interop · Tsootr</title>
+<meta name="description" content="Types for packages that call C functions: text that ends with a zero byte, and objects that only C can look into.">
+<link rel="icon" href="../assets/favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;600;700&family=Geist+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar g" style="background:#6db351"><a class="brand" href="../index.html"><svg class="word" viewBox="281 863 684 127" role="img" aria-label="Tsootr" fill="currentColor" fill-rule="evenodd"><path d="M281 865.3H421.1L403.5 886.9H359.5V988.7H331.9V886.9H281Z"/><path d="M508.4 891.4H437C421 891.4 404.9 900 404.9 921C404.9 937 415 946.3 434 948.6L470 953.2C478 954.2 482 956.5 482 961C482 966 478 968.8 470 968.8H405.2V988.7H474C492 988.7 512.1 979 512.1 961C512.1 946.5 497 937.6 484 935.9L443 930.4C436 929.4 432.9 926 432.9 921C432.9 915 437 911 446 911H498.1Z"/><path d="M558.6 889.9H608.3a36 36 0 0 1 36 36V952.9a36 36 0 0 1-36 36H558.6a36 36 0 0 1-36-36V925.9a36 36 0 0 1 36-36ZM565.9 910.7a16 16 0 0 0-16 16V952.9a16 16 0 0 0 16 16H601.5a16 16 0 0 0 16-16V926.7a16 16 0 0 0-16-16Z"/><path d="M695.4 889.9H745.1a36 36 0 0 1 36 36V952.9a36 36 0 0 1-36 36H695.4a36 36 0 0 1-36-36V925.9a36 36 0 0 1 36-36ZM702.7 910.7a16 16 0 0 0-16 16V952.9a16 16 0 0 0 16 16H738.3a16 16 0 0 0 16-16V926.7a16 16 0 0 0-16-16Z"/><path d="M803.1 863.7H830.8V890.4H876V911H830.8V952.5a16 16 0 0 0 16 16H876V988.7H837.1a34 34 0 0 1-34-34Z"/><path d="M964.2 889.9V910.7H937.5a16 16 0 0 0-16 16V988.7H893.9V925.9a36 36 0 0 1 36-36Z"/></svg></a><nav aria-label="Main"><a href="../book/index.html">Book</a><a href="../reference/index.html">Reference</a><a href="index.html" class=in>Standard library</a><a href="../examples/index.html">Examples</a><a href="https://github.com/tsootr/">GitHub</a></nav></header><div class="title" style="background:#6db351"><div class="g"><a class="up" href="index.html">Standard library</a><h1>Calling C: <code>std/interop</code></h1></div><svg preserveAspectRatio="xMidYMid slice" viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" fill="#f3d559"/><path d="M18 24V78A32 13 0 0 0 82 78V24Z" fill="#3a9bc8"/><path d="M18 42A32 13 0 0 0 82 42V60A32 13 0 0 1 18 60Z" fill="#fff"/><ellipse cx="50" cy="24" rx="32" ry="13" fill="#f4813e"/></svg></div>
+<div class="doc"><div class="side"><button class="menu" aria-expanded="false" aria-controls="side">All of standard library</button><nav id="side" aria-label="Standard library"><h2>Always there</h2><ul><li><a href="prelude.html">prelude</a></li><li><a href="str.html">str</a></li><li><a href="list.html">list</a></li><li><a href="map.html">map</a></li><li><a href="set.html">set</a></li><li><a href="iter.html">iter</a></li><li><a href="option-result.html">option-result</a></li><li><a href="task.html">task</a></li><li><a href="sync.html">sync</a></li></ul><h2>With an import</h2><ul><li><a href="collections.html">std/collections <small>planned</small></a></li><li><a href="time.html">std/time <small>planned</small></a></li><li><a href="time-locale.html">std/time/locale <small>planned</small></a></li><li><a href="fs.html">std/fs</a></li><li><a href="io.html">std/io</a></li><li><a href="cli.html">std/cli</a></li><li><a href="term.html">std/term</a></li><li><a href="tui.html">std/tui <small>planned</small></a></li><li><a href="os.html">std/os</a></li><li><a href="net.html">std/net</a></li><li><a href="tls.html">std/tls <small>planned</small></a></li><li><a href="http.html">std/http</a></li><li><a href="json.html">std/json</a></li><li><a href="toml.html">std/toml <small>planned</small></a></li><li><a href="yaml.html">std/yaml <small>planned</small></a></li><li><a href="html.html">std/html <small>planned</small></a></li><li><a href="xml.html">std/xml <small>planned</small></a></li><li><a href="sql.html">std/sql <small>planned</small></a></li><li><a href="redis.html">std/redis <small>planned</small></a></li><li><a href="mail.html">std/mail <small>planned</small></a></li><li><a href="log.html">std/log <small>planned</small></a></li><li><a href="metrics.html">std/metrics <small>planned</small></a></li><li><a href="config.html">std/config <small>planned</small></a></li><li><a href="crypto.html">std/crypto <small>planned</small></a></li><li><a href="crypto-raw.html">std/crypto/raw <small>planned</small></a></li><li><a href="hash.html">std/hash</a></li><li><a href="uuid.html">std/uuid <small>planned</small></a></li><li><a href="image.html">std/image <small>planned</small></a></li><li><a href="compress.html">std/compress <small>planned</small></a></li><li><a href="archive.html">std/archive <small>planned</small></a></li><li><a href="wire.html">std/wire <small>planned</small></a></li><li><a href="encoding.html">std/encoding <small>planned</small></a></li><li><a href="math.html">std/math <small>planned</small></a></li><li><a href="simd.html">std/simd <small>planned</small></a></li><li><a href="gpu.html">std/gpu <small>planned</small></a></li><li><a href="gpu-ops.html">std/gpu/ops <small>planned</small></a></li><li><a href="unicode.html">std/unicode <small>planned</small></a></li><li><a href="regex.html">std/regex <small>planned</small></a></li><li><a href="interop.html" aria-current=page>std/interop</a></li><li><a href="template.html">std/template</a></li><li><a href="testing.html">std/testing</a></li></ul></nav></div>
+<main id="main" class="text"><p class="intro">Types for packages that call C functions: text that ends with a zero byte, and objects that only C can look into.</p><figure class="code"><pre tabindex="0"><code><i class="k">import</i> std/interop.{<i class="t">CStr</i>, <i class="t">Handle</i>, <i class="t">ZeroInside</i>};</code></pre></figure>
+<p>A function of a C library is declared with <code>@extern</code>. This one gives the value of an environment variable:</p>
+<figure class="code"><pre tabindex="0"><code><i class="k">@extern</i>(c, <i class="s">&quot;getenv&quot;</i>)
+<i class="k">fn</i> <i class="f">getenv</i>(name: <i class="t">CStr</i>) -&gt; <i class="t">Option</i>&lt;<i class="t">CStr</i>&gt; <i class="k">with</i> <i class="t">Env</i>;
+
+<i class="c">/// The directory for temporary files.</i>
+<i class="k">pub</i> <i class="k">fn</i> <i class="f">temp_dir</i>() -&gt; <i class="t">Str</i> <i class="k">with</i> <i class="t">Env</i> {
+    <i class="k">val</i> name = <i class="t">CStr</i>.<i class="f">new</i>(<i class="s">&quot;TMPDIR&quot;</i>) <i class="k">catch</i> { _ =&gt; <i class="k">return</i> <i class="s">&quot;/tmp&quot;</i> };
+    <i class="k">guard</i> <i class="f">getenv</i>(name) <i class="k">is</i> <i class="f">some</i>(dir) <i class="k">else</i> { <i class="k">return</i> <i class="s">&quot;/tmp&quot;</i>; }
+    dir.<i class="f">to_str</i>() <i class="k">catch</i> { _ =&gt; <i class="s">&quot;/tmp&quot;</i> }
+}</code></pre></figure>
+<p>Guide: <a href="../book/18-writing-libraries.html#when-c-is-still-needed">18 — Writing libraries</a>. The exact rules are in <a href="../reference/interop.html">calling C</a>.</p>
+<h2 id="which-type-to-use">Which type to use</h2>
+<div class="tw"><table><thead>
+<tr>
+<th>C has</th>
+<th>Use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>const char *</code> that ends with a zero byte</td>
+<td><code>CStr</code></td>
+</tr>
+<tr>
+<td>an address and a length</td>
+<td><code>Str</code> or <code>Bytes</code></td>
+</tr>
+<tr>
+<td>an address and a length that C fills</td>
+<td><code>mut BytesBuilder</code> (<a href="str.html#bytes-and-bytesbuilder">str</a>)</td>
+</tr>
+<tr>
+<td>a pointer to an object, which other functions take</td>
+<td><code>Handle&lt;T&gt;</code></td>
+</tr>
+</tbody>
+</table></div><h2 id="cstr"><code>CStr</code></h2>
+<p>Text for C: bytes without a zero among them, followed by a zero byte. Its content is often UTF-8, but C doesn't promise that.</p>
+<div class="tw"><table><thead>
+<tr>
+<th>Signature</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>CStr.new(text: Str) -&gt; CStr fails ZeroInside</code></td>
+<td>a copy of the text with a zero byte after it. Fails if the text contains <code>&quot;\0&quot;</code>, because C would see only the part before it</td>
+</tr>
+<tr>
+<td><code>CStr.from_bytes(b: Bytes) -&gt; CStr fails ZeroInside</code></td>
+<td>the same for bytes in any encoding</td>
+</tr>
+<tr>
+<td><code>fn to_str(self) -&gt; Str fails Utf8Error</code></td>
+<td>the text. Fails if it isn't UTF-8</td>
+</tr>
+<tr>
+<td><code>fn to_bytes(self) -&gt; Bytes</code></td>
+<td>the bytes, without the zero at the end</td>
+</tr>
+<tr>
+<td><code>fn len(self) -&gt; Int</code>, <code>fn is_empty(self) -&gt; Bool</code></td>
+<td>the number of bytes, without the zero at the end; whether there are none</td>
+</tr>
+</tbody>
+</table></div><p><code>CStr</code> implements <code>Eq</code>, <code>Copy</code> and <code>Debug</code>. A copy shares the bytes.</p>
+<figure class="code"><pre tabindex="0"><code><i class="k">val</i> name = <i class="k">try</i> <i class="t">CStr</i>.<i class="f">new</i>(<i class="s">&quot;café&quot;</i>);
+<i class="f">println</i>(name.<i class="f">len</i>());
+<i class="f">println</i>(<i class="k">try</i> name.<i class="f">to_str</i>());
+
+<i class="k">val</i> cut = <i class="t">CStr</i>.<i class="f">new</i>(<i class="s">&quot;a\0b&quot;</i>) <i class="k">catch</i> e {
+    <i class="f">println</i>(e);
+    <i class="k">return</i>;
+};
+<i class="f">println</i>(cut.<i class="f">len</i>());
+<i class="c">// Output:</i>
+<i class="c">// 5</i>
+<i class="c">// café</i>
+<i class="c">// the text has a zero byte at 1</i></code></pre></figure>
+<h2 id="handle"><code>Handle</code></h2>
+<p><code>Handle&lt;T&gt;</code> is the address of an object that C made. Tsootr code can keep it and give it back to C, and nothing else. <code>T</code> is a struct without fields that names the kind of object, so that two kinds can't be mixed up.</p>
+<p>A handle does nothing when it is destroyed. A package puts it in a struct of its own, whose <code>drop</code> calls the C function that releases the object:</p>
+<figure class="code"><pre tabindex="0"><code><i class="c">/// The object that zlib calls `gzFile`.</i>
+<i class="k">struct</i> <i class="t">GzFile</i> {}
+
+<i class="k">@extern</i>(c, <i class="s">&quot;gzopen&quot;</i>) <i class="k">@blocking</i>
+<i class="k">fn</i> <i class="f">gzopen</i>(path: <i class="t">CStr</i>, mode: <i class="t">CStr</i>) -&gt; <i class="t">Option</i>&lt;<i class="t">Handle</i>&lt;<i class="t">GzFile</i>&gt;&gt; <i class="k">with</i> <i class="t">Fs</i>;
+
+<i class="k">@extern</i>(c, <i class="s">&quot;gzclose&quot;</i>) <i class="k">@blocking</i>
+<i class="k">fn</i> <i class="f">gzclose</i>(file: <i class="t">Handle</i>&lt;<i class="t">GzFile</i>&gt;) -&gt; <i class="t">Int32</i>;
+
+<i class="c">/// A compressed file.</i>
+<i class="k">pub</i> <i class="k">struct</i> <i class="t">Reader</i> { file: <i class="t">Handle</i>&lt;<i class="t">GzFile</i>&gt; }
+
+<i class="k">impl</i> <i class="t">Drop</i> <i class="k">for</i> <i class="t">Reader</i> {
+    <i class="k">fn</i> <i class="f">drop</i>(<i class="k">mut</i> <i class="k">self</i>) -&gt; () { _ = <i class="f">gzclose</i>(<i class="k">self</i>.file); }
+}</code></pre></figure>
+<p>The complete package is the example <a href="../examples/projects/gzip.html">gzip</a>.</p>
+<p>A handle can't be copied, so exactly one struct has it, and the object is released once. The struct can be moved to another task.</p>
+<h2 id="errors">Errors</h2>
+<div class="tw"><table><thead>
+<tr>
+<th>Type</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ZeroInside { at: Int }</code></td>
+<td>the text has a zero byte at this position</td>
+</tr>
+</tbody>
+</table></div><h2 id="testing">Testing</h2>
+<p>The interpreter can't call C, so <code>tsootr test</code> compiles the tests of code that does (<a href="../reference/interop.html#running-and-testing">calling C</a>).</p>
+<h2 id="see-also">See also</h2>
+<p><a href="str.html">str</a> for <code>Bytes</code> and <code>BytesBuilder</code> · <a href="../reference/interop.html">calling C</a> for the rules · <a href="compress.html">compress</a> for compression without C.</p>
+<h2 id="design-rationale">Design rationale</h2>
+<ul>
+<li><strong>A type for text with a zero at the end.</strong> <code>Str</code> keeps its length, may contain zeros and doesn't end with one. If it became an address without a length, C would read past its end. <code>CStr</code> makes the copy visible, and the one thing that can go wrong is an error at the place where it is made.</li>
+<li><strong><code>Handle</code> has no methods.</strong> Reading what is behind the address, or comparing and changing it, is work for C functions. So the only code that can use a wrong address is in declarations with <code>@extern</code>.</li>
+</ul>
+<p class="edit"><a href="https://github.com/tsootr/std-docs/blob/main/interop.md">See this page on GitHub</a></p><nav class="step" aria-label="Previous and next"><a href="regex.html"><span>Previous</span>std/regex</a><a class="nx" href="template.html" style="background:#6db351"><span>Next</span>std/template</a></nav></main>
+<aside class="toc"><nav aria-label="On this page"><h2>On this page</h2><ul><li><a href="#which-type-to-use">Which type to use</a></li><li><a href="#cstr">CStr</a></li><li><a href="#handle">Handle</a></li><li><a href="#errors">Errors</a></li><li><a href="#testing">Testing</a></li><li><a href="#see-also">See also</a></li><li><a href="#design-rationale">Design rationale</a></li></ul></nav></aside></div>
+<footer class="g ink"><span>Tsootr is open source under MIT or Apache 2.0, as you choose.</span><a href="https://github.com/tsootr/">github.com/tsootr</a></footer>
+</body></html>

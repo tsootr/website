@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>11. Testing · Tsootr</title>
+<meta name="description" content="Testing is a first-class workflow in Tsootr. You don&#x27;t need a framework, mocks, external runner or extra package:">
+<link rel="icon" href="../assets/favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;600;700&family=Geist+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar g" style="background:#f3d559"><a class="brand" href="../index.html"><svg class="word" viewBox="281 863 684 127" role="img" aria-label="Tsootr" fill="currentColor" fill-rule="evenodd"><path d="M281 865.3H421.1L403.5 886.9H359.5V988.7H331.9V886.9H281Z"/><path d="M508.4 891.4H437C421 891.4 404.9 900 404.9 921C404.9 937 415 946.3 434 948.6L470 953.2C478 954.2 482 956.5 482 961C482 966 478 968.8 470 968.8H405.2V988.7H474C492 988.7 512.1 979 512.1 961C512.1 946.5 497 937.6 484 935.9L443 930.4C436 929.4 432.9 926 432.9 921C432.9 915 437 911 446 911H498.1Z"/><path d="M558.6 889.9H608.3a36 36 0 0 1 36 36V952.9a36 36 0 0 1-36 36H558.6a36 36 0 0 1-36-36V925.9a36 36 0 0 1 36-36ZM565.9 910.7a16 16 0 0 0-16 16V952.9a16 16 0 0 0 16 16H601.5a16 16 0 0 0 16-16V926.7a16 16 0 0 0-16-16Z"/><path d="M695.4 889.9H745.1a36 36 0 0 1 36 36V952.9a36 36 0 0 1-36 36H695.4a36 36 0 0 1-36-36V925.9a36 36 0 0 1 36-36ZM702.7 910.7a16 16 0 0 0-16 16V952.9a16 16 0 0 0 16 16H738.3a16 16 0 0 0 16-16V926.7a16 16 0 0 0-16-16Z"/><path d="M803.1 863.7H830.8V890.4H876V911H830.8V952.5a16 16 0 0 0 16 16H876V988.7H837.1a34 34 0 0 1-34-34Z"/><path d="M964.2 889.9V910.7H937.5a16 16 0 0 0-16 16V988.7H893.9V925.9a36 36 0 0 1 36-36Z"/></svg></a><nav aria-label="Main"><a href="index.html" class=in>Book</a><a href="../reference/index.html">Reference</a><a href="../std/index.html">Standard library</a><a href="../examples/index.html">Examples</a><a href="https://github.com/tsootr/">GitHub</a></nav></header><div class="title" style="background:#f3d559"><div class="g"><a class="up" href="index.html">Book</a><h1>11. Testing</h1></div><svg preserveAspectRatio="xMidYMid slice" viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" fill="#3a9bc8"/><path d="M52 52H90V90H52Z" fill="#f3d559"/><path d="M10 52H48V90H10Z" fill="#ef4430"/><path d="M31 10H69V48H31Z" fill="#f4813e"/><path d="M50 10V24M29 52V66M71 52V66" stroke="#3a9bc8" stroke-width="8"/></svg></div>
+<div class="doc"><div class="side"><button class="menu" aria-expanded="false" aria-controls="side">All of the book</button><nav id="side" aria-label="Book"><h2>Learning the language</h2><ul><li><a href="01-getting-started.html"><b>1</b>Getting started</a></li><li><a href="02-basics.html"><b>2</b>Basics</a></li><li><a href="03-control-flow.html"><b>3</b>Control flow</a></li><li><a href="04-functions.html"><b>4</b>Functions</a></li><li><a href="05-structs-and-enums.html"><b>5</b>Structs, enums and tuples</a></li><li><a href="06-memory.html"><b>6</b>Memory</a></li><li><a href="07-strings-and-collections.html"><b>7</b>Strings and collections</a></li><li><a href="08-errors.html"><b>8</b>Errors and optional values</a></li><li><a href="09-traits-and-generics.html"><b>9</b>Traits and generics</a></li></ul><h2>Building programs</h2><ul><li><a href="10-modules-and-packages.html"><b>10</b>Modules and packages</a></li><li><a href="11-testing.html" aria-current=page><b>11</b>Testing</a></li><li><a href="12-capabilities.html"><b>12</b>Capabilities</a></li><li><a href="13-concurrency.html"><b>13</b>Concurrency and parallelism</a></li><li><a href="14-building-a-web-service.html"><b>14</b>Building a web service</a></li></ul><h2>Advanced topics</h2><ul><li><a href="15-metaprogramming.html"><b>15</b>Metaprogramming</a></li><li><a href="16-contracts.html"><b>16</b>Contracts</a></li><li><a href="17-tooling-and-ai.html"><b>17</b>Tooling and AI-assisted development</a></li><li><a href="18-writing-libraries.html"><b>18</b>Writing libraries</a></li><li><a href="19-gpu-programming.html"><b>19</b>GPU programming</a></li></ul><h2>Projects</h2><ul><li><a href="20-project-link-shortener.html"><b>20</b>A link shortener</a></li><li><a href="21-project-log-analyzer.html"><b>21</b>A command-line log analyzer</a></li><li><a href="22-project-text-generation.html"><b>22</b>A text generation service</a></li></ul></nav></div>
+<main id="main" class="text"><p class="intro">Testing is a first-class workflow in Tsootr. You don't need a framework, mocks, external runner or extra package:</p><ul>
+<li><code>test &quot;name&quot; { }</code> blocks live next to the code they test.</li>
+<li><code>expect</code> and friends print structural diffs.</li>
+<li>Side effects go through <a href="12-capabilities.html">capabilities</a>, so fakes are a <code>using</code> away.</li>
+<li>Concurrency tests can run under a deterministic, replayable scheduler.</li>
+<li>Table, snapshot, property and fuzz tests and benchmarks are built in.</li>
+</ul>
+<h2 id="test-blocks">Test blocks</h2>
+<figure class="code"><pre tabindex="0"><code><i class="k">fn</i> <i class="f">slugify</i>(s: <i class="t">Str</i>) -&gt; <i class="t">Str</i> =&gt; s.<i class="f">trim</i>().<i class="f">to_lower</i>().<i class="f">replace</i>(<i class="s">&quot; &quot;</i>, <i class="s">&quot;-&quot;</i>);
+
+<i class="k">test</i> <i class="s">&quot;slugify lowercases and joins with dashes&quot;</i> {
+    <i class="f">expect</i>(<i class="f">slugify</i>(<i class="s">&quot;  Hello World &quot;</i>) == <i class="s">&quot;hello-world&quot;</i>)
+}</code></pre></figure>
+<ul>
+<li>Test blocks may appear in any file. They are compiled only by <code>tsootr test</code>, and they can see the private items of their module.</li>
+<li>They can also live in <code>*_test.tsr</code> files of the same module, or in <code>tests/</code> for black-box tests that see only <code>pub</code> items.</li>
+<li>A test body is a function <code>-&gt; () fails Error</code>, so you can use <code>try</code> freely and a returned error fails the test with its context chain.</li>
+<li>Tests run <strong>in parallel</strong> by default, each in its own task. They have no capabilities unless provided, so isolation is the default: no shared filesystem, network or clock.</li>
+</ul>
+<figure class="code"><pre tabindex="0"><code><i class="c">$ </i>tsootr test
+  ✓ slugify lowercases and joins with dashes   0.0 ms
+  ✗ parses negative numbers                    0.1 ms
+
+── parses negative numbers ── src/num.tsr:41
+  expect_eq(parse(&quot;-5&quot;), ok(-5))  (line 42)
+    actual:   ok(5)
+    expected: ok(-5)
+
+1 passed, 1 failed (0.3 ms)</code></pre></figure>
+<h2 id="assertions">Assertions</h2>
+<div class="tw"><table><thead>
+<tr>
+<th>Function</th>
+<th>Use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>expect(cond)</code></td>
+<td>the condition must hold; on failure, shows the values inside it</td>
+</tr>
+<tr>
+<td><code>expect_eq(actual, expected)</code></td>
+<td>structural diff for structs, lists, maps and multi-line strings (requires <code>Eq + Debug</code>)</td>
+</tr>
+<tr>
+<td><code>expect_err(f(), pattern)</code></td>
+<td>the call must fail with an error matching <code>pattern</code></td>
+</tr>
+<tr>
+<td><code>expect_ok(f())</code></td>
+<td>returns the success value, or fails the test with the error</td>
+</tr>
+<tr>
+<td><code>expect_some(opt)</code></td>
+<td>returns the value, or fails the test when it is <code>none</code></td>
+</tr>
+<tr>
+<td><code>expect_panics(fn() =&gt; f(), &quot;msg&quot;)</code></td>
+<td>the function must panic with a message containing <code>&quot;msg&quot;</code></td>
+</tr>
+<tr>
+<td><code>expect_approx(a, b, tol: 1e-9)</code></td>
+<td>floats</td>
+</tr>
+<tr>
+<td><code>expect_match(value, pattern)</code></td>
+<td>pattern match, e.g. <code>expect_match(res, ok(User { name: &quot;Ada&quot;, .. }))</code></td>
+</tr>
+</tbody>
+</table></div><p>These functions exist only in tests. A failing call passed to <code>expect_ok</code>, <code>expect_err</code>, <code>expect_eq</code> or <code>expect_match</code> doesn't need <code>try</code>: it is captured as a <code>Result</code> value, so <code>expect_err(parse(&quot;x&quot;), .Empty)</code> and <code>expect_eq(parse(&quot;5&quot;), ok(5))</code> work directly.</p>
+<p>When <code>expect</code> fails, it shows the values that explain why:</p>
+<figure class="code"><pre tabindex="0"><code>  expect(cart.items.len() == 2 &amp;&amp; cart.total() &lt; 500)  (line 12)
+    cart.items.len(): 2
+    cart.total():     750</code></pre></figure>
+<p>A failed <code>expect</code> doesn't stop the test, so all failures are reported. <code>require(...)</code> is the variant that stops, and so do <code>expect_ok</code> and <code>expect_some</code>, which have no value to go on with. <code>assert(...)</code> is for production invariants, not tests.</p>
+<h2 id="organising-tests">Organising tests</h2>
+<figure class="code"><pre tabindex="0"><code><i class="k">test</i> group <i class="s">&quot;cart&quot;</i> {
+    <i class="k">fn</i> <i class="f">fixture</i>() -&gt; <i class="t">Cart</i> =&gt; <i class="t">Cart</i>.<i class="f">with_items</i>([<i class="t">Item</i>.<i class="f">apple</i>(), <i class="t">Item</i>.<i class="f">pear</i>()]);
+
+    <i class="k">test</i> <i class="s">&quot;total sums item prices&quot;</i> {
+        <i class="f">expect</i>(<i class="f">fixture</i>().<i class="f">total</i>() == <i class="t">Money</i>.<i class="f">eur</i>(<i class="n">350</i>))
+    }
+
+    <i class="k">test</i> <i class="s">&quot;empty cart has zero total&quot;</i> {
+        <i class="f">expect</i>(<i class="t">Cart</i> {}.<i class="f">total</i>() == <i class="t">Money</i>.<i class="f">eur</i>(<i class="n">0</i>))
+    }
+}</code></pre></figure>
+<ul>
+<li><code>test group</code> nests and namespaces tests (&quot;cart / total sums item prices&quot;). Ordinary functions declared inside act as fixtures.</li>
+<li>Setup and teardown use normal RAII and <code>defer</code>: a fixture returns a value whose <code>Drop</code> cleans up.</li>
+<li>Attributes: <code>@skip(&quot;reason&quot;)</code>, <code>@only</code> (a run on CI fails while one is left in), <code>@slow</code>, <code>@integration</code>, <code>@timeout(5s)</code>, <code>@flaky(retries: 2)</code> (reported separately so it can't hide). The <a href="../reference/testing.html#attributes-of-tests">reference</a> describes each one.</li>
+</ul>
+<h2 id="table-tests">Table tests</h2>
+<figure class="code"><pre tabindex="0"><code><i class="k">test</i> <i class="s">&quot;parse_port&quot;</i> <i class="k">for</i> (input, want) <i class="k">in</i> [
+    (<i class="s">&quot;80&quot;</i>,     <i class="f">ok</i>(<i class="n">80</i>)),
+    (<i class="s">&quot;65535&quot;</i>,  <i class="f">ok</i>(<i class="n">65535</i>)),
+    (<i class="s">&quot;&quot;</i>,       <i class="f">err</i>(<i class="t">ParseError</i>.<i class="t">Empty</i>)),
+    (<i class="s">&quot;8x&quot;</i>,     <i class="f">err</i>(<i class="t">ParseError</i>.<i class="t">BadDigit</i>(at: <i class="n">1</i>, char: <i class="s">&#x27;x&#x27;</i>))),
+    (<i class="s">&quot;70000&quot;</i>,  <i class="f">err</i>(<i class="t">ParseError</i>.<i class="t">Overflow</i>)),
+] {
+    <i class="f">expect_eq</i>(<i class="f">parse_port</i>(input), want)
+}</code></pre></figure>
+<p>Each row is reported as its own sub-test, with the row in its name: <code>parse_port [input=&quot;8x&quot;]</code>.</p>
+<h2 id="fakes-through-capabilities">Fakes through capabilities</h2>
+<figure class="code"><pre tabindex="0"><code><i class="k">test</i> <i class="s">&quot;expired tokens are rejected&quot;</i> {
+    <i class="k">val</i> clock = <i class="t">FakeClock</i>.<i class="f">at</i>(<i class="s">&quot;2026-03-01T00:00:00Z&quot;</i>);
+    <i class="k">using</i> <i class="t">Clock</i> = clock {
+        <i class="k">val</i> token = <i class="f">issue_token</i>(user_id: <i class="n">7</i>, ttl: <i class="n">1h</i>);
+        clock.<i class="f">advance</i>(<i class="n">2h</i>);
+        <i class="f">expect_err</i>(<i class="f">verify</i>(token), .<i class="t">Expired</i>)
+    }
+}
+
+<i class="k">test</i> <i class="s">&quot;rate client retries on 503&quot;</i> {
+    <i class="k">val</i> net = <i class="t">FakeNet</i>.<i class="f">new</i>()
+        .<i class="f">respond</i>(<i class="s">&quot;GET https://api.rates.io/eur&quot;</i>, [
+            <i class="t">Response</i>.<i class="f">status</i>(<i class="t">Status</i>.<i class="t">ServiceUnavailable</i>),
+            <i class="t">Response</i>.<i class="f">json</i>([<i class="s">&quot;usd&quot;</i>: <i class="n">1.08</i>]),
+        ]);
+    <i class="k">using</i> <i class="t">Net</i> = net, <i class="t">Clock</i> = <i class="t">FakeClock</i>.<i class="f">epoch</i>() {     <i class="c">// retries back off on the fake clock: instant</i>
+        <i class="f">expect_eq</i>(<i class="k">try</i> <i class="f">fetch_rate</i>(<i class="s">&quot;eur&quot;</i>), <i class="n">1.08</i>);
+        <i class="f">expect</i>(net.<i class="f">requests</i>().<i class="f">len</i>() == <i class="n">2</i>)
+    }
+}</code></pre></figure>
+<p>User-defined capabilities (<a href="12-capabilities.html#user-defined-capabilities-dependency-injection">12</a>) get generated fakes with <code>@derive(Fake)</code>:</p>
+<figure class="code"><pre tabindex="0"><code><i class="k">@derive</i>(<i class="t">Fake</i>)
+<i class="k">capability</i> <i class="k">trait</i> <i class="t">PaymentGateway</i> {
+    <i class="k">fn</i> <i class="f">charge</i>(<i class="k">self</i>, card: <i class="t">CardToken</i>, amount: <i class="t">Money</i>) -&gt; <i class="t">ChargeId</i> <i class="k">fails</i> <i class="t">PaymentError</i>;
+}
+
+<i class="k">test</i> <i class="s">&quot;order is not created when payment fails&quot;</i> {
+    <i class="k">val</i> pay = <i class="t">FakePaymentGateway</i>.<i class="f">new</i>().<i class="f">on_charge</i>(<i class="k">fn</i>(_, _) =&gt; <i class="k">fail</i> .<i class="t">Declined</i>);
+    <i class="k">using</i> <i class="t">PaymentGateway</i> = pay, <i class="t">OrderRepo</i> = <i class="t">InMemoryOrderRepo</i>.<i class="f">new</i>() {
+        <i class="f">expect_err</i>(<i class="f">checkout</i>(<i class="f">cart</i>()), .<i class="t">PaymentDeclined</i>);
+        <i class="f">expect</i>(<i class="t">OrderRepo</i>.<i class="f">count</i>() == <i class="n">0</i>);
+        <i class="f">expect</i>(pay.calls.charge.<i class="f">len</i>() == <i class="n">1</i>)
+    }
+}</code></pre></figure>
+<h2 id="snapshot-tests">Snapshot tests</h2>
+<figure class="code"><figcaption>Not run</figcaption><pre tabindex="0"><code><i class="k">test</i> <i class="s">&quot;invoice renders&quot;</i> {
+    <i class="f">expect_snapshot</i>(<i class="f">render_invoice</i>(<i class="f">sample_invoice</i>()))
+}</code></pre></figure>
+<p>The first run writes <code>__snapshots__/invoice_renders.snap</code>. Commit the file with the test. Later runs compare against it and show a diff. <code>tsootr test --update-snapshots</code> accepts the changes. Snapshots work for any <code>Debug</code> value, rendered pretty-printed, as well as for strings, JSON and HTTP responses.</p>
+<h2 id="property-based-tests">Property-based tests</h2>
+<figure class="code"><pre tabindex="0"><code><i class="k">test</i> <i class="s">&quot;encode then decode is identity&quot;</i> <i class="k">for</i> (u: <i class="t">User</i>) <i class="k">in</i> any {
+    <i class="f">expect_eq</i>(<i class="k">try</i> json.decode&lt;<i class="t">User</i>&gt;(json.<i class="f">encode</i>(u)), u);
+}
+
+<i class="k">test</i> <i class="s">&quot;sort is idempotent&quot;</i> <i class="k">for</i> (xs: <i class="t">List</i>&lt;<i class="t">Int</i>&gt;) <i class="k">in</i> any {
+    <i class="f">expect_eq</i>(xs.<i class="f">sorted</i>().<i class="f">sorted</i>(), xs.<i class="f">sorted</i>())
+}</code></pre></figure>
+<p>A property test says what holds for <em>every</em> input, and the test runner looks for an input that breaks it. <code>for (x: T) in any</code> runs the body for 100 generated values of <code>T</code>. The type needs an implementation of <code>Arbitrary</code>: the numbers, texts, collections and tuples have one, and <code>@derive(Arbitrary)</code> gives one to your own type.</p>
+<p>When an input fails, the runner <strong>shrinks</strong> it: it tries simpler inputs for as long as the test fails in the same way, and shows only the simplest one. Here a function that should sort a list also drops equal items:</p>
+<figure class="code"><pre tabindex="0"><code><i class="k">fn</i> <i class="f">sorted</i>(xs: <i class="t">List</i>&lt;<i class="t">Int</i>&gt;) -&gt; <i class="t">List</i>&lt;<i class="t">Int</i>&gt; =&gt; <i class="t">Set</i>.<i class="f">of</i>(xs.<i class="f">copy</i>()).<i class="f">to_list</i>().<i class="f">sorted</i>();
+
+<i class="k">@skip</i>(<i class="s">&quot;fails on purpose&quot;</i>)
+<i class="k">test</i> <i class="s">&quot;sorting keeps every item&quot;</i> <i class="k">for</i> (xs: <i class="t">List</i>&lt;<i class="t">Int</i>&gt;) <i class="k">in</i> any {
+    <i class="f">expect_eq</i>(<i class="f">sorted</i>(xs).<i class="f">len</i>(), xs.<i class="f">len</i>());
+}</code></pre></figure>
+<figure class="code"><pre tabindex="0"><code>── sorting keeps every item ── src/main.tsr:4
+  fails for:
+    xs: [0, 0]
+  expect_eq(sorted(xs).len(), xs.len())  (line 5)
+    actual:   1
+    expected: 2
+  input 2 of 100, made smaller in 7 steps</code></pre></figure>
+<p>Choose the inputs more precisely in two ways:</p>
+<figure class="code"><pre tabindex="0"><code><i class="k">import</i> std/testing/gen;
+
+<i class="k">fn</i> <i class="f">discount</i>(total: <i class="t">Int</i>, percent: <i class="t">Int</i>) -&gt; <i class="t">Int</i> =&gt; total - total * percent / <i class="n">100</i>;
+
+<i class="k">test</i> <i class="s">&quot;a discount never raises the price&quot;</i> <i class="k">for</i> percent <i class="k">in</i> gen.<i class="f">range</i>(<i class="n">0..101</i>) {
+    <i class="f">expect</i>(<i class="f">discount</i>(<i class="n">2000</i>, percent) &lt;= <i class="n">2000</i>);
+}
+
+<i class="k">test</i> <i class="s">&quot;half of an even number&quot;</i> <i class="k">for</i> (n: <i class="t">Int</i>) <i class="k">in</i> any <i class="k">where</i> n % <i class="n">2</i> == <i class="n">0</i> {
+    <i class="f">expect_eq</i>(n / <i class="n">2</i> * <i class="n">2</i>, n);
+}</code></pre></figure>
+<ul>
+<li>A <strong>generator</strong> from <a href="../std/testing.html#property-test-generators"><code>std/testing/gen</code></a> makes only the values you want: numbers in a range, texts of some characters, lists of a length.</li>
+<li>A <strong><code>where</code> clause</strong> leaves out inputs. Use it when most inputs fit: a test that has to leave out more than ten for each one it needs fails, because it tests too little.</li>
+</ul>
+<p>A call in the test that breaks a <code>requires</code> clause leaves the input out as well (<a href="16-contracts.html#contracts-and-testing">16</a>).</p>
+<p>The inputs are the same on every run, so a test that passes keeps passing until the code changes. To look further, run <code>tsootr test --seed random --cases 10000</code>; a failure prints the <code>--seed</code> that repeats it. <code>@cases(1000)</code> gives one test more inputs. The rules are in the <a href="../reference/testing.html#property-tests">reference</a>.</p>
+<h2 id="checking-that-behaviour-did-not-change">Checking that behaviour did not change</h2>
+<p>A rewrite that is supposed to change nothing (a simplification, an optimisation, a refactor by an AI assistant) is hard to review by reading, and the existing tests only cover the cases somebody thought of. Two tools compare behaviour directly, by running both sides on the same generated inputs:</p>
+<div class="tw"><table><thead>
+<tr>
+<th>Question</th>
+<th>Use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>does this function still do what it did before my change?</td>
+<td><code>tsootr equiv</code>, a command: nothing to write</td>
+</tr>
+<tr>
+<td>do these two implementations of a trait behave the same?</td>
+<td><code>expect_equivalent</code>, in a test that stays in the project</td>
+</tr>
+</tbody>
+</table></div><p>Both look for a <strong>difference</strong>. Finding one is certain: they print an input that shows it. Finding none is evidence, not proof, because only the generated inputs were tried.</p>
+<h3 id="old-and-new-version-of-a-function-tsootr-equiv">Old and new version of a function: <code>tsootr equiv</code></h3>
+<p><code>tsootr equiv</code> finds the functions whose body changed since a git revision, builds both versions, and runs them on the same inputs:</p>
+<figure class="code"><pre tabindex="0"><code><i class="c">$ </i>tsootr equiv --base main
+different      shop/pricing.discount
+  input:   total = 0.00, percent = 10
+  main:    ok(0.00)
+  now:     err(EmptyTotal)
+  replay:  tsootr equiv shop/pricing.discount --base main --seed 0x5eed
+no difference  shop/pricing.round_total   (12000 inputs)
+not checked    shop/orders.place          needs capability `Payments`</code></pre></figure>
+<ul>
+<li><strong>Inputs</strong> are generated and shrunk as in property tests. A function's <code>requires</code> clauses discard invalid ones.</li>
+<li><strong>Compared</strong>: the returned value or the error, the final value of each <code>mut</code> parameter, and whether the function panicked. Speed is not compared: use <a href="#benchmarks">benchmarks</a>.</li>
+<li><strong>Capabilities</strong>: <code>Clock</code>, <code>Rand</code>, <code>Env</code> and <code>Fs</code> are replaced by their fakes, in the same starting state for both versions, and the files left in <code>Fs</code> are compared too.</li>
+<li><strong>Not checked</strong>, with the reason: a function whose signature, or a type in it, changed; a generic function; a parameter type without <code>Arbitrary</code>; a result type without <code>Eq</code>; any other capability. Read these changes by hand, or cover them with a test.</li>
+</ul>
+<p>A reported difference isn't always a bug: a bug fix changes behaviour on purpose. The command tells you what changed, and you decide whether you meant it. That is why <code>tsootr ci</code> doesn't run it. The flags are in <a href="../reference/cli.html#tsootr-equiv-flags">CLI reference</a>.</p>
+<h3 id="two-implementations-of-a-trait-expect_equivalent">Two implementations of a trait: <code>expect_equivalent</code></h3>
+<p>Tests that use a fake are only as good as the fake. If the in-memory repository accepts a duplicate email and the real database refuses it, the tests pass and production fails. <code>expect_equivalent</code> runs the same random sequences of method calls on two implementations and fails on the first call that answers differently:</p>
+<figure class="code"><pre tabindex="0"><code><i class="k">@integration</i>
+<i class="k">test</i> <i class="s">&quot;the in-memory repository behaves like PostgreSQL&quot;</i> <i class="k">with</i> <i class="t">Net</i>, <i class="t">Env</i>, <i class="t">Fs</i> {
+    expect_equivalent&lt;<i class="t">UserRepo</i>, <i class="t">UserId</i>&gt;(
+        <i class="k">fn</i>() =&gt; <i class="t">InMemoryUserRepo</i>.<i class="f">new</i>(),
+        <i class="k">fn</i>() =&gt; <i class="t">PgUserRepo</i> { db: <i class="k">try</i> testing.<i class="f">postgres</i>(migrations: <i class="s">&quot;migrations&quot;</i>) },
+        cases: <i class="n">50</i>)
+}</code></pre></figure>
+<figure class="code"><pre tabindex="0"><code>the implementations differ after 2 calls:
+  1. insert(NewUser { email: &quot;a@b.c&quot;, name: &quot;&quot; })   left: ok(User { id: #1, … })   right: ok(User { id: #1, … })
+  2. insert(NewUser { email: &quot;a@b.c&quot;, name: &quot;&quot; })   left: ok(User { id: #2, … })   right: err(DuplicateEmail)</code></pre></figure>
+<p>The sequence is shrunk to the shortest one that shows the difference. The second type argument, <code>UserId</code>, names an id type that each implementation generates in its own way: such ids are matched by order of appearance (<code>#1</code>, <code>#2</code>) instead of by value. The details are in <a href="../std/testing.html#comparing-two-implementations">std/testing</a>.</p>
+<p><a href="16-contracts.html#contracts-on-trait-methods">Contracts on the trait</a> check each call on its own. <code>expect_equivalent</code> also finds differences that only show over several calls, without anyone having to write the rule down.</p>
+<h2 id="fuzzing">Fuzzing</h2>
+<figure class="code"><figcaption>Not run</figcaption><pre tabindex="0"><code><i class="k">fuzz</i> <i class="s">&quot;request parser never panics&quot;</i> (data: <i class="t">Bytes</i>) {
+    _ = <i class="t">Result</i>.<i class="f">of</i>(<i class="k">fn</i>() =&gt; http.<i class="f">parse_request</i>(data));   <i class="c">// errors are fine, panics are findings</i>
+}</code></pre></figure>
+<p><code>tsootr fuzz &lt;name&gt;</code> runs coverage-guided fuzzing (libFuzzer-compatible) and saves the corpus in <code>fuzz/&lt;name&gt;/</code>. <code>tsootr test</code> re-runs every corpus entry as an ordinary regression test. Contracts (<a href="17-tooling-and-ai.html#contracts">17</a>) act as additional oracles during fuzzing.</p>
+<h2 id="testing-concurrent-code">Testing concurrent code</h2>
+<p><code>tsootr test</code> runs each test's tasks under the <strong>deterministic scheduler</strong> when the test is marked <code>@deterministic</code>, or when you pass <code>--deterministic</code> (CI default):</p>
+<ul>
+<li>Execution is single-threaded and the interleaving is chosen by a seeded PRNG.</li>
+<li>Fake time: <code>sleep(10m)</code> completes instantly once every task is blocked (with <code>FakeClock</code>).</li>
+<li>Tasks, <code>spawn</code> and shared state with <code>Mutex</code> are taught in <a href="13-concurrency.html">chapter 13</a>; this section is for when you get there.</li>
+<li><code>--explore=1000</code> runs the test under 1000 different interleavings. Each failure prints its seed, and <code>tsootr test --seed 0x5eed...</code> replays it exactly.</li>
+</ul>
+<figure class="code"><pre tabindex="0"><code><i class="k">@deterministic</i>
+<i class="k">test</i> <i class="s">&quot;two concurrent withdrawals never overdraw&quot;</i> {
+    <i class="k">val</i> acct = <i class="t">Arc</i>.<i class="f">new</i>(<i class="t">Mutex</i>.<i class="f">new</i>(<i class="t">Account</i> { balance: <i class="n">100</i> }));
+    <i class="k">scope</i> {
+        <i class="k">spawn</i> <i class="f">withdraw</i>(acct, <i class="n">80</i>);
+        <i class="k">spawn</i> <i class="f">withdraw</i>(acct, <i class="n">80</i>)
+    }
+    <i class="f">expect</i>(acct.<i class="f">lock</i>(<i class="k">fn</i>(a) =&gt; a.balance) &gt;= <i class="n">0</i>)
+}</code></pre></figure>
+<h2 id="http-and-integration-tests">HTTP and integration tests</h2>
+<figure class="code"><figcaption>Not run</figcaption><pre tabindex="0"><code><i class="k">test</i> <i class="s">&quot;POST /users validates email&quot;</i> {
+    <i class="k">val</i> app = http.<i class="t">TestClient</i>.<i class="f">new</i>(<i class="f">routes</i>());    <i class="c">// in-memory, no sockets</i>
+    <i class="k">val</i> res = app.<i class="f">post</i>(<i class="s">&quot;/users&quot;</i>, json: [<i class="s">&quot;email&quot;</i>: <i class="s">&quot;nope&quot;</i>]);
+    <i class="f">expect</i>(res.status == <i class="t">Status</i>.<i class="t">UnprocessableEntity</i>);
+    <i class="f">expect_snapshot</i>(res.<i class="f">json</i>())
+}
+
+<i class="k">@integration</i>
+<i class="k">test</i> <i class="s">&quot;against real postgres&quot;</i> <i class="k">with</i> <i class="t">Net</i>, <i class="t">Env</i> {
+    <i class="k">val</i> db = <i class="k">try</i> testing.<i class="f">postgres</i>();   <i class="c">// starts a throwaway container, dropped at the end</i>
+    <i class="f">expect</i>(<i class="k">try</i> db.query_one&lt;<i class="t">Int</i>&gt;(<i class="s">sql&quot;SELECT 1&quot;</i>) == <i class="n">1</i>)
+}</code></pre></figure>
+<p><code>tsootr test</code> skips <code>@integration</code> tests unless you pass <code>--integration</code>.</p>
+<h2 id="doc-tests">Doc tests</h2>
+<p>Code blocks in <code>///</code> doc comments are compiled and run as tests. An <code>// Output:</code> comment at the end of a block is checked against what the code prints. Documentation therefore cannot rot. The same rules check the code blocks of Markdown documentation with <code>tsootr test --docs</code>, including blocks marked <code>no_run</code> (compiled only) and <code>compile_fail</code> (must be rejected); see <a href="https://github.com/tsootr/bootstrap/blob/main/docs/internals/specs/doc-tests.md">doc tests</a>.</p>
+<figure class="code"><pre tabindex="0"><code><i class="c">/// Returns the n-th Fibonacci number.</i>
+<i class="c">///</i>
+<i class="c">/// ```tsootr</i>
+<i class="c">/// println(fib(10));</i>
+<i class="c">/// // Output: 55</i>
+<i class="c">/// ```</i>
+<i class="k">fn</i> <i class="f">fib</i>(n: <i class="t">Int</i>) -&gt; <i class="t">Int</i> {
+    <i class="k">if</i> n &lt; <i class="n">2</i> { n } <i class="k">else</i> { <i class="f">fib</i>(n - <i class="n">1</i>) + <i class="f">fib</i>(n - <i class="n">2</i>) }
+}</code></pre></figure>
+<h2 id="benchmarks">Benchmarks</h2>
+<figure class="code"><figcaption>Not run</figcaption><pre tabindex="0"><code><i class="k">bench</i> <i class="s">&quot;json encode 1k users&quot;</i> {
+    <i class="k">val</i> users = <i class="f">sample_users</i>(<i class="n">1000</i>);          <i class="c">// setup, not measured</i>
+    measure {
+        _ = json.<i class="f">encode</i>(users)
+    }
+}</code></pre></figure>
+<p><code>tsootr bench</code> reports time per iteration, allocations and bytes allocated per iteration. <code>--save base</code> and <code>--compare base</code> detect regressions.</p>
+<h2 id="coverage-mutation-testing-and-leak-checks">Coverage, mutation testing, and leak checks</h2>
+<ul>
+<li><code>tsootr test --coverage</code> gives line and branch coverage (lcov/HTML).</li>
+<li><code>tsootr test --mutate</code> mutates operators and constants and reports mutants that survive, i.e. code your tests don't really check.</li>
+<li><code>tsootr test --leaks</code> reports <code>Rc</code> cycles and tasks still alive at the end of a test.</li>
+</ul>
+<h2 id="design-rationale">Design rationale</h2>
+<ul>
+<li><strong>Tests next to code</strong> (Rust, Zig) shorten the edit–test loop, and both humans and AI agents find the tests without searching.</li>
+<li><strong>Capabilities instead of mocks</strong>: you never have to change production code to make it testable. Because tests start without capabilities, unit tests are hermetic.</li>
+<li><strong>Determinism as a feature</strong>: flaky concurrent tests are the main reason teams stop trusting their test suites. A replayable scheduler and fake time address that directly.</li>
+<li><strong>AI-assisted workflows</strong>: a fast, structured <code>tsootr test --json</code> output (failing expression, values, diff, location) lets an agent fix code in a tight loop.</li>
+</ul>
+<p class="edit"><a href="https://github.com/tsootr/book/blob/main/11-testing.md">See this page on GitHub</a></p><nav class="step" aria-label="Previous and next"><a href="10-modules-and-packages.html"><span>Previous</span>10. Modules and packages</a><a class="nx" href="12-capabilities.html" style="background:#f3d559"><span>Next</span>12. Capabilities</a></nav></main>
+<aside class="toc"><nav aria-label="On this page"><h2>On this page</h2><ul><li><a href="#test-blocks">Test blocks</a></li><li><a href="#assertions">Assertions</a></li><li><a href="#organising-tests">Organising tests</a></li><li><a href="#table-tests">Table tests</a></li><li><a href="#fakes-through-capabilities">Fakes through capabilities</a></li><li><a href="#snapshot-tests">Snapshot tests</a></li><li><a href="#property-based-tests">Property-based tests</a></li><li><a href="#checking-that-behaviour-did-not-change">Checking that behaviour did not change</a></li><li><a href="#fuzzing">Fuzzing</a></li><li><a href="#testing-concurrent-code">Testing concurrent code</a></li><li><a href="#http-and-integration-tests">HTTP and integration tests</a></li><li><a href="#doc-tests">Doc tests</a></li><li><a href="#benchmarks">Benchmarks</a></li><li><a href="#coverage-mutation-testing-and-leak-checks">Coverage, mutation testing, and leak checks</a></li><li><a href="#design-rationale">Design rationale</a></li></ul></nav></aside></div>
+<footer class="g ink"><span>Tsootr is open source under MIT or Apache 2.0, as you choose.</span><a href="https://github.com/tsootr/">github.com/tsootr</a></footer>
+</body></html>

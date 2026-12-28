@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Binary messages: std/wire · Tsootr</title>
+<meta name="description" content="A compact binary format for data that programs exchange or store: messages between services, events in a log or queue, cached values, files that must stay readable for years. Types describe themselves">
+<link rel="icon" href="../assets/favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;600;700&family=Geist+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar g" style="background:#6db351"><a class="brand" href="../index.html"><svg class="word" viewBox="281 863 684 127" role="img" aria-label="Tsootr" fill="currentColor" fill-rule="evenodd"><path d="M281 865.3H421.1L403.5 886.9H359.5V988.7H331.9V886.9H281Z"/><path d="M508.4 891.4H437C421 891.4 404.9 900 404.9 921C404.9 937 415 946.3 434 948.6L470 953.2C478 954.2 482 956.5 482 961C482 966 478 968.8 470 968.8H405.2V988.7H474C492 988.7 512.1 979 512.1 961C512.1 946.5 497 937.6 484 935.9L443 930.4C436 929.4 432.9 926 432.9 921C432.9 915 437 911 446 911H498.1Z"/><path d="M558.6 889.9H608.3a36 36 0 0 1 36 36V952.9a36 36 0 0 1-36 36H558.6a36 36 0 0 1-36-36V925.9a36 36 0 0 1 36-36ZM565.9 910.7a16 16 0 0 0-16 16V952.9a16 16 0 0 0 16 16H601.5a16 16 0 0 0 16-16V926.7a16 16 0 0 0-16-16Z"/><path d="M695.4 889.9H745.1a36 36 0 0 1 36 36V952.9a36 36 0 0 1-36 36H695.4a36 36 0 0 1-36-36V925.9a36 36 0 0 1 36-36ZM702.7 910.7a16 16 0 0 0-16 16V952.9a16 16 0 0 0 16 16H738.3a16 16 0 0 0 16-16V926.7a16 16 0 0 0-16-16Z"/><path d="M803.1 863.7H830.8V890.4H876V911H830.8V952.5a16 16 0 0 0 16 16H876V988.7H837.1a34 34 0 0 1-34-34Z"/><path d="M964.2 889.9V910.7H937.5a16 16 0 0 0-16 16V988.7H893.9V925.9a36 36 0 0 1 36-36Z"/></svg></a><nav aria-label="Main"><a href="../book/index.html">Book</a><a href="../reference/index.html">Reference</a><a href="index.html" class=in>Standard library</a><a href="../examples/index.html">Examples</a><a href="https://github.com/tsootr/">GitHub</a></nav></header><div class="title" style="background:#6db351"><div class="g"><a class="up" href="index.html">Standard library</a><h1>Binary messages: <code>std/wire</code></h1></div><svg preserveAspectRatio="xMidYMid slice" viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" fill="#f3d559"/><path d="M18 24V78A32 13 0 0 0 82 78V24Z" fill="#3a9bc8"/><path d="M18 42A32 13 0 0 0 82 42V60A32 13 0 0 1 18 60Z" fill="#fff"/><ellipse cx="50" cy="24" rx="32" ry="13" fill="#f4813e"/></svg></div>
+<div class="doc"><div class="side"><button class="menu" aria-expanded="false" aria-controls="side">All of standard library</button><nav id="side" aria-label="Standard library"><h2>Always there</h2><ul><li><a href="prelude.html">prelude</a></li><li><a href="str.html">str</a></li><li><a href="list.html">list</a></li><li><a href="map.html">map</a></li><li><a href="set.html">set</a></li><li><a href="iter.html">iter</a></li><li><a href="option-result.html">option-result</a></li><li><a href="task.html">task</a></li><li><a href="sync.html">sync</a></li></ul><h2>With an import</h2><ul><li><a href="collections.html">std/collections <small>planned</small></a></li><li><a href="time.html">std/time <small>planned</small></a></li><li><a href="time-locale.html">std/time/locale <small>planned</small></a></li><li><a href="fs.html">std/fs</a></li><li><a href="io.html">std/io</a></li><li><a href="cli.html">std/cli</a></li><li><a href="term.html">std/term</a></li><li><a href="tui.html">std/tui <small>planned</small></a></li><li><a href="os.html">std/os</a></li><li><a href="net.html">std/net</a></li><li><a href="tls.html">std/tls <small>planned</small></a></li><li><a href="http.html">std/http</a></li><li><a href="json.html">std/json</a></li><li><a href="toml.html">std/toml <small>planned</small></a></li><li><a href="yaml.html">std/yaml <small>planned</small></a></li><li><a href="html.html">std/html <small>planned</small></a></li><li><a href="xml.html">std/xml <small>planned</small></a></li><li><a href="sql.html">std/sql <small>planned</small></a></li><li><a href="redis.html">std/redis <small>planned</small></a></li><li><a href="mail.html">std/mail <small>planned</small></a></li><li><a href="log.html">std/log <small>planned</small></a></li><li><a href="metrics.html">std/metrics <small>planned</small></a></li><li><a href="config.html">std/config <small>planned</small></a></li><li><a href="crypto.html">std/crypto <small>planned</small></a></li><li><a href="crypto-raw.html">std/crypto/raw <small>planned</small></a></li><li><a href="hash.html">std/hash</a></li><li><a href="uuid.html">std/uuid <small>planned</small></a></li><li><a href="image.html">std/image <small>planned</small></a></li><li><a href="compress.html">std/compress <small>planned</small></a></li><li><a href="archive.html">std/archive <small>planned</small></a></li><li><a href="wire.html" aria-current=page>std/wire <small>planned</small></a></li><li><a href="encoding.html">std/encoding <small>planned</small></a></li><li><a href="math.html">std/math <small>planned</small></a></li><li><a href="simd.html">std/simd <small>planned</small></a></li><li><a href="gpu.html">std/gpu <small>planned</small></a></li><li><a href="gpu-ops.html">std/gpu/ops <small>planned</small></a></li><li><a href="unicode.html">std/unicode <small>planned</small></a></li><li><a href="regex.html">std/regex <small>planned</small></a></li><li><a href="interop.html">std/interop</a></li><li><a href="template.html">std/template</a></li><li><a href="testing.html">std/testing</a></li></ul></nav></div>
+<main id="main" class="text"><p class="warn"><b>This module is planned.</b> The compiler doesn’t include it yet. The page describes how it will work.</p><p class="intro">A compact binary format for data that programs exchange or store: messages between services, events in a log or queue, cached values, files that must stay readable for years. Types describe themselves with <code>@derive(Wire)</code> and a number on each field. The same types can also be read and written as Protocol Buffers, for systems written in other languages.</p><figure class="code"><pre tabindex="0"><code><i class="k">import</i> std/wire;
+<i class="k">import</i> std/wire.{<i class="t">Wire</i>};
+<i class="k">import</i> std/wire/protobuf;          <i class="c">// only for Protocol Buffers</i></code></pre></figure>
+<p>No capability is needed: the module works on <code>Bytes</code> and streams (<a href="io.html">io</a>).</p>
+<p>Guide: <a href="../book/14-building-a-web-service.html">14 — Building a web service</a> and <a href="../book/05-structs-and-enums.html">05</a> for the types it encodes.</p>
+<p><strong>When to use it instead of JSON:</strong> JSON (<a href="json.html">json</a>) is readable and accepted everywhere, which makes it right for public APIs. <code>std/wire</code> is smaller and much faster to read and write, keeps old data readable as types change (with a compatibility check in CI), and can read a single field of a large message without decoding the rest.</p>
+<figure class="code"><pre tabindex="0"><code><i class="k">@derive</i>(<i class="t">Wire</i>, <i class="t">Eq</i>, <i class="t">Debug</i>)
+@{ wire: (reserved: [<i class="n">4</i>]) }                  <i class="c">// number 4 belonged to a removed field</i>
+<i class="k">struct</i> <i class="t">OrderPlaced</i> {
+    <i class="k">@wire</i>(<i class="n">1</i>) id: <i class="t">Int</i>,
+    <i class="k">@wire</i>(<i class="n">2</i>) customer: <i class="t">Str</i>,
+    <i class="k">@wire</i>(<i class="n">3</i>) lines: <i class="t">List</i>&lt;<i class="t">Line</i>&gt;,
+    <i class="k">@wire</i>(<i class="n">5</i>) coupon: <i class="t">Option</i>&lt;<i class="t">Str</i>&gt;,           <i class="c">// added later: older data decodes as none</i>
+}
+
+<i class="k">@derive</i>(<i class="t">Wire</i>, <i class="t">Eq</i>, <i class="t">Debug</i>)
+<i class="k">struct</i> <i class="t">Line</i> {
+    <i class="k">@wire</i>(<i class="n">1</i>) sku: <i class="t">Str</i>,
+    <i class="k">@wire</i>(<i class="n">2</i>) quantity: <i class="t">Int32</i>,
+    <i class="k">@wire</i>(<i class="n">3</i>) price_cents: <i class="t">Int</i>,
+}
+
+<i class="k">val</i> event = <i class="t">OrderPlaced</i> {
+    id: <i class="n">1</i>, customer: <i class="s">&quot;ada&quot;</i>, lines: [<i class="t">Line</i> { sku: <i class="s">&quot;A1&quot;</i>, quantity: <i class="n">2</i>, price_cents: <i class="n">1250</i> }], coupon: <i class="k">none</i>,
+};
+<i class="k">val</i> bytes = wire.<i class="f">encode</i>(event);
+<i class="k">val</i> back = <i class="k">try</i> wire.decode&lt;<i class="t">OrderPlaced</i>&gt;(bytes);
+<i class="f">println</i>(back == event);
+<i class="c">// Output: true</i></code></pre></figure>
+<h2 id="field-numbers">Field numbers</h2>
+<p>The data stores <strong>numbers, not names</strong>: each field is identified by its <code>@wire(n)</code> number. This is what keeps old data readable.</p>
+<ul>
+<li>Every field needs a number. A missing one is a compile error that suggests the next free number.</li>
+<li>Numbers are unique within a type and start at 1. Their order doesn't matter.</li>
+<li>Renaming a field or moving it in the declaration changes nothing in the data.</li>
+<li>When a field is removed, its number goes into <code>reserved</code> on the type, so it can never be given to a new field that would misread old data. Using a reserved number is a compile error.</li>
+</ul>
+<p>Enum variants are numbered the same way:</p>
+<figure class="code"><pre tabindex="0"><code><i class="k">@derive</i>(<i class="t">Wire</i>, <i class="t">Eq</i>, <i class="t">Debug</i>)
+@{ wire: (unknown: <i class="t">Unknown</i>) }
+<i class="k">enum</i> <i class="t">Payment</i> {
+    <i class="k">@wire</i>(<i class="n">1</i>) <i class="t">Card</i>(last4: <i class="t">Str</i>),
+    <i class="k">@wire</i>(<i class="n">2</i>) <i class="t">Transfer</i>(iban: <i class="t">Str</i>),
+    <i class="k">@wire</i>(<i class="n">3</i>) <i class="t">Unknown</i>,                       <i class="c">// receives variants added in newer versions</i>
+}</code></pre></figure>
+<p>The fields of a data-carrying variant are numbered in order from 1 unless they have their own <code>@wire(n)</code>.</p>
+<h2 id="functions">Functions</h2>
+<div class="tw"><table><thead>
+<tr>
+<th>Signature</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>wire.encode&lt;T: Wire&gt;(value: T) -&gt; Bytes</code></td>
+<td>the compact binary form of <code>value</code></td>
+</tr>
+<tr>
+<td><code>wire.decode&lt;T: Wire&gt;(b: Bytes, limits: Limits = Limits {}) -&gt; T fails wire.DecodeError</code></td>
+<td>reads a whole message; unknown fields from newer versions are skipped</td>
+</tr>
+<tr>
+<td><code>wire.view&lt;T: Wire&gt;(b: Bytes, limits: Limits = Limits {}) -&gt; T.View fails wire.DecodeError</code></td>
+<td>reads fields on demand (<a href="#views-reading-without-decoding">views</a>)</td>
+</tr>
+<tr>
+<td><code>wire.write_framed&lt;T: Wire&gt;(mut w: W, value: T) -&gt; () fails IoError</code></td>
+<td>writes the length, then the message: for files and streams holding many messages</td>
+</tr>
+<tr>
+<td><code>wire.read_framed&lt;T: Wire&gt;(mut r: R, limits: Limits = Limits {}) -&gt; Option&lt;T&gt; fails wire.DecodeError, IoError</code></td>
+<td>the next message; <code>none</code> at the end of the stream</td>
+</tr>
+<tr>
+<td><code>wire.frames&lt;T: Wire&gt;(own r: R) -&gt; Iter&lt;T&gt; fails wire.DecodeError, IoError</code></td>
+<td>every framed message, one at a time</td>
+</tr>
+</tbody>
+</table></div><h2 id="views-reading-without-decoding">Views: reading without decoding</h2>
+<p>A message is stored as a small table of field positions followed by the values. A <strong>view</strong> uses that table to read any field directly from the bytes, without decoding or copying the rest. This matters when you scan many large messages but only need a few fields.</p>
+<figure class="code"><pre tabindex="0"><code><i class="k">fn</i> <i class="f">revenue</i>(log: <i class="t">List</i>&lt;<i class="t">Bytes</i>&gt;) -&gt; <i class="t">Int</i> <i class="k">fails</i> wire.<i class="t">DecodeError</i> {
+    <i class="k">mut</i> total = <i class="n">0</i>;
+    <i class="k">for</i> b <i class="k">in</i> log {
+        <i class="k">val</i> event = <i class="k">try</i> wire.view&lt;<i class="t">OrderPlaced</i>&gt;(b);
+        <i class="k">for</i> line <i class="k">in</i> event.<i class="f">lines</i>() {                 <i class="c">// nothing else is decoded</i>
+            total += line.<i class="f">quantity</i>().<i class="f">to_int</i>() * line.<i class="f">price_cents</i>();
+        }
+    }
+    total
+}
+
+<i class="f">println</i>(<i class="k">try</i> <i class="f">revenue</i>([wire.<i class="f">encode</i>(event), wire.<i class="f">encode</i>(event)]));
+<i class="c">// Output: 5000</i></code></pre></figure>
+<ul>
+<li><code>@derive(Wire)</code> generates the type <code>T.View</code>, with one method per field, named like the field: <code>view.customer() -&gt; Str</code>, <code>view.lines() -&gt; ListView&lt;Line.View&gt;</code>, <code>view.coupon() -&gt; Option&lt;Str&gt;</code>.</li>
+<li><code>fn to_owned(self) -&gt; T</code> on a view decodes everything.</li>
+<li><code>wire.view</code> checks every position and length in the data once, before returning. After that, no accessor can read outside the data, whatever the bytes contain.</li>
+<li>A view holds the <code>Bytes</code> it reads from (a shared, reference-counted buffer), not a borrow, so it can be kept, returned and sent to other tasks.</li>
+<li><code>Str</code> and <code>Bytes</code> values returned by a view share the same buffer instead of copying.</li>
+</ul>
+<p><strong>The trade-off:</strong> the position table makes messages slightly larger than Protocol Buffers. When size matters more than access speed (long-term storage, slow networks), compress with zstd (<a href="compress.html">compress</a>).</p>
+<h2 id="how-types-are-encoded">How types are encoded</h2>
+<div class="tw"><table><thead>
+<tr>
+<th>Tsootr</th>
+<th>Encoding</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Int</code>, <code>Int8</code> … <code>Int64</code>, <code>UInt8</code> … <code>UInt64</code></td>
+<td>fixed width, little-endian</td>
+</tr>
+<tr>
+<td><code>Float</code>, <code>Float32</code></td>
+<td>IEEE 754</td>
+</tr>
+<tr>
+<td><code>Decimal</code>, <code>BigInt</code></td>
+<td>the digits as a variable-length integer, plus the scale for <code>Decimal</code></td>
+</tr>
+<tr>
+<td><code>Int128</code>, <code>UInt128</code></td>
+<td>fixed width, little-endian</td>
+</tr>
+<tr>
+<td><code>Bool</code></td>
+<td>one byte</td>
+</tr>
+<tr>
+<td><code>Str</code>, <code>Bytes</code></td>
+<td>length and content; <code>Str</code> is checked to be valid UTF-8 when decoded</td>
+</tr>
+<tr>
+<td><code>Option&lt;T&gt;</code></td>
+<td>absent for <code>none</code>: costs nothing</td>
+</tr>
+<tr>
+<td><code>List&lt;T&gt;</code>, <code>Set&lt;T&gt;</code></td>
+<td>length and items</td>
+</tr>
+<tr>
+<td><code>Map&lt;K, V&gt;</code></td>
+<td>length and pairs</td>
+</tr>
+<tr>
+<td>struct with <code>@derive(Wire)</code></td>
+<td>a nested table</td>
+</tr>
+<tr>
+<td>enum with <code>@derive(Wire)</code></td>
+<td>the variant number, then its fields</td>
+</tr>
+<tr>
+<td><code>Time</code>, <code>Duration</code></td>
+<td>nanoseconds as <code>Int</code></td>
+</tr>
+<tr>
+<td><code>Date</code></td>
+<td>days since 1970-01-01</td>
+</tr>
+<tr>
+<td><a href="uuid.html"><code>Uuid</code></a></td>
+<td>16 bytes</td>
+</tr>
+</tbody>
+</table></div><p>Fields with their default value are still written; only <code>none</code> is omitted.</p>
+<h2 id="changing-types-safely">Changing types safely</h2>
+<p>Data written by an old version must stay readable by a new one, and usually the reverse, because services are rarely all updated at the same moment.</p>
+<div class="tw"><table><thead>
+<tr>
+<th>Change</th>
+<th>Allowed</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>add a field that is an <code>Option</code> or has a default</td>
+<td>yes: old data gives <code>none</code> or the default, old readers skip the new field</td>
+</tr>
+<tr>
+<td>remove a field, adding its number to <code>reserved</code></td>
+<td>yes: new readers skip it in old data</td>
+</tr>
+<tr>
+<td>rename a field, reorder fields</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>widen an integer type: <code>Int8</code> → <code>Int16</code> → <code>Int32</code> → <code>Int</code>, and the same for unsigned types</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>any other type change</td>
+<td>no</td>
+</tr>
+<tr>
+<td>add a required field (no default, not an <code>Option</code>)</td>
+<td>no: old data can't provide it</td>
+</tr>
+<tr>
+<td>add an enum variant</td>
+<td>yes, if old readers have an <code>unknown</code> variant to receive it; otherwise they fail with <code>UnknownVariant</code></td>
+</tr>
+<tr>
+<td>reuse a number</td>
+<td>never</td>
+</tr>
+</tbody>
+</table></div><h3 id="the-compatibility-check">The compatibility check</h3>
+<p><code>tsootr wire snapshot</code> records the layout of every public <code>Wire</code> type in <code>wire.lock</code>, which is committed with the code. <code>tsootr wire check</code>, run by <code>tsootr ci</code>, compares the current types with that file and fails on any change the table forbids:</p>
+<figure class="code"><pre tabindex="0"><code><b class="e">error[E1501]</b>: incompatible change to wire type `OrderPlaced`
+  --&gt; src/events.tsr:9:5
+   |
+ 9 |     @wire(3) lines: List&lt;LineV2&gt;,
+   |              ^^^^^^^^^^^^^^^^^^^ field 3 changed from List&lt;Line&gt; to List&lt;LineV2&gt;
+<b class="h">   = help:</b> give the new field a new number, and reserve 3 if the old field is removed</code></pre></figure>
+<p>After an intended, compatible change, <code>tsootr wire snapshot</code> updates the file, so the change shows up in code review (<a href="../reference/cli.html">CLI</a>).</p>
+<h2 id="protocol-buffers">Protocol Buffers</h2>
+<p>For systems written in other languages, <code>std/wire/protobuf</code> reads and writes the same types in the Protocol Buffers (proto3) format, using the same field numbers. Nothing changes in the type.</p>
+<div class="tw"><table><thead>
+<tr>
+<th>Signature</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>protobuf.encode&lt;T: Wire&gt;(value: T) -&gt; Bytes</code></td>
+<td>the Protocol Buffers form, using the field numbers</td>
+</tr>
+<tr>
+<td><code>protobuf.decode&lt;T: Wire&gt;(b: Bytes, limits: Limits = Limits {}) -&gt; T fails wire.DecodeError</code></td>
+<td>reads a Protocol Buffers message</td>
+</tr>
+</tbody>
+</table></div><div class="tw"><table><thead>
+<tr>
+<th>Tsootr</th>
+<th>Protocol Buffers</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Int</code>, <code>Int32</code>, <code>UInt64</code>, <code>UInt32</code></td>
+<td><code>int64</code>, <code>int32</code>, <code>uint64</code>, <code>uint32</code></td>
+</tr>
+<tr>
+<td><code>Int8</code>, <code>Int16</code>, <code>UInt8</code>, <code>UInt16</code></td>
+<td><code>int32</code> / <code>uint32</code>, range-checked when decoding</td>
+</tr>
+<tr>
+<td><code>Float</code>, <code>Float32</code>, <code>Bool</code></td>
+<td><code>double</code>, <code>float</code>, <code>bool</code></td>
+</tr>
+<tr>
+<td><code>Str</code>, <code>Bytes</code></td>
+<td><code>string</code>, <code>bytes</code></td>
+</tr>
+<tr>
+<td><code>Option&lt;T&gt;</code></td>
+<td><code>optional</code></td>
+</tr>
+<tr>
+<td><code>List&lt;T&gt;</code>, <code>Set&lt;T&gt;</code></td>
+<td><code>repeated</code></td>
+</tr>
+<tr>
+<td><code>Map&lt;K, V&gt;</code></td>
+<td><code>map</code></td>
+</tr>
+<tr>
+<td>enum without data</td>
+<td><code>enum</code>; <code>unknown</code> receives unrecognised values</td>
+</tr>
+<tr>
+<td>enum with data</td>
+<td><code>oneof</code></td>
+</tr>
+<tr>
+<td><code>Time</code>, <code>Duration</code></td>
+<td><code>google.protobuf.Timestamp</code>, <code>google.protobuf.Duration</code></td>
+</tr>
+</tbody>
+</table></div><ul>
+<li><code>tsootr gen proto api.proto</code> generates Tsootr types from a <code>.proto</code> file.</li>
+<li><code>tsootr wire schema OrderPlaced --format proto</code> writes the <code>.proto</code> file for a Tsootr type, to give to other teams.</li>
+<li>Views are a feature of the native format; Protocol Buffers data is always decoded in full.</li>
+<li>gRPC services are not part of this module.</li>
+</ul>
+<h2 id="limits">Limits</h2>
+<div class="tw"><table><thead>
+<tr>
+<th><code>Limits</code> field</th>
+<th>Default</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>max_size</code></td>
+<td><code>64_000_000</code></td>
+<td>bytes in one message</td>
+</tr>
+<tr>
+<td><code>max_depth</code></td>
+<td><code>64</code></td>
+<td>nesting of structs and lists</td>
+</tr>
+<tr>
+<td><code>max_list_len</code></td>
+<td><code>10_000_000</code></td>
+<td>items in one list or map</td>
+</tr>
+</tbody>
+</table></div><p>A message that claims a list of a billion items fails before any memory is allocated for it.</p>
+<h2 id="errors">Errors</h2>
+<figure class="code"><pre tabindex="0"><code><i class="c">// declared in std/wire</i>
+<i class="k">@derive</i>(<i class="t">Error</i>, <i class="t">Debug</i>)
+<i class="k">enum</i> <i class="t">DecodeError</i> {                                   <i class="c">// wire.DecodeError</i>
+    @{ msg: <i class="s">&quot;message is truncated&quot;</i> }
+    <i class="t">Truncated</i>,
+
+    @{ msg: <i class="s">&quot;invalid position </i>{at}<i class="s"> in message&quot;</i> }
+    <i class="t">InvalidOffset</i>(at: <i class="t">Int</i>),
+
+    @{ msg: <i class="s">&quot;field </i>{field}<i class="s"> at `</i>{path}<i class="s">` has the wrong type&quot;</i> }
+    <i class="t">WrongType</i>(field: <i class="t">Int</i>, path: <i class="t">Str</i>),
+
+    @{ msg: <i class="s">&quot;missing required field `</i>{path}<i class="s">`&quot;</i> }
+    <i class="t">MissingField</i>(path: <i class="t">Str</i>),
+
+    @{ msg: <i class="s">&quot;unknown variant </i>{number}<i class="s"> at `</i>{path}<i class="s">`&quot;</i> }
+    <i class="t">UnknownVariant</i>(path: <i class="t">Str</i>, number: <i class="t">Int</i>),
+
+    @{ msg: <i class="s">&quot;invalid UTF-8 in `</i>{path}<i class="s">`&quot;</i> }
+    <i class="t">InvalidUtf8</i>(path: <i class="t">Str</i>),
+
+    @{ msg: <i class="s">&quot;message exceeds the </i>{limit}<i class="s"> limit&quot;</i> }
+    <i class="t">LimitExceeded</i>(limit: <i class="t">Str</i>),
+}</code></pre></figure>
+<p><code>path</code> uses field names, such as <code>lines[2].quantity</code>, because the decoder knows the type.</p>
+<h2 id="testing">Testing</h2>
+<ul>
+<li>A round-trip property test covers every value of a type: <code>test &quot;wire round trip&quot; for (e: OrderPlaced) in any { expect_eq(try wire.decode&lt;OrderPlaced&gt;(wire.encode(e)), e) }</code> (<a href="../book/11-testing.html#property-based-tests">11</a>).</li>
+<li><code>expect_snapshot(wire.encode(sample))</code> stores the bytes, so any change to the encoding shows up in review (<a href="testing.html#assertions">testing</a>).</li>
+<li>To prove that old data stays readable, keep the old version of a type in the test file under another name, encode with it, and decode with the current type (<a href="../examples/wire/events.html">example</a>).</li>
+</ul>
+<h2 id="see-also">See also</h2>
+<p><a href="json.html">json</a> for human-readable data, <a href="compress.html">compress</a>, <a href="io.html">io</a>, <a href="redis.html">redis</a> streams, which carry <code>Bytes</code> well.</p>
+<h2 id="design-rationale">Design rationale</h2>
+<ul>
+<li><strong>Numbers, not names, identify fields.</strong> Names change as code is refactored; a number written once keeps old data readable. <code>reserved</code> stops a number from being reused for a different meaning.</li>
+<li><strong>A compatibility check in CI.</strong> Breaking old data is easy to do and hard to notice; checking each change against the previous schema catches it before it ships.</li>
+<li><strong>Views read without decoding.</strong> Many consumers need one or two fields of a large message. A view reads them in place, with bounds checks, instead of building the whole value.</li>
+<li><strong>Protocol Buffers as a second encoding, not the model.</strong> The types are ordinary Tsootr types with a derive; the Protocol Buffers form exists for exchanging data with systems written in other languages.</li>
+</ul>
+<p class="edit"><a href="https://github.com/tsootr/std-docs/blob/main/wire.md">See this page on GitHub</a></p><nav class="step" aria-label="Previous and next"><a href="archive.html"><span>Previous</span>std/archive</a><a class="nx" href="encoding.html" style="background:#6db351"><span>Next</span>std/encoding</a></nav></main>
+<aside class="toc"><nav aria-label="On this page"><h2>On this page</h2><ul><li><a href="#field-numbers">Field numbers</a></li><li><a href="#functions">Functions</a></li><li><a href="#views-reading-without-decoding">Views: reading without decoding</a></li><li><a href="#how-types-are-encoded">How types are encoded</a></li><li><a href="#changing-types-safely">Changing types safely</a></li><li><a href="#protocol-buffers">Protocol Buffers</a></li><li><a href="#limits">Limits</a></li><li><a href="#errors">Errors</a></li><li><a href="#testing">Testing</a></li><li><a href="#see-also">See also</a></li><li><a href="#design-rationale">Design rationale</a></li></ul></nav></aside></div>
+<footer class="g ink"><span>Tsootr is open source under MIT or Apache 2.0, as you choose.</span><a href="https://github.com/tsootr/">github.com/tsootr</a></footer>
+</body></html>

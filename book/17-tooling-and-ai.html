@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>17. Tooling and AI-assisted development · Tsootr</title>
+<meta name="description" content="Tsootr is designed for a world where a lot of code is written, reviewed and refactored by humans and AI agents together. This affects both the language (covered in earlier chapters) and the tools, whi">
+<link rel="icon" href="../assets/favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;600;700&family=Geist+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar g" style="background:#f3d559"><a class="brand" href="../index.html"><svg class="word" viewBox="281 863 684 127" role="img" aria-label="Tsootr" fill="currentColor" fill-rule="evenodd"><path d="M281 865.3H421.1L403.5 886.9H359.5V988.7H331.9V886.9H281Z"/><path d="M508.4 891.4H437C421 891.4 404.9 900 404.9 921C404.9 937 415 946.3 434 948.6L470 953.2C478 954.2 482 956.5 482 961C482 966 478 968.8 470 968.8H405.2V988.7H474C492 988.7 512.1 979 512.1 961C512.1 946.5 497 937.6 484 935.9L443 930.4C436 929.4 432.9 926 432.9 921C432.9 915 437 911 446 911H498.1Z"/><path d="M558.6 889.9H608.3a36 36 0 0 1 36 36V952.9a36 36 0 0 1-36 36H558.6a36 36 0 0 1-36-36V925.9a36 36 0 0 1 36-36ZM565.9 910.7a16 16 0 0 0-16 16V952.9a16 16 0 0 0 16 16H601.5a16 16 0 0 0 16-16V926.7a16 16 0 0 0-16-16Z"/><path d="M695.4 889.9H745.1a36 36 0 0 1 36 36V952.9a36 36 0 0 1-36 36H695.4a36 36 0 0 1-36-36V925.9a36 36 0 0 1 36-36ZM702.7 910.7a16 16 0 0 0-16 16V952.9a16 16 0 0 0 16 16H738.3a16 16 0 0 0 16-16V926.7a16 16 0 0 0-16-16Z"/><path d="M803.1 863.7H830.8V890.4H876V911H830.8V952.5a16 16 0 0 0 16 16H876V988.7H837.1a34 34 0 0 1-34-34Z"/><path d="M964.2 889.9V910.7H937.5a16 16 0 0 0-16 16V988.7H893.9V925.9a36 36 0 0 1 36-36Z"/></svg></a><nav aria-label="Main"><a href="index.html" class=in>Book</a><a href="../reference/index.html">Reference</a><a href="../std/index.html">Standard library</a><a href="../examples/index.html">Examples</a><a href="https://github.com/tsootr/">GitHub</a></nav></header><div class="title" style="background:#f3d559"><div class="g"><a class="up" href="index.html">Book</a><h1>17. Tooling and AI-assisted development</h1></div><svg preserveAspectRatio="xMidYMid slice" viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" fill="#3a9bc8"/><path d="M52 52H90V90H52Z" fill="#f3d559"/><path d="M10 52H48V90H10Z" fill="#ef4430"/><path d="M31 10H69V48H31Z" fill="#f4813e"/><path d="M50 10V24M29 52V66M71 52V66" stroke="#3a9bc8" stroke-width="8"/></svg></div>
+<div class="doc"><div class="side"><button class="menu" aria-expanded="false" aria-controls="side">All of the book</button><nav id="side" aria-label="Book"><h2>Learning the language</h2><ul><li><a href="01-getting-started.html"><b>1</b>Getting started</a></li><li><a href="02-basics.html"><b>2</b>Basics</a></li><li><a href="03-control-flow.html"><b>3</b>Control flow</a></li><li><a href="04-functions.html"><b>4</b>Functions</a></li><li><a href="05-structs-and-enums.html"><b>5</b>Structs, enums and tuples</a></li><li><a href="06-memory.html"><b>6</b>Memory</a></li><li><a href="07-strings-and-collections.html"><b>7</b>Strings and collections</a></li><li><a href="08-errors.html"><b>8</b>Errors and optional values</a></li><li><a href="09-traits-and-generics.html"><b>9</b>Traits and generics</a></li></ul><h2>Building programs</h2><ul><li><a href="10-modules-and-packages.html"><b>10</b>Modules and packages</a></li><li><a href="11-testing.html"><b>11</b>Testing</a></li><li><a href="12-capabilities.html"><b>12</b>Capabilities</a></li><li><a href="13-concurrency.html"><b>13</b>Concurrency and parallelism</a></li><li><a href="14-building-a-web-service.html"><b>14</b>Building a web service</a></li></ul><h2>Advanced topics</h2><ul><li><a href="15-metaprogramming.html"><b>15</b>Metaprogramming</a></li><li><a href="16-contracts.html"><b>16</b>Contracts</a></li><li><a href="17-tooling-and-ai.html" aria-current=page><b>17</b>Tooling and AI-assisted development</a></li><li><a href="18-writing-libraries.html"><b>18</b>Writing libraries</a></li><li><a href="19-gpu-programming.html"><b>19</b>GPU programming</a></li></ul><h2>Projects</h2><ul><li><a href="20-project-link-shortener.html"><b>20</b>A link shortener</a></li><li><a href="21-project-log-analyzer.html"><b>21</b>A command-line log analyzer</a></li><li><a href="22-project-text-generation.html"><b>22</b>A text generation service</a></li></ul></nav></div>
+<main id="main" class="text"><p class="intro">Tsootr is designed for a world where a lot of code is written, reviewed and refactored by humans and AI agents together. This affects both the language (covered in earlier chapters) and the tools, which are all part of the single <code>tsootr</code> binary.</p><h2 id="principles-for-an-ai-ready-language">Principles for an AI-ready language</h2>
+<div class="tw"><table><thead>
+<tr>
+<th>Principle</th>
+<th>How Tsootr applies it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>One obvious way</strong></td>
+<td>No overloading, no inheritance, one loop construct per purpose, one error mechanism, canonical formatting. Models produce idiomatic code more reliably when there is less to choose from.</td>
+</tr>
+<tr>
+<td><strong>Local reasoning</strong></td>
+<td>No aliasing (value semantics), explicit <code>&amp;</code> at mutation sites, explicit effects (<code>with</code>), no globals, fully annotated signatures. You can understand a function from its body and the signatures it calls.</td>
+</tr>
+<tr>
+<td><strong>Errors the compiler can catch</strong></td>
+<td>Exhaustive <code>match</code>, no null, no data races, unused results are errors, injection-safe templates. These mistakes are typical of generated code, and here they fail at compile time instead of in production.</td>
+</tr>
+<tr>
+<td><strong>Unambiguous grammar</strong></td>
+<td>Context-free, LL-friendly (one bounded lookahead rule, for type arguments), no significant indentation, explicit <code>;</code> terminators (newlines are whitespace, so code survives copy-paste, reflowing and streaming), a deterministic rule for <code>&lt;…&gt;</code> type arguments (no turbofish, no name-lookup-dependent parsing), and <code>[ ]</code> never means generics. Partial and streamed code still parses predictably.</td>
+</tr>
+<tr>
+<td><strong>Machine-readable everything</strong></td>
+<td>Diagnostics, test results, docs and the symbol index all have stable JSON output.</td>
+</tr>
+<tr>
+<td><strong>Fast feedback loops</strong></td>
+<td>Fast debug compiles, incremental checking, <code>tsootr check</code> in milliseconds for a single file, deterministic tests.</td>
+</tr>
+<tr>
+<td><strong>Grep-ability</strong></td>
+<td>Keywords mark the important operations: <code>try</code>, <code>fail</code>, <code>spawn</code>, <code>&amp;</code> (mutation), <code>.copy()</code> (cost), <code>using</code> (wiring), <code>panic(</code> (deliberate crash, with a reason). There is no single-character unwrap to hide a crash.</td>
+</tr>
+</tbody>
+</table></div><h2 id="formatter-tsootr-fmt">Formatter: <code>tsootr fmt</code></h2>
+<ul>
+<li>It is deterministic and has <strong>no configuration</strong>.</li>
+<li>It is idempotent, and a change to one line produces a minimal diff.</li>
+<li>It sorts and groups imports and removes unused ones.</li>
+<li><code>tsootr fmt --check</code> is meant for CI.</li>
+</ul>
+<h2 id="diagnostics">Diagnostics</h2>
+<p>Every diagnostic has a <strong>stable code</strong>, a primary location, optional secondary locations, an explanation and, where possible, <strong>machine-applicable fix-its</strong>.</p>
+<figure class="code"><pre tabindex="0"><code><b class="e">error[E0302]</b>: `names` is used later (line 4)
+  --&gt; src/team.tsr:3:23
+   |
+ 3 |     val team = Team { names }
+   |                       ^^^^^ moved here
+ 4 |     println(&quot;{names}&quot;)
+   |               ----- used later here
+<b class="h">   = help:</b> write `names.copy()` to keep an independent copy
+<b class="h">   = fix:</b> replace `names` (3:23) with `names: names.copy()`</code></pre></figure>
+<p><code>tsootr check --format json</code> prints the same information as structured data, one object per line. Spread over several lines for reading, the error above is:</p>
+<figure class="code"><pre tabindex="0"><code>{
+  &quot;code&quot;: &quot;E0302&quot;,
+  &quot;severity&quot;: &quot;error&quot;,
+  &quot;message&quot;: &quot;`names` is used later (line 4)&quot;,
+  &quot;primary&quot;: {&quot;file&quot;: &quot;src/team.tsr&quot;, &quot;line&quot;: 3, &quot;col&quot;: 23, &quot;label&quot;: &quot;moved here&quot;},
+  &quot;secondary&quot;: [{&quot;file&quot;: &quot;src/team.tsr&quot;, &quot;line&quot;: 4, &quot;col&quot;: 15, &quot;label&quot;: &quot;used later here&quot;}],
+  &quot;help&quot;: [&quot;write `names.copy()` to keep an independent copy&quot;],
+  &quot;notes&quot;: [],
+  &quot;fixes&quot;: [{&quot;title&quot;: &quot;copy explicitly&quot;, &quot;edits&quot;: [{&quot;file&quot;: &quot;src/team.tsr&quot;, &quot;range&quot;: [[3,23],[3,28]], &quot;text&quot;: &quot;names: names.copy()&quot;}]}],
+  &quot;docs&quot;: &quot;https://lang.tsootr.org/errors/E0302&quot;
+}</code></pre></figure>
+<ul>
+<li><code>tsootr explain E0302</code> prints a longer explanation with examples of wrong and corrected code, offline.</li>
+<li><code>tsootr fix</code> applies every machine-applicable fix.</li>
+<li>The compiler <strong>stops guessing early</strong>: after an error it does not cascade into dozens of follow-up errors. Each reported error is meant to be a real problem.</li>
+</ul>
+<h2 id="language-server">Language server</h2>
+<p><code>tsootr lsp</code> implements the Language Server Protocol (LSP), the standard way editors talk to language tools, with completion, hover (which shows conventions and capabilities), go-to-definition, find references, rename, inlay hints (inferred types, <code>move</code>/<code>copy</code> points), code actions (fix-its), semantic tokens, and test and benchmark code lenses.</p>
+<p>Agent-oriented extensions over the same server:</p>
+<ul>
+<li><code>tsootr query</code> answers structured questions about the codebase, e.g. <code>tsootr query 'callers(myapp/users.find)'</code> (queries use full package names: <code>~</code> exists only inside source files), <code>tsootr query 'implementors(Notes)'</code>, <code>tsootr query 'uses-capability(Net)'</code>.</li>
+<li><code>tsootr context &lt;symbol&gt;</code> prints a compact, token-efficient summary of a symbol: its signature, doc comment, capabilities, the signatures of its direct dependencies and its tests. It is meant to be pasted into model prompts.</li>
+<li><code>tsootr doc --format md|json</code> generates documentation, with doc-tested examples.</li>
+</ul>
+<h2 id="contracts">Contracts</h2>
+<p>Contracts are reusable, named, pure predicates (<code>contract positive(n: Int) = n &gt; 0</code>) used in <code>requires</code>, <code>ensures</code> and <code>invariant</code> clauses. Their semantics are specified in <a href="16-contracts.html">16 — Contracts</a>. Here is why they matter for tooling and AI-assisted development:</p>
+<figure class="code"><pre tabindex="0"><code><i class="k">contract</i> <i class="f">valid_transfer</i>(from: <i class="t">Account</i>, to: <i class="t">Account</i>, amount: <i class="t">Money</i>) {
+    <i class="f">positive</i>(amount.cents);
+    from.currency == to.currency  <i class="k">else</i> <i class="s">&quot;currency mismatch&quot;</i>;
+}
+
+<i class="k">fn</i> <i class="f">transfer</i>(<i class="k">mut</i> from: <i class="t">Account</i>, <i class="k">mut</i> to: <i class="t">Account</i>, amount: <i class="t">Money</i>) -&gt; ()
+    <i class="k">fails</i> <i class="t">TransferError</i>
+    <i class="k">requires</i> <i class="f">valid_transfer</i>(from, to, amount)
+    <i class="k">ensures</i>  from.balance + to.balance == <i class="f">old</i>(from.balance + to.balance)
+{ ... }</code></pre></figure>
+<ul>
+<li><strong>Specification for generated code.</strong> A model asked to implement <code>transfer</code> gets a precise, machine-checked target. <code>tsootr context transfer</code> includes the contracts.</li>
+<li><strong>Free test oracles.</strong> Property tests and fuzzers use <code>requires</code> to filter inputs and <code>ensures</code> to judge outputs (<a href="16-contracts.html#contracts-and-testing">16</a>), so an AI-written change that breaks a contract fails right away, with clause-level blame.</li>
+<li><strong>Checked in debug builds, tests and fuzzing.</strong> Release builds check nothing, and <code>--contracts=all|pub|none</code> chooses the checks of the others. Because contracts are pure, removing them never changes behaviour.</li>
+<li><strong>Shared specs for fakes.</strong> Contracts on capability trait methods bind both the production implementation and the test fakes (<a href="16-contracts.html#contracts-on-trait-methods">16</a>).</li>
+</ul>
+<h2 id="reviewing-a-rewrite">Reviewing a rewrite</h2>
+<p>AI assistants often rewrite code that already works, to simplify it or make it faster. The result usually looks right, and the tests usually pass, but neither shows that the behaviour is the same. <code>tsootr equiv</code> compares each changed function with its earlier version on generated inputs and prints an input for which they differ (<a href="11-testing.html#checking-that-behaviour-did-not-change">11</a>).</p>
+<p>This changes what the reviewer has to do. Instead of reading every line for a subtle change, they read a short list of differences and decide which were intended, then look at the functions reported as not checked. An agent can do the first pass itself: run <code>tsootr equiv --json</code>, fix the differences it didn't intend, and explain the others.</p>
+<p>It works without extra annotations because of rules the language already has: a signature names every side effect (<code>with</code>), parameters are the only values a function can change (<code>mut</code>), and there is no global state. So the compiler knows what to supply to a function and what to compare afterwards.</p>
+<h2 id="lints">Lints</h2>
+<p><code>tsootr lint</code> is part of <code>tsootr check</code>. Lints have stable names and three levels (<code>allow</code>, <code>warn</code>, <code>deny</code>), set in <code>tsootr.toml</code> under <code>[lints]</code>. The exact rules are in the <a href="../reference/cli.html#lints">reference</a>. Setting the level of a lint marked <em>planned</em> is an error until it is built.</p>
+<div class="tw"><table><thead>
+<tr>
+<th>Lint</th>
+<th>Default</th>
+<th>Catches</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>unread-variable</code></td>
+<td>warn</td>
+<td>a variable that nothing reads</td>
+</tr>
+<tr>
+<td><code>deprecated</code></td>
+<td>warn</td>
+<td>a use of something with <code>@deprecated(&quot;…&quot;)</code></td>
+</tr>
+<tr>
+<td><code>unused-label</code></td>
+<td>warn</td>
+<td>a loop label that no <code>break</code>/<code>continue</code> uses</td>
+</tr>
+<tr>
+<td><code>prefer-val</code></td>
+<td>warn</td>
+<td>a <code>mut</code> variable never reassigned or mutated: use <code>val</code></td>
+</tr>
+<tr>
+<td><code>needless-catch</code></td>
+<td>warn</td>
+<td>a <code>catch</code> after something that can't fail</td>
+</tr>
+<tr>
+<td><code>large-plain</code></td>
+<td>deny</td>
+<td><code>@derive(Plain)</code> on types over 64 bytes</td>
+</tr>
+<tr>
+<td><code>committed-only</code></td>
+<td>deny (CI)</td>
+<td><code>@only</code> on tests</td>
+</tr>
+<tr>
+<td><code>dead-store</code></td>
+<td>warn</td>
+<td>a value overwritten before it was ever read (<em>planned</em>)</td>
+</tr>
+<tr>
+<td><code>panic-on-absence</code></td>
+<td>warn</td>
+<td><code>?? panic(…)</code> outside <code>main</code> and tests (<em>planned</em>)</td>
+</tr>
+<tr>
+<td><code>unnamed-literal-arg</code></td>
+<td>warn</td>
+<td><code>f(x, true, 3)</code> with more than 2 parameters: use <code>f(x, deep: true, limit: 3)</code></td>
+</tr>
+<tr>
+<td><code>lock-across-io</code></td>
+<td>warn</td>
+<td>blocking I/O while holding a <code>Mutex</code> (<em>planned</em>)</td>
+</tr>
+<tr>
+<td><code>pub-error-type</code></td>
+<td>warn</td>
+<td>public functions of a library that <code>fails Error</code></td>
+</tr>
+<tr>
+<td><code>float-money</code></td>
+<td>warn</td>
+<td>a <code>Float</code> field, parameter or column named like an amount (<code>price</code>, <code>amount</code>, <code>total</code>, <code>balance</code>, <code>cost</code>, <code>tax</code>): suggests <code>Decimal</code> (<a href="../std/math.html#decimal">math</a>) (<em>planned</em>)</td>
+</tr>
+<tr>
+<td><code>gpu-unproven-write</code></td>
+<td>warn</td>
+<td>a write in a <code>@kernel</code> that the compiler can't prove free of races between GPU threads; checked at run time by <code>CpuGpu</code> in tests (<a href="19-gpu-programming.html#races-between-gpu-threads">19</a>) (<em>planned</em>)</td>
+</tr>
+<tr>
+<td><code>secret-branch</code></td>
+<td>warn</td>
+<td>a value of an <code>@secret</code> type used in a condition or as an index: use <code>std/crypto/ct</code> (<a href="../std/crypto.html#constant-time-operations">crypto</a>) (<em>planned</em>)</td>
+</tr>
+<tr>
+<td><code>raw-archive</code></td>
+<td>warn</td>
+<td><code>archive.raw_tar_writer</code> outside tests: it can produce archives that are unsafe to extract (<em>planned</em>)</td>
+</tr>
+<tr>
+<td><code>raw-html</code></td>
+<td>warn</td>
+<td><code>Html.raw(…)</code>: unescaped HTML, to be reviewed (<em>planned</em>)</td>
+</tr>
+<tr>
+<td><code>raw-xml</code></td>
+<td>warn</td>
+<td><code>XmlDoc.raw(…)</code>: unescaped XML, to be reviewed (<em>planned</em>)</td>
+</tr>
+<tr>
+<td><code>shadowed-trait-method</code></td>
+<td>warn</td>
+<td>an inherent method with the same name as a method of a trait the type implements (<em>planned</em>)</td>
+</tr>
+<tr>
+<td><code>missing-docs</code></td>
+<td>allow (warn for <code>pub</code> in libraries)</td>
+<td>undocumented public items (<em>planned</em>)</td>
+</tr>
+<tr>
+<td><code>ambiguous-angle</code></td>
+<td>warn</td>
+<td><code>f(a &lt; b, c &gt; (d))</code>, which is read as a call with type arguments (<em>planned</em>)</td>
+</tr>
+</tbody>
+</table></div><h2 id="conventions-for-ai-agents-agentsmd">Conventions for AI agents (<code>AGENTS.md</code>)</h2>
+<p><code>tsootr new</code> creates an <code>AGENTS.md</code> that tells AI coding agents how to work on the project:</p>
+<figure class="code"><pre tabindex="0"><code>- Build/check: `tsootr check --format json`
+- Test: `tsootr test --json` (use `--seed` from failures to reproduce)
+- Format: `tsootr fmt` (never hand-format)
+- Apply compiler fix-its with `tsootr fix` before editing by hand
+- Prefer adding a `test` block next to the code you change
+- After a refactor: `tsootr equiv --json`; explain every difference and every function not checked
+- Side effects must go through capabilities; never add global state</code></pre></figure>
+<h2 id="editor-and-ci-integration">Editor and CI integration</h2>
+<ul>
+<li><code>tsootr ci</code> runs <code>fmt --check</code>, <code>check</code>, <code>lint</code>, <code>test --deterministic</code>, <code>audit</code> and <code>build --release</code>, with output tuned for CI logs (GitHub Actions annotations, JUnit XML).</li>
+<li><code>tsootr watch</code> re-runs <code>check</code>/<code>test</code> on save.</li>
+<li><code>tsootr repl</code> is a REPL for experiments. It compiles expressions incrementally with the debug backend.</li>
+</ul>
+<h2 id="design-rationale">Design rationale</h2>
+<ul>
+<li>Most of the &quot;AI-friendly&quot; properties are simply good language design taken seriously: explicitness, locality, a single idiom and good errors. They help humans just as much.</li>
+<li>Machine-readable interfaces (JSON diagnostics, <code>query</code>, <code>context</code>) are cheap to provide when they are designed in from the start, and they turn the compiler into a reliable tool for agents rather than something whose output they have to screen-scrape.</li>
+</ul>
+<p class="edit"><a href="https://github.com/tsootr/book/blob/main/17-tooling-and-ai.md">See this page on GitHub</a></p><nav class="step" aria-label="Previous and next"><a href="16-contracts.html"><span>Previous</span>16. Contracts</a><a class="nx" href="18-writing-libraries.html" style="background:#f3d559"><span>Next</span>18. Writing libraries</a></nav></main>
+<aside class="toc"><nav aria-label="On this page"><h2>On this page</h2><ul><li><a href="#principles-for-an-ai-ready-language">Principles for an AI-ready language</a></li><li><a href="#formatter-tsootr-fmt">Formatter: tsootr fmt</a></li><li><a href="#diagnostics">Diagnostics</a></li><li><a href="#language-server">Language server</a></li><li><a href="#contracts">Contracts</a></li><li><a href="#reviewing-a-rewrite">Reviewing a rewrite</a></li><li><a href="#lints">Lints</a></li><li><a href="#conventions-for-ai-agents-agentsmd">Conventions for AI agents (AGENTS.md)</a></li><li><a href="#editor-and-ci-integration">Editor and CI integration</a></li><li><a href="#design-rationale">Design rationale</a></li></ul></nav></aside></div>
+<footer class="g ink"><span>Tsootr is open source under MIT or Apache 2.0, as you choose.</span><a href="https://github.com/tsootr/">github.com/tsootr</a></footer>
+</body></html>

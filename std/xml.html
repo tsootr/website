@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>XML: std/xml · Tsootr</title>
+<meta name="description" content="Reading and producing XML: converting your types to and from XML with @derive(Xml) (for XML APIs such as payment providers, banks, SOAP services or SAML), writing XML documents with xml&quot;…&quot; template li">
+<link rel="icon" href="../assets/favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;600;700&family=Geist+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar g" style="background:#6db351"><a class="brand" href="../index.html"><svg class="word" viewBox="281 863 684 127" role="img" aria-label="Tsootr" fill="currentColor" fill-rule="evenodd"><path d="M281 865.3H421.1L403.5 886.9H359.5V988.7H331.9V886.9H281Z"/><path d="M508.4 891.4H437C421 891.4 404.9 900 404.9 921C404.9 937 415 946.3 434 948.6L470 953.2C478 954.2 482 956.5 482 961C482 966 478 968.8 470 968.8H405.2V988.7H474C492 988.7 512.1 979 512.1 961C512.1 946.5 497 937.6 484 935.9L443 930.4C436 929.4 432.9 926 432.9 921C432.9 915 437 911 446 911H498.1Z"/><path d="M558.6 889.9H608.3a36 36 0 0 1 36 36V952.9a36 36 0 0 1-36 36H558.6a36 36 0 0 1-36-36V925.9a36 36 0 0 1 36-36ZM565.9 910.7a16 16 0 0 0-16 16V952.9a16 16 0 0 0 16 16H601.5a16 16 0 0 0 16-16V926.7a16 16 0 0 0-16-16Z"/><path d="M695.4 889.9H745.1a36 36 0 0 1 36 36V952.9a36 36 0 0 1-36 36H695.4a36 36 0 0 1-36-36V925.9a36 36 0 0 1 36-36ZM702.7 910.7a16 16 0 0 0-16 16V952.9a16 16 0 0 0 16 16H738.3a16 16 0 0 0 16-16V926.7a16 16 0 0 0-16-16Z"/><path d="M803.1 863.7H830.8V890.4H876V911H830.8V952.5a16 16 0 0 0 16 16H876V988.7H837.1a34 34 0 0 1-34-34Z"/><path d="M964.2 889.9V910.7H937.5a16 16 0 0 0-16 16V988.7H893.9V925.9a36 36 0 0 1 36-36Z"/></svg></a><nav aria-label="Main"><a href="../book/index.html">Book</a><a href="../reference/index.html">Reference</a><a href="index.html" class=in>Standard library</a><a href="../examples/index.html">Examples</a><a href="https://github.com/tsootr/">GitHub</a></nav></header><div class="title" style="background:#6db351"><div class="g"><a class="up" href="index.html">Standard library</a><h1>XML: <code>std/xml</code></h1></div><svg preserveAspectRatio="xMidYMid slice" viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" fill="#f3d559"/><path d="M18 24V78A32 13 0 0 0 82 78V24Z" fill="#3a9bc8"/><path d="M18 42A32 13 0 0 0 82 42V60A32 13 0 0 1 18 60Z" fill="#fff"/><ellipse cx="50" cy="24" rx="32" ry="13" fill="#f4813e"/></svg></div>
+<div class="doc"><div class="side"><button class="menu" aria-expanded="false" aria-controls="side">All of standard library</button><nav id="side" aria-label="Standard library"><h2>Always there</h2><ul><li><a href="prelude.html">prelude</a></li><li><a href="str.html">str</a></li><li><a href="list.html">list</a></li><li><a href="map.html">map</a></li><li><a href="set.html">set</a></li><li><a href="iter.html">iter</a></li><li><a href="option-result.html">option-result</a></li><li><a href="task.html">task</a></li><li><a href="sync.html">sync</a></li></ul><h2>With an import</h2><ul><li><a href="collections.html">std/collections <small>planned</small></a></li><li><a href="time.html">std/time <small>planned</small></a></li><li><a href="time-locale.html">std/time/locale <small>planned</small></a></li><li><a href="fs.html">std/fs</a></li><li><a href="io.html">std/io</a></li><li><a href="cli.html">std/cli</a></li><li><a href="term.html">std/term</a></li><li><a href="tui.html">std/tui <small>planned</small></a></li><li><a href="os.html">std/os</a></li><li><a href="net.html">std/net</a></li><li><a href="tls.html">std/tls <small>planned</small></a></li><li><a href="http.html">std/http</a></li><li><a href="json.html">std/json</a></li><li><a href="toml.html">std/toml <small>planned</small></a></li><li><a href="yaml.html">std/yaml <small>planned</small></a></li><li><a href="html.html">std/html <small>planned</small></a></li><li><a href="xml.html" aria-current=page>std/xml <small>planned</small></a></li><li><a href="sql.html">std/sql <small>planned</small></a></li><li><a href="redis.html">std/redis <small>planned</small></a></li><li><a href="mail.html">std/mail <small>planned</small></a></li><li><a href="log.html">std/log <small>planned</small></a></li><li><a href="metrics.html">std/metrics <small>planned</small></a></li><li><a href="config.html">std/config <small>planned</small></a></li><li><a href="crypto.html">std/crypto <small>planned</small></a></li><li><a href="crypto-raw.html">std/crypto/raw <small>planned</small></a></li><li><a href="hash.html">std/hash</a></li><li><a href="uuid.html">std/uuid <small>planned</small></a></li><li><a href="image.html">std/image <small>planned</small></a></li><li><a href="compress.html">std/compress <small>planned</small></a></li><li><a href="archive.html">std/archive <small>planned</small></a></li><li><a href="wire.html">std/wire <small>planned</small></a></li><li><a href="encoding.html">std/encoding <small>planned</small></a></li><li><a href="math.html">std/math <small>planned</small></a></li><li><a href="simd.html">std/simd <small>planned</small></a></li><li><a href="gpu.html">std/gpu <small>planned</small></a></li><li><a href="gpu-ops.html">std/gpu/ops <small>planned</small></a></li><li><a href="unicode.html">std/unicode <small>planned</small></a></li><li><a href="regex.html">std/regex <small>planned</small></a></li><li><a href="interop.html">std/interop</a></li><li><a href="template.html">std/template</a></li><li><a href="testing.html">std/testing</a></li></ul></nav></div>
+<main id="main" class="text"><p class="warn"><b>This module is planned.</b> The compiler doesn’t include it yet. The page describes how it will work.</p><p class="intro">Reading and producing XML: converting your types to and from XML with <code>@derive(Xml)</code> (for XML APIs such as payment providers, banks, SOAP services or SAML), writing XML documents with <code>xml&quot;…&quot;</code> template literals (feeds, sitemaps, exports), and exploring documents of unknown shape as a tree of elements.</p><figure class="code"><pre tabindex="0"><code><i class="k">import</i> std/xml;
+<i class="k">import</i> std/xml.{<i class="t">Xml</i>, <i class="t">XmlDoc</i>, <i class="t">Element</i>};</code></pre></figure>
+<p>Parsing is <strong>safe by default</strong>: external entities and DTDs are never resolved, and depth and size are limited, so a hostile document can't read your files or exhaust memory.</p>
+<figure class="code"><pre tabindex="0"><code><i class="c">// Decoding a response from an XML API</i>
+<i class="k">@derive</i>(<i class="t">Xml</i>, <i class="t">Debug</i>)
+@{ xml: (rename: <i class="s">&quot;PaymentResponse&quot;</i>) }
+<i class="k">struct</i> <i class="t">PaymentResponse</i> {
+    <i class="k">@xml</i>(attribute) id: <i class="t">Str</i>,
+    status: <i class="t">PaymentStatus</i>,
+    <i class="k">@xml</i>(rename: <i class="s">&quot;Amount&quot;</i>) amount: <i class="t">Decimal</i>,
+    <i class="k">@xml</i>(rename: <i class="s">&quot;Message&quot;</i>) message: <i class="t">Option</i>&lt;<i class="t">Str</i>&gt;,
+}
+
+<i class="k">@derive</i>(<i class="t">Xml</i>, <i class="t">Debug</i>)
+<i class="k">enum</i> <i class="t">PaymentStatus</i> { <i class="t">Accepted</i>, <i class="t">Declined</i>, <i class="t">Pending</i> }
+
+<i class="k">val</i> body = <i class="s">&quot;&quot;&quot;
+    &lt;PaymentResponse id=&quot;p-81&quot;&gt;&lt;status&gt;Accepted&lt;/status&gt;&lt;Amount&gt;12.50&lt;/Amount&gt;&lt;/PaymentResponse&gt;
+    &quot;&quot;&quot;</i>;
+<i class="k">val</i> res = <i class="k">try</i> xml.decode&lt;<i class="t">PaymentResponse</i>&gt;(body);
+<i class="f">println</i>(<i class="s">&quot;</i>{res.id}<i class="s"> </i>{res.amount}<i class="s"> </i>{res.message}<i class="s">&quot;</i>);
+<i class="c">// Output: p-81 12.50 none</i></code></pre></figure>
+<figure class="code"><pre tabindex="0"><code><i class="c">// Producing a document from a template</i>
+<i class="k">struct</i> <i class="t">Post</i> { title: <i class="t">Str</i>, url: <i class="t">Str</i>, published: <i class="t">Time</i> }
+
+<i class="k">fn</i> <i class="f">feed</i>(posts: <i class="t">List</i>&lt;<i class="t">Post</i>&gt;) -&gt; <i class="t">XmlDoc</i> =&gt; <i class="s">xml&quot;&quot;&quot;
+    &lt;?xml version=&quot;1.0&quot; encoding=&quot;utf-8&quot;?&gt;
+    &lt;rss version=&quot;2.0&quot;&gt;
+      &lt;channel&gt;
+        &lt;title&gt;Engineering blog&lt;/title&gt;
+        &lt;item :for=</i>{p <i class="k">in</i> posts}<i class="s">&gt;
+          &lt;title&gt;</i>{p.title}<i class="s">&lt;/title&gt;
+          &lt;link&gt;</i>{p.url}<i class="s">&lt;/link&gt;
+          &lt;pubDate&gt;</i>{p.published.<i class="f">format</i>(<i class="s">&quot;ddd, DD MMM YYYY HH:mm:ss Z&quot;</i>)}<i class="s">&lt;/pubDate&gt;
+        &lt;/item&gt;
+      &lt;/channel&gt;
+    &lt;/rss&gt;
+    &quot;&quot;&quot;</i>;</code></pre></figure>
+<p>Guide: <a href="../book/14-building-a-web-service.html">14 — Building a web service</a> and <a href="../book/15-metaprogramming.html#template-literals">15 — Template literals</a>.</p>
+<p><strong>Which to use:</strong> <code>@derive(Xml)</code> when the XML maps to your types (most API work), <code>xml&quot;…&quot;</code> when you write a document whose layout you want to see (feeds, sitemaps, reports), and <code>xml.parse</code> with <code>Element</code> when you only need a few values from a document of unknown or very irregular shape.</p>
+<h2 id="xml-templates"><code>xml&quot;…&quot;</code> templates</h2>
+<p>Template literals work as for HTML (<a href="html.html">html</a>): the compiler parses the markup at compile time, and every <code>{value}</code> is escaped for its position. XML rules apply:</p>
+<ul>
+<li>element and attribute names are any well-formed XML names, including namespace prefixes (<code>&lt;atom:link&gt;</code>, <code>xmlns:atom=&quot;…&quot;</code>);</li>
+<li>every element must be closed: empty elements are written <code>&lt;br/&gt;</code>;</li>
+<li>an optional <code>&lt;?xml version=&quot;1.0&quot; encoding=&quot;utf-8&quot;?&gt;</code> prolog at the start;</li>
+<li><code>:for={x in xs}</code>, <code>:if={cond}</code>, <code>:else</code> and <code>&lt;template&gt;</code> work exactly as in HTML templates;</li>
+<li>there are no components; for reuse, call a function returning <code>XmlDoc</code> inside <code>{ }</code>.</li>
+</ul>
+<div class="tw"><table><thead>
+<tr>
+<th>Position</th>
+<th>Accepts</th>
+<th>Escaping</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>text</td>
+<td>any <code>ToXml</code> value: <code>Str</code>, numbers, <code>Bool</code>, <code>Url</code>, <code>Time</code>, <code>Date</code>, <code>XmlDoc</code>, <code>Option&lt;T&gt;</code>, <code>List&lt;T&gt;</code></td>
+<td><code>&lt;</code>, <code>&gt;</code>, <code>&amp;</code> become entities</td>
+</tr>
+<tr>
+<td>attribute value</td>
+<td>the same</td>
+<td>attribute escaping (<code>&quot;</code>, <code>'</code> too)</td>
+</tr>
+<tr>
+<td>CDATA</td>
+<td><code>{xml.cdata(s)}</code></td>
+<td>wrapped in <code>&lt;![CDATA[…]]&gt;</code>, with any <code>]]&gt;</code> inside split safely</td>
+</tr>
+<tr>
+<td>names</td>
+<td>no interpolation</td>
+<td>names are always literal</td>
+</tr>
+</tbody>
+</table></div><p><code>XmlDoc.raw(s)</code> inserts text unchanged; the lint <code>raw-xml</code> reports it.</p>
+<h3 id="xmldoc"><code>XmlDoc</code></h3>
+<div class="tw"><table><thead>
+<tr>
+<th>Signature</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>xml&quot;…&quot;</code></td>
+<td>a literal; its type is <code>XmlDoc</code></td>
+</tr>
+<tr>
+<td><code>XmlDoc.empty() -&gt; XmlDoc</code>, <code>XmlDoc.join(parts: List&lt;XmlDoc&gt;) -&gt; XmlDoc</code></td>
+<td>no content; several documents one after the other</td>
+</tr>
+<tr>
+<td><code>fn to_str(self) -&gt; Str</code></td>
+<td>the document as text</td>
+</tr>
+<tr>
+<td><code>fn write_to(self, mut w: Writer) -&gt; () fails IoError</code></td>
+<td>streams the document without building the string</td>
+</tr>
+<tr>
+<td><code>fn pretty(self) -&gt; Str</code></td>
+<td>indented, for logs and debugging</td>
+</tr>
+</tbody>
+</table></div><p><code>XmlDoc</code> implements <code>Show</code>, <code>Debug</code>, <code>Eq</code> and <code>IntoResponse</code> (as <code>application/xml; charset=utf-8</code>): <code>Response.xml(doc)</code> or return it from a handler.</p>
+<h2 id="derivexml"><code>@derive(Xml)</code></h2>
+<div class="tw"><table><thead>
+<tr>
+<th>Signature</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>xml.encode&lt;T: Xml&gt;(value: T) -&gt; Str</code></td>
+<td>with an <code>&lt;?xml?&gt;</code> prolog</td>
+</tr>
+<tr>
+<td><code>xml.encode&lt;T: Xml&gt;(value: T, pretty: Bool) -&gt; Str</code></td>
+<td>the same as <code>encode</code>, indented with 2 spaces when <code>pretty: true</code></td>
+</tr>
+<tr>
+<td><code>xml.decode&lt;T: Xml&gt;(text: Str) -&gt; T fails DecodeError</code></td>
+<td>also accepts <code>Bytes</code></td>
+</tr>
+<tr>
+<td><code>xml.decode_reader&lt;T: Xml&gt;(mut r: Reader) -&gt; T fails DecodeError, IoError</code></td>
+<td>the same as <code>decode</code>, from a stream</td>
+</tr>
+<tr>
+<td><code>xml.stream&lt;T: Xml&gt;(mut r: Reader, element: Str) -&gt; Iter&lt;T&gt; fails DecodeError, IoError</code></td>
+<td>decodes each <code>&lt;element&gt;</code> of a large document one at a time: <code>xml.stream&lt;Product&gt;(&amp;file.reader(), element: &quot;product&quot;)</code></td>
+</tr>
+</tbody>
+</table></div><h3 id="how-types-map-to-xml">How types map to XML</h3>
+<div class="tw"><table><thead>
+<tr>
+<th>Tsootr</th>
+<th>XML</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>struct</td>
+<td>an element named after the type (or <code>rename</code>), with one child element per field</td>
+</tr>
+<tr>
+<td>field</td>
+<td>a child element named after the field; <code>attribute</code> makes it an XML attribute, <code>text</code> makes it the element's text</td>
+</tr>
+<tr>
+<td><code>Str</code>, numbers, <code>Bool</code>, <code>Decimal</code></td>
+<td>text</td>
+</tr>
+<tr>
+<td><code>Option&lt;T&gt;</code></td>
+<td>the element is left out for <code>none</code>; a missing element decodes as <code>none</code></td>
+</tr>
+<tr>
+<td><code>List&lt;T&gt;</code></td>
+<td>the element repeated once per item; <code>wrapper: &quot;items&quot;</code> puts them inside an <code>&lt;items&gt;</code> container</td>
+</tr>
+<tr>
+<td>enum without data</td>
+<td>its variant name as text</td>
+</tr>
+<tr>
+<td>enum with data</td>
+<td>an element named after the variant</td>
+</tr>
+<tr>
+<td><code>Time</code>, <code>Date</code>, <code>Duration</code></td>
+<td>ISO 8601 text</td>
+</tr>
+<tr>
+<td><code>Bytes</code></td>
+<td>base64 text</td>
+</tr>
+</tbody>
+</table></div><h3 id="attributes">Attributes</h3>
+<div class="tw"><table><thead>
+<tr>
+<th>Attribute</th>
+<th>On</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>rename: &quot;x&quot;</code></td>
+<td>type, field, variant</td>
+<td>the element or attribute name</td>
+</tr>
+<tr>
+<td><code>rename_all: &quot;PascalCase&quot;</code></td>
+<td>type</td>
+<td>also <code>&quot;camelCase&quot;</code>, <code>&quot;kebab-case&quot;</code>, <code>&quot;snake_case&quot;</code></td>
+</tr>
+<tr>
+<td><code>attribute</code></td>
+<td>field</td>
+<td>an XML attribute instead of a child element</td>
+</tr>
+<tr>
+<td><code>text</code></td>
+<td>field</td>
+<td>the element's text content (at most one field)</td>
+</tr>
+<tr>
+<td><code>namespace: &quot;uri&quot;</code>, <code>prefix: &quot;p&quot;</code></td>
+<td>type, field</td>
+<td>the element's namespace; declared once at the top when encoding</td>
+</tr>
+<tr>
+<td><code>wrapper: &quot;name&quot;</code></td>
+<td><code>List</code> field</td>
+<td>a container element around the repeated items</td>
+</tr>
+<tr>
+<td><code>skip</code>, <code>default</code>, <code>flatten</code></td>
+<td>field</td>
+<td>as for <code>Data</code> (<a href="json.html#attributes">json</a>)</td>
+</tr>
+<tr>
+<td><code>deny_unknown</code></td>
+<td>type</td>
+<td>unknown elements are a decode error (by default they are ignored)</td>
+</tr>
+</tbody>
+</table></div><h2 id="element-the-document-tree"><code>Element</code>: the document tree</h2>
+<div class="tw"><table><thead>
+<tr>
+<th>Signature</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>xml.parse(text: Str) -&gt; Element fails DecodeError</code></td>
+<td>the root element</td>
+</tr>
+<tr>
+<td><code>fn name(self) -&gt; Str</code>, <code>fn namespace(self) -&gt; Option&lt;Str&gt;</code></td>
+<td>the element's local name; its namespace URI</td>
+</tr>
+<tr>
+<td><code>fn attr(self, name: Str) -&gt; Option&lt;Str&gt;</code></td>
+<td>the value of one attribute</td>
+</tr>
+<tr>
+<td><code>fn attrs(self) -&gt; Map&lt;Str, Str&gt;</code></td>
+<td>every attribute, in document order</td>
+</tr>
+<tr>
+<td><code>fn children(self) -&gt; List&lt;Element&gt;</code></td>
+<td>child elements, in order</td>
+</tr>
+<tr>
+<td><code>fn child(self, name: Str) -&gt; Option&lt;Element&gt;</code></td>
+<td>the first child with that name</td>
+</tr>
+<tr>
+<td><code>fn text(self) -&gt; Str</code></td>
+<td>all text inside, concatenated</td>
+</tr>
+<tr>
+<td><code>fn find(self, path: Str) -&gt; Option&lt;Element&gt;</code> / <code>fn find_all(self, path: Str) -&gt; List&lt;Element&gt;</code></td>
+<td>a simple path: <code>&quot;channel/item/title&quot;</code>, <code>&quot;*/price&quot;</code>, <code>&quot;item[@id='3']&quot;</code></td>
+</tr>
+<tr>
+<td><code>fn decode&lt;T: Xml&gt;(self) -&gt; T fails DecodeError</code></td>
+<td>converts a subtree to a typed value</td>
+</tr>
+</tbody>
+</table></div><figure class="code"><pre tabindex="0"><code><i class="k">val</i> posts = [
+    <i class="t">Post</i> { title: <i class="s">&quot;Faster builds&quot;</i>, url: <i class="s">&quot;https://example.com/1&quot;</i>, published: <i class="k">try</i> <i class="t">Time</i>.<i class="f">parse</i>(<i class="s">&quot;2026-03-01T09:00:00Z&quot;</i>) },
+    <i class="t">Post</i> { title: <i class="s">&quot;Q &amp; A&quot;</i>, url: <i class="s">&quot;https://example.com/2&quot;</i>, published: <i class="k">try</i> <i class="t">Time</i>.<i class="f">parse</i>(<i class="s">&quot;2026-03-08T09:00:00Z&quot;</i>) },
+];
+<i class="k">val</i> doc = <i class="k">try</i> xml.<i class="f">parse</i>(<i class="f">feed</i>(posts).<i class="f">to_str</i>());
+<i class="k">val</i> titles = doc.<i class="f">find_all</i>(<i class="s">&quot;channel/item/title&quot;</i>).<i class="f">map</i>(<i class="k">fn</i>(e) =&gt; e.<i class="f">text</i>());
+<i class="f">println</i>(titles);                                    <i class="c">// `&amp;` was escaped, and read back</i>
+<i class="f">println</i>(doc.<i class="f">attr</i>(<i class="s">&quot;version&quot;</i>));
+<i class="c">// Output:</i>
+<i class="c">// [Faster builds, Q &amp; A]</i>
+<i class="c">// some(2.0)</i></code></pre></figure>
+<h2 id="limits-and-security">Limits and security</h2>
+<div class="tw"><table><thead>
+<tr>
+<th><code>XmlOptions</code> field</th>
+<th>Default</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>max_depth</code></td>
+<td>256</td>
+<td>nesting limit</td>
+</tr>
+<tr>
+<td><code>max_size</code></td>
+<td>10 MB</td>
+<td>document size limit for <code>decode</code> and <code>parse</code> (<code>stream</code> has no total limit)</td>
+</tr>
+<tr>
+<td><code>max_attributes</code></td>
+<td>256</td>
+<td>per element</td>
+</tr>
+</tbody>
+</table></div><p>Pass them as <code>options:</code> to any decoding function. DTDs (<code>&lt;!DOCTYPE …&gt;</code>) are rejected with <code>DtdNotAllowed</code>, and entities other than the five predefined ones (<code>&amp;lt;</code>, <code>&amp;gt;</code>, <code>&amp;amp;</code>, <code>&amp;quot;</code>, <code>&amp;apos;</code>) and numeric references are never expanded. There is no option to enable them.</p>
+<h2 id="errors">Errors</h2>
+<figure class="code"><pre tabindex="0"><code><i class="c">// declared in std/xml</i>
+<i class="k">@derive</i>(<i class="t">Error</i>, <i class="t">Debug</i>)
+<i class="k">enum</i> <i class="t">DecodeError</i> {                                   <i class="c">// xml.DecodeError</i>
+    @{ msg: <i class="s">&quot;invalid XML at line </i>{line}<i class="s">, column </i>{column}<i class="s">: </i>{reason}<i class="s">&quot;</i> }
+    <i class="t">Syntax</i>(line: <i class="t">Int</i>, column: <i class="t">Int</i>, reason: <i class="t">Str</i>),
+
+    @{ msg: <i class="s">&quot;expected </i>{expected}<i class="s"> at `</i>{path}<i class="s">`, found </i>{found:?}<i class="s">&quot;</i> }
+    <i class="t">WrongType</i>(path: <i class="t">Str</i>, expected: <i class="t">Str</i>, found: <i class="t">Str</i>),
+
+    @{ msg: <i class="s">&quot;missing element `</i>{name}<i class="s">` at `</i>{path}<i class="s">`&quot;</i> }
+    <i class="t">MissingElement</i>(path: <i class="t">Str</i>, name: <i class="t">Str</i>),
+
+    @{ msg: <i class="s">&quot;unknown element `</i>{name}<i class="s">` at `</i>{path}<i class="s">`&quot;</i> }
+    <i class="t">UnknownElement</i>(path: <i class="t">Str</i>, name: <i class="t">Str</i>),
+
+    @{ msg: <i class="s">&quot;DTDs are not allowed&quot;</i> }
+    <i class="t">DtdNotAllowed</i>,
+
+    @{ msg: <i class="s">&quot;document exceeds the </i>{limit}<i class="s"> limit&quot;</i> }
+    <i class="t">LimitExceeded</i>(limit: <i class="t">Str</i>),
+}</code></pre></figure>
+<p><code>path</code> names the location with element names, such as <code>PaymentResponse/Amount</code>.</p>
+<h2 id="testing">Testing</h2>
+<ul>
+<li><code>expect_snapshot(feed(posts))</code> compares the rendered document, normalised (attribute order, whitespace), with a stored copy (<a href="testing.html#assertions">testing</a>).</li>
+<li><code>xml.parse(doc.to_str())</code> gives an <code>Element</code> to query with <code>find</code> in assertions.</li>
+<li><code>expect_err(xml.decode&lt;PaymentResponse&gt;(bad), .MissingElement(..))</code> checks error handling.</li>
+</ul>
+<h2 id="see-also">See also</h2>
+<ul>
+<li><a href="html.html">html</a>, whose template rules <code>xml&quot;…&quot;</code> shares.</li>
+<li><a href="json.html">json</a> and <a href="encoding.html">encoding</a> for other formats.</li>
+<li><a href="http.html#response">http</a> for <code>Response.xml</code>.</li>
+</ul>
+<h2 id="design-rationale">Design rationale</h2>
+<ul>
+<li><strong>Safe parsing without options.</strong> External entities and DTDs let a document read local files or expand to gigabytes. Most applications never need them, so the parser never resolves them, and there is no switch to turn that on by mistake.</li>
+<li><strong>Three ways in, for three jobs.</strong> A derive for documents that match types, templates for documents whose layout you want to see, and a tree for documents of irregular shape. Each is the shortest correct code for its job.</li>
+<li><strong>Templates are checked at compile time.</strong> An unclosed element or a misplaced value is a compile error, and every value is escaped for its position, so a feed can't be broken by a title containing <code>&lt;</code>.</li>
+</ul>
+<p class="edit"><a href="https://github.com/tsootr/std-docs/blob/main/xml.md">See this page on GitHub</a></p><nav class="step" aria-label="Previous and next"><a href="html.html"><span>Previous</span>std/html</a><a class="nx" href="sql.html" style="background:#6db351"><span>Next</span>std/sql</a></nav></main>
+<aside class="toc"><nav aria-label="On this page"><h2>On this page</h2><ul><li><a href="#xml-templates">xml&quot;…&quot; templates</a></li><li><a href="#derivexml">@derive(Xml)</a></li><li><a href="#element-the-document-tree">Element: the document tree</a></li><li><a href="#limits-and-security">Limits and security</a></li><li><a href="#errors">Errors</a></li><li><a href="#testing">Testing</a></li><li><a href="#see-also">See also</a></li><li><a href="#design-rationale">Design rationale</a></li></ul></nav></aside></div>
+<footer class="g ink"><span>Tsootr is open source under MIT or Apache 2.0, as you choose.</span><a href="https://github.com/tsootr/">github.com/tsootr</a></footer>
+</body></html>

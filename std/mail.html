@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Email: std/mail · Tsootr</title>
+<meta name="description" content="Building email messages and sending them through an SMTP server: account confirmations, password resets, receipts, alerts. It works with any SMTP server or relay, including the SMTP endpoints of trans">
+<link rel="icon" href="../assets/favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;600;700&family=Geist+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar g" style="background:#6db351"><a class="brand" href="../index.html"><svg class="word" viewBox="281 863 684 127" role="img" aria-label="Tsootr" fill="currentColor" fill-rule="evenodd"><path d="M281 865.3H421.1L403.5 886.9H359.5V988.7H331.9V886.9H281Z"/><path d="M508.4 891.4H437C421 891.4 404.9 900 404.9 921C404.9 937 415 946.3 434 948.6L470 953.2C478 954.2 482 956.5 482 961C482 966 478 968.8 470 968.8H405.2V988.7H474C492 988.7 512.1 979 512.1 961C512.1 946.5 497 937.6 484 935.9L443 930.4C436 929.4 432.9 926 432.9 921C432.9 915 437 911 446 911H498.1Z"/><path d="M558.6 889.9H608.3a36 36 0 0 1 36 36V952.9a36 36 0 0 1-36 36H558.6a36 36 0 0 1-36-36V925.9a36 36 0 0 1 36-36ZM565.9 910.7a16 16 0 0 0-16 16V952.9a16 16 0 0 0 16 16H601.5a16 16 0 0 0 16-16V926.7a16 16 0 0 0-16-16Z"/><path d="M695.4 889.9H745.1a36 36 0 0 1 36 36V952.9a36 36 0 0 1-36 36H695.4a36 36 0 0 1-36-36V925.9a36 36 0 0 1 36-36ZM702.7 910.7a16 16 0 0 0-16 16V952.9a16 16 0 0 0 16 16H738.3a16 16 0 0 0 16-16V926.7a16 16 0 0 0-16-16Z"/><path d="M803.1 863.7H830.8V890.4H876V911H830.8V952.5a16 16 0 0 0 16 16H876V988.7H837.1a34 34 0 0 1-34-34Z"/><path d="M964.2 889.9V910.7H937.5a16 16 0 0 0-16 16V988.7H893.9V925.9a36 36 0 0 1 36-36Z"/></svg></a><nav aria-label="Main"><a href="../book/index.html">Book</a><a href="../reference/index.html">Reference</a><a href="index.html" class=in>Standard library</a><a href="../examples/index.html">Examples</a><a href="https://github.com/tsootr/">GitHub</a></nav></header><div class="title" style="background:#6db351"><div class="g"><a class="up" href="index.html">Standard library</a><h1>Email: <code>std/mail</code></h1></div><svg preserveAspectRatio="xMidYMid slice" viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" fill="#f3d559"/><path d="M18 24V78A32 13 0 0 0 82 78V24Z" fill="#3a9bc8"/><path d="M18 42A32 13 0 0 0 82 42V60A32 13 0 0 1 18 60Z" fill="#fff"/><ellipse cx="50" cy="24" rx="32" ry="13" fill="#f4813e"/></svg></div>
+<div class="doc"><div class="side"><button class="menu" aria-expanded="false" aria-controls="side">All of standard library</button><nav id="side" aria-label="Standard library"><h2>Always there</h2><ul><li><a href="prelude.html">prelude</a></li><li><a href="str.html">str</a></li><li><a href="list.html">list</a></li><li><a href="map.html">map</a></li><li><a href="set.html">set</a></li><li><a href="iter.html">iter</a></li><li><a href="option-result.html">option-result</a></li><li><a href="task.html">task</a></li><li><a href="sync.html">sync</a></li></ul><h2>With an import</h2><ul><li><a href="collections.html">std/collections <small>planned</small></a></li><li><a href="time.html">std/time <small>planned</small></a></li><li><a href="time-locale.html">std/time/locale <small>planned</small></a></li><li><a href="fs.html">std/fs</a></li><li><a href="io.html">std/io</a></li><li><a href="cli.html">std/cli</a></li><li><a href="term.html">std/term</a></li><li><a href="tui.html">std/tui <small>planned</small></a></li><li><a href="os.html">std/os</a></li><li><a href="net.html">std/net</a></li><li><a href="tls.html">std/tls <small>planned</small></a></li><li><a href="http.html">std/http</a></li><li><a href="json.html">std/json</a></li><li><a href="toml.html">std/toml <small>planned</small></a></li><li><a href="yaml.html">std/yaml <small>planned</small></a></li><li><a href="html.html">std/html <small>planned</small></a></li><li><a href="xml.html">std/xml <small>planned</small></a></li><li><a href="sql.html">std/sql <small>planned</small></a></li><li><a href="redis.html">std/redis <small>planned</small></a></li><li><a href="mail.html" aria-current=page>std/mail <small>planned</small></a></li><li><a href="log.html">std/log <small>planned</small></a></li><li><a href="metrics.html">std/metrics <small>planned</small></a></li><li><a href="config.html">std/config <small>planned</small></a></li><li><a href="crypto.html">std/crypto <small>planned</small></a></li><li><a href="crypto-raw.html">std/crypto/raw <small>planned</small></a></li><li><a href="hash.html">std/hash</a></li><li><a href="uuid.html">std/uuid <small>planned</small></a></li><li><a href="image.html">std/image <small>planned</small></a></li><li><a href="compress.html">std/compress <small>planned</small></a></li><li><a href="archive.html">std/archive <small>planned</small></a></li><li><a href="wire.html">std/wire <small>planned</small></a></li><li><a href="encoding.html">std/encoding <small>planned</small></a></li><li><a href="math.html">std/math <small>planned</small></a></li><li><a href="simd.html">std/simd <small>planned</small></a></li><li><a href="gpu.html">std/gpu <small>planned</small></a></li><li><a href="gpu-ops.html">std/gpu/ops <small>planned</small></a></li><li><a href="unicode.html">std/unicode <small>planned</small></a></li><li><a href="regex.html">std/regex <small>planned</small></a></li><li><a href="interop.html">std/interop</a></li><li><a href="template.html">std/template</a></li><li><a href="testing.html">std/testing</a></li></ul></nav></div>
+<main id="main" class="text"><p class="warn"><b>This module is planned.</b> The compiler doesn’t include it yet. The page describes how it will work.</p><p class="intro">Building email messages and sending them through an SMTP server: account confirmations, password resets, receipts, alerts. It works with any SMTP server or relay, including the SMTP endpoints of transactional email services.</p><figure class="code"><pre tabindex="0"><code><i class="k">import</i> std/mail;
+<i class="k">import</i> std/mail.{<i class="t">Smtp</i>, <i class="t">Message</i>, <i class="t">Address</i>, <i class="t">Attachment</i>};</code></pre></figure>
+<p>Connecting needs <code>Net</code>. Like a database handle (<a href="sql.html#connecting">sql</a>), an <code>Smtp</code> is created once in <code>main</code> and passed to the code that sends.</p>
+<figure class="code"><pre tabindex="0"><code><i class="k">import</i> std/html;
+<i class="k">import</i> std/html.{<i class="t">Html</i>};
+
+<i class="k">struct</i> <i class="t">Order</i> { number: <i class="t">Int</i>, email: <i class="t">Str</i> }
+
+<i class="k">fn</i> <i class="f">receipt_page</i>(order: <i class="t">Order</i>) -&gt; <i class="t">Html</i> =&gt; <i class="s">html&quot;&lt;h1&gt;Order </i>{order.number}<i class="s">&lt;/h1&gt;&lt;p&gt;Thank you!&lt;/p&gt;&quot;</i>;
+
+<i class="k">fn</i> <i class="f">send_receipt</i>(smtp: <i class="t">Smtp</i>, order: <i class="t">Order</i>, pdf: <i class="t">Bytes</i>) -&gt; () <i class="k">fails</i> <i class="t">MailError</i> {
+    <i class="k">val</i> from = <i class="k">try</i> <i class="t">Address</i>.<i class="f">parse</i>(<i class="s">&quot;Shop &lt;orders@shop.example&gt;&quot;</i>);
+    <i class="k">val</i> msg = <i class="t">Message</i>.<i class="f">new</i>(from, [<i class="k">try</i> <i class="t">Address</i>.<i class="f">parse</i>(order.email)], <i class="s">&quot;Your order </i>{order.number}<i class="s">&quot;</i>)
+        .<i class="f">text</i>(<i class="s">&quot;Thank you for your order. The receipt is attached.&quot;</i>)
+        .<i class="f">html</i>(<i class="f">receipt_page</i>(order))                       <i class="c">// an Html value from std/html</i>
+        .<i class="f">attach</i>(<i class="t">Attachment</i>.<i class="f">new</i>(<i class="s">&quot;receipt.pdf&quot;</i>, <i class="s">&quot;application/pdf&quot;</i>, pdf));
+    _ = <i class="k">try</i> smtp.<i class="f">send</i>(msg);
+}
+
+<i class="k">val</i> smtp = <i class="t">Smtp</i>.<i class="f">memory</i>();                            <i class="c">// keeps messages instead of sending them</i>
+<i class="k">try</i> <i class="f">send_receipt</i>(smtp, <i class="t">Order</i> { number: <i class="n">1042</i>, email: <i class="s">&quot;ada@example.com&quot;</i> }, <i class="s">b&quot;%PDF-1.7&quot;</i>);
+<i class="k">val</i> sent = smtp.<i class="f">sent</i>()[<i class="n">0</i>];
+<i class="f">println</i>(<i class="s">&quot;</i>{sent.subject}<i class="s"> → </i>{sent.to.<i class="f">map</i>(<i class="k">fn</i>(a) =&gt; a.<i class="f">email</i>())}<i class="s">&quot;</i>);
+<i class="c">// Output: Your order 1042 → [ada@example.com]</i></code></pre></figure>
+<p>Guide: <a href="../book/14-building-a-web-service.html">14 — Building a web service</a>.</p>
+<h2 id="connecting">Connecting</h2>
+<div class="tw"><table><thead>
+<tr>
+<th>Signature</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>mail.connect(url: Str) -&gt; Smtp fails MailError with Net</code></td>
+<td>opens a connection pool; nothing is sent yet</td>
+</tr>
+<tr>
+<td><code>mail.connect_with(url: Str, opts: SmtpOptions) -&gt; Smtp fails MailError with Net</code></td>
+<td>the same, with the options below</td>
+</tr>
+<tr>
+<td><code>fn ping(self) -&gt; () fails MailError</code></td>
+<td>connects and authenticates, for health checks</td>
+</tr>
+</tbody>
+</table></div><div class="tw"><table><thead>
+<tr>
+<th>URL</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>smtp://user:pass@host:587</code></td>
+<td>plain connection upgraded to TLS before authenticating (STARTTLS); the connection <strong>fails</strong> if the server doesn't offer TLS</td>
+</tr>
+<tr>
+<td><code>smtps://user:pass@host:465</code></td>
+<td>TLS from the start (<a href="tls.html">tls</a>)</td>
+</tr>
+<tr>
+<td><code>smtp+insecure://host:25</code></td>
+<td>no TLS; accepted only for <code>localhost</code> and private addresses, such as a relay on the same machine</td>
+</tr>
+</tbody>
+</table></div><p>Put the URL, with its password, in configuration marked <code>secret</code> (<a href="config.html">config</a>), not in code.</p>
+<div class="tw"><table><thead>
+<tr>
+<th><code>SmtpOptions</code> field</th>
+<th>Default</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>max</code></td>
+<td><code>4</code></td>
+<td>connections in the pool</td>
+</tr>
+<tr>
+<td><code>timeout</code></td>
+<td><code>30s</code></td>
+<td>for each SMTP command</td>
+</tr>
+<tr>
+<td><code>hello_name</code></td>
+<td>the host name</td>
+<td>the name the client gives the server when it connects</td>
+</tr>
+<tr>
+<td><code>dkim</code></td>
+<td><code>none</code></td>
+<td><code>some(DkimKey.from_pem(selector: &quot;mail&quot;, domain: &quot;shop.example&quot;, pem: key))</code>: signs every message, for servers that don't sign for you</td>
+</tr>
+</tbody>
+</table></div><p>An <code>Smtp</code> is <code>Copy</code> and <code>Send</code>, and copies share the pool, like <code>Db</code>.</p>
+<h2 id="message"><code>Message</code></h2>
+<div class="tw"><table><thead>
+<tr>
+<th>Signature</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Message.new(from: Address, to: List&lt;Address&gt;, subject: Str) -&gt; Message</code></td>
+<td>a message without a body yet</td>
+</tr>
+<tr>
+<td><code>fn text(own self, body: Str) -&gt; Message</code></td>
+<td>the plain-text body</td>
+</tr>
+<tr>
+<td><code>fn html(own self, body: Html) -&gt; Message</code></td>
+<td>the HTML body; with <code>text</code>, mail programs show the one they support</td>
+</tr>
+<tr>
+<td><code>fn cc(own self, a: List&lt;Address&gt;) -&gt; Message</code>, <code>bcc</code>, <code>reply_to</code></td>
+<td><code>bcc</code> addresses receive the message but aren't written in it</td>
+</tr>
+<tr>
+<td><code>fn attach(own self, a: Attachment) -&gt; Message</code></td>
+<td>adds a file shown as an attachment</td>
+</tr>
+<tr>
+<td><code>fn inline(own self, a: Attachment, content_id: Str) -&gt; Message</code></td>
+<td>an image shown inside the HTML body: <code>&lt;img src=&quot;cid:logo&quot;&gt;</code></td>
+</tr>
+<tr>
+<td><code>fn header(own self, name: Str, value: Str) -&gt; Message</code></td>
+<td>an extra header, such as <code>List-Unsubscribe</code></td>
+</tr>
+<tr>
+<td><code>fn to_bytes(self) -&gt; Bytes</code></td>
+<td>the complete MIME message, as it is sent</td>
+</tr>
+</tbody>
+</table></div><p>Its fields can be read: <code>from</code>, <code>to</code>, <code>cc</code>, <code>bcc</code>, <code>subject</code>, <code>text_body: Option&lt;Str&gt;</code>, <code>html_body: Option&lt;Html&gt;</code>, <code>attachments: List&lt;Attachment&gt;</code>.</p>
+<figure class="code"><pre tabindex="0"><code><i class="k">val</i> a = <i class="k">try</i> <i class="t">Address</i>.<i class="f">parse</i>(<i class="s">&quot;Ada Lovelace &lt;ada@example.com&gt;&quot;</i>);
+<i class="f">println</i>(<i class="s">&quot;</i>{a.<i class="f">name</i>()}<i class="s"> </i>{a.<i class="f">email</i>()}<i class="s">&quot;</i>);
+<i class="k">val</i> from = <i class="k">try</i> <i class="t">Address</i>.<i class="f">new</i>(<i class="s">&quot;shop@example.com&quot;</i>);
+<i class="k">val</i> bad = <i class="t">Message</i>.<i class="f">new</i>(from, [a], <i class="s">&quot;Hello\nBcc: everyone@example.com&quot;</i>).<i class="f">text</i>(<i class="s">&quot;hi&quot;</i>);
+_ = <i class="t">Smtp</i>.<i class="f">memory</i>().<i class="f">send</i>(bad) <i class="k">catch</i> { e =&gt; { <i class="f">println</i>(e); <i class="k">return</i>; } };
+<i class="c">// Output:</i>
+<i class="c">// some(Ada Lovelace) ada@example.com</i>
+<i class="c">// invalid header Subject: line breaks are not allowed</i></code></pre></figure>
+<p>Header values are encoded as needed for non-ASCII text, and a line break in a subject or header value is rejected (<code>InvalidHeader</code>), so text from users can't add headers to a message. A message with neither <code>text</code> nor <code>html</code> fails with <code>EmptyBody</code> when sent.</p>
+<div class="tw"><table><thead>
+<tr>
+<th>Signature</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Address.parse(s: Str) -&gt; Address fails MailError</code></td>
+<td><code>&quot;ada@example.com&quot;</code> or <code>&quot;Ada Lovelace &lt;ada@example.com&gt;&quot;</code>; checks the syntax only</td>
+</tr>
+<tr>
+<td><code>Address.new(email: Str, name: Option&lt;Str&gt; = none) -&gt; Address fails MailError</code></td>
+<td>from its parts; the name is quoted as needed</td>
+</tr>
+<tr>
+<td><code>fn email(self) -&gt; Str</code>, <code>fn name(self) -&gt; Option&lt;Str&gt;</code></td>
+<td>the address alone; the display name</td>
+</tr>
+<tr>
+<td><code>Attachment.new(filename: Str, content_type: Str, data: Bytes) -&gt; Attachment</code></td>
+<td>a file to attach, such as <code>(&quot;receipt.pdf&quot;, &quot;application/pdf&quot;, pdf)</code></td>
+</tr>
+</tbody>
+</table></div><h2 id="sending">Sending</h2>
+<div class="tw"><table><thead>
+<tr>
+<th>Signature</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>fn send(self, msg: Message) -&gt; MessageId fails MailError</code></td>
+<td>delivers to the server; the server then sends it on</td>
+</tr>
+<tr>
+<td><code>fn send_all(self, msgs: List&lt;Message&gt;) -&gt; List&lt;Result&lt;MessageId, MailError&gt;&gt;</code></td>
+<td>many messages over the pooled connections; one failure doesn't stop the others</td>
+</tr>
+</tbody>
+</table></div><p>A successful <code>send</code> means the server <strong>accepted</strong> the message, not that it reached the inbox. A server can still bounce it later. Temporary failures (<code>4xx</code> answers, a dropped connection) are retried three times with a growing delay before failing with <code>Temporary</code>; permanent refusals (<code>5xx</code>) fail at once with <code>Rejected</code>.</p>
+<p>For mail that must not be lost when the server is down, send from a background worker that reads a queue (<a href="redis.html#streams">redis</a>), and acknowledge the job only after <code>send</code> succeeds.</p>
+<h2 id="errors">Errors</h2>
+<figure class="code"><pre tabindex="0"><code><i class="c">// declared in std/mail</i>
+<i class="k">@derive</i>(<i class="t">Error</i>, <i class="t">Debug</i>)
+<i class="k">enum</i> <i class="t">MailError</i> {
+    @{ msg: <i class="s">&quot;invalid address </i>{input:?}<i class="s">&quot;</i> }
+    <i class="t">InvalidAddress</i>(input: <i class="t">Str</i>),
+
+    @{ msg: <i class="s">&quot;invalid header </i>{name}<i class="s">: line breaks are not allowed&quot;</i> }
+    <i class="t">InvalidHeader</i>(name: <i class="t">Str</i>),
+
+    @{ msg: <i class="s">&quot;the message has no body&quot;</i> }
+    <i class="t">EmptyBody</i>,
+
+    @{ msg: <i class="s">&quot;could not connect to </i>{host}<i class="s">: </i>{cause}<i class="s">&quot;</i>, source: cause }
+    <i class="t">Connect</i>(host: <i class="t">Str</i>, cause: <i class="t">NetError</i>),
+
+    @{ msg: <i class="s">&quot;the server does not offer TLS&quot;</i> }
+    <i class="t">NoTls</i>,
+
+    @{ msg: <i class="s">&quot;authentication failed&quot;</i> }
+    <i class="t">Auth</i>,
+
+    @{ msg: <i class="s">&quot;the server refused the message (</i>{code}<i class="s">): </i>{reply}<i class="s">&quot;</i> }
+    <i class="t">Rejected</i>(code: <i class="t">Int</i>, reply: <i class="t">Str</i>),
+
+    @{ msg: <i class="s">&quot;temporary failure after </i>{attempts}<i class="s"> attempts (</i>{code}<i class="s">): </i>{reply}<i class="s">&quot;</i> }
+    <i class="t">Temporary</i>(attempts: <i class="t">Int</i>, code: <i class="t">Int</i>, reply: <i class="t">Str</i>),
+}</code></pre></figure>
+<h2 id="testing">Testing</h2>
+<p><code>Smtp.memory()</code> returns an <code>Smtp</code> that keeps every message in memory instead of sending it. It needs no <code>Net</code>, and <code>fn sent(self) -&gt; List&lt;Message&gt;</code> returns what was sent, in order:</p>
+<figure class="code"><pre tabindex="0"><code><i class="k">test</i> <i class="s">&quot;the receipt is attached&quot;</i> {
+    <i class="k">val</i> smtp = <i class="t">Smtp</i>.<i class="f">memory</i>();
+    <i class="k">try</i> <i class="f">send_receipt</i>(smtp, <i class="t">Order</i> { number: <i class="n">1042</i>, email: <i class="s">&quot;ada@example.com&quot;</i> }, <i class="s">b&quot;%PDF-1.7&quot;</i>);
+    <i class="k">val</i> msg = smtp.<i class="f">sent</i>()[<i class="n">0</i>];
+    <i class="f">expect_eq</i>(msg.subject, <i class="s">&quot;Your order 1042&quot;</i>);
+    <i class="f">expect_eq</i>(msg.attachments.<i class="f">map</i>(<i class="k">fn</i>(a) =&gt; a.filename), [<i class="s">&quot;receipt.pdf&quot;</i>]);
+}</code></pre></figure>
+<p><code>Smtp.memory(fail_with: some(MailError.Temporary(attempts: 3, code: 451, reply: &quot;try later&quot;)))</code> makes every send fail, to test how the code handles an outage. For a whole application, a capability trait of your own with a generated fake is often simpler (<a href="../book/12-capabilities.html#user-defined-capabilities-dependency-injection">12</a>).</p>
+<h2 id="see-also">See also</h2>
+<ul>
+<li><a href="html.html">html</a> for the HTML body, and <a href="config.html">config</a> for the server URL as a secret.</li>
+<li><a href="redis.html#streams">redis</a> for a queue of mail to send.</li>
+<li><a href="../book/12-capabilities.html#user-defined-capabilities-dependency-injection">12</a> to wrap sending in a capability of your own.</li>
+</ul>
+<h2 id="design-rationale">Design rationale</h2>
+<ul>
+<li><strong>TLS or nothing.</strong> An SMTP URL that asks for TLS fails when the server doesn't offer it, instead of silently sending passwords and mail in clear; plain connections are allowed only to local relays.</li>
+<li><strong>Header injection is impossible.</strong> Rejecting line breaks in header values means text from a user can't add recipients or headers to a message.</li>
+<li><strong>Accepted is not delivered.</strong> <code>send</code> returns when the server accepts the message; the page says so, and points to a queue for mail that must not be lost.</li>
+</ul>
+<p class="edit"><a href="https://github.com/tsootr/std-docs/blob/main/mail.md">See this page on GitHub</a></p><nav class="step" aria-label="Previous and next"><a href="redis.html"><span>Previous</span>std/redis</a><a class="nx" href="log.html" style="background:#6db351"><span>Next</span>std/log</a></nav></main>
+<aside class="toc"><nav aria-label="On this page"><h2>On this page</h2><ul><li><a href="#connecting">Connecting</a></li><li><a href="#message">Message</a></li><li><a href="#sending">Sending</a></li><li><a href="#errors">Errors</a></li><li><a href="#testing">Testing</a></li><li><a href="#see-also">See also</a></li><li><a href="#design-rationale">Design rationale</a></li></ul></nav></aside></div>
+<footer class="g ink"><span>Tsootr is open source under MIT or Apache 2.0, as you choose.</span><a href="https://github.com/tsootr/">github.com/tsootr</a></footer>
+</body></html>

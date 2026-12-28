@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>JSON: std/json · Tsootr</title>
+<meta name="description" content="Converting values to JSON text and back, and reading JSON5. Encoding and decoding code is generated at compile time by @derive(Data): there is no reflection at run time and no intermediate tree. The s">
+<link rel="icon" href="../assets/favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;600;700&family=Geist+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar g" style="background:#6db351"><a class="brand" href="../index.html"><svg class="word" viewBox="281 863 684 127" role="img" aria-label="Tsootr" fill="currentColor" fill-rule="evenodd"><path d="M281 865.3H421.1L403.5 886.9H359.5V988.7H331.9V886.9H281Z"/><path d="M508.4 891.4H437C421 891.4 404.9 900 404.9 921C404.9 937 415 946.3 434 948.6L470 953.2C478 954.2 482 956.5 482 961C482 966 478 968.8 470 968.8H405.2V988.7H474C492 988.7 512.1 979 512.1 961C512.1 946.5 497 937.6 484 935.9L443 930.4C436 929.4 432.9 926 432.9 921C432.9 915 437 911 446 911H498.1Z"/><path d="M558.6 889.9H608.3a36 36 0 0 1 36 36V952.9a36 36 0 0 1-36 36H558.6a36 36 0 0 1-36-36V925.9a36 36 0 0 1 36-36ZM565.9 910.7a16 16 0 0 0-16 16V952.9a16 16 0 0 0 16 16H601.5a16 16 0 0 0 16-16V926.7a16 16 0 0 0-16-16Z"/><path d="M695.4 889.9H745.1a36 36 0 0 1 36 36V952.9a36 36 0 0 1-36 36H695.4a36 36 0 0 1-36-36V925.9a36 36 0 0 1 36-36ZM702.7 910.7a16 16 0 0 0-16 16V952.9a16 16 0 0 0 16 16H738.3a16 16 0 0 0 16-16V926.7a16 16 0 0 0-16-16Z"/><path d="M803.1 863.7H830.8V890.4H876V911H830.8V952.5a16 16 0 0 0 16 16H876V988.7H837.1a34 34 0 0 1-34-34Z"/><path d="M964.2 889.9V910.7H937.5a16 16 0 0 0-16 16V988.7H893.9V925.9a36 36 0 0 1 36-36Z"/></svg></a><nav aria-label="Main"><a href="../book/index.html">Book</a><a href="../reference/index.html">Reference</a><a href="index.html" class=in>Standard library</a><a href="../examples/index.html">Examples</a><a href="https://github.com/tsootr/">GitHub</a></nav></header><div class="title" style="background:#6db351"><div class="g"><a class="up" href="index.html">Standard library</a><h1>JSON: <code>std/json</code></h1></div><svg preserveAspectRatio="xMidYMid slice" viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" fill="#f3d559"/><path d="M18 24V78A32 13 0 0 0 82 78V24Z" fill="#3a9bc8"/><path d="M18 42A32 13 0 0 0 82 42V60A32 13 0 0 1 18 60Z" fill="#fff"/><ellipse cx="50" cy="24" rx="32" ry="13" fill="#f4813e"/></svg></div>
+<div class="doc"><div class="side"><button class="menu" aria-expanded="false" aria-controls="side">All of standard library</button><nav id="side" aria-label="Standard library"><h2>Always there</h2><ul><li><a href="prelude.html">prelude</a></li><li><a href="str.html">str</a></li><li><a href="list.html">list</a></li><li><a href="map.html">map</a></li><li><a href="set.html">set</a></li><li><a href="iter.html">iter</a></li><li><a href="option-result.html">option-result</a></li><li><a href="task.html">task</a></li><li><a href="sync.html">sync</a></li></ul><h2>With an import</h2><ul><li><a href="collections.html">std/collections <small>planned</small></a></li><li><a href="time.html">std/time <small>planned</small></a></li><li><a href="time-locale.html">std/time/locale <small>planned</small></a></li><li><a href="fs.html">std/fs</a></li><li><a href="io.html">std/io</a></li><li><a href="cli.html">std/cli</a></li><li><a href="term.html">std/term</a></li><li><a href="tui.html">std/tui <small>planned</small></a></li><li><a href="os.html">std/os</a></li><li><a href="net.html">std/net</a></li><li><a href="tls.html">std/tls <small>planned</small></a></li><li><a href="http.html">std/http</a></li><li><a href="json.html" aria-current=page>std/json</a></li><li><a href="toml.html">std/toml <small>planned</small></a></li><li><a href="yaml.html">std/yaml <small>planned</small></a></li><li><a href="html.html">std/html <small>planned</small></a></li><li><a href="xml.html">std/xml <small>planned</small></a></li><li><a href="sql.html">std/sql <small>planned</small></a></li><li><a href="redis.html">std/redis <small>planned</small></a></li><li><a href="mail.html">std/mail <small>planned</small></a></li><li><a href="log.html">std/log <small>planned</small></a></li><li><a href="metrics.html">std/metrics <small>planned</small></a></li><li><a href="config.html">std/config <small>planned</small></a></li><li><a href="crypto.html">std/crypto <small>planned</small></a></li><li><a href="crypto-raw.html">std/crypto/raw <small>planned</small></a></li><li><a href="hash.html">std/hash</a></li><li><a href="uuid.html">std/uuid <small>planned</small></a></li><li><a href="image.html">std/image <small>planned</small></a></li><li><a href="compress.html">std/compress <small>planned</small></a></li><li><a href="archive.html">std/archive <small>planned</small></a></li><li><a href="wire.html">std/wire <small>planned</small></a></li><li><a href="encoding.html">std/encoding <small>planned</small></a></li><li><a href="math.html">std/math <small>planned</small></a></li><li><a href="simd.html">std/simd <small>planned</small></a></li><li><a href="gpu.html">std/gpu <small>planned</small></a></li><li><a href="gpu-ops.html">std/gpu/ops <small>planned</small></a></li><li><a href="unicode.html">std/unicode <small>planned</small></a></li><li><a href="regex.html">std/regex <small>planned</small></a></li><li><a href="interop.html">std/interop</a></li><li><a href="template.html">std/template</a></li><li><a href="testing.html">std/testing</a></li></ul></nav></div>
+<main id="main" class="text"><p class="intro">Converting values to JSON text and back, and reading JSON5. Encoding and decoding code is generated at compile time by <code>@derive(Data)</code>: there is no reflection at run time and no intermediate tree. The same derive serves <a href="toml.html">toml</a> and <a href="yaml.html">yaml</a>.</p><figure class="code"><pre tabindex="0"><code><i class="k">import</i> std/json;
+<i class="k">import</i> std/json.{<i class="t">Json</i>};</code></pre></figure>
+<figure class="code"><pre tabindex="0"><code><i class="k">@derive</i>(<i class="t">Data</i>, <i class="t">Debug</i>)
+<i class="k">struct</i> <i class="t">Item</i> { sku: <i class="t">Str</i>, qty: <i class="t">Int</i> }
+
+<i class="k">@derive</i>(<i class="t">Data</i>, <i class="t">Debug</i>)
+<i class="k">struct</i> <i class="t">Order</i> {
+    id: <i class="t">Int</i>,
+    <i class="k">@data</i>(rename: <i class="s">&quot;customerId&quot;</i>) customer_id: <i class="t">Int</i>,
+    items: <i class="t">List</i>&lt;<i class="t">Item</i>&gt;,
+    note: <i class="t">Option</i>&lt;<i class="t">Str</i>&gt;,                      <i class="c">// missing or null → none</i>
+    <i class="k">@data</i>(skip) internal: <i class="t">Int</i> = <i class="n">0</i>,
+}
+
+<i class="k">val</i> order = <i class="t">Order</i> { id: <i class="n">7</i>, customer_id: <i class="n">42</i>, items: [<i class="t">Item</i> { sku: <i class="s">&quot;A1&quot;</i>, qty: <i class="n">2</i> }], note: <i class="k">none</i>, internal: <i class="n">99</i> };
+<i class="k">val</i> text = json.<i class="f">encode</i>(order);
+<i class="f">println</i>(text);
+<i class="k">val</i> back = <i class="k">try</i> json.decode&lt;<i class="t">Order</i>&gt;(text);
+<i class="f">println</i>(back.internal);                     <i class="c">// skipped: back to its default</i>
+<i class="k">val</i> wrong: <i class="t">Json</i> = [<i class="s">&quot;id&quot;</i>: <i class="n">7</i>, <i class="s">&quot;customerId&quot;</i>: <i class="s">&quot;x&quot;</i>, <i class="s">&quot;items&quot;</i>: []];
+json.decode&lt;<i class="t">Order</i>&gt;(json.<i class="f">encode</i>(wrong)) <i class="k">catch</i> { e =&gt; { <i class="f">println</i>(e); order } };
+<i class="c">// Output:</i>
+<i class="c">// {&quot;id&quot;:7,&quot;customerId&quot;:42,&quot;items&quot;:[{&quot;sku&quot;:&quot;A1&quot;,&quot;qty&quot;:2}],&quot;note&quot;:null}</i>
+<i class="c">// 0</i>
+<i class="c">// expected integer at `customerId`, found string</i></code></pre></figure>
+<p>Guide: <a href="../book/14-building-a-web-service.html#json">14 — JSON</a>. Complete example: <a href="../examples/traits/data.html">data.tsr</a>.</p>
+<h2 id="functions">Functions</h2>
+<div class="tw"><table><thead>
+<tr>
+<th>Signature</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>json.encode&lt;T: Data&gt;(value: T) -&gt; Str</code></td>
+<td>compact</td>
+</tr>
+<tr>
+<td><code>json.encode&lt;T: Data&gt;(value: T, pretty: Bool) -&gt; Str</code></td>
+<td>indented with 2 spaces when <code>pretty: true</code></td>
+</tr>
+<tr>
+<td><code>json.encode_bytes&lt;T: Data&gt;(value: T) -&gt; Bytes</code></td>
+<td>compact, as UTF-8 bytes: for bodies and files</td>
+</tr>
+<tr>
+<td><code>json.decode&lt;T: Data&gt;(text: Str, dialect: Dialect = .Strict) -&gt; T fails DecodeError</code></td>
+<td>the value that the text describes</td>
+</tr>
+<tr>
+<td><code>json.decode_bytes&lt;T: Data&gt;(data: Bytes, dialect: Dialect = .Strict) -&gt; T fails DecodeError</code></td>
+<td>the same, from UTF-8 bytes</td>
+</tr>
+<tr>
+<td><code>json.decode_reader&lt;T: Data&gt;(mut r: Reader, dialect: Dialect = .Strict) -&gt; T fails DecodeError, IoError</code></td>
+<td>from a stream</td>
+</tr>
+<tr>
+<td><code>json.parse(text: Str, dialect: Dialect = .Strict) -&gt; Json fails DecodeError</code></td>
+<td>into a dynamic value</td>
+</tr>
+<tr>
+<td><code>json.stream&lt;T: Data&gt;(mut r: Reader) -&gt; Iter&lt;T&gt; fails DecodeError, IoError</code></td>
+<td>items of a large top-level array, or one JSON document per line, without loading them all</td>
+</tr>
+<tr>
+<td><code>json.writer(mut w: Writer) -&gt; JsonWriter</code></td>
+<td>writes a large array item by item</td>
+</tr>
+</tbody>
+</table></div><p>Reading fails with <code>Syntax</code> when lists and objects are more than 128 levels deep, so that a text from outside can't use up the stack. When an object has the same key twice, the last value counts.</p>
+<p><code>@derive(Data)</code> needs no import. A function that takes any such type imports the trait: <code>import std/data.{Data};</code>, then <code>fn save&lt;T: Data&gt;(x: T)</code>.</p>
+<h2 id="the-data-derive">The <code>Data</code> derive</h2>
+<p><code>@derive(Data)</code> describes how a type maps to structured data: objects, lists and simple values. JSON, <a href="toml.html">TOML</a> and <a href="yaml.html">YAML</a> share this model, so one derive and one set of attributes serve all three; each page says how the model is written in its format. XML has a different model and its own derive (<a href="xml.html">xml</a>).</p>
+<p>How each type is encoded in JSON:</p>
+<div class="tw"><table><thead>
+<tr>
+<th>Tsootr</th>
+<th>JSON</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Int</code>, <code>Float</code></td>
+<td>number (<code>Float</code> NaN and infinity are encode errors, reported at compile time when possible, otherwise as a panic)</td>
+</tr>
+<tr>
+<td><code>Decimal</code>, <code>BigInt</code></td>
+<td>number with every digit (<code>12.50</code>); decoded from the number's text, never through a <code>Float</code>, so no digit is lost. A string (<code>&quot;12.50&quot;</code>) is accepted too (<a href="math.html#decimal">math</a>)</td>
+</tr>
+<tr>
+<td><code>Bool</code>, <code>Str</code></td>
+<td>boolean, string</td>
+</tr>
+<tr>
+<td><code>Option&lt;T&gt;</code></td>
+<td>the value, or <code>null</code>; a missing key decodes as <code>none</code></td>
+</tr>
+<tr>
+<td><code>List&lt;T&gt;</code>, <code>Set&lt;T&gt;</code></td>
+<td>array</td>
+</tr>
+<tr>
+<td><code>Map&lt;Str, V&gt;</code></td>
+<td>object; other key types encode as an array of <code>[key, value]</code> pairs</td>
+</tr>
+<tr>
+<td><code>Box&lt;T&gt;</code></td>
+<td>as <code>T</code></td>
+</tr>
+<tr>
+<td>struct</td>
+<td>object with one key per field</td>
+</tr>
+<tr>
+<td>struct with one positional field, <code>UserId(Int)</code></td>
+<td>as that field; with several fields, an array</td>
+</tr>
+<tr>
+<td>enum whose variants carry no data</td>
+<td>the variant name: <code>&quot;Pro&quot;</code></td>
+</tr>
+<tr>
+<td>other enums</td>
+<td>tagged object: <code>{&quot;type&quot;: &quot;Card&quot;, &quot;last4&quot;: &quot;4242&quot;}</code>. A positional field has its number as key: <code>&quot;0&quot;</code></td>
+</tr>
+<tr>
+<td><code>Time</code>, <code>Date</code>, <code>Duration</code></td>
+<td>ISO 8601 strings</td>
+</tr>
+<tr>
+<td><code>Bytes</code></td>
+<td>base64 string</td>
+</tr>
+<tr>
+<td><a href="uuid.html"><code>Uuid</code></a>, <code>IpAddr</code></td>
+<td>string</td>
+</tr>
+</tbody>
+</table></div><h3 id="attributes">Attributes</h3>
+<div class="tw"><table><thead>
+<tr>
+<th>Attribute</th>
+<th>On</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>rename: &quot;x&quot;</code></td>
+<td>field, variant</td>
+<td>use <code>&quot;x&quot;</code> as the key or tag value</td>
+</tr>
+<tr>
+<td><code>rename_all: &quot;camelCase&quot;</code></td>
+<td>type</td>
+<td>also <code>&quot;snake_case&quot;</code>, <code>&quot;kebab-case&quot;</code>, <code>&quot;PascalCase&quot;</code>, <code>&quot;SCREAMING_SNAKE_CASE&quot;</code></td>
+</tr>
+<tr>
+<td><code>skip</code></td>
+<td>field</td>
+<td>never encoded or decoded; the field needs a default, which it has after decoding</td>
+</tr>
+<tr>
+<td><code>default</code></td>
+<td>field</td>
+<td>a missing key uses the field's default; the field needs one</td>
+</tr>
+<tr>
+<td><code>flatten</code></td>
+<td>field</td>
+<td>the fields of this struct appear at the outer level. Not together with <code>deny_unknown</code></td>
+</tr>
+<tr>
+<td><code>tag: &quot;kind&quot;</code></td>
+<td>enum</td>
+<td>the tag key (default <code>&quot;type&quot;</code>)</td>
+</tr>
+<tr>
+<td><code>untagged</code></td>
+<td>enum</td>
+<td>no tag: a variant without fields is <code>null</code>, one with a positional field is its value, several are an array, and named fields are an object. Decoding tries each variant in order</td>
+</tr>
+<tr>
+<td><code>deny_unknown</code></td>
+<td>type</td>
+<td>unknown keys are a decode error (by default they are ignored)</td>
+</tr>
+</tbody>
+</table></div><p>Written as <code>@data(rename: &quot;x&quot;)</code> or in an attribute block: <code>@{ data: (rename: &quot;x&quot;, default) }</code> (<a href="../book/15-metaprogramming.html#attributes">15</a>).</p>
+<h2 id="json5">JSON5</h2>
+<p>JSON5 is JSON extended for files written by hand. Pass <code>dialect: .Json5</code> to read it:</p>
+<figure class="code"><pre tabindex="0"><code><i class="k">@derive</i>(<i class="t">Data</i>)
+<i class="k">struct</i> <i class="t">Settings</i> { port: <i class="t">Int</i>, hosts: <i class="t">List</i>&lt;<i class="t">Str</i>&gt; }
+
+<i class="k">val</i> text = <i class="s">r&quot;&quot;&quot;
+    {
+      // hand-written: comments and trailing commas are fine
+      port: 0x1F90,
+      hosts: [&#x27;a.example&#x27;, &#x27;b.example&#x27;,],
+    }
+    &quot;&quot;&quot;</i>;                                      <i class="c">// raw: braces are written as they are</i>
+<i class="k">val</i> settings = <i class="k">try</i> json.decode&lt;<i class="t">Settings</i>&gt;(text, dialect: .<i class="t">Json5</i>);
+<i class="f">println</i>(<i class="s">&quot;</i>{settings.port}<i class="s"> </i>{settings.hosts}<i class="s">&quot;</i>);
+<i class="c">// Output: 8080 [a.example, b.example]</i></code></pre></figure>
+<figure class="code"><pre tabindex="0"><code><i class="c">// declared in std/json</i>
+<i class="k">enum</i> <i class="t">Dialect</i> { <i class="t">Strict</i>, <i class="t">Json5</i> }</code></pre></figure>
+<p><code>.Json5</code> also accepts comments (<code>//</code> and <code>/* */</code>), trailing commas, unquoted keys, single-quoted strings, hexadecimal numbers, a leading <code>+</code>, and <code>Infinity</code> and <code>NaN</code> (decoded only into <code>Float</code>). Encoding always writes strict JSON, which every JSON5 reader also accepts. Errors are the same <code>DecodeError</code>, with line and column. <code>config.load</code> reads <code>.json5</code> files this way (<a href="config.html">config</a>).</p>
+<p>JSON5 is part of <code>std/json</code> rather than a separate module because it is the same data, read by the same derive, with the same errors: only the parser is more lenient.</p>
+<h2 id="json-the-dynamic-value"><code>Json</code>: the dynamic value</h2>
+<p>For JSON whose shape isn't known in advance.</p>
+<figure class="code"><pre tabindex="0"><code><i class="c">// declared in std/json</i>
+<i class="k">enum</i> <i class="t">Json</i> { <i class="t">Null</i>, <i class="t">Bool</i>(<i class="t">Bool</i>), <i class="t">Num</i>(<i class="t">Float</i>), <i class="t">Str</i>(<i class="t">Str</i>), <i class="t">Array</i>(<i class="t">List</i>&lt;<i class="t">Json</i>&gt;), <i class="t">Object</i>(<i class="t">Map</i>&lt;<i class="t">Str</i>, <i class="t">Json</i>&gt;) }</code></pre></figure>
+<p><code>Num</code> holds a <code>Float</code>, so a number with more than about 16 significant digits loses precision in the dynamic value. Decode such data into a type with <code>Decimal</code> or <code>BigInt</code> fields instead, which reads the exact digits (<a href="math.html#decimal">math</a>).</p>
+<div class="tw"><table><thead>
+<tr>
+<th>Signature</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>v[&quot;key&quot;]</code>, <code>v[0]</code></td>
+<td>never panics: a missing key or index gives <code>Json.Null</code>, so paths can be chained</td>
+</tr>
+<tr>
+<td><code>fn as_str(self) -&gt; Option&lt;Str&gt;</code>, <code>as_int</code>, <code>as_float</code>, <code>as_bool</code></td>
+<td><code>none</code> if the value has another type</td>
+</tr>
+<tr>
+<td><code>fn as_array(self) -&gt; Option&lt;List&lt;Json&gt;&gt;</code>, <code>fn as_object(self) -&gt; Option&lt;Map&lt;Str, Json&gt;&gt;</code></td>
+<td>the items or the entries; <code>none</code> for other kinds of value</td>
+</tr>
+<tr>
+<td><code>fn is_null(self) -&gt; Bool</code></td>
+<td>whether the value is <code>null</code>, or a missing key or index</td>
+</tr>
+<tr>
+<td><code>fn decode&lt;T: Data&gt;(self) -&gt; T fails DecodeError</code></td>
+<td>converts to a typed value</td>
+</tr>
+<tr>
+<td><code>Json.of&lt;T: Data&gt;(value: T) -&gt; Json</code></td>
+<td>the dynamic value of a typed one</td>
+</tr>
+<tr>
+<td><code>[&quot;a&quot;: 1, &quot;b&quot;: [true]]</code></td>
+<td>a map or list literal where a <code>Json</code> is expected builds one</td>
+</tr>
+</tbody>
+</table></div><figure class="code"><pre tabindex="0"><code><i class="k">val</i> body = <i class="k">try</i> json.<i class="f">parse</i>(<i class="s">r&quot;&quot;&quot;{&quot;items&quot;: [{&quot;qty&quot;: 2}], &quot;next&quot;: null}&quot;&quot;&quot;</i>);
+<i class="f">println</i>(body[<i class="s">&quot;items&quot;</i>][<i class="n">0</i>][<i class="s">&quot;qty&quot;</i>].<i class="f">as_int</i>() ?? <i class="n">0</i>);
+<i class="f">println</i>(body[<i class="s">&quot;items&quot;</i>][<i class="n">5</i>][<i class="s">&quot;qty&quot;</i>].<i class="f">is_null</i>());      <i class="c">// a missing path, not a panic</i>
+<i class="f">println</i>(body[<i class="s">&quot;next&quot;</i>].<i class="f">is_null</i>());
+<i class="c">// Output:</i>
+<i class="c">// 2</i>
+<i class="c">// true</i>
+<i class="c">// true</i></code></pre></figure>
+<h2 id="errors">Errors</h2>
+<figure class="code"><pre tabindex="0"><code><i class="c">// declared in std/data; json.DecodeError is the same type</i>
+<i class="k">@derive</i>(<i class="t">Error</i>, <i class="t">Eq</i>, <i class="t">Debug</i>)
+<i class="k">enum</i> <i class="t">DecodeError</i> {
+    @{ msg: <i class="s">&quot;invalid </i>{format}<i class="s"> at line </i>{line}<i class="s">, column </i>{column}<i class="s">: </i>{reason}<i class="s">&quot;</i> }
+    <i class="t">Syntax</i>(format: <i class="t">Str</i>, line: <i class="t">Int</i>, column: <i class="t">Int</i>, reason: <i class="t">Str</i>),
+
+    @{ msg: <i class="s">&quot;expected </i>{expected}<i class="s"> at `</i>{path}<i class="s">`, found </i>{found}<i class="s">&quot;</i> }
+    <i class="t">WrongType</i>(path: <i class="t">Str</i>, expected: <i class="t">Str</i>, found: <i class="t">Str</i>),
+
+    @{ msg: <i class="s">&quot;missing key `</i>{path}<i class="s">`&quot;</i> }
+    <i class="t">MissingKey</i>(path: <i class="t">Str</i>),
+
+    @{ msg: <i class="s">&quot;unknown key `</i>{path}<i class="s">`&quot;</i> }
+    <i class="t">UnknownKey</i>(path: <i class="t">Str</i>),
+
+    @{ msg: <i class="s">&quot;unknown variant </i>{value:?}<i class="s"> at `</i>{path}<i class="s">`&quot;</i> }
+    <i class="t">UnknownVariant</i>(path: <i class="t">Str</i>, value: <i class="t">Str</i>),
+}</code></pre></figure>
+<p><code>path</code> uses the JSON names, such as <code>items[2].qty</code>, so it can be shown to API clients as is. <code>$</code> is the whole text. An HTTP handler that decodes a body with <code>req.json&lt;T&gt;()</code> turns a <code>DecodeError</code> into a <code>400</code> problem response (<a href="http.html">http</a>).</p>
+<h2 id="another-format">Another format</h2>
+<p>A module for another format writes no code per type. It implements <code>Encoder</code> and <code>Decoder</code> of <code>std/data</code>, and the <code>Data</code> implementations of the types call them: <code>begin_object</code>, <code>key</code>, <code>number</code>, and so on. <code>std/json</code> is written this way.</p>
+<h2 id="testing">Testing</h2>
+<p>Encoding is deterministic: keys come out in field order (and map keys in insertion order), so a test can compare encoded text directly. For round trips on every possible value, a property test checks <code>decode(encode(x)) == x</code> (<a href="../book/11-testing.html">11</a>):</p>
+<figure class="code"><pre tabindex="0"><code><i class="k">test</i> <i class="s">&quot;orders survive a round trip&quot;</i> <i class="k">for</i> (qty: <i class="t">Int</i>) <i class="k">in</i> any {
+    <i class="k">val</i> o = <i class="t">Order</i> { id: <i class="n">1</i>, customer_id: <i class="n">1</i>, items: [<i class="t">Item</i> { sku: <i class="s">&quot;A&quot;</i>, qty: qty }], note: <i class="k">none</i>, internal: <i class="n">0</i> };
+    <i class="k">val</i> back = <i class="k">try</i> json.decode&lt;<i class="t">Order</i>&gt;(json.<i class="f">encode</i>(o));
+    <i class="f">expect_eq</i>(back.items[<i class="n">0</i>].qty, qty);
+}</code></pre></figure>
+<h2 id="see-also">See also</h2>
+<p><a href="toml.html">toml</a> and <a href="yaml.html">yaml</a> (same derive), <a href="xml.html">xml</a> for XML data, <a href="encoding.html">encoding</a> for CSV and other formats.</p>
+<h2 id="design-rationale">Design rationale</h2>
+<ul>
+<li><strong>Code generated at compile time.</strong> <code>@derive(Data)</code> writes the encoder and decoder for each type, so there is no reflection, no intermediate tree for typed data, and a type that can't be encoded is a compile error.</li>
+<li><strong>One data model for JSON, TOML and YAML.</strong> The three formats describe the same shapes; sharing the derive means one set of attributes, and a configuration type reads from any of them.</li>
+<li><strong>Errors name the path.</strong> &quot;expected integer at <code>items[3].qty</code>&quot; tells the client what to fix; the HTTP layer turns it into a <code>400</code> with that text.</li>
+<li><strong>Unknown keys are ignored by default.</strong> Clients and servers evolve separately; a new field from a newer client shouldn't break an older server. <code>deny_unknown</code> is there for configuration files, where an unknown key is usually a typo.</li>
+</ul>
+<p class="edit"><a href="https://github.com/tsootr/std-docs/blob/main/json.md">See this page on GitHub</a></p><nav class="step" aria-label="Previous and next"><a href="http.html"><span>Previous</span>std/http</a><a class="nx" href="toml.html" style="background:#6db351"><span>Next</span>std/toml</a></nav></main>
+<aside class="toc"><nav aria-label="On this page"><h2>On this page</h2><ul><li><a href="#functions">Functions</a></li><li><a href="#the-data-derive">The Data derive</a></li><li><a href="#json5">JSON5</a></li><li><a href="#json-the-dynamic-value">Json: the dynamic value</a></li><li><a href="#errors">Errors</a></li><li><a href="#another-format">Another format</a></li><li><a href="#testing">Testing</a></li><li><a href="#see-also">See also</a></li><li><a href="#design-rationale">Design rationale</a></li></ul></nav></aside></div>
+<footer class="g ink"><span>Tsootr is open source under MIT or Apache 2.0, as you choose.</span><a href="https://github.com/tsootr/">github.com/tsootr</a></footer>
+</body></html>

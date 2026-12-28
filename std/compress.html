@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Compression: std/compress · Tsootr</title>
+<meta name="description" content="Compressing and decompressing data: HTTP bodies, log files, cached values, backups. Each format is a submodule with the same API, and works on whole Bytes values or on streams (io).">
+<link rel="icon" href="../assets/favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;600;700&family=Geist+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar g" style="background:#6db351"><a class="brand" href="../index.html"><svg class="word" viewBox="281 863 684 127" role="img" aria-label="Tsootr" fill="currentColor" fill-rule="evenodd"><path d="M281 865.3H421.1L403.5 886.9H359.5V988.7H331.9V886.9H281Z"/><path d="M508.4 891.4H437C421 891.4 404.9 900 404.9 921C404.9 937 415 946.3 434 948.6L470 953.2C478 954.2 482 956.5 482 961C482 966 478 968.8 470 968.8H405.2V988.7H474C492 988.7 512.1 979 512.1 961C512.1 946.5 497 937.6 484 935.9L443 930.4C436 929.4 432.9 926 432.9 921C432.9 915 437 911 446 911H498.1Z"/><path d="M558.6 889.9H608.3a36 36 0 0 1 36 36V952.9a36 36 0 0 1-36 36H558.6a36 36 0 0 1-36-36V925.9a36 36 0 0 1 36-36ZM565.9 910.7a16 16 0 0 0-16 16V952.9a16 16 0 0 0 16 16H601.5a16 16 0 0 0 16-16V926.7a16 16 0 0 0-16-16Z"/><path d="M695.4 889.9H745.1a36 36 0 0 1 36 36V952.9a36 36 0 0 1-36 36H695.4a36 36 0 0 1-36-36V925.9a36 36 0 0 1 36-36ZM702.7 910.7a16 16 0 0 0-16 16V952.9a16 16 0 0 0 16 16H738.3a16 16 0 0 0 16-16V926.7a16 16 0 0 0-16-16Z"/><path d="M803.1 863.7H830.8V890.4H876V911H830.8V952.5a16 16 0 0 0 16 16H876V988.7H837.1a34 34 0 0 1-34-34Z"/><path d="M964.2 889.9V910.7H937.5a16 16 0 0 0-16 16V988.7H893.9V925.9a36 36 0 0 1 36-36Z"/></svg></a><nav aria-label="Main"><a href="../book/index.html">Book</a><a href="../reference/index.html">Reference</a><a href="index.html" class=in>Standard library</a><a href="../examples/index.html">Examples</a><a href="https://github.com/tsootr/">GitHub</a></nav></header><div class="title" style="background:#6db351"><div class="g"><a class="up" href="index.html">Standard library</a><h1>Compression: <code>std/compress</code></h1></div><svg preserveAspectRatio="xMidYMid slice" viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" fill="#f3d559"/><path d="M18 24V78A32 13 0 0 0 82 78V24Z" fill="#3a9bc8"/><path d="M18 42A32 13 0 0 0 82 42V60A32 13 0 0 1 18 60Z" fill="#fff"/><ellipse cx="50" cy="24" rx="32" ry="13" fill="#f4813e"/></svg></div>
+<div class="doc"><div class="side"><button class="menu" aria-expanded="false" aria-controls="side">All of standard library</button><nav id="side" aria-label="Standard library"><h2>Always there</h2><ul><li><a href="prelude.html">prelude</a></li><li><a href="str.html">str</a></li><li><a href="list.html">list</a></li><li><a href="map.html">map</a></li><li><a href="set.html">set</a></li><li><a href="iter.html">iter</a></li><li><a href="option-result.html">option-result</a></li><li><a href="task.html">task</a></li><li><a href="sync.html">sync</a></li></ul><h2>With an import</h2><ul><li><a href="collections.html">std/collections <small>planned</small></a></li><li><a href="time.html">std/time <small>planned</small></a></li><li><a href="time-locale.html">std/time/locale <small>planned</small></a></li><li><a href="fs.html">std/fs</a></li><li><a href="io.html">std/io</a></li><li><a href="cli.html">std/cli</a></li><li><a href="term.html">std/term</a></li><li><a href="tui.html">std/tui <small>planned</small></a></li><li><a href="os.html">std/os</a></li><li><a href="net.html">std/net</a></li><li><a href="tls.html">std/tls <small>planned</small></a></li><li><a href="http.html">std/http</a></li><li><a href="json.html">std/json</a></li><li><a href="toml.html">std/toml <small>planned</small></a></li><li><a href="yaml.html">std/yaml <small>planned</small></a></li><li><a href="html.html">std/html <small>planned</small></a></li><li><a href="xml.html">std/xml <small>planned</small></a></li><li><a href="sql.html">std/sql <small>planned</small></a></li><li><a href="redis.html">std/redis <small>planned</small></a></li><li><a href="mail.html">std/mail <small>planned</small></a></li><li><a href="log.html">std/log <small>planned</small></a></li><li><a href="metrics.html">std/metrics <small>planned</small></a></li><li><a href="config.html">std/config <small>planned</small></a></li><li><a href="crypto.html">std/crypto <small>planned</small></a></li><li><a href="crypto-raw.html">std/crypto/raw <small>planned</small></a></li><li><a href="hash.html">std/hash</a></li><li><a href="uuid.html">std/uuid <small>planned</small></a></li><li><a href="image.html">std/image <small>planned</small></a></li><li><a href="compress.html" aria-current=page>std/compress <small>planned</small></a></li><li><a href="archive.html">std/archive <small>planned</small></a></li><li><a href="wire.html">std/wire <small>planned</small></a></li><li><a href="encoding.html">std/encoding <small>planned</small></a></li><li><a href="math.html">std/math <small>planned</small></a></li><li><a href="simd.html">std/simd <small>planned</small></a></li><li><a href="gpu.html">std/gpu <small>planned</small></a></li><li><a href="gpu-ops.html">std/gpu/ops <small>planned</small></a></li><li><a href="unicode.html">std/unicode <small>planned</small></a></li><li><a href="regex.html">std/regex <small>planned</small></a></li><li><a href="interop.html">std/interop</a></li><li><a href="template.html">std/template</a></li><li><a href="testing.html">std/testing</a></li></ul></nav></div>
+<main id="main" class="text"><p class="warn"><b>This module is planned.</b> The compiler doesn’t include it yet. The page describes how it will work.</p><p class="intro">Compressing and decompressing data: HTTP bodies, log files, cached values, backups. Each format is a submodule with the same API, and works on whole <code>Bytes</code> values or on streams (<a href="io.html">io</a>).</p><figure class="code"><pre tabindex="0"><code><i class="k">import</i> std/compress/gzip;
+<i class="k">import</i> std/compress/zstd;</code></pre></figure>
+<p>No capability is needed. For archives that hold several files (tar, zip), see <a href="archive.html">archive</a>, which uses these codecs.</p>
+<figure class="code"><pre tabindex="0"><code><i class="k">import</i> std/json;
+
+<i class="c">// whole values</i>
+<i class="k">val</i> report: <i class="t">List</i>&lt;<i class="t">Str</i>&gt; = (<i class="n">0..1000</i>).<i class="f">map</i>(<i class="k">fn</i>(_) =&gt; <i class="s">&quot;status ok&quot;</i>).<i class="f">collect</i>();
+<i class="k">val</i> packed = zstd.<i class="f">compress</i>(json.<i class="f">encode_bytes</i>(report));
+<i class="k">val</i> back = <i class="k">try</i> zstd.<i class="f">decompress</i>(packed);
+<i class="f">println</i>(packed.<i class="f">len</i>() &lt; back.<i class="f">len</i>() / <i class="n">10</i>);
+
+<i class="c">// streams: compress a file while copying it</i>
+<i class="k">fn</i> <i class="f">gzip_file</i>(src: <i class="t">Path</i>, dst: <i class="t">Path</i>) -&gt; () <i class="k">fails</i> <i class="t">FsError</i>, <i class="t">IoError</i> <i class="k">with</i> <i class="t">Fs</i> {
+    <i class="k">mut</i> input = <i class="k">try</i> <i class="t">File</i>.<i class="f">open</i>(src);
+    <i class="k">mut</i> output = <i class="k">try</i> <i class="t">File</i>.<i class="f">create</i>(dst);
+    <i class="k">mut</i> enc = gzip.<i class="t">Encoder</i>.<i class="f">new</i>(output.<i class="f">writer</i>());
+    <i class="k">try</i> io.<i class="f">copy</i>(&amp;input.<i class="f">reader</i>(), &amp;enc);
+    <i class="k">try</i> enc.<i class="f">finish</i>();
+}
+<i class="c">// Output: true</i></code></pre></figure>
+<p>Guide: <a href="../book/14-building-a-web-service.html">14 — Building a web service</a>; the HTTP middleware <code>compress()</code> uses this module.</p>
+<h2 id="formats">Formats</h2>
+<div class="tw"><table><thead>
+<tr>
+<th>Module</th>
+<th>Compress</th>
+<th>Decompress</th>
+<th>Use it for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>std/compress/gzip</code></td>
+<td>yes</td>
+<td>yes</td>
+<td>files and HTTP bodies that anything must be able to read</td>
+</tr>
+<tr>
+<td><code>std/compress/zstd</code></td>
+<td>yes</td>
+<td>yes</td>
+<td>internal data: much faster than gzip at a similar or better size</td>
+</tr>
+<tr>
+<td><code>std/compress/brotli</code></td>
+<td>yes</td>
+<td>yes</td>
+<td>web assets (HTML, CSS, JavaScript) compressed once and served many times: the smallest result</td>
+</tr>
+<tr>
+<td><code>std/compress/deflate</code></td>
+<td>yes</td>
+<td>yes</td>
+<td>raw deflate and the zlib wrapper, required by some protocols and file formats</td>
+</tr>
+<tr>
+<td><code>std/compress/xz</code></td>
+<td>no</td>
+<td>yes</td>
+<td>reading <code>.xz</code> and <code>.tar.xz</code> files made elsewhere</td>
+</tr>
+<tr>
+<td><code>std/compress/bzip2</code></td>
+<td>no</td>
+<td>yes</td>
+<td>reading older <code>.bz2</code> files</td>
+</tr>
+</tbody>
+</table></div><p>All codecs are written in Tsootr, so decompressing hostile input can produce an error but never memory corruption.</p>
+<h2 id="the-codec-api">The codec API</h2>
+<p>Every module that compresses has the same functions and types. They are shown for <code>gzip</code>.</p>
+<div class="tw"><table><thead>
+<tr>
+<th>Signature</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>gzip.compress(b: Bytes, level: Level = .Default) -&gt; Bytes</code></td>
+<td>the compressed form of <code>b</code></td>
+</tr>
+<tr>
+<td><code>gzip.decompress(b: Bytes, max_size: Int = 100_000_000) -&gt; Bytes fails CompressError</code></td>
+<td>fails with <code>TooLarge</code> rather than produce more than <code>max_size</code> bytes</td>
+</tr>
+<tr>
+<td><code>gzip.Encoder.new(own w: W, level: Level = .Default) -&gt; Encoder&lt;W&gt;</code></td>
+<td>wraps any <code>Write</code>; compresses what is written to it</td>
+</tr>
+<tr>
+<td><code>fn finish(own self) -&gt; W fails IoError</code></td>
+<td>on <code>Encoder</code>: writes the end of the stream and returns the inner writer. A dropped <code>Encoder</code> without <code>finish()</code> produces a truncated file, so the lint <code>unflushed-writer</code> reports it</td>
+</tr>
+<tr>
+<td><code>gzip.Decoder.new(own r: R) -&gt; Decoder&lt;R&gt;</code></td>
+<td>wraps any <code>Read</code>; reading from it gives the decompressed data</td>
+</tr>
+</tbody>
+</table></div><p>Decompress-only modules (<code>xz</code>, <code>bzip2</code>) have <code>decompress</code> and <code>Decoder</code>.</p>
+<figure class="code"><pre tabindex="0"><code><i class="c">// declared in each codec module</i>
+<i class="k">enum</i> <i class="t">Level</i> { <i class="t">Fastest</i>, <i class="t">Default</i>, <i class="t">Smallest</i>, <i class="t">Exact</i>(n: <i class="t">Int</i>) }</code></pre></figure>
+<p><code>Exact</code> takes the format's own scale (1–9 for gzip, 1–22 for zstd, 0–11 for brotli); a value out of range is clamped.</p>
+<h2 id="detecting-the-format">Detecting the format</h2>
+<div class="tw"><table><thead>
+<tr>
+<th>Signature</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>compress.detect(b: Bytes) -&gt; Option&lt;Codec&gt;</code></td>
+<td>from the first bytes of the data; <code>Codec</code> is <code>Gzip</code>, <code>Zstd</code>, <code>Xz</code>, <code>Bzip2</code>, <code>Zlib</code> (brotli and raw deflate have no signature)</td>
+</tr>
+<tr>
+<td><code>compress.Decoder.auto(own r: R) -&gt; Decoder&lt;R&gt; fails CompressError</code></td>
+<td>detects the format from the start of the stream</td>
+</tr>
+<tr>
+<td><code>compress.decompress_auto(b: Bytes, max_size: Int = 100_000_000) -&gt; Bytes fails CompressError</code></td>
+<td>recognises the format from its first bytes and decompresses; <code>UnknownFormat</code> if none matches</td>
+</tr>
+</tbody>
+</table></div><h2 id="limits">Limits</h2>
+<p>A few kilobytes of compressed data can expand to gigabytes (a &quot;decompression bomb&quot;). The one-shot <code>decompress</code> functions stop at <code>max_size</code>. A <code>Decoder</code> has no limit of its own, because you control how much you read: combine it with <code>take(n)</code> (<a href="io.html#read-and-write">io</a>) when the input is untrusted:</p>
+<figure class="code"><pre tabindex="0"><code><i class="c">// in an HTTP handler, with `req: Request`</i>
+<i class="k">val</i> body = <i class="k">try</i> gzip.<i class="t">Decoder</i>.<i class="f">new</i>(req.<i class="f">body_reader</i>()).<i class="f">take</i>(<i class="n">10_000_000</i>).<i class="f">read_all</i>();</code></pre></figure>
+<h2 id="where-the-standard-library-uses-it">Where the standard library uses it</h2>
+<ul>
+<li><code>http.middleware.compress()</code> compresses responses with brotli, zstd or gzip, depending on what the client accepts (<a href="http.html#middleware">http</a>).</li>
+<li>The HTTP client decompresses response bodies automatically.</li>
+<li><a href="archive.html">archive</a> reads and writes <code>.tar.gz</code>, <code>.tar.zst</code> and compressed zip entries.</li>
+</ul>
+<h2 id="errors">Errors</h2>
+<figure class="code"><pre tabindex="0"><code><i class="c">// declared in std/compress</i>
+<i class="k">@derive</i>(<i class="t">Error</i>, <i class="t">Debug</i>)
+<i class="k">enum</i> <i class="t">CompressError</i> {
+    @{ msg: <i class="s">&quot;corrupt compressed data: </i>{reason}<i class="s">&quot;</i> }
+    <i class="t">Corrupt</i>(reason: <i class="t">Str</i>),
+
+    @{ msg: <i class="s">&quot;decompressed data exceeds </i>{limit}<i class="s"> bytes&quot;</i> }
+    <i class="t">TooLarge</i>(limit: <i class="t">Int</i>),
+
+    @{ msg: <i class="s">&quot;unknown compression format&quot;</i> }
+    <i class="t">UnknownFormat</i>,
+}</code></pre></figure>
+<p>Streams report corrupt data while reading as <code>IoError.Other</code> with the same message.</p>
+<h2 id="testing">Testing</h2>
+<p>Compression is pure and deterministic: compress then decompress in a test and compare with <code>expect_eq</code>. <code>io.from_bytes</code> and <code>io.to_bytes</code> let <code>Encoder</code> and <code>Decoder</code> run entirely in memory (<a href="io.html#functions">io</a>).</p>
+<h2 id="see-also">See also</h2>
+<p><a href="archive.html">archive</a>, <a href="io.html">io</a>, <a href="encoding.html">encoding</a>.</p>
+<h2 id="design-rationale">Design rationale</h2>
+<ul>
+<li><strong>One API for every codec.</strong> Changing from gzip to zstd changes an import, not the code around it.</li>
+<li><strong>A size limit on every decompression.</strong> A few kilobytes can expand to gigabytes; making <code>max_size</code> a parameter with a default means no code decompresses untrusted data without a limit.</li>
+<li><strong>Levels by intent.</strong> <code>Fastest</code>, <code>Default</code> and <code>Smallest</code> say what is wanted, and mean the right thing for each codec; <code>Exact(n)</code> is there when a format's own number matters.</li>
+</ul>
+<p class="edit"><a href="https://github.com/tsootr/std-docs/blob/main/compress.md">See this page on GitHub</a></p><nav class="step" aria-label="Previous and next"><a href="image.html"><span>Previous</span>std/image</a><a class="nx" href="archive.html" style="background:#6db351"><span>Next</span>std/archive</a></nav></main>
+<aside class="toc"><nav aria-label="On this page"><h2>On this page</h2><ul><li><a href="#formats">Formats</a></li><li><a href="#the-codec-api">The codec API</a></li><li><a href="#detecting-the-format">Detecting the format</a></li><li><a href="#limits">Limits</a></li><li><a href="#where-the-standard-library-uses-it">Where the standard library uses it</a></li><li><a href="#errors">Errors</a></li><li><a href="#testing">Testing</a></li><li><a href="#see-also">See also</a></li><li><a href="#design-rationale">Design rationale</a></li></ul></nav></aside></div>
+<footer class="g ink"><span>Tsootr is open source under MIT or Apache 2.0, as you choose.</span><a href="https://github.com/tsootr/">github.com/tsootr</a></footer>
+</body></html>

@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Regular expressions: std/regex · Tsootr</title>
+<meta name="description" content="Searching, validating and splitting text with patterns. Matching always takes time proportional to the length of the input, whatever the pattern, so a request body that contains a hostile string can&#x27;t">
+<link rel="icon" href="../assets/favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;600;700&family=Geist+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar g" style="background:#6db351"><a class="brand" href="../index.html"><svg class="word" viewBox="281 863 684 127" role="img" aria-label="Tsootr" fill="currentColor" fill-rule="evenodd"><path d="M281 865.3H421.1L403.5 886.9H359.5V988.7H331.9V886.9H281Z"/><path d="M508.4 891.4H437C421 891.4 404.9 900 404.9 921C404.9 937 415 946.3 434 948.6L470 953.2C478 954.2 482 956.5 482 961C482 966 478 968.8 470 968.8H405.2V988.7H474C492 988.7 512.1 979 512.1 961C512.1 946.5 497 937.6 484 935.9L443 930.4C436 929.4 432.9 926 432.9 921C432.9 915 437 911 446 911H498.1Z"/><path d="M558.6 889.9H608.3a36 36 0 0 1 36 36V952.9a36 36 0 0 1-36 36H558.6a36 36 0 0 1-36-36V925.9a36 36 0 0 1 36-36ZM565.9 910.7a16 16 0 0 0-16 16V952.9a16 16 0 0 0 16 16H601.5a16 16 0 0 0 16-16V926.7a16 16 0 0 0-16-16Z"/><path d="M695.4 889.9H745.1a36 36 0 0 1 36 36V952.9a36 36 0 0 1-36 36H695.4a36 36 0 0 1-36-36V925.9a36 36 0 0 1 36-36ZM702.7 910.7a16 16 0 0 0-16 16V952.9a16 16 0 0 0 16 16H738.3a16 16 0 0 0 16-16V926.7a16 16 0 0 0-16-16Z"/><path d="M803.1 863.7H830.8V890.4H876V911H830.8V952.5a16 16 0 0 0 16 16H876V988.7H837.1a34 34 0 0 1-34-34Z"/><path d="M964.2 889.9V910.7H937.5a16 16 0 0 0-16 16V988.7H893.9V925.9a36 36 0 0 1 36-36Z"/></svg></a><nav aria-label="Main"><a href="../book/index.html">Book</a><a href="../reference/index.html">Reference</a><a href="index.html" class=in>Standard library</a><a href="../examples/index.html">Examples</a><a href="https://github.com/tsootr/">GitHub</a></nav></header><div class="title" style="background:#6db351"><div class="g"><a class="up" href="index.html">Standard library</a><h1>Regular expressions: <code>std/regex</code></h1></div><svg preserveAspectRatio="xMidYMid slice" viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" fill="#f3d559"/><path d="M18 24V78A32 13 0 0 0 82 78V24Z" fill="#3a9bc8"/><path d="M18 42A32 13 0 0 0 82 42V60A32 13 0 0 1 18 60Z" fill="#fff"/><ellipse cx="50" cy="24" rx="32" ry="13" fill="#f4813e"/></svg></div>
+<div class="doc"><div class="side"><button class="menu" aria-expanded="false" aria-controls="side">All of standard library</button><nav id="side" aria-label="Standard library"><h2>Always there</h2><ul><li><a href="prelude.html">prelude</a></li><li><a href="str.html">str</a></li><li><a href="list.html">list</a></li><li><a href="map.html">map</a></li><li><a href="set.html">set</a></li><li><a href="iter.html">iter</a></li><li><a href="option-result.html">option-result</a></li><li><a href="task.html">task</a></li><li><a href="sync.html">sync</a></li></ul><h2>With an import</h2><ul><li><a href="collections.html">std/collections <small>planned</small></a></li><li><a href="time.html">std/time <small>planned</small></a></li><li><a href="time-locale.html">std/time/locale <small>planned</small></a></li><li><a href="fs.html">std/fs</a></li><li><a href="io.html">std/io</a></li><li><a href="cli.html">std/cli</a></li><li><a href="term.html">std/term</a></li><li><a href="tui.html">std/tui <small>planned</small></a></li><li><a href="os.html">std/os</a></li><li><a href="net.html">std/net</a></li><li><a href="tls.html">std/tls <small>planned</small></a></li><li><a href="http.html">std/http</a></li><li><a href="json.html">std/json</a></li><li><a href="toml.html">std/toml <small>planned</small></a></li><li><a href="yaml.html">std/yaml <small>planned</small></a></li><li><a href="html.html">std/html <small>planned</small></a></li><li><a href="xml.html">std/xml <small>planned</small></a></li><li><a href="sql.html">std/sql <small>planned</small></a></li><li><a href="redis.html">std/redis <small>planned</small></a></li><li><a href="mail.html">std/mail <small>planned</small></a></li><li><a href="log.html">std/log <small>planned</small></a></li><li><a href="metrics.html">std/metrics <small>planned</small></a></li><li><a href="config.html">std/config <small>planned</small></a></li><li><a href="crypto.html">std/crypto <small>planned</small></a></li><li><a href="crypto-raw.html">std/crypto/raw <small>planned</small></a></li><li><a href="hash.html">std/hash</a></li><li><a href="uuid.html">std/uuid <small>planned</small></a></li><li><a href="image.html">std/image <small>planned</small></a></li><li><a href="compress.html">std/compress <small>planned</small></a></li><li><a href="archive.html">std/archive <small>planned</small></a></li><li><a href="wire.html">std/wire <small>planned</small></a></li><li><a href="encoding.html">std/encoding <small>planned</small></a></li><li><a href="math.html">std/math <small>planned</small></a></li><li><a href="simd.html">std/simd <small>planned</small></a></li><li><a href="gpu.html">std/gpu <small>planned</small></a></li><li><a href="gpu-ops.html">std/gpu/ops <small>planned</small></a></li><li><a href="unicode.html">std/unicode <small>planned</small></a></li><li><a href="regex.html" aria-current=page>std/regex <small>planned</small></a></li><li><a href="interop.html">std/interop</a></li><li><a href="template.html">std/template</a></li><li><a href="testing.html">std/testing</a></li></ul></nav></div>
+<main id="main" class="text"><p class="warn"><b>This module is planned.</b> The compiler doesn’t include it yet. The page describes how it will work.</p><p class="intro">Searching, validating and splitting text with patterns. Matching always takes time <strong>proportional to the length of the input</strong>, whatever the pattern, so a request body that contains a hostile string can't make a pattern run for minutes. Features that would break that guarantee (backreferences, lookaround) are not supported.</p><figure class="code"><pre tabindex="0"><code><i class="k">import</i> std/regex;
+<i class="k">import</i> std/regex.{<i class="t">Regex</i>, <i class="t">Match</i>, <i class="t">Captures</i>, re};</code></pre></figure>
+<p>No capability is needed.</p>
+<figure class="code"><pre tabindex="0"><code><i class="k">struct</i> <i class="t">Sku</i> { family: <i class="t">Str</i>, number: <i class="t">Int</i> }
+
+<i class="k">@derive</i>(<i class="t">Error</i>, <i class="t">Debug</i>)
+<i class="k">enum</i> <i class="t">SkuError</i> {
+    @{ msg: <i class="s">&quot;malformed SKU </i>{input:?}<i class="s">&quot;</i> }
+    <i class="t">Malformed</i>(input: <i class="t">Str</i>),
+}
+
+<i class="k">val</i> <i class="t">SKU</i> = <i class="s">re&quot;^(?&lt;family&gt;[A-Z]{3})-(?&lt;num&gt;\d{4,6})$&quot;</i>;
+
+<i class="k">fn</i> <i class="f">parse_sku</i>(s: <i class="t">Str</i>) -&gt; <i class="t">Sku</i> <i class="k">fails</i> <i class="t">SkuError</i>, <i class="t">ParseIntError</i> {
+    <i class="k">val</i> caps = <i class="t">SKU</i>.<i class="f">captures</i>(s) ?? <i class="k">fail</i> <i class="t">SkuError</i>.<i class="t">Malformed</i>(input: s);
+    <i class="t">Sku</i> { family: caps[<i class="s">&quot;family&quot;</i>], number: <i class="k">try</i> caps[<i class="s">&quot;num&quot;</i>].parse&lt;<i class="t">Int</i>&gt;() }
+}
+
+<i class="k">val</i> log_line = <i class="s">re&quot;(?x) ^ (\S+) \s+ \[(?&lt;level&gt;\w+)\] \s+ (?&lt;msg&gt;.*) $&quot;</i>;   <i class="c">// (?x): spaces and # comments are ignored</i>
+<i class="k">val</i> text = <i class="s">&quot;web-1 [INFO] started\nweb-1 [ERROR] disk full\nweb-2 [WARN] slow&quot;</i>;
+<i class="k">for</i> line <i class="k">in</i> text.<i class="f">lines</i>() {
+    <i class="k">if</i> log_line.<i class="f">captures</i>(line) <i class="k">is</i> <i class="f">some</i>(c) &amp;&amp; c[<i class="s">&quot;level&quot;</i>] == <i class="s">&quot;ERROR&quot;</i> { <i class="f">println</i>(c[<i class="s">&quot;msg&quot;</i>]); }
+}
+<i class="f">println</i>((<i class="k">try</i> <i class="f">parse_sku</i>(<i class="s">&quot;ABC-01234&quot;</i>)).number);
+<i class="c">// Output:</i>
+<i class="c">// disk full</i>
+<i class="c">// 1234</i></code></pre></figure>
+<p>Guide: <a href="../book/15-metaprogramming.html#template-literals">15 — Template literals</a>.</p>
+<h2 id="the-re-literal">The <code>re&quot;…&quot;</code> literal</h2>
+<p>A pattern written as <code>re&quot;…&quot;</code> is checked and compiled <strong>at compile time</strong>: a syntax error, an unknown group name used with <code>caps[&quot;…&quot;]</code>, or an unsupported feature is a compile error pointing into the literal. At run time the pattern is ready and costs nothing to build. Module-level <code>val</code> patterns are built once, at compile time (<a href="../book/02-basics.html">02</a>).</p>
+<p>Backslashes are not escape sequences inside <code>re&quot;…&quot;</code>: <code>re&quot;\d+\.\d+&quot;</code> means what it shows. <code>{</code> and <code>}</code> keep their pattern meaning (repetition counts); a <code>re&quot;…&quot;</code> literal has no interpolation. To build a pattern from data at run time, use <code>Regex.new</code> with <code>regex.escape</code> for the parts that must match literally.</p>
+<figure class="code"><pre tabindex="0"><code><b class="e">error[E1601]</b>: unclosed group in pattern
+  --&gt; src/sku.tsr:1:12
+   |
+ 1 | val SKU = re&quot;^([A-Z]{3}-\d+$&quot;;
+   |              ^ this group is never closed</code></pre></figure>
+<h2 id="syntax">Syntax</h2>
+<div class="tw"><table><thead>
+<tr>
+<th>Pattern</th>
+<th>Matches</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>.</code></td>
+<td>any character except a newline (also newlines with the <code>s</code> flag)</td>
+</tr>
+<tr>
+<td><code>\d</code>, <code>\w</code>, <code>\s</code></td>
+<td>a decimal digit, a word character, whitespace; Unicode-aware. Upper case (<code>\D</code>, <code>\W</code>, <code>\S</code>) negates</td>
+</tr>
+<tr>
+<td><code>[abc]</code>, <code>[a-z]</code>, <code>[^0-9]</code></td>
+<td>a character class; <code>[[:alpha:]]</code> and <code>\p{Letter}</code>, <code>\p{Greek}</code> for Unicode classes</td>
+</tr>
+<tr>
+<td><code>^</code>, <code>$</code></td>
+<td>start and end of the input (of each line with the <code>m</code> flag)</td>
+</tr>
+<tr>
+<td><code>\b</code>, <code>\B</code></td>
+<td>a word boundary, not a word boundary</td>
+</tr>
+<tr>
+<td><code>x*</code>, <code>x+</code>, <code>x?</code></td>
+<td>zero or more, one or more, zero or one; add <code>?</code> for the shortest match (<code>x*?</code>)</td>
+</tr>
+<tr>
+<td><code>x{n}</code>, <code>x{n,}</code>, <code>x{n,m}</code></td>
+<td>exactly <code>n</code>, at least <code>n</code>, between <code>n</code> and <code>m</code></td>
+</tr>
+<tr>
+<td><code>a|b</code></td>
+<td>either</td>
+</tr>
+<tr>
+<td><code>(x)</code></td>
+<td>a numbered capture group</td>
+</tr>
+<tr>
+<td><code>(?&lt;name&gt;x)</code></td>
+<td>a named capture group</td>
+</tr>
+<tr>
+<td><code>(?:x)</code></td>
+<td>a group that doesn't capture</td>
+</tr>
+<tr>
+<td><code>(?i)</code>, <code>(?m)</code>, <code>(?s)</code>, <code>(?x)</code></td>
+<td>flags: ignore case, multi-line, <code>.</code> matches newline, verbose (whitespace and <code>#</code> comments ignored); <code>(?i:x)</code> applies to one group</td>
+</tr>
+<tr>
+<td><code>\.</code>, <code>\\</code>, <code>\(</code>, …</td>
+<td>a literal special character</td>
+</tr>
+</tbody>
+</table></div><p>Matching works on characters, not bytes. Offsets in a <code>Match</code> are byte offsets, like every offset of <code>Str</code> (<a href="str.html">str</a>).</p>
+<h2 id="regex"><code>Regex</code></h2>
+<div class="tw"><table><thead>
+<tr>
+<th>Signature</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Regex.new(pattern: Str) -&gt; Regex fails RegexError</code></td>
+<td>compiles a pattern at run time, for patterns that come from configuration or users</td>
+</tr>
+<tr>
+<td><code>Regex.with_options(pattern: Str, opts: RegexOptions) -&gt; Regex fails RegexError</code></td>
+<td>the same as <code>Regex.new</code>, with options such as case-insensitive matching</td>
+</tr>
+<tr>
+<td><code>regex.escape(s: Str) -&gt; Str</code></td>
+<td>escapes every special character, so the text matches literally</td>
+</tr>
+<tr>
+<td><code>fn is_match(self, s: Str) -&gt; Bool</code></td>
+<td>the pattern occurs anywhere in <code>s</code>; anchor it with <code>^…$</code> to test the whole string</td>
+</tr>
+<tr>
+<td><code>fn find(self, s: Str) -&gt; Option&lt;Match&gt;</code></td>
+<td>the first match</td>
+</tr>
+<tr>
+<td><code>fn find_all(self, s: Str) -&gt; Iter&lt;Match&gt;</code></td>
+<td>every match that doesn't overlap the previous one</td>
+</tr>
+<tr>
+<td><code>fn captures(self, s: Str) -&gt; Option&lt;Captures&gt;</code></td>
+<td>the first match with its groups</td>
+</tr>
+<tr>
+<td><code>fn captures_all(self, s: Str) -&gt; Iter&lt;Captures&gt;</code></td>
+<td>every match with its groups, left to right, without overlaps</td>
+</tr>
+<tr>
+<td><code>fn replace(self, s: Str, replacement: Str) -&gt; Str</code></td>
+<td>replaces the first match; <code>$1</code> and <code>${name}</code> in <code>replacement</code> insert groups, <code>$$</code> is a literal <code>$</code></td>
+</tr>
+<tr>
+<td><code>fn replace_all(self, s: Str, replacement: Str) -&gt; Str</code></td>
+<td>replaces every match; the same <code>$</code> rules as <code>replace</code></td>
+</tr>
+<tr>
+<td><code>fn replace_with(self, s: Str, f: fn(Captures) -&gt; Str) -&gt; Str</code></td>
+<td>every match, with a computed replacement</td>
+</tr>
+<tr>
+<td><code>fn split(self, s: Str) -&gt; List&lt;Str&gt;</code></td>
+<td><code>re&quot;\s*,\s*&quot;.split(&quot;a , b,c&quot;)</code> is <code>[&quot;a&quot;, &quot;b&quot;, &quot;c&quot;]</code></td>
+</tr>
+<tr>
+<td><code>fn splitn(self, s: Str, n: Int) -&gt; List&lt;Str&gt;</code></td>
+<td>at most <code>n</code> parts</td>
+</tr>
+<tr>
+<td><code>fn group_names(self) -&gt; List&lt;Str&gt;</code></td>
+<td>the names of the named groups, in pattern order</td>
+</tr>
+<tr>
+<td><code>fn as_str(self) -&gt; Str</code></td>
+<td>the pattern text</td>
+</tr>
+</tbody>
+</table></div><p><code>Regex</code> is <code>Copy</code> and <code>Send</code>: compile it once and use it from every task.</p>
+<div class="tw"><table><thead>
+<tr>
+<th><code>RegexOptions</code> field</th>
+<th>Default</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ignore_case</code></td>
+<td><code>false</code></td>
+<td>as the <code>i</code> flag</td>
+</tr>
+<tr>
+<td><code>multi_line</code></td>
+<td><code>false</code></td>
+<td>as the <code>m</code> flag</td>
+</tr>
+<tr>
+<td><code>max_size</code></td>
+<td><code>1_000_000</code></td>
+<td>most bytes the compiled pattern may use; <code>Regex.new</code> fails with <code>TooLarge</code> past it. This limits patterns that users supply</td>
+</tr>
+</tbody>
+</table></div><h2 id="match-and-captures"><code>Match</code> and <code>Captures</code></h2>
+<div class="tw"><table><thead>
+<tr>
+<th>Signature</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>fn text(self) -&gt; Str</code></td>
+<td>on <code>Match</code>: the matched text</td>
+</tr>
+<tr>
+<td><code>fn start(self) -&gt; Int</code>, <code>fn end(self) -&gt; Int</code>, <code>fn range(self) -&gt; Range&lt;Int&gt;</code></td>
+<td>byte offsets in the searched string</td>
+</tr>
+<tr>
+<td><code>caps[0]</code></td>
+<td>on <code>Captures</code>: the whole match, as a <code>Str</code></td>
+</tr>
+<tr>
+<td><code>caps[i]</code>, <code>caps[&quot;name&quot;]</code></td>
+<td>a group's text; panics if the group took no part in the match (use <code>get</code>)</td>
+</tr>
+<tr>
+<td><code>fn get(self, group: Int) -&gt; Option&lt;Match&gt;</code>, <code>fn name(self, group: Str) -&gt; Option&lt;Match&gt;</code></td>
+<td>a group by number (0 is the whole match) or by name; <code>none</code> if it didn't take part in the match</td>
+</tr>
+<tr>
+<td><code>fn len(self) -&gt; Int</code></td>
+<td>the number of groups, including group 0</td>
+</tr>
+</tbody>
+</table></div><p>With a <code>re&quot;…&quot;</code> literal, <code>caps[&quot;name&quot;]</code> with a name that the pattern doesn't define is a compile error.</p>
+<h2 id="validation">Validation</h2>
+<p><code>@validate(pattern: re&quot;…&quot;)</code> checks a field with a pattern, next to the other validation rules (<a href="../book/15-metaprogramming.html#example-validation--json-in-one-declaration">15</a>):</p>
+<figure class="code"><pre tabindex="0"><code><i class="k">@derive</i>(<i class="t">Form</i>, <i class="t">Validate</i>)
+<i class="k">struct</i> <i class="t">Signup</i> {
+    <i class="k">@validate</i>(pattern: <i class="s">re&quot;^[a-z0-9_]{3,20}$&quot;</i>) username: <i class="t">Str</i>,
+}</code></pre></figure>
+<h2 id="errors">Errors</h2>
+<figure class="code"><pre tabindex="0"><code><i class="c">// declared in std/regex</i>
+<i class="k">@derive</i>(<i class="t">Error</i>, <i class="t">Eq</i>, <i class="t">Debug</i>)
+<i class="k">enum</i> <i class="t">RegexError</i> {
+    @{ msg: <i class="s">&quot;invalid pattern at position </i>{at}<i class="s">: </i>{reason}<i class="s">&quot;</i> }
+    <i class="t">Syntax</i>(at: <i class="t">Int</i>, reason: <i class="t">Str</i>),
+
+    @{ msg: <i class="s">&quot;</i>{feature}<i class="s"> is not supported: matching must stay linear in the input length&quot;</i> }
+    <i class="t">Unsupported</i>(feature: <i class="t">Str</i>),
+
+    @{ msg: <i class="s">&quot;compiled pattern exceeds </i>{limit}<i class="s"> bytes&quot;</i> }
+    <i class="t">TooLarge</i>(limit: <i class="t">Int</i>),
+}</code></pre></figure>
+<p><code>Unsupported</code> names backreferences (<code>\1</code>) and lookaround (<code>(?=…)</code>, <code>(?&lt;=…)</code>). Two passes, or <code>replace_with</code> with a check in the function, usually do the same job.</p>
+<h2 id="testing">Testing</h2>
+<p>Patterns are pure, so tests call them directly. For property tests, <code>gen.matching(r: Regex) -&gt; Gen&lt;Str&gt;</code> generates strings that match a pattern (<a href="testing.html#property-test-generators">testing</a>):</p>
+<figure class="code"><pre tabindex="0"><code><i class="k">import</i> std/testing/gen;
+
+<i class="k">test</i> <i class="s">&quot;every well-formed SKU parses&quot;</i> <i class="k">for</i> (s: <i class="t">Str</i>) <i class="k">in</i> gen.<i class="f">matching</i>(<i class="s">re&quot;^[A-Z]{3}-\d{4,6}$&quot;</i>) {
+    <i class="f">expect_ok</i>(<i class="f">parse_sku</i>(s));
+}</code></pre></figure>
+<h2 id="see-also">See also</h2>
+<ul>
+<li><a href="str.html">str</a> for plain searching and splitting, which is enough for fixed text.</li>
+<li><a href="unicode.html">unicode</a> for word and sentence boundaries.</li>
+<li><a href="testing.html">testing</a> for <code>gen.matching</code>.</li>
+</ul>
+<h2 id="design-rationale">Design rationale</h2>
+<ul>
+<li><strong>Linear time, always.</strong> Patterns with backreferences or lookaround can take exponential time on crafted input, and patterns often run on request data. Leaving those features out makes every pattern safe to run on any input.</li>
+<li><strong>Checked at compile time.</strong> A <code>re&quot;…&quot;</code> literal is parsed by the compiler, so a broken pattern or a misspelt group name is a compile error, not a failure in production.</li>
+<li><strong>No escaping inside <code>re&quot;…&quot;</code>.</strong> Backslashes mean what the pattern language says, so patterns read the same as in any regular-expression reference.</li>
+</ul>
+<p class="edit"><a href="https://github.com/tsootr/std-docs/blob/main/regex.md">See this page on GitHub</a></p><nav class="step" aria-label="Previous and next"><a href="unicode.html"><span>Previous</span>std/unicode</a><a class="nx" href="interop.html" style="background:#6db351"><span>Next</span>std/interop</a></nav></main>
+<aside class="toc"><nav aria-label="On this page"><h2>On this page</h2><ul><li><a href="#the-re-literal">The re&quot;…&quot; literal</a></li><li><a href="#syntax">Syntax</a></li><li><a href="#regex">Regex</a></li><li><a href="#match-and-captures">Match and Captures</a></li><li><a href="#validation">Validation</a></li><li><a href="#errors">Errors</a></li><li><a href="#testing">Testing</a></li><li><a href="#see-also">See also</a></li><li><a href="#design-rationale">Design rationale</a></li></ul></nav></aside></div>
+<footer class="g ink"><span>Tsootr is open source under MIT or Apache 2.0, as you choose.</span><a href="https://github.com/tsootr/">github.com/tsootr</a></footer>
+</body></html>

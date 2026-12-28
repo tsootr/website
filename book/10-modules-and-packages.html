@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>10. Modules and packages · Tsootr</title>
+<meta name="description" content="10. Modules and packages, in the Tsootr book.">
+<link rel="icon" href="../assets/favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;600;700&family=Geist+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar g" style="background:#f3d559"><a class="brand" href="../index.html"><svg class="word" viewBox="281 863 684 127" role="img" aria-label="Tsootr" fill="currentColor" fill-rule="evenodd"><path d="M281 865.3H421.1L403.5 886.9H359.5V988.7H331.9V886.9H281Z"/><path d="M508.4 891.4H437C421 891.4 404.9 900 404.9 921C404.9 937 415 946.3 434 948.6L470 953.2C478 954.2 482 956.5 482 961C482 966 478 968.8 470 968.8H405.2V988.7H474C492 988.7 512.1 979 512.1 961C512.1 946.5 497 937.6 484 935.9L443 930.4C436 929.4 432.9 926 432.9 921C432.9 915 437 911 446 911H498.1Z"/><path d="M558.6 889.9H608.3a36 36 0 0 1 36 36V952.9a36 36 0 0 1-36 36H558.6a36 36 0 0 1-36-36V925.9a36 36 0 0 1 36-36ZM565.9 910.7a16 16 0 0 0-16 16V952.9a16 16 0 0 0 16 16H601.5a16 16 0 0 0 16-16V926.7a16 16 0 0 0-16-16Z"/><path d="M695.4 889.9H745.1a36 36 0 0 1 36 36V952.9a36 36 0 0 1-36 36H695.4a36 36 0 0 1-36-36V925.9a36 36 0 0 1 36-36ZM702.7 910.7a16 16 0 0 0-16 16V952.9a16 16 0 0 0 16 16H738.3a16 16 0 0 0 16-16V926.7a16 16 0 0 0-16-16Z"/><path d="M803.1 863.7H830.8V890.4H876V911H830.8V952.5a16 16 0 0 0 16 16H876V988.7H837.1a34 34 0 0 1-34-34Z"/><path d="M964.2 889.9V910.7H937.5a16 16 0 0 0-16 16V988.7H893.9V925.9a36 36 0 0 1 36-36Z"/></svg></a><nav aria-label="Main"><a href="index.html" class=in>Book</a><a href="../reference/index.html">Reference</a><a href="../std/index.html">Standard library</a><a href="../examples/index.html">Examples</a><a href="https://github.com/tsootr/">GitHub</a></nav></header><div class="title" style="background:#f3d559"><div class="g"><a class="up" href="index.html">Book</a><h1>10. Modules and packages</h1></div><svg preserveAspectRatio="xMidYMid slice" viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" fill="#3a9bc8"/><path d="M52 52H90V90H52Z" fill="#f3d559"/><path d="M10 52H48V90H10Z" fill="#ef4430"/><path d="M31 10H69V48H31Z" fill="#f4813e"/><path d="M50 10V24M29 52V66M71 52V66" stroke="#3a9bc8" stroke-width="8"/></svg></div>
+<div class="doc"><div class="side"><button class="menu" aria-expanded="false" aria-controls="side">All of the book</button><nav id="side" aria-label="Book"><h2>Learning the language</h2><ul><li><a href="01-getting-started.html"><b>1</b>Getting started</a></li><li><a href="02-basics.html"><b>2</b>Basics</a></li><li><a href="03-control-flow.html"><b>3</b>Control flow</a></li><li><a href="04-functions.html"><b>4</b>Functions</a></li><li><a href="05-structs-and-enums.html"><b>5</b>Structs, enums and tuples</a></li><li><a href="06-memory.html"><b>6</b>Memory</a></li><li><a href="07-strings-and-collections.html"><b>7</b>Strings and collections</a></li><li><a href="08-errors.html"><b>8</b>Errors and optional values</a></li><li><a href="09-traits-and-generics.html"><b>9</b>Traits and generics</a></li></ul><h2>Building programs</h2><ul><li><a href="10-modules-and-packages.html" aria-current=page><b>10</b>Modules and packages</a></li><li><a href="11-testing.html"><b>11</b>Testing</a></li><li><a href="12-capabilities.html"><b>12</b>Capabilities</a></li><li><a href="13-concurrency.html"><b>13</b>Concurrency and parallelism</a></li><li><a href="14-building-a-web-service.html"><b>14</b>Building a web service</a></li></ul><h2>Advanced topics</h2><ul><li><a href="15-metaprogramming.html"><b>15</b>Metaprogramming</a></li><li><a href="16-contracts.html"><b>16</b>Contracts</a></li><li><a href="17-tooling-and-ai.html"><b>17</b>Tooling and AI-assisted development</a></li><li><a href="18-writing-libraries.html"><b>18</b>Writing libraries</a></li><li><a href="19-gpu-programming.html"><b>19</b>GPU programming</a></li></ul><h2>Projects</h2><ul><li><a href="20-project-link-shortener.html"><b>20</b>A link shortener</a></li><li><a href="21-project-log-analyzer.html"><b>21</b>A command-line log analyzer</a></li><li><a href="22-project-text-generation.html"><b>22</b>A text generation service</a></li></ul></nav></div>
+<main id="main" class="text"><p>A program soon grows beyond one file, and it uses code written by other people. <em>Modules</em> organise your own code into directories with clear boundaries: what is public and what stays private. <em>Packages</em> are the unit you publish and depend on, with a version and a lock file that fixes exactly which versions are used. This chapter shows how modules, imports and visibility work, how a package is described in <code>tsootr.toml</code>, and how dependencies are chosen and checked.</p>
+<blockquote>
+<p>The exact rules of this chapter are in the reference: <a href="../reference/modules.html">modules and packages</a>. Error codes are explained in <a href="../reference/diagnostics.html">diagnostics</a>.</p>
+</blockquote>
+<h2 id="modules">Modules</h2>
+<p>Tsootr source files use the <code>.tsr</code> extension. <strong>One directory is one module.</strong> All <code>.tsr</code> files in a directory belong to the same module and share one namespace, so files are just a way to organise code and don't need to import each other.</p>
+<figure class="code"><pre tabindex="0"><code>myapp/
+├── tsootr.toml
+├── tsootr.lock
+├── src/
+│   ├── main.tsr    // root module `~` (seen from other packages as `myapp`)
+│   ├── routes.tsr  // also the root module `~`
+│   ├── users/      // module `~/users` (from other packages: `myapp/users`)
+│   │   ├── model.tsr
+│   │   ├── repo.tsr
+│   │   └── repo_test.tsr
+│   └── billing/    // module `~/billing`
+│       └── invoice.tsr
+└── tests/          // black-box integration tests
+    └── api_test.tsr</code></pre></figure>
+<p>There are no <code>mod</code> declarations and no header files. The module path comes from the directory path.</p>
+<h2 id="imports">Imports</h2>
+<figure class="code"><pre tabindex="0"><code><i class="k">import</i> std/http;                          <i class="c">// standard library module: use as `http.Server`</i>
+<i class="k">import</i> std/json;
+<i class="k">import</i> std/http.{<i class="t">Request</i>, <i class="t">Response</i>};      <i class="c">// bring these names into scope: use as `Request`</i>
+<i class="k">import</i> ~/users;                           <i class="c">// a module of this package: use as `users.find(…)`</i>
+<i class="k">import</i> ~/users.{<i class="t">User</i>, <i class="t">UserRepo</i>};
+<i class="k">import</i> github.com/acme/stripe <i class="k">as</i> pay;     <i class="c">// another package, under a shorter name: `pay.charge(…)`</i></code></pre></figure>
+<p>An import path starts in one of three places:</p>
+<div class="tw"><table><thead>
+<tr>
+<th>Path starts with</th>
+<th>Refers to</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>std/</code></td>
+<td>the standard library, documented in <a href="../std/index.html">std/</a></td>
+<td><code>std/http</code></td>
+</tr>
+<tr>
+<td><code>~</code></td>
+<td>the <strong>current package</strong> (its <code>src/</code> directory)</td>
+<td><code>~/users</code></td>
+</tr>
+<tr>
+<td>a package name</td>
+<td>another package, listed in <code>[dependencies]</code></td>
+<td><code>github.com/acme/stripe</code></td>
+</tr>
+</tbody>
+</table></div><h3 id="importing-your-own-modules-">Importing your own modules: <code>~</code></h3>
+<p>Inside a package, <code>~</code> stands for the package's own root module, the <code>src/</code> directory. A path continues with directory names: <code>~/users</code> is <code>src/users/</code>, and <code>~/billing/invoice</code> is <code>src/billing/invoice/</code>. To import names from the root module itself, write <code>import ~.{Config};</code>.</p>
+<p>The package's name (<code>myapp</code>) appears in exactly one place: <code>name</code> in <code>tsootr.toml</code>. The source code never repeats it. Renaming the package means editing that one line, and no source file changes.</p>
+<figure class="code"><figcaption class="bad">Does not compile: <a href="../reference/diagnostics.html#e1201">E1201</a></figcaption><pre tabindex="0"><code><i class="c">// src/billing/invoice.tsr, inside the package named &quot;myapp&quot;</i>
+<i class="k">import</i> myapp/users.{<i class="t">User</i>};      <i class="c">// error[E1201]: a package imports its own modules with `~`</i>
+                                <i class="c">//   help: write `import ~/users.{User};`</i></code></pre></figure>
+<p>Rules:</p>
+<ul>
+<li>Inside a package, its own modules must be imported with <code>~</code>. Importing them through the package's name is an error, and <code>tsootr fix</code> rewrites such imports.</li>
+<li>Black-box tests in <code>tests/</code> also use <code>~</code>. Because they live outside <code>src/</code>, they see only <code>pub</code> items, exactly like code in another package. The files of one directory in <code>tests/</code> form one module, so a helper in one of them can be used in the others.</li>
+<li><code>~</code> never reaches outside the current package. Other packages, including other packages of the same workspace, are imported by their full name.</li>
+<li>Diagnostics write the modules of your package as you do, with <code>~</code>. Generated documentation and <code>tsootr query</code> show the full name (<code>myapp/users.find</code>), because a reader of those may be looking at several packages at once.</li>
+<li>Paths are always complete: there are no paths relative to the current file (such as &quot;the directory above this one&quot;). Renaming a file, or splitting it into several files of the same directory, never changes its imports, and the same import line means the same module in every file.</li>
+</ul>
+<p><strong>Renaming a package</strong> changes <code>name</code> in <code>tsootr.toml</code>. Packages that <em>use</em> it must update their own imports, which <code>tsootr fix --rename old=new</code> does for them.</p>
+<h3 id="import-rules">Import rules</h3>
+<ul>
+<li>Imports appear at the top of a file and apply to that file only.</li>
+<li>There are no glob imports (<code>.*</code>). Every name in scope comes from somewhere you can see, which helps readers, grep and AI tools.</li>
+<li>Unused imports are an error.</li>
+<li>Import cycles between modules are a compile error. The message shows the cycle and suggests extracting the shared part.</li>
+<li>The <strong>prelude</strong> is imported implicitly. It contains the built-in types (<code>Int</code>, <code>Str</code>, <code>List</code>, <code>Map</code>, <code>Set</code>, <code>Option</code>, <code>Result</code>, <code>Box</code>, <code>Rc</code>, <code>Arc</code>, …), the core traits, <code>print</code>/<code>println</code>, <code>assert</code>, <code>panic</code>, <code>todo</code>, <code>unreachable</code>, <code>sleep</code> and <code>timeout</code>, and the lowercase capability modules <code>fs</code>, <code>net</code>, <code>env</code>, <code>rand</code> and <code>log</code> (<a href="12-capabilities.html#two-ways-to-call-a-capability-loginfo-and-loginfo">12</a>). See <a href="../reference/builtin-types.html">Built-in types</a> and <a href="../std/prelude.html">std/prelude</a>.</li>
+<li>Your own names hide prelude names: a variable, parameter, function, type or import named <code>max</code> or <code>log</code> wins in its scope, with no error or warning. Writing <code>import std/log;</code> is allowed: it binds the same module and changes nothing.</li>
+</ul>
+<h2 id="visibility">Visibility</h2>
+<div class="tw"><table><thead>
+<tr>
+<th>Modifier</th>
+<th>Visible to</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><em>(none)</em></td>
+<td>the current module (all files in its directory)</td>
+</tr>
+<tr>
+<td><code>pub(pkg)</code></td>
+<td>the current package</td>
+</tr>
+<tr>
+<td><code>pub</code></td>
+<td>everyone</td>
+</tr>
+</tbody>
+</table></div><figure class="code"><pre tabindex="0"><code><i class="k">pub</i> <i class="k">struct</i> <i class="t">User</i> {
+    <i class="k">pub</i> id: <i class="t">UserId</i>,
+    <i class="k">pub</i> name: <i class="t">Str</i>,
+    password_hash: <i class="t">Str</i>,        <i class="c">// module-private: cannot be read or set outside</i>
+}
+
+<i class="k">pub</i> <i class="k">fn</i> <i class="f">find</i>(id: <i class="t">UserId</i>) -&gt; <i class="t">Option</i>&lt;<i class="t">User</i>&gt; <i class="k">fails</i> <i class="t">DbError</i> <i class="k">with</i> <i class="t">Db</i> { <i class="k">try</i> <i class="t">Db</i>.<i class="f">user</i>(id) }
+<i class="k">fn</i> <i class="f">hash</i>(pw: <i class="t">Str</i>) -&gt; <i class="t">Str</i> { pw }     <i class="c">// private helper (a real one would use std/crypto)</i></code></pre></figure>
+<p>Rules:</p>
+<ul>
+<li>A <code>pub</code> function cannot expose a private type in its signature (an error that says which type).</li>
+<li>Trait implementations have the visibility of the trait and the type together.</li>
+<li><code>@internal</code> on a <code>pub</code> item hides it from generated docs while keeping it usable. Use it for cross-package internals and treat it as a code smell.</li>
+<li>A struct field has its own visibility, private by default, even in a <code>pub</code> struct. <code>@open</code> on a struct gives every field the struct's visibility, for structs that are only data (<a href="05-structs-and-enums.html#field-visibility">05</a>).</li>
+</ul>
+<p>Using a private field from another module is an error. The compiler suggests both ways out:</p>
+<figure class="code"><figcaption class="bad">Does not compile: <a href="../reference/diagnostics.html#e1202">E1202</a></figcaption><pre tabindex="0"><code><i class="k">fn</i> <i class="f">show</i>(u: <i class="t">User</i>) -&gt; () <i class="k">with</i> <i class="t">Stdio</i> {
+    <i class="f">println</i>(u.password_hash);   <i class="c">// error[E1202]: field `password_hash` of `User` is private to module `~/users`</i>
+                                <i class="c">//   help: add `pub` to the field `password_hash`, or `@open` to the struct `User`</i>
+}</code></pre></figure>
+<p>When a field is private on purpose, as <code>password_hash</code> is, the answer is neither: the <code>users</code> module offers a function for what the caller needs, such as <code>users.check_password(u, attempt)</code>.</p>
+<h2 id="packages">Packages</h2>
+<p>A <strong>package</strong> is a directory with a <code>tsootr.toml</code>. It is the unit of versioning and distribution. It contains one library module tree and/or one or more binaries.</p>
+<figure class="code"><pre tabindex="0"><code>[package]
+name = &quot;myapp&quot;
+version = &quot;0.3.0&quot;
+edition = &quot;2026&quot;            # language edition: allows evolving syntax without breaking old code
+license = &quot;MIT&quot;
+
+[dependencies]
+&quot;github.com/acme/stripe&quot; = &quot;1.4&quot;
+&quot;github.com/tsootr/postgres&quot; = { version = &quot;2.1&quot;, features = [&quot;tls&quot;] }
+
+[dev-dependencies]
+&quot;github.com/tsootr/testcontainers&quot; = &quot;0.9&quot;
+
+[[bin]]
+name = &quot;server&quot;
+main = &quot;src/main.tsr&quot;
+
+[[bin]]
+name = &quot;migrate&quot;
+main = &quot;cmd/migrate/main.tsr&quot;
+
+[build]
+release.lto = true
+targets = [&quot;linux-x64&quot;, &quot;linux-arm64&quot;]
+std_features = [&quot;http3&quot;]     # optional parts of the standard library
+
+[gpu]
+targets = [&quot;cuda:sm_80&quot;, &quot;rocm:gfx1100&quot;, &quot;metal&quot;, &quot;vulkan&quot;, &quot;ascend&quot;]   # GPU and NPU code to include (chapter 19)</code></pre></figure>
+<p><code>[gpu] targets</code> lists the GPU families whose code is compiled into the program (<a href="19-gpu-programming.html#targets">19</a>); a package without kernels needs no <code>[gpu]</code> section.</p>
+<p>A few large, rarely needed parts of the standard library are only compiled when listed in <code>std_features</code>: <code>http3</code> (<a href="../std/http.html">http</a>) and <code>image-avif</code> (AVIF encoding, <a href="../std/image.html#formats">image</a>).</p>
+<h3 id="dependencies">Dependencies</h3>
+<ul>
+<li>Packages are identified by URL-like paths (<code>github.com/acme/billing</code>), resolved through a <strong>content-addressed proxy</strong> with a transparency log (<code>tsootr.sum</code>-style hashes live in <code>tsootr.lock</code>).</li>
+<li>Version selection uses <strong>minimal version selection</strong>: the build always uses the lowest version that satisfies every requirement. It is deterministic, needs no SAT solver, and a new release upstream can't silently change your build.</li>
+<li>Two major versions of the same package may coexist (<code>stripe</code> and <code>stripe/v2</code> are different packages). Within a major version, there is exactly one copy.</li>
+<li><code>tsootr vendor</code> copies all dependencies into <code>vendor/</code> for hermetic builds.</li>
+<li>There are <strong>no build scripts</strong> that run arbitrary code at install time. Code generation happens through <code>comptime</code> (<a href="15-metaprogramming.html">15</a>), which is sandboxed and has no capabilities.</li>
+<li><code>tsootr audit</code> checks dependencies against an advisory database and lists the capabilities each one uses (<a href="12-capabilities.html#capabilities-in-signatures-as-documentation">12</a>).</li>
+</ul>
+<h3 id="workspaces">Workspaces</h3>
+<figure class="code"><pre tabindex="0"><code># tsootr.toml at the repository root
+[workspace]
+members = [&quot;services/*&quot;, &quot;libs/*&quot;]</code></pre></figure>
+<p>The packages in a workspace share one lock file and one build cache.</p>
+<h2 id="editions">Editions</h2>
+<p>The <code>edition</code> key pins the syntax and lints of a package. A newer compiler compiles every edition, and packages on different editions link together. <code>tsootr fix --edition 2028</code> migrates the code automatically. New names are added to the prelude only by a new edition, and because your own names hide prelude names, even that never breaks code. This lets the language evolve without splitting the ecosystem into old and new code that can't be used together.</p>
+<h2 id="build-model">Build model</h2>
+<ul>
+<li><strong>Separate compilation per module</strong>, with a content-hashed cache and incremental rebuilds. Interface hashes mean that changing a function body doesn't recompile dependents in debug builds.</li>
+<li>The order in which declarations appear in a module doesn't matter (no forward declarations).</li>
+<li>One command builds everything: <code>tsootr build</code>. There are no separate build scripts or external build tools to learn.</li>
+</ul>
+<h2 id="design-rationale">Design rationale</h2>
+<ul>
+<li><strong>Directory = module</strong> (Go) is the simplest mapping, and it never drifts out of sync with the file system.</li>
+<li><strong><code>~</code> for the current package</strong> keeps the package name in one place (<code>tsootr.toml</code>), so renaming a package touches no source file. The sign <code>~</code> is read as &quot;home&quot;: the package's own root. Paths are always absolute rather than relative to the current file, so an import line reads the same everywhere and survives moving files.</li>
+<li><strong>Private by default</strong> (fields and items): forgetting <code>pub</code> is a compile error with a one-word fix. Forgetting to hide something would raise no error, and once other code uses it, hiding it is a breaking change. Making the cheap mistake the likely one keeps invariants and secrets safe. Public-by-default (Kotlin) and all-public (C) were considered and rejected for this reason; <code>@open</code> keeps data-only structs as short as they would be there.</li>
+<li><strong>The prelude is the weakest scope.</strong> Every name you declare or import hides a prelude name with the same spelling. Making prelude names reserved was considered and rejected: each addition to the prelude would then break every program that already used the name. Libraries can't cause such clashes at all, because there are no glob imports. Rust's prelude works the same way.</li>
+<li><strong>No glob imports and no cycles</strong> make the dependency graph clear to humans, tools and AI models, and keep incremental builds fast.</li>
+<li><strong>No install-time scripts</strong> remove the largest supply-chain attack vector in npm/PyPI/crates.</li>
+<li><strong>MVS + proxy + lock file</strong> give reproducible builds by default.</li>
+</ul>
+<p class="edit"><a href="https://github.com/tsootr/book/blob/main/10-modules-and-packages.md">See this page on GitHub</a></p><nav class="step" aria-label="Previous and next"><a href="09-traits-and-generics.html"><span>Previous</span>9. Traits and generics</a><a class="nx" href="11-testing.html" style="background:#f3d559"><span>Next</span>11. Testing</a></nav></main>
+<aside class="toc"><nav aria-label="On this page"><h2>On this page</h2><ul><li><a href="#modules">Modules</a></li><li><a href="#imports">Imports</a></li><li><a href="#visibility">Visibility</a></li><li><a href="#packages">Packages</a></li><li><a href="#editions">Editions</a></li><li><a href="#build-model">Build model</a></li><li><a href="#design-rationale">Design rationale</a></li></ul></nav></aside></div>
+<footer class="g ink"><span>Tsootr is open source under MIT or Apache 2.0, as you choose.</span><a href="https://github.com/tsootr/">github.com/tsootr</a></footer>
+</body></html>

@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Archives: std/archive · Tsootr</title>
+<meta name="description" content="Creating, listing and extracting archives that hold several files: tar (plain or compressed: .tar.gz, .tar.zst, .tar.xz) and zip. Typical uses are data exports, backups, and processing uploaded bundle">
+<link rel="icon" href="../assets/favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;600;700&family=Geist+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar g" style="background:#6db351"><a class="brand" href="../index.html"><svg class="word" viewBox="281 863 684 127" role="img" aria-label="Tsootr" fill="currentColor" fill-rule="evenodd"><path d="M281 865.3H421.1L403.5 886.9H359.5V988.7H331.9V886.9H281Z"/><path d="M508.4 891.4H437C421 891.4 404.9 900 404.9 921C404.9 937 415 946.3 434 948.6L470 953.2C478 954.2 482 956.5 482 961C482 966 478 968.8 470 968.8H405.2V988.7H474C492 988.7 512.1 979 512.1 961C512.1 946.5 497 937.6 484 935.9L443 930.4C436 929.4 432.9 926 432.9 921C432.9 915 437 911 446 911H498.1Z"/><path d="M558.6 889.9H608.3a36 36 0 0 1 36 36V952.9a36 36 0 0 1-36 36H558.6a36 36 0 0 1-36-36V925.9a36 36 0 0 1 36-36ZM565.9 910.7a16 16 0 0 0-16 16V952.9a16 16 0 0 0 16 16H601.5a16 16 0 0 0 16-16V926.7a16 16 0 0 0-16-16Z"/><path d="M695.4 889.9H745.1a36 36 0 0 1 36 36V952.9a36 36 0 0 1-36 36H695.4a36 36 0 0 1-36-36V925.9a36 36 0 0 1 36-36ZM702.7 910.7a16 16 0 0 0-16 16V952.9a16 16 0 0 0 16 16H738.3a16 16 0 0 0 16-16V926.7a16 16 0 0 0-16-16Z"/><path d="M803.1 863.7H830.8V890.4H876V911H830.8V952.5a16 16 0 0 0 16 16H876V988.7H837.1a34 34 0 0 1-34-34Z"/><path d="M964.2 889.9V910.7H937.5a16 16 0 0 0-16 16V988.7H893.9V925.9a36 36 0 0 1 36-36Z"/></svg></a><nav aria-label="Main"><a href="../book/index.html">Book</a><a href="../reference/index.html">Reference</a><a href="index.html" class=in>Standard library</a><a href="../examples/index.html">Examples</a><a href="https://github.com/tsootr/">GitHub</a></nav></header><div class="title" style="background:#6db351"><div class="g"><a class="up" href="index.html">Standard library</a><h1>Archives: <code>std/archive</code></h1></div><svg preserveAspectRatio="xMidYMid slice" viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" fill="#f3d559"/><path d="M18 24V78A32 13 0 0 0 82 78V24Z" fill="#3a9bc8"/><path d="M18 42A32 13 0 0 0 82 42V60A32 13 0 0 1 18 60Z" fill="#fff"/><ellipse cx="50" cy="24" rx="32" ry="13" fill="#f4813e"/></svg></div>
+<div class="doc"><div class="side"><button class="menu" aria-expanded="false" aria-controls="side">All of standard library</button><nav id="side" aria-label="Standard library"><h2>Always there</h2><ul><li><a href="prelude.html">prelude</a></li><li><a href="str.html">str</a></li><li><a href="list.html">list</a></li><li><a href="map.html">map</a></li><li><a href="set.html">set</a></li><li><a href="iter.html">iter</a></li><li><a href="option-result.html">option-result</a></li><li><a href="task.html">task</a></li><li><a href="sync.html">sync</a></li></ul><h2>With an import</h2><ul><li><a href="collections.html">std/collections <small>planned</small></a></li><li><a href="time.html">std/time <small>planned</small></a></li><li><a href="time-locale.html">std/time/locale <small>planned</small></a></li><li><a href="fs.html">std/fs</a></li><li><a href="io.html">std/io</a></li><li><a href="cli.html">std/cli</a></li><li><a href="term.html">std/term</a></li><li><a href="tui.html">std/tui <small>planned</small></a></li><li><a href="os.html">std/os</a></li><li><a href="net.html">std/net</a></li><li><a href="tls.html">std/tls <small>planned</small></a></li><li><a href="http.html">std/http</a></li><li><a href="json.html">std/json</a></li><li><a href="toml.html">std/toml <small>planned</small></a></li><li><a href="yaml.html">std/yaml <small>planned</small></a></li><li><a href="html.html">std/html <small>planned</small></a></li><li><a href="xml.html">std/xml <small>planned</small></a></li><li><a href="sql.html">std/sql <small>planned</small></a></li><li><a href="redis.html">std/redis <small>planned</small></a></li><li><a href="mail.html">std/mail <small>planned</small></a></li><li><a href="log.html">std/log <small>planned</small></a></li><li><a href="metrics.html">std/metrics <small>planned</small></a></li><li><a href="config.html">std/config <small>planned</small></a></li><li><a href="crypto.html">std/crypto <small>planned</small></a></li><li><a href="crypto-raw.html">std/crypto/raw <small>planned</small></a></li><li><a href="hash.html">std/hash</a></li><li><a href="uuid.html">std/uuid <small>planned</small></a></li><li><a href="image.html">std/image <small>planned</small></a></li><li><a href="compress.html">std/compress <small>planned</small></a></li><li><a href="archive.html" aria-current=page>std/archive <small>planned</small></a></li><li><a href="wire.html">std/wire <small>planned</small></a></li><li><a href="encoding.html">std/encoding <small>planned</small></a></li><li><a href="math.html">std/math <small>planned</small></a></li><li><a href="simd.html">std/simd <small>planned</small></a></li><li><a href="gpu.html">std/gpu <small>planned</small></a></li><li><a href="gpu-ops.html">std/gpu/ops <small>planned</small></a></li><li><a href="unicode.html">std/unicode <small>planned</small></a></li><li><a href="regex.html">std/regex <small>planned</small></a></li><li><a href="interop.html">std/interop</a></li><li><a href="template.html">std/template</a></li><li><a href="testing.html">std/testing</a></li></ul></nav></div>
+<main id="main" class="text"><p class="warn"><b>This module is planned.</b> The compiler doesn’t include it yet. The page describes how it will work.</p><p class="intro">Creating, listing and extracting archives that hold several files: tar (plain or compressed: <code>.tar.gz</code>, <code>.tar.zst</code>, <code>.tar.xz</code>) and zip. Typical uses are data exports, backups, and processing uploaded bundles.</p><figure class="code"><pre tabindex="0"><code><i class="k">import</i> std/archive;
+<i class="k">import</i> std/archive.{<i class="t">Format</i>, <i class="t">Entry</i>, <i class="t">ExtractOptions</i>};</code></pre></figure>
+<p>Functions that take a <code>Path</code> need <code>Fs</code>. The streaming functions work on any <code>Reader</code> or <code>Writer</code> (an upload, an HTTP response, memory) and need no capability. Compression itself comes from <a href="compress.html">compress</a>.</p>
+<figure class="code"><pre tabindex="0"><code><i class="c">// Back up a directory (the examples run on an in-memory file system).</i>
+<i class="k">try</i> fs.<i class="f">create_dir_all</i>(<i class="s">&quot;data/reports&quot;</i>);
+<i class="k">try</i> fs.<i class="f">write</i>(<i class="s">&quot;data/reports/march.csv&quot;</i>, <i class="s">&quot;sku,qty\nA1,2\n&quot;</i>);
+<i class="k">try</i> fs.<i class="f">write</i>(<i class="s">&quot;data/notes.txt&quot;</i>, <i class="s">&quot;keep&quot;</i>);
+<i class="k">try</i> archive.<i class="f">create</i>(<i class="t">Path</i>.<i class="f">new</i>(<i class="s">&quot;backups/2026-03-01.tar.zst&quot;</i>), from: <i class="t">Path</i>.<i class="f">new</i>(<i class="s">&quot;data&quot;</i>));
+
+<i class="c">// Extract it elsewhere: unsafe entries are refused, sizes are limited.</i>
+<i class="k">val</i> report = <i class="k">try</i> archive.<i class="f">extract</i>(<i class="s">&quot;backups/2026-03-01.tar.zst&quot;</i>, into: <i class="t">Path</i>.<i class="f">new</i>(<i class="s">&quot;restore&quot;</i>));
+<i class="f">println</i>(<i class="s">&quot;</i>{report.files}<i class="s"> files, </i>{report.bytes}<i class="s"> bytes&quot;</i>);
+<i class="f">println</i>(<i class="k">try</i> fs.<i class="f">read_to_str</i>(<i class="s">&quot;restore/notes.txt&quot;</i>));
+<i class="c">// Output:</i>
+<i class="c">// 2 files, 17 bytes</i>
+<i class="c">// keep</i></code></pre></figure>
+<p>Guide: <a href="../book/14-building-a-web-service.html">14 — Building a web service</a> for uploads and streamed downloads.</p>
+<p>Extracting archives from other people is a common source of security holes: entries named <code>../../etc/cron.d/x</code> that land outside the target directory, symbolic links that point elsewhere, or small files that expand to fill the disk. <strong>Extraction is safe by default</strong> (<a href="#safe-extraction">below</a>): none of these can happen unless you change the options.</p>
+<h2 id="formats">Formats</h2>
+<div class="tw"><table><thead>
+<tr>
+<th><code>Format</code></th>
+<th>Read</th>
+<th>Write</th>
+<th>Extensions</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Tar</code></td>
+<td>yes</td>
+<td>yes</td>
+<td><code>.tar</code></td>
+</tr>
+<tr>
+<td><code>TarGz</code></td>
+<td>yes</td>
+<td>yes</td>
+<td><code>.tar.gz</code>, <code>.tgz</code></td>
+</tr>
+<tr>
+<td><code>TarZst</code></td>
+<td>yes</td>
+<td>yes</td>
+<td><code>.tar.zst</code></td>
+</tr>
+<tr>
+<td><code>TarXz</code></td>
+<td>yes</td>
+<td>no</td>
+<td><code>.tar.xz</code></td>
+</tr>
+<tr>
+<td><code>TarBz2</code></td>
+<td>yes</td>
+<td>no</td>
+<td><code>.tar.bz2</code></td>
+</tr>
+<tr>
+<td><code>Zip</code></td>
+<td>yes</td>
+<td>yes</td>
+<td><code>.zip</code>; entries stored or deflate-compressed when writing; zstd entries can be read</td>
+</tr>
+</tbody>
+</table></div><p>When reading, the format is detected from the content, never from the file name. When writing, it comes from the <code>format</code> argument, or from the file name's extension.</p>
+<p>Not supported: encrypted zip files, multi-volume archives, and other formats such as 7z and RAR. They fail with <code>Unsupported</code>.</p>
+<h2 id="whole-directories">Whole directories</h2>
+<div class="tw"><table><thead>
+<tr>
+<th>Signature</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>archive.extract(src: Path, into: Path, options: ExtractOptions = ExtractOptions {}) -&gt; ExtractReport fails ArchiveError with Fs</code></td>
+<td>creates <code>into</code> if needed</td>
+</tr>
+<tr>
+<td><code>archive.extract_reader(own r: R, into: Path, options: ExtractOptions = ExtractOptions {}) -&gt; ExtractReport fails ArchiveError with Fs</code></td>
+<td>from a stream, such as an upload; zip is buffered in memory up to <code>max_total_size</code>, because its index is at the end</td>
+</tr>
+<tr>
+<td><code>archive.create(dst: Path, from: Path, format: Option&lt;Format&gt; = none, include: fn(Path) -&gt; Bool = fn(_) =&gt; true) -&gt; () fails ArchiveError with Fs</code></td>
+<td>every file under <code>from</code>, with paths relative to it; <code>include</code> filters them</td>
+</tr>
+</tbody>
+</table></div><p><code>ExtractReport</code> has <code>files: Int</code>, <code>bytes: Int</code> and <code>skipped: List&lt;Skipped&gt;</code>, where <code>Skipped</code> has <code>path: Str</code> and <code>reason: Str</code> (&quot;symbolic link&quot;, &quot;device file&quot;, …).</p>
+<h2 id="safe-extraction">Safe extraction</h2>
+<div class="tw"><table><thead>
+<tr>
+<th><code>ExtractOptions</code> field</th>
+<th>Default</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>max_total_size</code></td>
+<td><code>1_000_000_000</code></td>
+<td>total bytes written</td>
+</tr>
+<tr>
+<td><code>max_entry_size</code></td>
+<td><code>max_total_size</code></td>
+<td>bytes for one file</td>
+</tr>
+<tr>
+<td><code>max_entries</code></td>
+<td><code>10_000</code></td>
+<td>number of entries</td>
+</tr>
+<tr>
+<td><code>max_ratio</code></td>
+<td><code>100</code></td>
+<td>how much an entry may expand compared to its compressed size</td>
+</tr>
+<tr>
+<td><code>symlinks</code></td>
+<td><code>.Skip</code></td>
+<td><code>.WithinRoot</code> creates links whose target stays inside <code>into</code>; others are skipped</td>
+</tr>
+<tr>
+<td><code>overwrite</code></td>
+<td><code>false</code></td>
+<td>an existing file fails with <code>Exists</code></td>
+</tr>
+<tr>
+<td><code>keep_permissions</code></td>
+<td><code>true</code></td>
+<td>file modes are kept, except setuid, setgid and sticky bits, which are always removed</td>
+</tr>
+</tbody>
+</table></div><p>Always, whatever the options:</p>
+<ul>
+<li>an entry whose path is absolute, contains <code>..</code>, or starts with a drive letter fails the whole extraction with <code>UnsafePath</code>, before anything else is written;</li>
+<li>device files and named pipes are skipped;</li>
+<li>the extraction never follows a symbolic link, including one created earlier in the same archive.</li>
+</ul>
+<p>If extraction fails part-way, files already written stay in place; extract into a fresh directory and remove it on failure when that matters.</p>
+<h2 id="reading-entry-by-entry">Reading entry by entry</h2>
+<div class="tw"><table><thead>
+<tr>
+<th>Signature</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>archive.reader(own r: R) -&gt; ArchiveReader fails ArchiveError</code></td>
+<td>for tar formats, read in one pass without loading the archive</td>
+</tr>
+<tr>
+<td><code>for entry in reader { … }</code></td>
+<td><code>ArchiveReader</code> is iterable over <code>Entry</code>; reading fails with <code>ArchiveError</code></td>
+</tr>
+<tr>
+<td><code>archive.open(p: Path) -&gt; ZipArchive fails ArchiveError with Fs</code> / <code>archive.open_bytes(b: Bytes) -&gt; ZipArchive fails ArchiveError</code></td>
+<td>zip, with random access</td>
+</tr>
+<tr>
+<td><code>fn list(self) -&gt; List&lt;EntryInfo&gt;</code></td>
+<td>on <code>ZipArchive</code>: every entry, without reading the data</td>
+</tr>
+<tr>
+<td><code>fn read(self, path: Str, max_size: Int = 100_000_000) -&gt; Bytes fails ArchiveError</code></td>
+<td>on <code>ZipArchive</code>: one entry</td>
+</tr>
+</tbody>
+</table></div><figure class="code"><pre tabindex="0"><code><i class="c">// declared in std/archive</i>
+<i class="k">struct</i> <i class="t">Entry</i> {
+    path: <i class="t">Str</i>,                   <i class="c">// as written in the archive; not checked</i>
+    kind: <i class="t">EntryKind</i>,             <i class="c">// .File, .Dir, .Symlink(target: Str), .Other</i>
+    size: <i class="t">Int</i>,
+    modified: <i class="t">Time</i>,
+    mode: <i class="t">Int</i>,
+}</code></pre></figure>
+<p><code>fn reader(mut self) -&gt; Reader</code> on <code>Entry</code> reads its content. <code>EntryInfo</code> has the same fields without the reader. Paths from <code>Entry</code> are not checked: if you write entries to disk yourself, use <code>archive.safe_path(into, entry.path) -&gt; Option&lt;Path&gt;</code>, which applies the rules above.</p>
+<h2 id="writing">Writing</h2>
+<div class="tw"><table><thead>
+<tr>
+<th>Signature</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>archive.writer(own w: W, format: Format) -&gt; ArchiveWriter&lt;W&gt;</code></td>
+<td>writes to any <code>Write</code>: a file, an HTTP response, memory</td>
+</tr>
+<tr>
+<td><code>fn add_file(mut self, path: Str, data: Bytes, modified: Option&lt;Time&gt; = none) -&gt; () fails ArchiveError</code></td>
+<td>adds a file from memory; <code>modified</code> defaults to the Unix epoch, so archives are reproducible</td>
+</tr>
+<tr>
+<td><code>fn add_reader(mut self, path: Str, own r: R, size: Int) -&gt; () fails ArchiveError</code></td>
+<td>streams the content; tar needs the size up front</td>
+</tr>
+<tr>
+<td><code>fn add_dir(mut self, path: Str) -&gt; () fails ArchiveError</code></td>
+<td>adds an empty directory entry</td>
+</tr>
+<tr>
+<td><code>fn finish(own self) -&gt; W fails ArchiveError</code></td>
+<td>writes the end of the archive (the index, for zip); the lint <code>unflushed-writer</code> reports a missing <code>finish()</code></td>
+</tr>
+<tr>
+<td><code>archive.raw_tar_writer(own w: W) -&gt; RawTarWriter&lt;W&gt;</code></td>
+<td>accepts any entry name and type, to build hostile archives in tests; the lint <code>raw-archive</code> reports it outside tests</td>
+</tr>
+</tbody>
+</table></div><p>Paths must be relative and use <code>/</code>. Adding a path with <code>..</code> or a leading <code>/</code> fails with <code>UnsafePath</code>, so archives produced by Tsootr are always safe to extract.</p>
+<figure class="code"><pre tabindex="0"><code><i class="c">// an HTTP handler; `Files`, `ApiError` and `current_user` belong to the application</i>
+<i class="k">fn</i> <i class="f">export</i>(req: <i class="t">Request</i>) -&gt; <i class="t">Response</i> <i class="k">fails</i> <i class="t">ApiError</i> <i class="k">with</i> <i class="t">Files</i> {
+    <i class="k">val</i> user = <i class="k">try</i> <i class="f">current_user</i>(req);
+    <i class="t">Response</i>.<i class="f">stream_with</i>(content_type: <i class="s">&quot;application/zip&quot;</i>, <i class="k">fn</i>(<i class="k">mut</i> out) {
+        <i class="k">mut</i> zip = archive.<i class="f">writer</i>(out, .<i class="t">Zip</i>);
+        <i class="k">for</i> doc <i class="k">in</i> <i class="t">Files</i>.<i class="f">list</i>(user.id) {
+            <i class="k">try</i> zip.<i class="f">add_reader</i>(<i class="s">&quot;documents/</i>{doc.name}<i class="s">&quot;</i>, <i class="k">try</i> <i class="t">Files</i>.<i class="f">open</i>(doc.id), doc.size);
+        }
+        <i class="k">try</i> zip.<i class="f">finish</i>();
+    })
+}</code></pre></figure>
+<h2 id="errors">Errors</h2>
+<figure class="code"><pre tabindex="0"><code><i class="c">// declared in std/archive</i>
+<i class="k">@derive</i>(<i class="t">Error</i>, <i class="t">Debug</i>)
+<i class="k">enum</i> <i class="t">ArchiveError</i> {
+    @{ msg: <i class="s">&quot;not a recognised archive format&quot;</i> }
+    <i class="t">UnknownFormat</i>,
+
+    @{ msg: <i class="s">&quot;corrupt archive: </i>{reason}<i class="s">&quot;</i> }
+    <i class="t">Corrupt</i>(reason: <i class="t">Str</i>),
+
+    @{ msg: <i class="s">&quot;unsafe path in archive: </i>{path:?}<i class="s">&quot;</i> }
+    <i class="t">UnsafePath</i>(path: <i class="t">Str</i>),
+
+    @{ msg: <i class="s">&quot;archive exceeds the </i>{limit}<i class="s"> limit&quot;</i> }
+    <i class="t">LimitExceeded</i>(limit: <i class="t">Str</i>),
+
+    @{ msg: <i class="s">&quot;</i>{path}<i class="s"> already exists&quot;</i> }
+    <i class="t">Exists</i>(path: <i class="t">Path</i>),
+
+    @{ msg: <i class="s">&quot;not supported: </i>{feature}<i class="s">&quot;</i> }
+    <i class="t">Unsupported</i>(feature: <i class="t">Str</i>),
+
+    @{ msg: <i class="s">&quot;</i>{cause}<i class="s">&quot;</i>, source: cause }
+    <i class="t">Fs</i>(cause: <i class="t">FsError</i>),
+
+    @{ msg: <i class="s">&quot;</i>{cause}<i class="s">&quot;</i>, source: cause }
+    <i class="t">Io</i>(cause: <i class="t">IoError</i>),
+
+    @{ msg: <i class="s">&quot;</i>{cause}<i class="s">&quot;</i>, source: cause }
+    <i class="t">Compress</i>(cause: <i class="t">CompressError</i>),
+}</code></pre></figure>
+<h2 id="testing">Testing</h2>
+<ul>
+<li>Build archives in memory with <code>archive.writer(io.to_bytes(), .Zip)</code>, so tests need no fixture files.</li>
+<li>Under <code>using Fs = MemFs.new()</code>, <code>archive.extract</code> writes to the in-memory file system, and <code>fs.files()</code> shows the result (<a href="testing.html#fakes">testing</a>).</li>
+<li>Test that a hostile archive is refused by writing a tar with the low-level <code>archive.raw_tar_writer</code>, which allows any entry name, unlike <code>ArchiveWriter</code>.</li>
+</ul>
+<figure class="code"><pre tabindex="0"><code><i class="k">import</i> std/io;
+<i class="k">import</i> std/testing.{<i class="t">MemFs</i>};
+
+<i class="k">test</i> <i class="s">&quot;entries that climb out of the target are refused&quot;</i> {
+    <i class="k">using</i> <i class="t">Fs</i> = <i class="t">MemFs</i>.<i class="f">new</i>() {
+        <i class="k">mut</i> w = archive.<i class="f">raw_tar_writer</i>(io.<i class="f">to_bytes</i>());
+        <i class="k">try</i> w.<i class="f">add_file</i>(<i class="s">&quot;../../etc/cron.d/x&quot;</i>, <i class="s">b&quot;evil&quot;</i>);
+        <i class="k">val</i> tar = (<i class="k">try</i> w.<i class="f">finish</i>()).<i class="f">finish</i>();
+        <i class="f">expect_err</i>(archive.<i class="f">extract_reader</i>(io.<i class="f">from_bytes</i>(tar), into: <i class="t">Path</i>.<i class="f">new</i>(<i class="s">&quot;imports/1&quot;</i>)), .<i class="t">UnsafePath</i>(..));
+        <i class="f">expect</i>(!fs.<i class="f">exists</i>(<i class="s">&quot;etc/cron.d/x&quot;</i>));
+    }
+}</code></pre></figure>
+<h2 id="see-also">See also</h2>
+<ul>
+<li><a href="compress.html">compress</a> for the codecs.</li>
+<li><a href="fs.html">fs</a> and <a href="io.html">io</a> for files and streams.</li>
+<li><a href="http.html">http</a> for uploads and <code>Response.stream_with</code>.</li>
+</ul>
+<h2 id="design-rationale">Design rationale</h2>
+<ul>
+<li><strong>Safe extraction by default.</strong> Paths that climb out of the target, links that point elsewhere and small files that expand without limit are the usual ways archives attack a server. The default options refuse all three, and the path check can't be turned off.</li>
+<li><strong>Fail before writing.</strong> An unsafe path anywhere in the archive stops the extraction before the first file is written, where the format allows it, so a hostile archive leaves nothing behind.</li>
+<li><strong>Streaming writers.</strong> Exports are written straight to the response, so a large download needs no temporary file and no memory for the whole archive.</li>
+<li><strong>Reproducible archives.</strong> Entries added from memory get a fixed time unless one is given, so building the same archive twice gives the same bytes.</li>
+</ul>
+<p class="edit"><a href="https://github.com/tsootr/std-docs/blob/main/archive.md">See this page on GitHub</a></p><nav class="step" aria-label="Previous and next"><a href="compress.html"><span>Previous</span>std/compress</a><a class="nx" href="wire.html" style="background:#6db351"><span>Next</span>std/wire</a></nav></main>
+<aside class="toc"><nav aria-label="On this page"><h2>On this page</h2><ul><li><a href="#formats">Formats</a></li><li><a href="#whole-directories">Whole directories</a></li><li><a href="#safe-extraction">Safe extraction</a></li><li><a href="#reading-entry-by-entry">Reading entry by entry</a></li><li><a href="#writing">Writing</a></li><li><a href="#errors">Errors</a></li><li><a href="#testing">Testing</a></li><li><a href="#see-also">See also</a></li><li><a href="#design-rationale">Design rationale</a></li></ul></nav></aside></div>
+<footer class="g ink"><span>Tsootr is open source under MIT or Apache 2.0, as you choose.</span><a href="https://github.com/tsootr/">github.com/tsootr</a></footer>
+</body></html>

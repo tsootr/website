@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Time: std/time · Tsootr</title>
+<meta name="description" content="Points in time, durations, dates and time zones. Time, Instant and Duration are in the prelude; calendar types come from std/time:">
+<link rel="icon" href="../assets/favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;600;700&family=Geist+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar g" style="background:#6db351"><a class="brand" href="../index.html"><svg class="word" viewBox="281 863 684 127" role="img" aria-label="Tsootr" fill="currentColor" fill-rule="evenodd"><path d="M281 865.3H421.1L403.5 886.9H359.5V988.7H331.9V886.9H281Z"/><path d="M508.4 891.4H437C421 891.4 404.9 900 404.9 921C404.9 937 415 946.3 434 948.6L470 953.2C478 954.2 482 956.5 482 961C482 966 478 968.8 470 968.8H405.2V988.7H474C492 988.7 512.1 979 512.1 961C512.1 946.5 497 937.6 484 935.9L443 930.4C436 929.4 432.9 926 432.9 921C432.9 915 437 911 446 911H498.1Z"/><path d="M558.6 889.9H608.3a36 36 0 0 1 36 36V952.9a36 36 0 0 1-36 36H558.6a36 36 0 0 1-36-36V925.9a36 36 0 0 1 36-36ZM565.9 910.7a16 16 0 0 0-16 16V952.9a16 16 0 0 0 16 16H601.5a16 16 0 0 0 16-16V926.7a16 16 0 0 0-16-16Z"/><path d="M695.4 889.9H745.1a36 36 0 0 1 36 36V952.9a36 36 0 0 1-36 36H695.4a36 36 0 0 1-36-36V925.9a36 36 0 0 1 36-36ZM702.7 910.7a16 16 0 0 0-16 16V952.9a16 16 0 0 0 16 16H738.3a16 16 0 0 0 16-16V926.7a16 16 0 0 0-16-16Z"/><path d="M803.1 863.7H830.8V890.4H876V911H830.8V952.5a16 16 0 0 0 16 16H876V988.7H837.1a34 34 0 0 1-34-34Z"/><path d="M964.2 889.9V910.7H937.5a16 16 0 0 0-16 16V988.7H893.9V925.9a36 36 0 0 1 36-36Z"/></svg></a><nav aria-label="Main"><a href="../book/index.html">Book</a><a href="../reference/index.html">Reference</a><a href="index.html" class=in>Standard library</a><a href="../examples/index.html">Examples</a><a href="https://github.com/tsootr/">GitHub</a></nav></header><div class="title" style="background:#6db351"><div class="g"><a class="up" href="index.html">Standard library</a><h1>Time: <code>std/time</code></h1></div><svg preserveAspectRatio="xMidYMid slice" viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" fill="#f3d559"/><path d="M18 24V78A32 13 0 0 0 82 78V24Z" fill="#3a9bc8"/><path d="M18 42A32 13 0 0 0 82 42V60A32 13 0 0 1 18 60Z" fill="#fff"/><ellipse cx="50" cy="24" rx="32" ry="13" fill="#f4813e"/></svg></div>
+<div class="doc"><div class="side"><button class="menu" aria-expanded="false" aria-controls="side">All of standard library</button><nav id="side" aria-label="Standard library"><h2>Always there</h2><ul><li><a href="prelude.html">prelude</a></li><li><a href="str.html">str</a></li><li><a href="list.html">list</a></li><li><a href="map.html">map</a></li><li><a href="set.html">set</a></li><li><a href="iter.html">iter</a></li><li><a href="option-result.html">option-result</a></li><li><a href="task.html">task</a></li><li><a href="sync.html">sync</a></li></ul><h2>With an import</h2><ul><li><a href="collections.html">std/collections <small>planned</small></a></li><li><a href="time.html" aria-current=page>std/time <small>planned</small></a></li><li><a href="time-locale.html">std/time/locale <small>planned</small></a></li><li><a href="fs.html">std/fs</a></li><li><a href="io.html">std/io</a></li><li><a href="cli.html">std/cli</a></li><li><a href="term.html">std/term</a></li><li><a href="tui.html">std/tui <small>planned</small></a></li><li><a href="os.html">std/os</a></li><li><a href="net.html">std/net</a></li><li><a href="tls.html">std/tls <small>planned</small></a></li><li><a href="http.html">std/http</a></li><li><a href="json.html">std/json</a></li><li><a href="toml.html">std/toml <small>planned</small></a></li><li><a href="yaml.html">std/yaml <small>planned</small></a></li><li><a href="html.html">std/html <small>planned</small></a></li><li><a href="xml.html">std/xml <small>planned</small></a></li><li><a href="sql.html">std/sql <small>planned</small></a></li><li><a href="redis.html">std/redis <small>planned</small></a></li><li><a href="mail.html">std/mail <small>planned</small></a></li><li><a href="log.html">std/log <small>planned</small></a></li><li><a href="metrics.html">std/metrics <small>planned</small></a></li><li><a href="config.html">std/config <small>planned</small></a></li><li><a href="crypto.html">std/crypto <small>planned</small></a></li><li><a href="crypto-raw.html">std/crypto/raw <small>planned</small></a></li><li><a href="hash.html">std/hash</a></li><li><a href="uuid.html">std/uuid <small>planned</small></a></li><li><a href="image.html">std/image <small>planned</small></a></li><li><a href="compress.html">std/compress <small>planned</small></a></li><li><a href="archive.html">std/archive <small>planned</small></a></li><li><a href="wire.html">std/wire <small>planned</small></a></li><li><a href="encoding.html">std/encoding <small>planned</small></a></li><li><a href="math.html">std/math <small>planned</small></a></li><li><a href="simd.html">std/simd <small>planned</small></a></li><li><a href="gpu.html">std/gpu <small>planned</small></a></li><li><a href="gpu-ops.html">std/gpu/ops <small>planned</small></a></li><li><a href="unicode.html">std/unicode <small>planned</small></a></li><li><a href="regex.html">std/regex <small>planned</small></a></li><li><a href="interop.html">std/interop</a></li><li><a href="template.html">std/template</a></li><li><a href="testing.html">std/testing</a></li></ul></nav></div>
+<main id="main" class="text"><p class="warn"><b>This module is planned.</b> The compiler doesn’t include it yet. The page describes how it will work.</p><p class="intro">Points in time, durations, dates and time zones. <code>Time</code>, <code>Instant</code> and <code>Duration</code> are in the prelude; calendar types come from <code>std/time</code>:</p><figure class="code"><pre tabindex="0"><code><i class="k">import</i> std/time.{<i class="t">Date</i>, <i class="t">DateTime</i>, <i class="t">TimeZone</i>, <i class="t">Weekday</i>, <i class="t">Month</i>};</code></pre></figure>
+<p>Reading the clock needs the <code>Clock</code> capability (<a href="../book/12-capabilities.html">12</a>), so tests control time with <code>FakeClock</code>.</p>
+<figure class="code"><pre tabindex="0"><code><i class="k">struct</i> <i class="t">Token</i> { issued_at: <i class="t">Time</i>, ttl: <i class="t">Duration</i> }
+
+<i class="k">fn</i> <i class="f">is_expired</i>(token: <i class="t">Token</i>) -&gt; <i class="t">Bool</i> <i class="k">with</i> <i class="t">Clock</i> =&gt; <i class="t">Time</i>.<i class="f">now</i>() &gt; token.issued_at + token.ttl;
+
+<i class="k">fn</i> timed&lt;<i class="t">T</i>&gt;(label: <i class="t">Str</i>, f: <i class="k">fn</i>() -&gt; <i class="t">T</i>) -&gt; <i class="t">T</i> <i class="k">with</i> <i class="t">Clock</i>, <i class="t">Stdio</i> {
+    <i class="k">val</i> start = <i class="t">Instant</i>.<i class="f">now</i>();
+    <i class="k">val</i> result = <i class="f">f</i>();
+    <i class="f">println</i>(<i class="s">&quot;</i>{label}<i class="s"> took </i>{start.<i class="f">elapsed</i>()}<i class="s">&quot;</i>);
+    result
+}
+
+<i class="k">val</i> token = <i class="t">Token</i> { issued_at: <i class="t">Time</i>.<i class="f">now</i>(), ttl: <i class="n">1s</i> };
+<i class="f">timed</i>(<i class="s">&quot;work&quot;</i>, <i class="k">fn</i>() =&gt; <i class="f">sleep</i>(<i class="n">1500ms</i>));
+<i class="f">println</i>(<i class="f">is_expired</i>(token));
+<i class="c">// Output:</i>
+<i class="c">// work took 1.5s</i>
+<i class="c">// true</i></code></pre></figure>
+<p>Guide: <a href="../book/12-capabilities.html">12 — The standard capabilities</a>.</p>
+<p><strong>Which type to use:</strong></p>
+<div class="tw"><table><thead>
+<tr>
+<th>Type</th>
+<th>Is</th>
+<th>Use it for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Time</code></td>
+<td>an exact instant, in UTC</td>
+<td>timestamps stored in a database, token expiry, log times</td>
+</tr>
+<tr>
+<td><code>Instant</code></td>
+<td>a reading of a clock that never goes backwards</td>
+<td>measuring how long something took, timeouts</td>
+</tr>
+<tr>
+<td><code>Duration</code></td>
+<td>a length of time</td>
+<td><code>5s</code>, <code>100ms</code>; the difference between two times</td>
+</tr>
+<tr>
+<td><code>Date</code></td>
+<td>a calendar day, without time or zone</td>
+<td>birthdays, billing days</td>
+</tr>
+<tr>
+<td><code>DateTime</code></td>
+<td>a date and time of day in a time zone</td>
+<td>showing times to users, scheduling &quot;every day at 9:00 in Paris&quot;</td>
+</tr>
+</tbody>
+</table></div><h2 id="duration"><code>Duration</code></h2>
+<p>Written with literals: <code>3ns</code>, <code>10us</code>, <code>150ms</code>, <code>2s</code>, <code>5m</code>, <code>1h</code>, <code>7d</code> (<a href="../book/02-basics.html#duration-literals">02</a>). <code>1d</code> is exactly 24 hours; for calendar days, which can be 23 or 25 hours long when clocks change, use <code>Date.add_days</code>. Stored as a signed number of nanoseconds; <code>Plain</code>.</p>
+<div class="tw"><table><thead>
+<tr>
+<th>Signature</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Duration.from_secs(n: Int) -&gt; Duration</code>, <code>from_millis</code>, <code>from_micros</code>, <code>from_nanos</code></td>
+<td>for values computed at run time</td>
+</tr>
+<tr>
+<td><code>Duration.from_secs_f(x: Float) -&gt; Duration</code></td>
+<td>from a number of seconds with a fraction, rounded to the nanosecond</td>
+</tr>
+<tr>
+<td><code>fn as_secs(self) -&gt; Int</code>, <code>as_millis</code>, <code>as_micros</code>, <code>as_nanos</code></td>
+<td>whole units, rounded down</td>
+</tr>
+<tr>
+<td><code>fn as_secs_f(self) -&gt; Float</code></td>
+<td>the length in seconds, with a fraction</td>
+</tr>
+<tr>
+<td><code>fn abs(self) -&gt; Duration</code>, <code>fn is_negative(self) -&gt; Bool</code></td>
+<td>the length without its sign; whether it is below zero</td>
+</tr>
+<tr>
+<td><code>Duration.zero</code>, <code>Duration.max</code></td>
+<td>constants</td>
+</tr>
+<tr>
+<td><code>+</code>, <code>-</code> between durations; <code>*</code>, <code>/</code> by an <code>Int</code> or <code>Float</code>; <code>/</code> between durations gives a <code>Float</code></td>
+<td><code>2 * 1s</code> scales; <code>2 + 1s</code> is a type error</td>
+</tr>
+</tbody>
+</table></div><p><code>Show</code> prints a short human form (<code>1.5s</code>, <code>250ms</code>, <code>2h3m</code>). <code>Data</code> encodes it as an ISO 8601 string (<code>&quot;PT1.5S&quot;</code>); <code>config</code> also accepts <code>&quot;1.5s&quot;</code>.</p>
+<figure class="code"><pre tabindex="0"><code><i class="k">val</i> budget = <i class="n">2s</i>;
+<i class="k">val</i> spent = <i class="t">Duration</i>.<i class="f">from_millis</i>(<i class="n">750</i>);
+<i class="f">println</i>(budget - spent);
+<i class="f">println</i>((budget - spent) / budget);       <i class="c">// a fraction</i>
+<i class="f">println</i>(spent * <i class="n">4</i>);
+<i class="f">println</i>(<i class="t">Duration</i>.<i class="f">from_secs</i>(<i class="n">3725</i>));
+<i class="c">// Output:</i>
+<i class="c">// 1.25s</i>
+<i class="c">// 0.625</i>
+<i class="c">// 3s</i>
+<i class="c">// 1h2m5s</i></code></pre></figure>
+<h2 id="time"><code>Time</code></h2>
+<div class="tw"><table><thead>
+<tr>
+<th>Signature</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Time.now() -&gt; Time with Clock</code></td>
+<td>the current time</td>
+</tr>
+<tr>
+<td><code>Time.from_unix(secs: Int) -&gt; Time</code>, <code>Time.from_unix_millis(ms: Int) -&gt; Time</code></td>
+<td>from seconds or milliseconds since 1970-01-01T00:00:00Z</td>
+</tr>
+<tr>
+<td><code>Time.parse(s: Str) -&gt; Time fails TimeParseError</code></td>
+<td>RFC 3339: <code>&quot;2026-03-01T09:30:00Z&quot;</code></td>
+</tr>
+<tr>
+<td><code>fn unix(self) -&gt; Int</code>, <code>fn unix_millis(self) -&gt; Int</code></td>
+<td>seconds or milliseconds since 1970-01-01T00:00:00Z</td>
+</tr>
+<tr>
+<td><code>fn to_rfc3339(self) -&gt; Str</code></td>
+<td>also its <code>Show</code> and <code>Data</code> form</td>
+</tr>
+<tr>
+<td><code>fn in_zone(self, tz: TimeZone) -&gt; DateTime</code></td>
+<td>the date and time of day this instant shows in <code>tz</code></td>
+</tr>
+<tr>
+<td><code>fn date(self) -&gt; Date</code></td>
+<td>the UTC date</td>
+</tr>
+<tr>
+<td><code>fn truncate(self, unit: Duration) -&gt; Time</code></td>
+<td><code>t.truncate(1h)</code>: start of the hour</td>
+</tr>
+<tr>
+<td><code>Time - Time -&gt; Duration</code>, <code>Time ± Duration -&gt; Time</code></td>
+<td>the time between two instants; an instant moved by a duration</td>
+</tr>
+</tbody>
+</table></div><p><code>Time.now_utc()</code> is an alias of <code>Time.now()</code> kept for readability: a <code>Time</code> is always UTC.</p>
+<figure class="code"><pre tabindex="0"><code><i class="k">val</i> t = <i class="k">try</i> <i class="t">Time</i>.<i class="f">parse</i>(<i class="s">&quot;2026-03-01T09:30:00Z&quot;</i>);
+<i class="f">println</i>(t + <i class="n">90m</i>);
+<i class="f">println</i>(t.<i class="f">truncate</i>(<i class="n">1h</i>));
+<i class="f">println</i>(t.<i class="f">unix</i>());
+<i class="f">println</i>(<i class="t">Time</i>.<i class="f">from_unix</i>(<i class="n">0</i>));
+<i class="c">// Output:</i>
+<i class="c">// 2026-03-01T11:00:00Z</i>
+<i class="c">// 2026-03-01T09:00:00Z</i>
+<i class="c">// 1772357400</i>
+<i class="c">// 1970-01-01T00:00:00Z</i></code></pre></figure>
+<h2 id="instant"><code>Instant</code></h2>
+<div class="tw"><table><thead>
+<tr>
+<th>Signature</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Instant.now() -&gt; Instant with Clock</code></td>
+<td>the current reading of the steady clock</td>
+</tr>
+<tr>
+<td><code>fn elapsed(self) -&gt; Duration with Clock</code></td>
+<td>the time since this reading</td>
+</tr>
+<tr>
+<td><code>Instant - Instant -&gt; Duration</code>, <code>Instant + Duration -&gt; Instant</code></td>
+<td>the time between two readings; a reading moved by a duration</td>
+</tr>
+</tbody>
+</table></div><p>An <code>Instant</code> has no meaning outside the running process: don't store or send it.</p>
+<h2 id="date"><code>Date</code></h2>
+<div class="tw"><table><thead>
+<tr>
+<th>Signature</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Date.new(year: Int, month: Int, day: Int) -&gt; Option&lt;Date&gt;</code></td>
+<td><code>none</code> for an invalid date like 2026-02-30</td>
+</tr>
+<tr>
+<td><code>Date.parse(s: Str) -&gt; Date fails TimeParseError</code></td>
+<td><code>&quot;2026-03-01&quot;</code></td>
+</tr>
+<tr>
+<td><code>Date.today(tz: TimeZone) -&gt; Date with Clock</code></td>
+<td>today in that zone</td>
+</tr>
+<tr>
+<td><code>fn year(self) -&gt; Int</code>, <code>month(self) -&gt; Month</code>, <code>day(self) -&gt; Int</code>, <code>weekday(self) -&gt; Weekday</code></td>
+<td>the parts of the date</td>
+</tr>
+<tr>
+<td><code>fn add_days(self, n: Int) -&gt; Date</code>, <code>fn add_months(self, n: Int) -&gt; Date</code></td>
+<td>months clamp: Jan 31 + 1 month is Feb 28 (or 29)</td>
+</tr>
+<tr>
+<td><code>fn days_until(self, other: Date) -&gt; Int</code></td>
+<td>the number of days from <code>self</code> to <code>other</code>; negative if <code>other</code> is earlier</td>
+</tr>
+<tr>
+<td><code>fn at(self, hour: Int, minute: Int, tz: TimeZone) -&gt; DateTime</code></td>
+<td>that time of day on this date in <code>tz</code>; see the note on daylight saving below</td>
+</tr>
+<tr>
+<td><code>fn format(self, pattern: Str) -&gt; Str</code></td>
+<td>see the format table</td>
+</tr>
+</tbody>
+</table></div><h2 id="datetime-and-timezone"><code>DateTime</code> and <code>TimeZone</code></h2>
+<div class="tw"><table><thead>
+<tr>
+<th>Signature</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>TimeZone.utc</code></td>
+<td>Coordinated Universal Time</td>
+</tr>
+<tr>
+<td><code>TimeZone.named(name: Str) -&gt; Option&lt;TimeZone&gt;</code></td>
+<td><code>&quot;Europe/Paris&quot;</code>, from the time zone database embedded in the binary</td>
+</tr>
+<tr>
+<td><code>TimeZone.fixed(offset: Duration) -&gt; TimeZone</code></td>
+<td>a zone always <code>offset</code> ahead of UTC, with no daylight saving</td>
+</tr>
+<tr>
+<td><code>fn to_time(self) -&gt; Time</code></td>
+<td>on <code>DateTime</code></td>
+</tr>
+<tr>
+<td><code>fn date(self) -&gt; Date</code>, <code>hour</code>, <code>minute</code>, <code>second</code>, <code>nanosecond</code></td>
+<td>the parts of the local date and time</td>
+</tr>
+<tr>
+<td><code>fn offset(self) -&gt; Duration</code></td>
+<td>offset from UTC at that moment</td>
+</tr>
+<tr>
+<td><code>fn format(self, pattern: Str) -&gt; Str</code></td>
+<td>see the format table</td>
+</tr>
+<tr>
+<td><code>DateTime.parse(s: Str, pattern: Str, tz: TimeZone) -&gt; DateTime fails TimeParseError</code></td>
+<td>reads a local time written with <code>pattern</code></td>
+</tr>
+</tbody>
+</table></div><figure class="code"><pre tabindex="0"><code><i class="k">import</i> std/time.{<i class="t">Date</i>, <i class="t">TimeZone</i>};
+
+<i class="k">val</i> paris = <i class="t">TimeZone</i>.<i class="f">named</i>(<i class="s">&quot;Europe/Paris&quot;</i>) ?? <i class="t">TimeZone</i>.utc;
+<i class="k">val</i> due = <i class="t">Date</i>.<i class="f">new</i>(<i class="n">2026</i>, <i class="n">1</i>, <i class="n">31</i>) ?? <i class="k">return</i>;
+<i class="f">println</i>(due.<i class="f">add_months</i>(<i class="n">1</i>));
+<i class="f">println</i>(due.<i class="f">weekday</i>());
+<i class="f">println</i>(due.<i class="f">days_until</i>(<i class="t">Date</i>.<i class="f">new</i>(<i class="n">2026</i>, <i class="n">3</i>, <i class="n">1</i>) ?? <i class="k">return</i>));
+<i class="k">val</i> meeting = due.<i class="f">at</i>(<i class="n">9</i>, <i class="n">0</i>, paris);
+<i class="f">println</i>(meeting.<i class="f">to_time</i>());               <i class="c">// 9:00 in Paris is 8:00 UTC in winter</i>
+<i class="f">println</i>(meeting.<i class="f">format</i>(<i class="s">&quot;dddd D MMMM YYYY, HH:mm&quot;</i>));
+<i class="c">// Output:</i>
+<i class="c">// 2026-02-28</i>
+<i class="c">// Saturday</i>
+<i class="c">// 29</i>
+<i class="c">// 2026-01-31T08:00:00Z</i>
+<i class="c">// Saturday 31 January 2026, 09:00</i></code></pre></figure>
+<p>Times that don't exist or occur twice because of daylight-saving changes resolve to the later valid instant; <code>Date.at_strict(…) -&gt; DateTime fails AmbiguousTime</code> reports them instead.</p>
+<h3 id="format-patterns">Format patterns</h3>
+<div class="tw"><table><thead>
+<tr>
+<th>Pattern</th>
+<th>Output</th>
+<th>Pattern</th>
+<th>Output</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>YYYY</code></td>
+<td>2026</td>
+<td><code>HH</code></td>
+<td>09 (24-hour)</td>
+</tr>
+<tr>
+<td><code>MM</code></td>
+<td>03</td>
+<td><code>hh</code>, <code>a</code></td>
+<td>09, AM</td>
+</tr>
+<tr>
+<td><code>DD</code>, <code>D</code></td>
+<td>01, 1</td>
+<td><code>mm</code>, <code>ss</code></td>
+<td>30, 05</td>
+</tr>
+<tr>
+<td><code>MMM</code>, <code>MMMM</code></td>
+<td>Mar, March</td>
+<td><code>SSS</code></td>
+<td>milliseconds</td>
+</tr>
+<tr>
+<td><code>ddd</code>, <code>dddd</code></td>
+<td>Sun, Sunday</td>
+<td><code>Z</code></td>
+<td>+01:00</td>
+</tr>
+</tbody>
+</table></div><p>Month and day names are in English; <a href="time-locale.html"><code>std/time/locale</code></a> formats them for other languages.</p>
+<h2 id="recurring-schedules-schedule">Recurring schedules: <code>Schedule</code></h2>
+<p>A <code>Schedule</code> describes when something recurs (&quot;every day at 3:00 in Paris&quot;, &quot;every 15 minutes&quot;) and computes the next time it is due. Running the job is ordinary task code: a loop that sleeps until the next time.</p>
+<figure class="code"><figcaption>Not run</figcaption><pre tabindex="0"><code><i class="k">import</i> std/time.{<i class="t">Schedule</i>, <i class="t">TimeZone</i>};
+<i class="k">import</i> std/redis.{<i class="t">Redis</i>};
+
+<i class="k">val</i> <i class="t">NIGHTLY</i> = <i class="t">Schedule</i>.<i class="f">cron</i>(<i class="s">&quot;0 3 * * *&quot;</i>, tz: <i class="t">TimeZone</i>.<i class="f">named</i>(<i class="s">&quot;Europe/Paris&quot;</i>) ?? <i class="t">TimeZone</i>.utc);
+
+<i class="k">fn</i> <i class="f">nightly_reports</i>(r: <i class="t">Redis</i>) -&gt; <i class="t">Never</i> <i class="k">fails</i> <i class="t">Error</i> <i class="k">with</i> <i class="t">Clock</i>, <i class="t">Log</i>, <i class="t">Net</i> {
+    <i class="k">loop</i> {
+        <i class="f">sleep</i>(<i class="t">NIGHTLY</i>.<i class="f">next_after</i>(<i class="t">Time</i>.<i class="f">now</i>()) - <i class="t">Time</i>.<i class="f">now</i>());
+        <i class="k">guard</i> <i class="k">try</i> r.<i class="f">lock</i>(<i class="s">&quot;nightly-report&quot;</i>, ttl: <i class="n">1h</i>) <i class="k">is</i> <i class="f">some</i>(lock) <i class="k">else</i> { continue; };   <i class="c">// one instance only</i>
+        <i class="f">build_report</i>() <i class="k">catch</i> e { log.<i class="f">error</i>(<i class="s">&quot;nightly report failed&quot;</i>, [<i class="s">&quot;error&quot;</i>: e]) };
+    }
+}</code></pre></figure>
+<p>Start it with <code>spawn</code> in the scope that runs the server (<a href="task.html">task</a>), so it stops when the server shuts down. When several instances of a service run the same schedule, a lock (<a href="redis.html#locks">redis</a>) makes sure only one of them does the work.</p>
+<div class="tw"><table><thead>
+<tr>
+<th>Signature</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Schedule.cron(expr: Str, tz: TimeZone = TimeZone.utc) -&gt; Schedule</code></td>
+<td>a cron expression; with a string literal it is checked at compile time, otherwise invalid expressions panic. <code>Schedule.parse</code> returns an error instead</td>
+</tr>
+<tr>
+<td><code>Schedule.parse(expr: Str, tz: TimeZone = TimeZone.utc) -&gt; Schedule fails TimeParseError</code></td>
+<td>for expressions from configuration</td>
+</tr>
+<tr>
+<td><code>Schedule.every(d: Duration) -&gt; Schedule</code></td>
+<td>at fixed intervals counted from the Unix epoch: <code>every(15m)</code> is due at :00, :15, :30 and :45</td>
+</tr>
+<tr>
+<td><code>Schedule.daily(hour: Int, minute: Int, tz: TimeZone) -&gt; Schedule</code></td>
+<td>also <code>weekly(day: Weekday, hour, minute, tz)</code></td>
+</tr>
+<tr>
+<td><code>fn next_after(self, t: Time) -&gt; Time</code></td>
+<td>the first time strictly after <code>t</code> when the schedule is due</td>
+</tr>
+<tr>
+<td><code>fn upcoming(self, from: Time) -&gt; Iter&lt;Time&gt;</code></td>
+<td>the following times, in order, without end</td>
+</tr>
+</tbody>
+</table></div><p>Cron expressions have five fields: minute, hour, day of month, month, day of week.</p>
+<figure class="code"><pre tabindex="0"><code><i class="k">import</i> std/time.{<i class="t">Schedule</i>};
+
+<i class="k">val</i> every_quarter = <i class="t">Schedule</i>.<i class="f">every</i>(<i class="n">15m</i>);
+<i class="k">val</i> weekdays = <i class="t">Schedule</i>.<i class="f">cron</i>(<i class="s">&quot;30 9 * * MON-FRI&quot;</i>);
+<i class="k">val</i> friday = <i class="k">try</i> <i class="t">Time</i>.<i class="f">parse</i>(<i class="s">&quot;2026-03-06T10:00:00Z&quot;</i>);
+<i class="f">println</i>(every_quarter.<i class="f">next_after</i>(friday));
+<i class="f">println</i>(weekdays.<i class="f">upcoming</i>(friday).<i class="f">take</i>(<i class="n">2</i>).<i class="f">collect</i>());
+<i class="c">// Output:</i>
+<i class="c">// 2026-03-06T10:15:00Z</i>
+<i class="c">// [2026-03-09T09:30:00Z, 2026-03-10T09:30:00Z]</i></code></pre></figure>
+<div class="tw"><table><thead>
+<tr>
+<th>Field</th>
+<th>Values</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>minute</td>
+<td><code>0-59</code></td>
+<td><code>*/15</code>: every 15 minutes</td>
+</tr>
+<tr>
+<td>hour</td>
+<td><code>0-23</code></td>
+<td><code>9-17</code>: every hour from 9 to 17</td>
+</tr>
+<tr>
+<td>day of month</td>
+<td><code>1-31</code></td>
+<td><code>1,15</code></td>
+</tr>
+<tr>
+<td>month</td>
+<td><code>1-12</code> or <code>JAN-DEC</code></td>
+<td><code>*</code></td>
+</tr>
+<tr>
+<td>day of week</td>
+<td><code>0-6</code> (Sunday is 0) or <code>SUN-SAT</code></td>
+<td><code>MON-FRI</code></td>
+</tr>
+</tbody>
+</table></div><p><code>@daily</code>, <code>@hourly</code>, <code>@weekly</code> and <code>@monthly</code> are accepted as shortcuts. Times are computed in the schedule's time zone: on a day when clocks change, a time that doesn't exist (02:30 when clocks jump to 03:00) runs at the first valid instant after it, and a time that occurs twice runs once.</p>
+<h2 id="errors">Errors</h2>
+<figure class="code"><pre tabindex="0"><code><i class="k">@derive</i>(<i class="t">Error</i>, <i class="t">Eq</i>, <i class="t">Debug</i>)
+@{ msg: <i class="s">&quot;invalid time </i>{input:?}<i class="s">: </i>{reason}<i class="s">&quot;</i> }
+<i class="k">struct</i> <i class="t">TimeParseError</i> { input: <i class="t">Str</i>, reason: <i class="t">Str</i> }</code></pre></figure>
+<p><code>Schedule.parse</code> reports invalid cron expressions with the same error type.</p>
+<h2 id="the-capability-clock">The capability <code>Clock</code></h2>
+<div class="tw"><table><thead>
+<tr>
+<th>Method</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>fn now(self) -&gt; Time</code></td>
+<td>what <code>Time.now()</code> gives; by default, the time of the system</td>
+</tr>
+<tr>
+<td><code>fn timeline(self) -&gt; Timeline</code></td>
+<td>the time that <code>Instant</code>, <code>sleep</code>, <code>timeout</code> and <code>after</code> follow; by default, that of the system</td>
+</tr>
+</tbody>
+</table></div><p>Both have a default, so <code>impl Clock for MyClock {}</code> is the clock of the system, as <code>SystemClock</code> of <code>std/prelude</code> is. An implementation that wraps another clock gives that one's <code>timeline()</code>. Only <code>FakeClock</code> makes a new <code>Timeline</code>.</p>
+<h2 id="testing">Testing</h2>
+<p><code>FakeClock</code> (<a href="testing.html#fake-time">testing</a>) implements <code>Clock</code>:</p>
+<figure class="code"><pre tabindex="0"><code><i class="k">import</i> std/testing.{<i class="t">FakeClock</i>};
+
+<i class="k">test</i> <i class="s">&quot;tokens expire after their ttl&quot;</i> {
+    <i class="k">val</i> clock = <i class="t">FakeClock</i>.<i class="f">at</i>(<i class="s">&quot;2026-03-01T00:00:00Z&quot;</i>);
+    <i class="k">using</i> <i class="t">Clock</i> = clock {
+        <i class="k">val</i> t = <i class="t">Token</i> { issued_at: <i class="t">Time</i>.<i class="f">now</i>(), ttl: <i class="n">1h</i> };
+        clock.<i class="f">advance</i>(<i class="n">2h</i>);
+        <i class="f">expect</i>(<i class="f">is_expired</i>(t));
+    }
+}</code></pre></figure>
+<h2 id="see-also">See also</h2>
+<ul>
+<li><a href="time-locale.html">time-locale</a> for month and day names in other languages.</li>
+<li><a href="task.html">task</a> for <code>sleep</code>, <code>timeout</code> and <code>after</code>.</li>
+<li><a href="testing.html#fakes">testing</a> for <code>FakeClock</code>.</li>
+<li><a href="../book/12-capabilities.html">12</a> for the <code>Clock</code> capability.</li>
+</ul>
+<h2 id="design-rationale">Design rationale</h2>
+<ul>
+<li><strong>Separate types for separate questions.</strong> &quot;When did it happen?&quot; (<code>Time</code>), &quot;how long did it take?&quot; (<code>Instant</code>) and &quot;what does the calendar say?&quot; (<code>Date</code>, <code>DateTime</code>) have different correct answers when clocks are adjusted or zones change. Separate types stop a duration from being measured with a clock that can jump backwards.</li>
+<li><strong><code>Time</code> is always UTC.</strong> A time zone matters only when a time is shown to a person or entered by one, so zones appear only in <code>DateTime</code>.</li>
+<li><strong>The clock is a capability.</strong> Code that reads the time says so in its signature, and tests replace the clock with <code>FakeClock</code>, so expiry, timeouts and schedules are tested without waiting.</li>
+<li><strong>Time zone data in the binary.</strong> The rules change several times a year; embedding them makes results the same on every machine the binary runs on.</li>
+</ul>
+<p class="edit"><a href="https://github.com/tsootr/std-docs/blob/main/time.md">See this page on GitHub</a></p><nav class="step" aria-label="Previous and next"><a href="collections.html"><span>Previous</span>std/collections</a><a class="nx" href="time-locale.html" style="background:#6db351"><span>Next</span>std/time/locale</a></nav></main>
+<aside class="toc"><nav aria-label="On this page"><h2>On this page</h2><ul><li><a href="#duration">Duration</a></li><li><a href="#time">Time</a></li><li><a href="#instant">Instant</a></li><li><a href="#date">Date</a></li><li><a href="#datetime-and-timezone">DateTime and TimeZone</a></li><li><a href="#recurring-schedules-schedule">Recurring schedules: Schedule</a></li><li><a href="#errors">Errors</a></li><li><a href="#the-capability-clock">The capability Clock</a></li><li><a href="#testing">Testing</a></li><li><a href="#see-also">See also</a></li><li><a href="#design-rationale">Design rationale</a></li></ul></nav></aside></div>
+<footer class="g ink"><span>Tsootr is open source under MIT or Apache 2.0, as you choose.</span><a href="https://github.com/tsootr/">github.com/tsootr</a></footer>
+</body></html>

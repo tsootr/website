@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GPU: std/gpu · Tsootr</title>
+<meta name="description" content="Devices, memory, queues and launches for running kernels on a graphics processor or an NPU. The same program runs on NVIDIA, AMD, Apple, Intel, Qualcomm and mobile GPUs, on Huawei Ascend NPUs (tile ke">
+<link rel="icon" href="../assets/favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;600;700&family=Geist+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar g" style="background:#6db351"><a class="brand" href="../index.html"><svg class="word" viewBox="281 863 684 127" role="img" aria-label="Tsootr" fill="currentColor" fill-rule="evenodd"><path d="M281 865.3H421.1L403.5 886.9H359.5V988.7H331.9V886.9H281Z"/><path d="M508.4 891.4H437C421 891.4 404.9 900 404.9 921C404.9 937 415 946.3 434 948.6L470 953.2C478 954.2 482 956.5 482 961C482 966 478 968.8 470 968.8H405.2V988.7H474C492 988.7 512.1 979 512.1 961C512.1 946.5 497 937.6 484 935.9L443 930.4C436 929.4 432.9 926 432.9 921C432.9 915 437 911 446 911H498.1Z"/><path d="M558.6 889.9H608.3a36 36 0 0 1 36 36V952.9a36 36 0 0 1-36 36H558.6a36 36 0 0 1-36-36V925.9a36 36 0 0 1 36-36ZM565.9 910.7a16 16 0 0 0-16 16V952.9a16 16 0 0 0 16 16H601.5a16 16 0 0 0 16-16V926.7a16 16 0 0 0-16-16Z"/><path d="M695.4 889.9H745.1a36 36 0 0 1 36 36V952.9a36 36 0 0 1-36 36H695.4a36 36 0 0 1-36-36V925.9a36 36 0 0 1 36-36ZM702.7 910.7a16 16 0 0 0-16 16V952.9a16 16 0 0 0 16 16H738.3a16 16 0 0 0 16-16V926.7a16 16 0 0 0-16-16Z"/><path d="M803.1 863.7H830.8V890.4H876V911H830.8V952.5a16 16 0 0 0 16 16H876V988.7H837.1a34 34 0 0 1-34-34Z"/><path d="M964.2 889.9V910.7H937.5a16 16 0 0 0-16 16V988.7H893.9V925.9a36 36 0 0 1 36-36Z"/></svg></a><nav aria-label="Main"><a href="../book/index.html">Book</a><a href="../reference/index.html">Reference</a><a href="index.html" class=in>Standard library</a><a href="../examples/index.html">Examples</a><a href="https://github.com/tsootr/">GitHub</a></nav></header><div class="title" style="background:#6db351"><div class="g"><a class="up" href="index.html">Standard library</a><h1>GPU: <code>std/gpu</code></h1></div><svg preserveAspectRatio="xMidYMid slice" viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" fill="#f3d559"/><path d="M18 24V78A32 13 0 0 0 82 78V24Z" fill="#3a9bc8"/><path d="M18 42A32 13 0 0 0 82 42V60A32 13 0 0 1 18 60Z" fill="#fff"/><ellipse cx="50" cy="24" rx="32" ry="13" fill="#f4813e"/></svg></div>
+<div class="doc"><div class="side"><button class="menu" aria-expanded="false" aria-controls="side">All of standard library</button><nav id="side" aria-label="Standard library"><h2>Always there</h2><ul><li><a href="prelude.html">prelude</a></li><li><a href="str.html">str</a></li><li><a href="list.html">list</a></li><li><a href="map.html">map</a></li><li><a href="set.html">set</a></li><li><a href="iter.html">iter</a></li><li><a href="option-result.html">option-result</a></li><li><a href="task.html">task</a></li><li><a href="sync.html">sync</a></li></ul><h2>With an import</h2><ul><li><a href="collections.html">std/collections <small>planned</small></a></li><li><a href="time.html">std/time <small>planned</small></a></li><li><a href="time-locale.html">std/time/locale <small>planned</small></a></li><li><a href="fs.html">std/fs</a></li><li><a href="io.html">std/io</a></li><li><a href="cli.html">std/cli</a></li><li><a href="term.html">std/term</a></li><li><a href="tui.html">std/tui <small>planned</small></a></li><li><a href="os.html">std/os</a></li><li><a href="net.html">std/net</a></li><li><a href="tls.html">std/tls <small>planned</small></a></li><li><a href="http.html">std/http</a></li><li><a href="json.html">std/json</a></li><li><a href="toml.html">std/toml <small>planned</small></a></li><li><a href="yaml.html">std/yaml <small>planned</small></a></li><li><a href="html.html">std/html <small>planned</small></a></li><li><a href="xml.html">std/xml <small>planned</small></a></li><li><a href="sql.html">std/sql <small>planned</small></a></li><li><a href="redis.html">std/redis <small>planned</small></a></li><li><a href="mail.html">std/mail <small>planned</small></a></li><li><a href="log.html">std/log <small>planned</small></a></li><li><a href="metrics.html">std/metrics <small>planned</small></a></li><li><a href="config.html">std/config <small>planned</small></a></li><li><a href="crypto.html">std/crypto <small>planned</small></a></li><li><a href="crypto-raw.html">std/crypto/raw <small>planned</small></a></li><li><a href="hash.html">std/hash</a></li><li><a href="uuid.html">std/uuid <small>planned</small></a></li><li><a href="image.html">std/image <small>planned</small></a></li><li><a href="compress.html">std/compress <small>planned</small></a></li><li><a href="archive.html">std/archive <small>planned</small></a></li><li><a href="wire.html">std/wire <small>planned</small></a></li><li><a href="encoding.html">std/encoding <small>planned</small></a></li><li><a href="math.html">std/math <small>planned</small></a></li><li><a href="simd.html">std/simd <small>planned</small></a></li><li><a href="gpu.html" aria-current=page>std/gpu <small>planned</small></a></li><li><a href="gpu-ops.html">std/gpu/ops <small>planned</small></a></li><li><a href="unicode.html">std/unicode <small>planned</small></a></li><li><a href="regex.html">std/regex <small>planned</small></a></li><li><a href="interop.html">std/interop</a></li><li><a href="template.html">std/template</a></li><li><a href="testing.html">std/testing</a></li></ul></nav></div>
+<main id="main" class="text"><p class="warn"><b>This module is planned.</b> The compiler doesn’t include it yet. The page describes how it will work.</p><p class="intro">Devices, memory, queues and launches for running <a href="../book/19-gpu-programming.html">kernels</a> on a graphics processor or an NPU. The same program runs on NVIDIA, AMD, Apple, Intel, Qualcomm and mobile GPUs, on Huawei Ascend NPUs (tile kernels), and in browsers with WebGPU. Ready-made operations for LLM inference are in <a href="gpu-ops.html">gpu/ops</a>.</p><p>Using a GPU goes through the <code>Gpu</code> capability. The lowercase name <code>gpu</code> gives free functions that use the current implementation: <code>gpu.best()</code> is <code>Gpu.best()</code> (<a href="../book/12-capabilities.html#standard-capabilities">12</a>). <code>main</code> holds <code>Gpu</code> as part of <code>Std</code>; looking for devices happens on first use, so a program that doesn't use the GPU pays nothing.</p>
+<figure class="code"><pre tabindex="0"><code><i class="k">import</i> std/gpu;
+<i class="k">import</i> std/gpu.{<i class="t">Device</i>, <i class="t">Buffer</i>, <i class="t">ReadBuffer</i>, <i class="t">Queue</i>, <i class="t">Grid</i>, <i class="t">Graph</i>, <i class="t">Backend</i>, <i class="t">Feature</i>, <i class="t">GpuError</i>, <i class="t">CpuGpu</i>};</code></pre></figure>
+<figure class="code"><pre tabindex="0"><code><i class="k">@kernel</i>
+<i class="k">fn</i> <i class="f">scale_add</i>(a: <i class="t">Float32</i>, x: <i class="t">Buffer</i>&lt;<i class="t">Float32</i>&gt;, y: <i class="t">Buffer</i>&lt;<i class="t">Float32</i>&gt;, <i class="k">mut</i> out: <i class="t">Buffer</i>&lt;<i class="t">Float32</i>&gt;) -&gt; () {
+    <i class="k">val</i> i = gpu.<i class="f">thread_id</i>();
+    <i class="k">if</i> i &lt; out.<i class="f">len</i>() {
+        out[i] = a * x[i] + y[i];
+    }
+}
+
+<i class="k">val</i> dev = <i class="k">try</i> gpu.<i class="f">best</i>();                           <i class="c">// in doc examples, a CPU device with every check on</i>
+<i class="k">val</i> x = <i class="k">try</i> dev.<i class="f">upload</i>([<i class="n">1.0</i>, <i class="n">2.0</i>, <i class="n">3.0</i>]);
+<i class="k">val</i> y = <i class="k">try</i> dev.<i class="f">upload</i>([<i class="n">10.0</i>, <i class="n">20.0</i>, <i class="n">30.0</i>]);
+<i class="k">mut</i> out = <i class="k">try</i> dev.alloc&lt;<i class="t">Float32</i>&gt;(<i class="n">3</i>);
+<i class="k">val</i> q = dev.<i class="f">queue</i>();
+q.<i class="f">launch</i>(<i class="f">scale_add</i>(<i class="n">2.0</i>, x, y, &amp;out), grid: <i class="t">Grid</i>.<i class="f">threads</i>(<i class="n">3</i>));
+<i class="f">println</i>(<i class="k">try</i> out.<i class="f">download</i>());                        <i class="c">// waits for the device</i>
+<i class="f">println</i>(dev.<i class="f">backend</i>() == <i class="t">Backend</i>.<i class="t">Cpu</i>);
+<i class="c">// Output:</i>
+<i class="c">// [12.0, 24.0, 36.0]</i>
+<i class="c">// true</i></code></pre></figure>
+<p>Guide: <a href="../book/19-gpu-programming.html">19 — GPU programming</a>.</p>
+<h2 id="devices">Devices</h2>
+<div class="tw"><table><thead>
+<tr>
+<th>Signature</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>gpu.devices() -&gt; List&lt;Device&gt; with Gpu</code></td>
+<td>every usable device, best first; empty without a GPU</td>
+</tr>
+<tr>
+<td><code>gpu.best() -&gt; Device fails GpuError with Gpu</code></td>
+<td>the first device, or the one chosen with <code>TSOOTR_GPU</code>; fails with <code>NoDevice</code></td>
+</tr>
+<tr>
+<td><code>gpu.best_with(features: List&lt;Feature&gt;) -&gt; Device fails GpuError with Gpu</code></td>
+<td>the best device that has every listed feature; fails with <code>Unsupported</code></td>
+</tr>
+</tbody>
+</table></div><p><code>TSOOTR_GPU</code> chooses by backend and index: <code>TSOOTR_GPU=vulkan:1</code>, <code>cuda:0</code>, <code>ascend:0</code>, <code>cpu</code>. When a GPU is reachable through two backends (an NVIDIA GPU through CUDA and through Vulkan), it is listed once, under the vendor's own backend.</p>
+<div class="tw"><table><thead>
+<tr>
+<th><code>Device</code> method</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>fn name(self) -&gt; Str</code></td>
+<td><code>&quot;NVIDIA GeForce RTX 4090&quot;</code>, <code>&quot;Apple M3 Max&quot;</code></td>
+</tr>
+<tr>
+<td><code>fn vendor(self) -&gt; Vendor</code></td>
+<td><code>Nvidia</code>, <code>Amd</code>, <code>Apple</code>, <code>Intel</code>, <code>Qualcomm</code>, <code>Arm</code>, <code>Huawei</code>, <code>MooreThreads</code>, <code>Hygon</code>, <code>MetaX</code>, <code>Biren</code>, <code>Cambricon</code>, <code>Other(Str)</code></td>
+</tr>
+<tr>
+<td><code>fn backend(self) -&gt; Backend</code></td>
+<td><code>Cuda</code>, <code>Hip</code>, <code>Metal</code>, <code>Vulkan</code>, <code>WebGpu</code>, <code>Ascend</code>, <code>Cpu</code></td>
+</tr>
+<tr>
+<td><code>fn memory(self) -&gt; Int</code></td>
+<td>device memory in bytes; on a GPU that shares memory with the CPU, what it may use</td>
+</tr>
+<tr>
+<td><code>fn subgroup_sizes(self) -&gt; List&lt;Int&gt;</code></td>
+<td>the subgroup sizes the device can run (<a href="../book/19-gpu-programming.html#how-a-gpu-runs-code">19</a>)</td>
+</tr>
+<tr>
+<td><code>fn has(self, f: Feature) -&gt; Bool</code></td>
+<td>whether the device supports <code>f</code> (below)</td>
+</tr>
+<tr>
+<td><code>fn queue(self) -&gt; Queue</code></td>
+<td>a new queue; every queue of a device shares its memory</td>
+</tr>
+</tbody>
+</table></div><figure class="code"><pre tabindex="0"><code><i class="c">// declared in std/gpu</i>
+<i class="k">enum</i> <i class="t">Feature</i> {
+    <i class="t">Threads</i>,        <i class="c">// runs thread kernels (`@kernel`); every GPU, but not NPUs. Tile kernels run everywhere</i>
+    <i class="t">F16</i>,            <i class="c">// Float16 arithmetic</i>
+    <i class="t">BF16</i>,           <i class="c">// BFloat16 arithmetic</i>
+    <i class="t">Fp8</i>,            <i class="c">// 8-bit float arithmetic</i>
+    <i class="t">Int8Dot</i>,        <i class="c">// dot products of 8-bit integers</i>
+    <i class="t">MatrixUnits</i>,    <i class="c">// matrix tiles run on matrix units, not as ordinary arithmetic</i>
+    <i class="t">Atomics64</i>,      <i class="c">// 64-bit atomics</i>
+    <i class="t">UnifiedMemory</i>,  <i class="c">// CPU and GPU share memory: uploads and downloads don&#x27;t copy</i>
+}</code></pre></figure>
+<h2 id="buffers">Buffers</h2>
+<p>A buffer is an array in GPU memory. Its elements are <code>Plain</code> values: numbers, <code>Bool</code>, arrays and <code>@derive(Plain)</code> structs (<a href="../book/05-structs-and-enums.html">05</a>).</p>
+<div class="tw"><table><thead>
+<tr>
+<th>Signature</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>fn alloc&lt;T&gt;(self, len: Int) -&gt; Buffer&lt;T&gt; fails GpuError</code></td>
+<td>on <code>Device</code>: <code>len</code> elements set to zero; fails with <code>OutOfMemory</code></td>
+</tr>
+<tr>
+<td><code>fn upload&lt;T&gt;(self, data: List&lt;T&gt;) -&gt; Buffer&lt;T&gt; fails GpuError</code></td>
+<td>on <code>Device</code>: a buffer holding a copy of <code>data</code>; also from <code>[T; N]</code> and, for <code>Byte</code>, <code>Bytes</code></td>
+</tr>
+<tr>
+<td><code>fn upload_file(self, path: Path, range: Range&lt;Int&gt;) -&gt; Buffer&lt;Byte&gt; fails GpuError, FsError with Fs</code></td>
+<td>on <code>Device</code>: reads part of a file straight into a buffer, in pieces, without holding it all in CPU memory: model weights</td>
+</tr>
+<tr>
+<td><code>fn len(self) -&gt; Int</code></td>
+<td>the number of elements</td>
+</tr>
+<tr>
+<td><code>fn download(self) -&gt; List&lt;T&gt; fails GpuError</code></td>
+<td>waits for every queued operation that writes the buffer, then copies it to the CPU</td>
+</tr>
+<tr>
+<td><code>fn download_range(self, r: Range&lt;Int&gt;) -&gt; List&lt;T&gt; fails GpuError</code></td>
+<td>part of it</td>
+</tr>
+<tr>
+<td><code>fn write(mut self, at: Int, data: List&lt;T&gt;) -&gt; () fails GpuError</code></td>
+<td>queues a copy from the CPU into part of the buffer</td>
+</tr>
+<tr>
+<td><code>fn copy_from(mut self, src: Buffer&lt;T&gt;) -&gt; ()</code></td>
+<td>queues a copy between buffers of the same device</td>
+</tr>
+<tr>
+<td><code>fn view&lt;U&gt;(self) -&gt; Buffer&lt;U&gt;</code></td>
+<td>the same bytes seen as another <code>Plain</code> type (a byte buffer of weights seen as blocks of quantized values); <code>U</code> is a number type or a <code>@repr(C)</code> or <code>@repr(packed)</code> struct, so the bytes mean the same on every device (<a href="../book/05-structs-and-enums.html#memory-layout">05</a>). Panics if the sizes don't divide</td>
+</tr>
+<tr>
+<td><code>fn freeze(own self) -&gt; ReadBuffer&lt;T&gt;</code></td>
+<td>makes it read-only and shareable</td>
+</tr>
+</tbody>
+</table></div><ul>
+<li><code>Buffer&lt;T&gt;</code> has one owner. It is freed when dropped, after any queued work that uses it.</li>
+<li><code>ReadBuffer&lt;T&gt;</code> is read-only. <code>.copy()</code> is cheap: copies share the same GPU memory, and it is freed when the last copy is dropped. It is <code>Send</code>, so model weights uploaded once can be used by every request task. Kernels take it wherever they take a read <code>Buffer&lt;T&gt;</code>.</li>
+<li>On a device with <code>UnifiedMemory</code>, <code>upload</code> and <code>download</code> share memory with the CPU instead of copying when the data allows it.</li>
+</ul>
+<h2 id="queues-and-launches">Queues and launches</h2>
+<p>A queue runs operations in the order they were added. Adding an operation doesn't wait.</p>
+<div class="tw"><table><thead>
+<tr>
+<th>Signature</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>fn launch(self, k: Launch, grid: Grid) -&gt; ()</code></td>
+<td>queues a kernel launch; <code>k</code> comes from calling a <code>@kernel</code> or <code>@tile_kernel</code> function (<a href="../book/19-gpu-programming.html#kernels">19</a>). A thread kernel on a device without <code>Threads</code> fails at the next wait with <code>Unsupported</code></td>
+</tr>
+<tr>
+<td><code>fn finish(self) -&gt; () fails GpuError</code></td>
+<td>waits until everything queued so far is done; fails if a kernel panicked or the device was lost</td>
+</tr>
+<tr>
+<td><code>fn record(self, f: fn(Queue) -&gt; ()) -&gt; Graph fails GpuError</code></td>
+<td>records the launches and copies that <code>f</code> queues, without running them</td>
+</tr>
+<tr>
+<td><code>fn replay(self, g: Graph) -&gt; ()</code></td>
+<td>queues a recorded sequence again</td>
+</tr>
+</tbody>
+</table></div><p><strong>Waiting doesn't block the server.</strong> <code>finish</code> and <code>download</code> park the current task until the GPU is done (<a href="../book/13-concurrency.html">13</a>); the worker thread runs other tasks meanwhile. Cancelling a task that waits stops the wait; work already queued on the GPU still completes, and its buffers are freed afterwards.</p>
+<p><strong>Ordering between queues.</strong> Operations on different queues of a device may run at the same time. When two queues use the same buffer, the runtime makes the later operation wait for the earlier one, so queues never race on a buffer.</p>
+<p><strong>Recorded sequences.</strong> Generating text runs the same few dozen kernels for every token. Sending each launch separately costs CPU time between kernels; a <code>Graph</code> sends the whole sequence at once:</p>
+<figure class="code"><pre tabindex="0"><code><i class="c">// the decoding loop of a language model; `model`, `hidden` and the kernels come from the application</i>
+<i class="k">val</i> step = <i class="k">try</i> q.<i class="f">record</i>(<i class="k">fn</i>(rec) {
+    <i class="k">for</i> layer <i class="k">in</i> model.layers {
+        rec.<i class="f">launch</i>(<i class="f">rms_norm</i>(hidden, layer.norm, &amp;normed), grid: rows);
+        <i class="c">// … the other kernels of one decoding step</i>
+    }
+});
+<i class="k">for</i> _ <i class="k">in</i> <i class="n">0..max_tokens</i> {
+    q.<i class="f">replay</i>(step);
+    <i class="k">val</i> token = <i class="k">try</i> next_token.<i class="f">download</i>();
+    <i class="c">// append the token, stop at the end-of-text token</i>
+}</code></pre></figure>
+<p>A graph keeps the buffers it uses alive. Changing which buffers a step uses means recording a new graph; changing their contents (the next token, the KV cache) doesn't.</p>
+<h3 id="grid"><code>Grid</code></h3>
+<div class="tw"><table><thead>
+<tr>
+<th>Signature</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Grid.threads(n: Int, group: Int = 256) -&gt; Grid</code></td>
+<td>at least <code>n</code> threads in groups of <code>group</code>; the last group may contain extra threads, so kernels test <code>i &lt; len</code></td>
+</tr>
+<tr>
+<td><code>Grid.threads2(w: Int, h: Int, group: (Int, Int) = (16, 16)) -&gt; Grid</code></td>
+<td>a 2D grid; also <code>threads3</code></td>
+</tr>
+<tr>
+<td><code>Grid.groups(n: Int, group: Int) -&gt; Grid</code></td>
+<td>exactly <code>n</code> groups</td>
+</tr>
+<tr>
+<td><code>Grid.programs(n0: Int, n1: Int = 1, n2: Int = 1) -&gt; Grid</code></td>
+<td>for tile kernels: <code>n0 × n1 × n2</code> programs (<a href="../book/19-gpu-programming.html#tile-kernels">19</a>)</td>
+</tr>
+<tr>
+<td><code>fn subgroup(own self, size: Int) -&gt; Grid</code></td>
+<td>asks for a subgroup size; the launch fails with <code>Unsupported</code> if the device can't run it</td>
+</tr>
+</tbody>
+</table></div><h2 id="implementations">Implementations</h2>
+<div class="tw"><table><thead>
+<tr>
+<th>Implementation</th>
+<th>Use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>SystemGpu</code></td>
+<td>the GPUs and NPUs of the machine, through CUDA (NVIDIA), HIP (AMD), Metal (Apple), Vulkan (every vendor with a Vulkan driver), the Ascend runtime of CANN (Huawei) or WebGPU (in a browser). The default in <code>main</code></td>
+</tr>
+<tr>
+<td><code>CpuGpu</code></td>
+<td>runs kernels on the CPU; for tests, and as a slow fallback</td>
+</tr>
+<tr>
+<td><code>NoGpu</code></td>
+<td>no device: <code>gpu.best()</code> fails with <code>NoDevice</code></td>
+</tr>
+</tbody>
+</table></div><div class="tw"><table><thead>
+<tr>
+<th>Signature</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>CpuGpu.new(subgroup: Int = 32, memory: Int = 1_073_741_824) -&gt; CpuGpu</code></td>
+<td>a CPU device with the given subgroup size and memory limit. Every bounds check, race check and barrier check is active; threads run in a fixed order, so results are reproducible</td>
+</tr>
+<tr>
+<td><code>CpuGpu.npu(cores: Int = 8) -&gt; CpuGpu</code></td>
+<td>a CPU device that behaves like an NPU: it runs tile kernels one program per core, and has no <code>Threads</code> feature, so a thread kernel fails with <code>Unsupported</code>. Tests code meant for Ascend without one</td>
+</tr>
+<tr>
+<td><code>SystemGpu.with_fallback() -&gt; SystemGpu</code></td>
+<td>like <code>SystemGpu</code>, but lists a <code>CpuGpu</code> device last, so a program also runs, slowly, on a machine without a GPU</td>
+</tr>
+</tbody>
+</table></div><p>The drivers are part of the operating system or the vendor's driver package, loaded when the program starts. <code>SystemGpu</code> is written in Tsootr, in the standard library's system layer, which calls each driver's functions directly (<a href="../reference/system-layer.html#per-platform">system layer</a>); no C binding library is involved. Building needs no vendor toolkit, and a program with GPU targets starts on any machine. On Ascend, kernels are finished by the compiler of the installed CANN software the first time they are loaded, and cached in the cache directory (<a href="../book/19-gpu-programming.html#targets">19</a>).</p>
+<h2 id="observability">Observability</h2>
+<ul>
+<li><code>TSOOTR_TRACE=gpu</code> prints each launch, copy and wait with its duration.</li>
+<li>The <code>Metrics</code> capability receives <code>gpu_memory_used_bytes</code>, <code>gpu_kernel_seconds</code> (a histogram per kernel) and <code>gpu_queue_wait_seconds</code> (<a href="metrics.html">metrics</a>).</li>
+<li><code>tsootr gpu info</code> lists the devices, backends, features and drivers the program would see (<a href="../reference/cli.html">CLI</a>).</li>
+</ul>
+<h2 id="errors">Errors</h2>
+<figure class="code"><pre tabindex="0"><code><i class="c">// declared in std/gpu</i>
+<i class="k">@derive</i>(<i class="t">Error</i>, <i class="t">Debug</i>)
+<i class="k">enum</i> <i class="t">GpuError</i> {
+    @{ msg: <i class="s">&quot;no GPU device found&quot;</i> }                                     <i class="t">NoDevice</i>,
+    @{ msg: <i class="s">&quot;out of GPU memory: </i>{wanted}<i class="s"> bytes requested&quot;</i> }             <i class="t">OutOfMemory</i>(wanted: <i class="t">Int</i>),
+    @{ msg: <i class="s">&quot;</i>{feature}<i class="s"> is not supported by </i>{device}<i class="s">&quot;</i> }                  <i class="t">Unsupported</i>(feature: <i class="t">Str</i>, device: <i class="t">Str</i>),
+    @{ msg: <i class="s">&quot;kernel </i>{kernel}<i class="s"> panicked in thread </i>{thread}<i class="s">: </i>{reason}<i class="s">&quot;</i> }   <i class="t">KernelPanicked</i>(kernel: <i class="t">Str</i>, thread: <i class="t">Int</i>, reason: <i class="t">Str</i>),
+    @{ msg: <i class="s">&quot;GPU device lost: </i>{reason}<i class="s">&quot;</i> }                               <i class="t">DeviceLost</i>(reason: <i class="t">Str</i>),
+}</code></pre></figure>
+<p><code>DeviceLost</code> means the driver reset the GPU (a crash in another program, a driver update, a GPU removed): every buffer of that device is gone, and the program must upload its data again, usually to a device from a new <code>gpu.best()</code>.</p>
+<h2 id="testing">Testing</h2>
+<figure class="code"><pre tabindex="0"><code><i class="k">test</i> <i class="s">&quot;scale_add computes a·x + y&quot;</i> {
+    <i class="k">using</i> <i class="t">Gpu</i> = <i class="t">CpuGpu</i>.<i class="f">new</i>(subgroup: <i class="n">16</i>) {
+        <i class="k">val</i> dev = <i class="k">try</i> gpu.<i class="f">best</i>();
+        <i class="k">val</i> x = <i class="k">try</i> dev.<i class="f">upload</i>([<i class="n">1.0</i>, <i class="n">2.0</i>]);
+        <i class="k">val</i> y = <i class="k">try</i> dev.<i class="f">upload</i>([<i class="n">0.5</i>, <i class="n">0.5</i>]);
+        <i class="k">mut</i> out = <i class="k">try</i> dev.alloc&lt;<i class="t">Float32</i>&gt;(<i class="n">2</i>);
+        dev.<i class="f">queue</i>().<i class="f">launch</i>(<i class="f">scale_add</i>(<i class="n">3.0</i>, x, y, &amp;out), grid: <i class="t">Grid</i>.<i class="f">threads</i>(<i class="n">2</i>, group: <i class="n">16</i>));
+        <i class="f">expect_eq</i>(<i class="k">try</i> out.<i class="f">download</i>(), [<i class="n">3.5</i>, <i class="n">6.5</i>]);
+    }
+}</code></pre></figure>
+<p><code>tsootr test --gpu=all</code> runs every test that provides <code>CpuGpu</code> again on each real backend of the machine, and <code>--gpu=cpu</code> (the default) only on the CPU. Compare floating-point results with <code>expect_approx</code>, or <code>expect_close</code> for tensors (<a href="gpu-ops.html#testing">gpu/ops</a>), since GPUs may add numbers in another order.</p>
+<h2 id="see-also">See also</h2>
+<ul>
+<li><a href="../book/19-gpu-programming.html">19 — GPU programming</a>: the execution model, kernel rules and safety.</li>
+<li><a href="gpu-ops.html">gpu/ops</a>: tensors and the operations of LLM inference.</li>
+<li><a href="simd.html">simd</a>: vector instructions on the CPU.</li>
+</ul>
+<h2 id="design-rationale">Design rationale</h2>
+<ul>
+<li><strong>The GPU is a capability.</strong> Code that uses a device says <code>with Gpu</code>, and tests provide <code>CpuGpu</code>, which runs the same kernels on the CPU with bounds, race and barrier checks, so GPU code is tested on any machine.</li>
+<li><strong>One program for every vendor.</strong> Kernels compile for each backend from the same source, and the drivers are called directly from the standard library: no vendor toolkit is needed to build, and the program starts on machines with any GPU, or none.</li>
+<li><strong>Waiting suspends the task, not the thread.</strong> A server that runs inference keeps serving other requests while the GPU works.</li>
+<li><strong>Buffers have owners.</strong> A <code>Buffer</code> is freed when its owner drops it, after the queued work that uses it, so a buffer can't be freed while a kernel still reads it.</li>
+</ul>
+<p class="edit"><a href="https://github.com/tsootr/std-docs/blob/main/gpu.md">See this page on GitHub</a></p><nav class="step" aria-label="Previous and next"><a href="simd.html"><span>Previous</span>std/simd</a><a class="nx" href="gpu-ops.html" style="background:#6db351"><span>Next</span>std/gpu/ops</a></nav></main>
+<aside class="toc"><nav aria-label="On this page"><h2>On this page</h2><ul><li><a href="#devices">Devices</a></li><li><a href="#buffers">Buffers</a></li><li><a href="#queues-and-launches">Queues and launches</a></li><li><a href="#implementations">Implementations</a></li><li><a href="#observability">Observability</a></li><li><a href="#errors">Errors</a></li><li><a href="#testing">Testing</a></li><li><a href="#see-also">See also</a></li><li><a href="#design-rationale">Design rationale</a></li></ul></nav></aside></div>
+<footer class="g ink"><span>Tsootr is open source under MIT or Apache 2.0, as you choose.</span><a href="https://github.com/tsootr/">github.com/tsootr</a></footer>
+</body></html>

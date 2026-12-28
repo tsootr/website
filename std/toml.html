@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TOML: std/toml · Tsootr</title>
+<meta name="description" content="Reading and writing TOML, the format of hand-written configuration files such as tsootr.toml. Types use the same @derive(Data) as JSON and YAML (json), so one struct can be read from any of them.">
+<link rel="icon" href="../assets/favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;600;700&family=Geist+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar g" style="background:#6db351"><a class="brand" href="../index.html"><svg class="word" viewBox="281 863 684 127" role="img" aria-label="Tsootr" fill="currentColor" fill-rule="evenodd"><path d="M281 865.3H421.1L403.5 886.9H359.5V988.7H331.9V886.9H281Z"/><path d="M508.4 891.4H437C421 891.4 404.9 900 404.9 921C404.9 937 415 946.3 434 948.6L470 953.2C478 954.2 482 956.5 482 961C482 966 478 968.8 470 968.8H405.2V988.7H474C492 988.7 512.1 979 512.1 961C512.1 946.5 497 937.6 484 935.9L443 930.4C436 929.4 432.9 926 432.9 921C432.9 915 437 911 446 911H498.1Z"/><path d="M558.6 889.9H608.3a36 36 0 0 1 36 36V952.9a36 36 0 0 1-36 36H558.6a36 36 0 0 1-36-36V925.9a36 36 0 0 1 36-36ZM565.9 910.7a16 16 0 0 0-16 16V952.9a16 16 0 0 0 16 16H601.5a16 16 0 0 0 16-16V926.7a16 16 0 0 0-16-16Z"/><path d="M695.4 889.9H745.1a36 36 0 0 1 36 36V952.9a36 36 0 0 1-36 36H695.4a36 36 0 0 1-36-36V925.9a36 36 0 0 1 36-36ZM702.7 910.7a16 16 0 0 0-16 16V952.9a16 16 0 0 0 16 16H738.3a16 16 0 0 0 16-16V926.7a16 16 0 0 0-16-16Z"/><path d="M803.1 863.7H830.8V890.4H876V911H830.8V952.5a16 16 0 0 0 16 16H876V988.7H837.1a34 34 0 0 1-34-34Z"/><path d="M964.2 889.9V910.7H937.5a16 16 0 0 0-16 16V988.7H893.9V925.9a36 36 0 0 1 36-36Z"/></svg></a><nav aria-label="Main"><a href="../book/index.html">Book</a><a href="../reference/index.html">Reference</a><a href="index.html" class=in>Standard library</a><a href="../examples/index.html">Examples</a><a href="https://github.com/tsootr/">GitHub</a></nav></header><div class="title" style="background:#6db351"><div class="g"><a class="up" href="index.html">Standard library</a><h1>TOML: <code>std/toml</code></h1></div><svg preserveAspectRatio="xMidYMid slice" viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" fill="#f3d559"/><path d="M18 24V78A32 13 0 0 0 82 78V24Z" fill="#3a9bc8"/><path d="M18 42A32 13 0 0 0 82 42V60A32 13 0 0 1 18 60Z" fill="#fff"/><ellipse cx="50" cy="24" rx="32" ry="13" fill="#f4813e"/></svg></div>
+<div class="doc"><div class="side"><button class="menu" aria-expanded="false" aria-controls="side">All of standard library</button><nav id="side" aria-label="Standard library"><h2>Always there</h2><ul><li><a href="prelude.html">prelude</a></li><li><a href="str.html">str</a></li><li><a href="list.html">list</a></li><li><a href="map.html">map</a></li><li><a href="set.html">set</a></li><li><a href="iter.html">iter</a></li><li><a href="option-result.html">option-result</a></li><li><a href="task.html">task</a></li><li><a href="sync.html">sync</a></li></ul><h2>With an import</h2><ul><li><a href="collections.html">std/collections <small>planned</small></a></li><li><a href="time.html">std/time <small>planned</small></a></li><li><a href="time-locale.html">std/time/locale <small>planned</small></a></li><li><a href="fs.html">std/fs</a></li><li><a href="io.html">std/io</a></li><li><a href="cli.html">std/cli</a></li><li><a href="term.html">std/term</a></li><li><a href="tui.html">std/tui <small>planned</small></a></li><li><a href="os.html">std/os</a></li><li><a href="net.html">std/net</a></li><li><a href="tls.html">std/tls <small>planned</small></a></li><li><a href="http.html">std/http</a></li><li><a href="json.html">std/json</a></li><li><a href="toml.html" aria-current=page>std/toml <small>planned</small></a></li><li><a href="yaml.html">std/yaml <small>planned</small></a></li><li><a href="html.html">std/html <small>planned</small></a></li><li><a href="xml.html">std/xml <small>planned</small></a></li><li><a href="sql.html">std/sql <small>planned</small></a></li><li><a href="redis.html">std/redis <small>planned</small></a></li><li><a href="mail.html">std/mail <small>planned</small></a></li><li><a href="log.html">std/log <small>planned</small></a></li><li><a href="metrics.html">std/metrics <small>planned</small></a></li><li><a href="config.html">std/config <small>planned</small></a></li><li><a href="crypto.html">std/crypto <small>planned</small></a></li><li><a href="crypto-raw.html">std/crypto/raw <small>planned</small></a></li><li><a href="hash.html">std/hash</a></li><li><a href="uuid.html">std/uuid <small>planned</small></a></li><li><a href="image.html">std/image <small>planned</small></a></li><li><a href="compress.html">std/compress <small>planned</small></a></li><li><a href="archive.html">std/archive <small>planned</small></a></li><li><a href="wire.html">std/wire <small>planned</small></a></li><li><a href="encoding.html">std/encoding <small>planned</small></a></li><li><a href="math.html">std/math <small>planned</small></a></li><li><a href="simd.html">std/simd <small>planned</small></a></li><li><a href="gpu.html">std/gpu <small>planned</small></a></li><li><a href="gpu-ops.html">std/gpu/ops <small>planned</small></a></li><li><a href="unicode.html">std/unicode <small>planned</small></a></li><li><a href="regex.html">std/regex <small>planned</small></a></li><li><a href="interop.html">std/interop</a></li><li><a href="template.html">std/template</a></li><li><a href="testing.html">std/testing</a></li></ul></nav></div>
+<main id="main" class="text"><p class="warn"><b>This module is planned.</b> The compiler doesn’t include it yet. The page describes how it will work.</p><p class="intro">Reading and writing TOML, the format of hand-written configuration files such as <code>tsootr.toml</code>. Types use the same <code>@derive(Data)</code> as JSON and YAML (<a href="json.html#the-data-derive">json</a>), so one struct can be read from any of them.</p><figure class="code"><pre tabindex="0"><code><i class="k">import</i> std/toml;</code></pre></figure>
+<figure class="code"><pre tabindex="0"><code><i class="k">@derive</i>(<i class="t">Data</i>, <i class="t">Debug</i>)
+<i class="k">struct</i> <i class="t">Settings</i> {
+    name: <i class="t">Str</i>,
+    port: <i class="t">Int</i> = <i class="n">8080</i>,
+    started: <i class="t">Option</i>&lt;<i class="t">Time</i>&gt;,
+    database: <i class="t">Database</i>,
+    <i class="k">@data</i>(rename: <i class="s">&quot;worker&quot;</i>) workers: <i class="t">List</i>&lt;<i class="t">Worker</i>&gt;,
+}
+
+<i class="k">@derive</i>(<i class="t">Data</i>, <i class="t">Debug</i>)
+<i class="k">struct</i> <i class="t">Database</i> { url: <i class="t">Str</i>, pool: <i class="t">Int</i> = <i class="n">10</i> }
+
+<i class="k">@derive</i>(<i class="t">Data</i>, <i class="t">Debug</i>)
+<i class="k">struct</i> <i class="t">Worker</i> { queue: <i class="t">Str</i>, concurrency: <i class="t">Int</i> }
+
+<i class="k">val</i> settings = <i class="k">try</i> toml.decode&lt;<i class="t">Settings</i>&gt;(<i class="k">try</i> fs.<i class="f">read_to_str</i>(<i class="s">&quot;settings.toml&quot;</i>));
+<i class="f">println</i>(<i class="s">&quot;</i>{settings.name}<i class="s"> on </i>{settings.port}<i class="s">, pool </i>{settings.database.pool}<i class="s">&quot;</i>);
+<i class="f">println</i>(settings.workers.<i class="f">map</i>(<i class="k">fn</i>(w) =&gt; <i class="s">&quot;</i>{w.queue}<i class="s">×</i>{w.concurrency}<i class="s">&quot;</i>));
+<i class="c">// Output:</i>
+<i class="c">// billing on 8080, pool 10</i>
+<i class="c">// [emails×4, invoices×2]</i></code></pre></figure>
+<p>The file it reads, <code>settings.toml</code> (missing keys take the field defaults):</p>
+<figure class="code"><pre tabindex="0"><code>name = &quot;billing&quot;
+started = 2026-03-01T09:00:00Z
+
+[database]
+url = &quot;postgres://localhost/billing&quot;
+
+[[worker]]
+queue = &quot;emails&quot;
+concurrency = 4
+
+[[worker]]
+queue = &quot;invoices&quot;
+concurrency = 2</code></pre></figure>
+<p>Guide: <a href="../book/14-building-a-web-service.html">14 — Building a web service</a> reads its configuration this way.</p>
+<p>For application configuration that also reads environment variables and command-line flags, use <a href="config.html">config</a>, which reads TOML files with this module. The keys of <code>tsootr.toml</code> itself are described in <a href="../book/10-modules-and-packages.html">10</a>.</p>
+<h2 id="functions">Functions</h2>
+<div class="tw"><table><thead>
+<tr>
+<th>Signature</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>toml.decode&lt;T: Data&gt;(text: Str) -&gt; T fails TomlError</code></td>
+<td>reads a document into <code>T</code>; errors give the line and key path</td>
+</tr>
+<tr>
+<td><code>toml.decode_reader&lt;T: Data&gt;(mut r: Reader) -&gt; T fails TomlError, IoError</code></td>
+<td>the same, from a stream</td>
+</tr>
+<tr>
+<td><code>toml.encode&lt;T: Data&gt;(value: T) -&gt; Str</code></td>
+<td>nested structs become <code>[tables]</code>, lists of structs become <code>[[arrays of tables]]</code></td>
+</tr>
+<tr>
+<td><code>toml.parse(text: Str) -&gt; toml.Value fails TomlError</code></td>
+<td>into a dynamic value</td>
+</tr>
+</tbody>
+</table></div><h2 id="how-types-map-to-toml">How types map to TOML</h2>
+<div class="tw"><table><thead>
+<tr>
+<th>Tsootr</th>
+<th>TOML</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Int</code>, <code>Float</code>, <code>Bool</code>, <code>Str</code></td>
+<td>integer, float, boolean, string</td>
+</tr>
+<tr>
+<td><code>Decimal</code>, <code>BigInt</code></td>
+<td>float or integer with every digit, decoded from its text; a string is accepted too</td>
+</tr>
+<tr>
+<td>struct</td>
+<td>a table: <code>[name]</code> when nested, the top-level keys for the outer struct</td>
+</tr>
+<tr>
+<td><code>List&lt;T&gt;</code></td>
+<td>an array; a list of structs is an array of tables, <code>[[name]]</code></td>
+</tr>
+<tr>
+<td><code>Map&lt;Str, V&gt;</code></td>
+<td>a table</td>
+</tr>
+<tr>
+<td><code>Option&lt;T&gt;</code></td>
+<td>the key is left out for <code>none</code>, and a missing key decodes as <code>none</code>: TOML has no <code>null</code></td>
+</tr>
+<tr>
+<td>enum without data</td>
+<td>its variant name as a string</td>
+</tr>
+<tr>
+<td>enum with data</td>
+<td>a table with the tag key, as in JSON</td>
+</tr>
+<tr>
+<td><code>Time</code></td>
+<td>an offset date-time: <code>2026-03-01T09:00:00Z</code></td>
+</tr>
+<tr>
+<td><code>Date</code></td>
+<td>a local date: <code>2026-03-01</code></td>
+</tr>
+<tr>
+<td><code>Duration</code></td>
+<td>a string: <code>&quot;30s&quot;</code>, <code>&quot;1h30m&quot;</code></td>
+</tr>
+<tr>
+<td>local date-times and local times</td>
+<td>decode into <code>Str</code>, or any type that implements <code>Parse</code></td>
+</tr>
+</tbody>
+</table></div><p>All <code>data: (…)</code> attributes apply as described in <a href="json.html#attributes">json</a>.</p>
+<h2 id="tomlvalue"><code>toml.Value</code></h2>
+<figure class="code"><pre tabindex="0"><code><i class="c">// declared in std/toml</i>
+<i class="k">enum</i> <i class="t">Value</i> {
+    <i class="t">Str</i>(<i class="t">Str</i>), <i class="t">Int</i>(<i class="t">Int</i>), <i class="t">Float</i>(<i class="t">Float</i>), <i class="t">Bool</i>(<i class="t">Bool</i>),
+    <i class="t">Time</i>(<i class="t">Time</i>), <i class="t">Date</i>(<i class="t">Date</i>), <i class="t">LocalDateTime</i>(<i class="t">Str</i>), <i class="t">LocalTime</i>(<i class="t">Str</i>),
+    <i class="t">Array</i>(<i class="t">List</i>&lt;<i class="t">Value</i>&gt;), <i class="t">Table</i>(<i class="t">Map</i>&lt;<i class="t">Str</i>, <i class="t">Value</i>&gt;),
+}</code></pre></figure>
+<div class="tw"><table><thead>
+<tr>
+<th>Signature</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>fn get(self, path: Str) -&gt; Option&lt;Value&gt;</code></td>
+<td>a dotted path: <code>v.get(&quot;database.url&quot;)</code></td>
+</tr>
+<tr>
+<td><code>fn as_str(self) -&gt; Option&lt;Str&gt;</code>, <code>as_int</code>, <code>as_float</code>, <code>as_bool</code>, <code>as_table</code>, <code>as_array</code></td>
+<td>the content if the value has that kind, else <code>none</code></td>
+</tr>
+<tr>
+<td><code>fn decode&lt;T: Data&gt;(self) -&gt; T fails TomlError</code></td>
+<td>converts the value, or a part of it, to a typed value</td>
+</tr>
+<tr>
+<td><code>fn to_str(self) -&gt; Str</code></td>
+<td>writes it back as TOML</td>
+</tr>
+</tbody>
+</table></div><h2 id="errors">Errors</h2>
+<figure class="code"><pre tabindex="0"><code><i class="c">// declared in std/toml</i>
+<i class="k">@derive</i>(<i class="t">Error</i>, <i class="t">Debug</i>)
+<i class="k">enum</i> <i class="t">TomlError</i> {                                     <i class="c">// toml.TomlError</i>
+    @{ msg: <i class="s">&quot;invalid TOML at line </i>{line}<i class="s">, column </i>{column}<i class="s">: </i>{reason}<i class="s">&quot;</i> }
+    <i class="t">Syntax</i>(line: <i class="t">Int</i>, column: <i class="t">Int</i>, reason: <i class="t">Str</i>),
+
+    @{ msg: <i class="s">&quot;line </i>{line}<i class="s">: expected </i>{expected}<i class="s"> for `</i>{path}<i class="s">`, found </i>{found}<i class="s">&quot;</i> }
+    <i class="t">WrongType</i>(path: <i class="t">Str</i>, line: <i class="t">Int</i>, expected: <i class="t">Str</i>, found: <i class="t">Str</i>),
+
+    @{ msg: <i class="s">&quot;missing key `</i>{path}<i class="s">`&quot;</i> }
+    <i class="t">MissingKey</i>(path: <i class="t">Str</i>),
+
+    @{ msg: <i class="s">&quot;unknown key `</i>{path}<i class="s">`&quot;</i> }
+    <i class="t">UnknownKey</i>(path: <i class="t">Str</i>),
+
+    @{ msg: <i class="s">&quot;key `</i>{path}<i class="s">` is defined twice&quot;</i> }
+    <i class="t">Duplicate</i>(path: <i class="t">Str</i>),
+}</code></pre></figure>
+<p><code>path</code> uses the TOML key names, such as <code>worker[1].concurrency</code>.</p>
+<h2 id="testing">Testing</h2>
+<p>Decoding is pure, so a test passes TOML text directly:</p>
+<figure class="code"><pre tabindex="0"><code><i class="k">test</i> <i class="s">&quot;the pool size has a default&quot;</i> {
+    <i class="k">val</i> s = <i class="k">try</i> toml.decode&lt;<i class="t">Database</i>&gt;(<i class="s">&quot;url = \&quot;postgres://test\&quot;&quot;</i>);
+    <i class="f">expect_eq</i>(s.pool, <i class="n">10</i>);
+}</code></pre></figure>
+<h2 id="see-also">See also</h2>
+<p><a href="json.html">json</a>, <a href="yaml.html">yaml</a>, <a href="config.html">config</a>.</p>
+<h2 id="design-rationale">Design rationale</h2>
+<ul>
+<li><strong>The same derive as JSON and YAML.</strong> A configuration type isn't tied to one file format, and its attributes (<code>rename</code>, defaults) mean the same in all three.</li>
+<li><strong>Errors give the line.</strong> Configuration is written by hand, so an error points at the line and the key, the way a compiler error points at code.</li>
+<li><strong>Duplicate keys are an error.</strong> TOML forbids them, and silently keeping one of the two values would hide a mistake.</li>
+</ul>
+<p class="edit"><a href="https://github.com/tsootr/std-docs/blob/main/toml.md">See this page on GitHub</a></p><nav class="step" aria-label="Previous and next"><a href="json.html"><span>Previous</span>std/json</a><a class="nx" href="yaml.html" style="background:#6db351"><span>Next</span>std/yaml</a></nav></main>
+<aside class="toc"><nav aria-label="On this page"><h2>On this page</h2><ul><li><a href="#functions">Functions</a></li><li><a href="#how-types-map-to-toml">How types map to TOML</a></li><li><a href="#tomlvalue">toml.Value</a></li><li><a href="#errors">Errors</a></li><li><a href="#testing">Testing</a></li><li><a href="#see-also">See also</a></li><li><a href="#design-rationale">Design rationale</a></li></ul></nav></aside></div>
+<footer class="g ink"><span>Tsootr is open source under MIT or Apache 2.0, as you choose.</span><a href="https://github.com/tsootr/">github.com/tsootr</a></footer>
+</body></html>

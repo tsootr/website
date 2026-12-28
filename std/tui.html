@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Full-screen terminal interfaces: std/tui · Tsootr</title>
+<meta name="description" content="Interactive programs that take over the whole terminal window: dashboards, log viewers, queue inspectors, admin consoles that are navigated with the keyboard. The program describes what the screen sho">
+<link rel="icon" href="../assets/favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;600;700&family=Geist+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar g" style="background:#6db351"><a class="brand" href="../index.html"><svg class="word" viewBox="281 863 684 127" role="img" aria-label="Tsootr" fill="currentColor" fill-rule="evenodd"><path d="M281 865.3H421.1L403.5 886.9H359.5V988.7H331.9V886.9H281Z"/><path d="M508.4 891.4H437C421 891.4 404.9 900 404.9 921C404.9 937 415 946.3 434 948.6L470 953.2C478 954.2 482 956.5 482 961C482 966 478 968.8 470 968.8H405.2V988.7H474C492 988.7 512.1 979 512.1 961C512.1 946.5 497 937.6 484 935.9L443 930.4C436 929.4 432.9 926 432.9 921C432.9 915 437 911 446 911H498.1Z"/><path d="M558.6 889.9H608.3a36 36 0 0 1 36 36V952.9a36 36 0 0 1-36 36H558.6a36 36 0 0 1-36-36V925.9a36 36 0 0 1 36-36ZM565.9 910.7a16 16 0 0 0-16 16V952.9a16 16 0 0 0 16 16H601.5a16 16 0 0 0 16-16V926.7a16 16 0 0 0-16-16Z"/><path d="M695.4 889.9H745.1a36 36 0 0 1 36 36V952.9a36 36 0 0 1-36 36H695.4a36 36 0 0 1-36-36V925.9a36 36 0 0 1 36-36ZM702.7 910.7a16 16 0 0 0-16 16V952.9a16 16 0 0 0 16 16H738.3a16 16 0 0 0 16-16V926.7a16 16 0 0 0-16-16Z"/><path d="M803.1 863.7H830.8V890.4H876V911H830.8V952.5a16 16 0 0 0 16 16H876V988.7H837.1a34 34 0 0 1-34-34Z"/><path d="M964.2 889.9V910.7H937.5a16 16 0 0 0-16 16V988.7H893.9V925.9a36 36 0 0 1 36-36Z"/></svg></a><nav aria-label="Main"><a href="../book/index.html">Book</a><a href="../reference/index.html">Reference</a><a href="index.html" class=in>Standard library</a><a href="../examples/index.html">Examples</a><a href="https://github.com/tsootr/">GitHub</a></nav></header><div class="title" style="background:#6db351"><div class="g"><a class="up" href="index.html">Standard library</a><h1>Full-screen terminal interfaces: <code>std/tui</code></h1></div><svg preserveAspectRatio="xMidYMid slice" viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" fill="#f3d559"/><path d="M18 24V78A32 13 0 0 0 82 78V24Z" fill="#3a9bc8"/><path d="M18 42A32 13 0 0 0 82 42V60A32 13 0 0 1 18 60Z" fill="#fff"/><ellipse cx="50" cy="24" rx="32" ry="13" fill="#f4813e"/></svg></div>
+<div class="doc"><div class="side"><button class="menu" aria-expanded="false" aria-controls="side">All of standard library</button><nav id="side" aria-label="Standard library"><h2>Always there</h2><ul><li><a href="prelude.html">prelude</a></li><li><a href="str.html">str</a></li><li><a href="list.html">list</a></li><li><a href="map.html">map</a></li><li><a href="set.html">set</a></li><li><a href="iter.html">iter</a></li><li><a href="option-result.html">option-result</a></li><li><a href="task.html">task</a></li><li><a href="sync.html">sync</a></li></ul><h2>With an import</h2><ul><li><a href="collections.html">std/collections <small>planned</small></a></li><li><a href="time.html">std/time <small>planned</small></a></li><li><a href="time-locale.html">std/time/locale <small>planned</small></a></li><li><a href="fs.html">std/fs</a></li><li><a href="io.html">std/io</a></li><li><a href="cli.html">std/cli</a></li><li><a href="term.html">std/term</a></li><li><a href="tui.html" aria-current=page>std/tui <small>planned</small></a></li><li><a href="os.html">std/os</a></li><li><a href="net.html">std/net</a></li><li><a href="tls.html">std/tls <small>planned</small></a></li><li><a href="http.html">std/http</a></li><li><a href="json.html">std/json</a></li><li><a href="toml.html">std/toml <small>planned</small></a></li><li><a href="yaml.html">std/yaml <small>planned</small></a></li><li><a href="html.html">std/html <small>planned</small></a></li><li><a href="xml.html">std/xml <small>planned</small></a></li><li><a href="sql.html">std/sql <small>planned</small></a></li><li><a href="redis.html">std/redis <small>planned</small></a></li><li><a href="mail.html">std/mail <small>planned</small></a></li><li><a href="log.html">std/log <small>planned</small></a></li><li><a href="metrics.html">std/metrics <small>planned</small></a></li><li><a href="config.html">std/config <small>planned</small></a></li><li><a href="crypto.html">std/crypto <small>planned</small></a></li><li><a href="crypto-raw.html">std/crypto/raw <small>planned</small></a></li><li><a href="hash.html">std/hash</a></li><li><a href="uuid.html">std/uuid <small>planned</small></a></li><li><a href="image.html">std/image <small>planned</small></a></li><li><a href="compress.html">std/compress <small>planned</small></a></li><li><a href="archive.html">std/archive <small>planned</small></a></li><li><a href="wire.html">std/wire <small>planned</small></a></li><li><a href="encoding.html">std/encoding <small>planned</small></a></li><li><a href="math.html">std/math <small>planned</small></a></li><li><a href="simd.html">std/simd <small>planned</small></a></li><li><a href="gpu.html">std/gpu <small>planned</small></a></li><li><a href="gpu-ops.html">std/gpu/ops <small>planned</small></a></li><li><a href="unicode.html">std/unicode <small>planned</small></a></li><li><a href="regex.html">std/regex <small>planned</small></a></li><li><a href="interop.html">std/interop</a></li><li><a href="template.html">std/template</a></li><li><a href="testing.html">std/testing</a></li></ul></nav></div>
+<main id="main" class="text"><p class="warn"><b>This module is planned.</b> The compiler doesn’t include it yet. The page describes how it will work.</p><p class="intro">Interactive programs that take over the whole terminal window: dashboards, log viewers, queue inspectors, admin consoles that are navigated with the keyboard. The program describes what the screen should show from its state; the module draws it, redrawing only what changed, and delivers keys, mouse clicks, resizes and messages from background tasks as events.</p><figure class="code"><pre tabindex="0"><code><i class="k">import</i> std/tui;
+<i class="k">import</i> std/tui.{<i class="t">App</i>, <i class="t">Frame</i>, <i class="t">Event</i>, <i class="t">Key</i>, <i class="t">Flow</i>, <i class="t">Rect</i>, <i class="t">Layout</i>, <i class="t">Constraint</i>};
+<i class="k">import</i> std/tui/widgets.{<i class="t">Block</i>, <i class="t">Text</i>, <i class="t">ListView</i>, <i class="t">ListState</i>, <i class="t">TableView</i>, <i class="t">Gauge</i>, <i class="t">Sparkline</i>, <i class="t">Input</i>, <i class="t">Tabs</i>};</code></pre></figure>
+<p>Runs through <code>Stdio</code> (<a href="io.html">io</a>); like any program, it needs whatever capabilities its own work uses. For line-by-line output and prompts, <a href="term.html">term</a> is simpler; use <code>tui</code> when the screen must update in place.</p>
+<p>The examples use the <code>QueueStats</code> type of <a href="https://github.com/tsootr/std-docs/blob/main/fixtures/tui.tsr">fixtures/tui.tsr</a>.</p>
+<figure class="code"><pre tabindex="0"><code><i class="k">import</i> std/redis.{<i class="t">Redis</i>};
+
+<i class="c">// A live view of the job queues, refreshed every second; j/k to move, q to quit.</i>
+<i class="k">struct</i> <i class="t">QueueView</i> {
+    queues: <i class="t">List</i>&lt;<i class="t">QueueStats</i>&gt;,
+    selected: <i class="t">ListState</i>,
+    history: <i class="t">List</i>&lt;<i class="t">Int</i>&gt;,                      <i class="c">// jobs done per second, for the sparkline</i>
+}
+
+<i class="k">impl</i> <i class="t">App</i> <i class="k">for</i> <i class="t">QueueView</i> {
+    <i class="k">type</i> <i class="t">Msg</i> = <i class="t">List</i>&lt;<i class="t">QueueStats</i>&gt;;
+
+    <i class="k">fn</i> <i class="f">view</i>(<i class="k">mut</i> <i class="k">self</i>, <i class="k">mut</i> f: <i class="t">Frame</i>) -&gt; () {
+        <i class="k">val</i> (top, bottom) = <i class="t">Layout</i>.<i class="f">rows</i>([<i class="t">Constraint</i>.<i class="f">min</i>(<i class="n">5</i>), <i class="t">Constraint</i>.<i class="f">len</i>(<i class="n">5</i>)]).<i class="f">split2</i>(f.<i class="f">area</i>());
+        <i class="k">val</i> items = <i class="k">self</i>.queues.<i class="f">map</i>(<i class="k">fn</i>(q) =&gt; <i class="s">&quot;</i>{q.name:&lt;<i class="n">20</i>}<i class="s"> </i>{q.pending:&gt;<i class="n">8</i>}<i class="s"> pending  </i>{q.failed:&gt;<i class="n">5</i>}<i class="s"> failed&quot;</i>);
+        f.<i class="f">render</i>(<i class="t">ListView</i>.<i class="f">new</i>(items).<i class="f">block</i>(<i class="t">Block</i>.<i class="f">bordered</i>(<i class="s">&quot;Queues&quot;</i>)).<i class="f">highlight</i>(.<i class="t">Reverse</i>), top, &amp;<i class="k">self</i>.selected);
+        f.<i class="f">render</i>(<i class="t">Sparkline</i>.<i class="f">new</i>(<i class="k">self</i>.history).<i class="f">block</i>(<i class="t">Block</i>.<i class="f">bordered</i>(<i class="s">&quot;Throughput&quot;</i>)), bottom);
+    }
+
+    <i class="k">fn</i> <i class="f">update</i>(<i class="k">mut</i> <i class="k">self</i>, e: <i class="t">Event</i>&lt;<i class="t">Self</i>.<i class="t">Msg</i>&gt;) -&gt; <i class="t">Flow</i> {
+        <i class="k">match</i> e {
+            .<i class="t">Key</i>(<i class="t">Key</i>.<i class="t">Char</i>(<i class="s">&#x27;q&#x27;</i>)) | .<i class="t">Key</i>(<i class="t">Key</i>.<i class="t">Esc</i>) =&gt; <i class="k">return</i> .<i class="t">Quit</i>,
+            .<i class="t">Key</i>(<i class="t">Key</i>.<i class="t">Char</i>(<i class="s">&#x27;j&#x27;</i>)) | .<i class="t">Key</i>(<i class="t">Key</i>.<i class="t">Down</i>) =&gt; <i class="k">self</i>.selected.<i class="f">next</i>(<i class="k">self</i>.queues.<i class="f">len</i>()),
+            .<i class="t">Key</i>(<i class="t">Key</i>.<i class="t">Char</i>(<i class="s">&#x27;k&#x27;</i>)) | .<i class="t">Key</i>(<i class="t">Key</i>.<i class="t">Up</i>) =&gt; <i class="k">self</i>.selected.<i class="f">prev</i>(<i class="k">self</i>.queues.<i class="f">len</i>()),
+            .<i class="t">Msg</i>(stats) =&gt; {
+                <i class="k">self</i>.history.<i class="f">push</i>(stats.<i class="f">map</i>(<i class="k">fn</i>(q) =&gt; q.done_last_second).<i class="f">sum</i>());
+                <i class="k">self</i>.queues = stats;
+            }
+            _ =&gt; {}
+        }
+        .<i class="t">Continue</i>
+    }
+}
+
+<i class="k">fn</i> <i class="f">watch</i>(r: <i class="t">Redis</i>) -&gt; () <i class="k">fails</i> <i class="t">Error</i> <i class="k">with</i> <i class="t">Stdio</i>, <i class="t">Clock</i> {
+    tui.<i class="f">run</i>(<i class="t">QueueView</i> { queues: [], selected: <i class="t">ListState</i>.<i class="f">new</i>(), history: [] }, <i class="k">fn</i>(tx) {
+        <i class="k">loop</i> {                                <i class="c">// runs as a task next to the interface</i>
+            <i class="k">try</i> tx.<i class="f">send</i>(<i class="k">try</i> <i class="f">load_queue_stats</i>(r));
+            <i class="f">sleep</i>(<i class="n">1s</i>);
+        }
+    })
+}</code></pre></figure>
+<p>Doc examples have no terminal, so this one drives the app through the virtual terminal of <a href="#testing">Testing</a>:</p>
+<figure class="code"><pre tabindex="0"><code><i class="k">mut</i> t = tui.<i class="k">test</i>(<i class="t">QueueView</i> { queues: [], selected: <i class="t">ListState</i>.<i class="f">new</i>(), history: [] }, size: (<i class="n">60</i>, <i class="n">12</i>));
+t.<i class="f">msg</i>([<i class="t">QueueStats</i>.<i class="f">sample</i>(<i class="s">&quot;emails&quot;</i>), <i class="t">QueueStats</i>.<i class="f">sample</i>(<i class="s">&quot;reports&quot;</i>)]);
+t.<i class="f">key</i>(<i class="s">&quot;j&quot;</i>);
+<i class="f">println</i>(t.<i class="f">state</i>().selected.<i class="f">selected</i>());
+<i class="f">println</i>(t.<i class="f">screen</i>().<i class="f">lines</i>().<i class="f">any</i>(<i class="k">fn</i>(l) =&gt; l.<i class="f">contains</i>(<i class="s">&quot;reports&quot;</i>) &amp;&amp; l.<i class="f">contains</i>(<i class="s">&quot;12 pending&quot;</i>)));
+<i class="c">// Output:</i>
+<i class="c">// some(1)</i>
+<i class="c">// true</i></code></pre></figure>
+<p>Guide: <a href="../book/13-concurrency.html">13 — Concurrency</a> for the background task that feeds it, and <a href="term.html">term</a> for styled text.</p>
+<h2 id="running-an-app">Running an app</h2>
+<div class="tw"><table><thead>
+<tr>
+<th>Signature</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>tui.run&lt;A: App&gt;(own app: A) -&gt; A fails TuiError with Stdio</code></td>
+<td>takes over the terminal until <code>update</code> returns <code>.Quit</code>; returns the final state</td>
+</tr>
+<tr>
+<td><code>tui.run&lt;A: App&gt;(own app: A, source: fn(Sender&lt;A.Msg&gt;) -&gt; () fails E) -&gt; A fails TuiError, E with Stdio</code></td>
+<td>also runs <code>source</code> as a task in the same scope; each value it sends arrives as <code>Event.Msg</code>. The task is cancelled when the app quits (<a href="task.html">task</a>)</td>
+</tr>
+<tr>
+<td><code>tui.run_with&lt;A: App&gt;(own app: A, opts: TuiOptions) -&gt; A fails TuiError with Stdio</code></td>
+<td>the same, with options such as mouse support and the tick interval</td>
+</tr>
+</tbody>
+</table></div><div class="tw"><table><thead>
+<tr>
+<th><code>TuiOptions</code> field</th>
+<th>Default</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>tick</code></td>
+<td><code>none</code></td>
+<td><code>some(250ms)</code> delivers <code>Event.Tick</code> at that interval, for animations and clocks</td>
+</tr>
+<tr>
+<td><code>mouse</code></td>
+<td><code>false</code></td>
+<td>delivers mouse clicks and scrolling</td>
+</tr>
+<tr>
+<td><code>fps</code></td>
+<td><code>60</code></td>
+<td>most redraws per second; several events in between produce one redraw</td>
+</tr>
+<tr>
+<td><code>inline</code></td>
+<td><code>none</code></td>
+<td><code>some(rows)</code> draws in that many rows below the cursor instead of taking over the window, and leaves them on screen at the end</td>
+</tr>
+</tbody>
+</table></div><p>While it runs, the terminal is in <strong>raw mode</strong> (keys arrive one by one, without being shown) and on the <strong>alternate screen</strong> (a separate buffer, so the shell's contents come back afterwards). The terminal is always restored when <code>run</code> ends, whether the app quits, <code>update</code> fails, the program panics or receives a terminating signal (<a href="../reference/runtime.html#signals-and-shutdown">runtime</a>). Ctrl-C arrives as an ordinary key event (<code>Key.Ctrl('c')</code>), so the app decides what it means; ignoring it is possible, but a second Ctrl-C within a second always quits.</p>
+<p><code>run</code> fails with <code>NotATerminal</code> if standard input or output is not a terminal: a dashboard started from a script stops at once with a clear message instead of filling a log with escape sequences.</p>
+<h2 id="the-app-trait">The <code>App</code> trait</h2>
+<div class="tw"><table><thead>
+<tr>
+<th>Member</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>type Msg</code></td>
+<td>the type of messages from background tasks; <code>Never</code> if there are none</td>
+</tr>
+<tr>
+<td><code>fn view(mut self, mut f: Frame) -&gt; ()</code></td>
+<td>draws the whole screen from the current state. Called after every event that was handled. <code>mut</code> only so that widget state (scroll positions) can follow what was drawn; <code>view</code> must not do I/O</td>
+</tr>
+<tr>
+<td><code>fn update(mut self, e: Event&lt;Self.Msg&gt;) -&gt; Flow</code></td>
+<td>changes the state in response to an event; <code>Flow</code> is <code>.Continue</code> or <code>.Quit</code></td>
+</tr>
+</tbody>
+</table></div><p><code>view</code> always draws everything; the module compares the result with what is on screen and sends only the cells that changed, so a full redraw costs little.</p>
+<p>Long work in response to a key (a database query, a retry of 10 000 jobs) belongs in the background task, not in <code>update</code>, which should return quickly so the interface stays responsive. Send a request to the task over a channel of your own, and let it send the result back as a message.</p>
+<h3 id="events">Events</h3>
+<figure class="code"><pre tabindex="0"><code><i class="c">// declared in std/tui</i>
+<i class="k">enum</i> <i class="t">Event</i>&lt;<i class="t">M</i>&gt; {
+    <i class="t">Key</i>(<i class="t">Key</i>),
+    <i class="t">Mouse</i>(<i class="t">MouseEvent</i>),
+    <i class="t">Resize</i>(cols: <i class="t">Int</i>, rows: <i class="t">Int</i>),
+    <i class="t">Paste</i>(<i class="t">Str</i>),                     <i class="c">// text pasted at once, not as separate keys</i>
+    <i class="t">Tick</i>,
+    <i class="t">Msg</i>(<i class="t">M</i>),
+}
+
+<i class="k">enum</i> <i class="t">Key</i> { <i class="t">Char</i>(<i class="t">Char</i>), <i class="t">Ctrl</i>(<i class="t">Char</i>), <i class="t">Alt</i>(<i class="t">Char</i>), <i class="t">Enter</i>, <i class="t">Esc</i>, <i class="t">Backspace</i>, <i class="t">Delete</i>, <i class="t">Tab</i>, <i class="t">BackTab</i>,
+           <i class="t">Up</i>, <i class="t">Down</i>, <i class="t">Left</i>, <i class="t">Right</i>, <i class="t">Home</i>, <i class="t">End</i>, <i class="t">PageUp</i>, <i class="t">PageDown</i>, <i class="t">Insert</i>, <i class="t">F</i>(<i class="t">Int</i>) }</code></pre></figure>
+<p><code>MouseEvent</code> has <code>kind</code> (<code>.Down</code>, <code>.Up</code>, <code>.Drag</code>, <code>.ScrollUp</code>, <code>.ScrollDown</code>), <code>button</code>, <code>col</code> and <code>row</code>.</p>
+<h2 id="layout">Layout</h2>
+<p>The screen is divided into rectangles. A <code>Layout</code> splits a <code>Rect</code> into rows or columns according to constraints:</p>
+<div class="tw"><table><thead>
+<tr>
+<th>Signature</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Layout.rows(c: List&lt;Constraint&gt;) -&gt; Layout</code>, <code>Layout.columns(c: List&lt;Constraint&gt;) -&gt; Layout</code></td>
+<td>a layout that stacks parts top to bottom; side by side</td>
+</tr>
+<tr>
+<td><code>fn split(self, area: Rect) -&gt; List&lt;Rect&gt;</code></td>
+<td>one <code>Rect</code> per constraint, in order</td>
+</tr>
+<tr>
+<td><code>fn split2(self, area: Rect) -&gt; (Rect, Rect)</code>, <code>split3</code>, <code>split4</code></td>
+<td>the same as a tuple, for destructuring: <code>val (top, bottom) = layout.split2(area)</code>; panics if the layout has a different number of constraints</td>
+</tr>
+<tr>
+<td><code>fn gap(own self, n: Int) -&gt; Layout</code>, <code>fn margin(own self, n: Int) -&gt; Layout</code></td>
+<td>space between parts and around them</td>
+</tr>
+<tr>
+<td><code>Constraint.len(n: Int)</code></td>
+<td>exactly <code>n</code> cells</td>
+</tr>
+<tr>
+<td><code>Constraint.min(n: Int)</code>, <code>Constraint.max(n: Int)</code></td>
+<td>at least / at most <code>n</code>, taking a share of the remaining space</td>
+</tr>
+<tr>
+<td><code>Constraint.percent(p: Int)</code>, <code>Constraint.ratio(a: Int, b: Int)</code></td>
+<td>a part of the space</td>
+</tr>
+<tr>
+<td><code>Rect</code></td>
+<td><code>x</code>, <code>y</code>, <code>width</code>, <code>height</code>; <code>fn inner(self, margin: Int) -&gt; Rect</code>, <code>fn centered(self, w: Int, h: Int) -&gt; Rect</code> (for dialogs)</td>
+</tr>
+</tbody>
+</table></div><p>When the terminal is too small for the constraints, parts shrink in order from last to first, down to zero.</p>
+<h2 id="frame"><code>Frame</code></h2>
+<div class="tw"><table><thead>
+<tr>
+<th>Signature</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>fn area(self) -&gt; Rect</code></td>
+<td>the whole screen</td>
+</tr>
+<tr>
+<td><code>fn render(mut self, w: W, area: Rect) -&gt; ()</code></td>
+<td>draws a widget</td>
+</tr>
+<tr>
+<td><code>fn render(mut self, w: W, area: Rect, mut state: W.State) -&gt; ()</code></td>
+<td>for widgets with state kept between frames (the selection of a <code>ListView</code>, the scroll position of a <code>TableView</code>, the text of an <code>Input</code>)</td>
+</tr>
+<tr>
+<td><code>fn set_cursor(mut self, col: Int, row: Int) -&gt; ()</code></td>
+<td>shows the text cursor there, for text input</td>
+</tr>
+</tbody>
+</table></div><h2 id="widgets">Widgets</h2>
+<p>From <code>std/tui/widgets</code>. Each widget is a value built with chained methods, and most take a <code>Block</code> for a border and title.</p>
+<div class="tw"><table><thead>
+<tr>
+<th>Widget</th>
+<th>Description</th>
+<th>State</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Block.bordered(title: Str)</code></td>
+<td>a border with a title; <code>.border(.Rounded)</code>, <code>.title_right(s)</code></td>
+<td>a border with a title; <code>.border(.Rounded)</code>, <code>.title_right(s)</code></td>
+</tr>
+<tr>
+<td><code>Text.new(s: Styled)</code></td>
+<td>text, wrapped to the area; <code>.align(.Center)</code>, <code>.scroll(n)</code></td>
+<td>text, wrapped to the area; <code>.align(.Center)</code>, <code>.scroll(n)</code></td>
+</tr>
+<tr>
+<td><code>ListView.new(items: List&lt;Styled&gt;)</code></td>
+<td>a vertical list that scrolls to keep the selection visible; <code>.highlight(style)</code></td>
+<td><code>ListState</code>: <code>selected() -&gt; Option&lt;Int&gt;</code>, <code>select</code>, <code>next(len)</code>, <code>prev(len)</code></td>
+</tr>
+<tr>
+<td><code>TableView.new(header: List&lt;Str&gt;, rows: List&lt;List&lt;Styled&gt;&gt;, widths: List&lt;Constraint&gt;)</code></td>
+<td>a table with a selectable row</td>
+<td><code>TableState</code>, like <code>ListState</code></td>
+</tr>
+<tr>
+<td><code>Input.new()</code></td>
+<td>a single-line text editor: cursor movement, deletion, history with Up and Down</td>
+<td><code>InputState</code>: <code>fn handle(mut self, k: Key) -&gt; Bool</code> (whether it used the key), <code>fn text(self) -&gt; Str</code></td>
+</tr>
+<tr>
+<td><code>Gauge.new(ratio: Float)</code></td>
+<td>a horizontal progress bar; <code>.label(s)</code></td>
+<td>a horizontal progress bar; <code>.label(s)</code></td>
+</tr>
+<tr>
+<td><code>Sparkline.new(values: List&lt;Int&gt;)</code></td>
+<td>a small chart of recent values</td>
+<td>a small chart of recent values</td>
+</tr>
+<tr>
+<td><code>BarChart.new(bars: List&lt;(Str, Int)&gt;)</code></td>
+<td>labelled bars</td>
+<td>labelled bars</td>
+</tr>
+<tr>
+<td><code>Tabs.new(titles: List&lt;Str&gt;, selected: Int)</code></td>
+<td>a row of tabs</td>
+<td>a row of tabs</td>
+</tr>
+<tr>
+<td><code>Clear</code></td>
+<td>erases its area, to draw a dialog on top of other widgets</td>
+<td>erases its area, to draw a dialog on top of other widgets</td>
+</tr>
+</tbody>
+</table></div><p>Text and styles are the <code>Styled</code> values of <a href="term.html#styles-styled-and-term">term</a>: <code>&quot;failed&quot;.red()</code>, <code>term&quot;{name.bold()} ({n})&quot;</code>. Inserted text can't send escape sequences to the terminal there either.</p>
+<p>A custom widget implements <code>Widget</code>: <code>fn draw(self, area: Rect, mut buf: Buffer) -&gt; ()</code>, where <code>Buffer</code> sets the character and style of each cell (<code>fn set(mut self, col: Int, row: Int, s: Styled) -&gt; ()</code>). Widgets with state implement <code>StatefulWidget</code>, with a <code>type State</code> and a <code>draw</code> that also receives <code>mut state: Self.State</code>.</p>
+<h2 id="errors">Errors</h2>
+<figure class="code"><pre tabindex="0"><code><i class="c">// declared in std/tui</i>
+<i class="k">@derive</i>(<i class="t">Error</i>, <i class="t">Debug</i>)
+<i class="k">enum</i> <i class="t">TuiError</i> {
+    @{ msg: <i class="s">&quot;a full-screen interface needs a terminal: standard input or output is redirected&quot;</i> }
+    <i class="t">NotATerminal</i>,
+
+    @{ msg: <i class="s">&quot;terminal error: </i>{cause}<i class="s">&quot;</i>, source: cause }
+    <i class="t">Io</i>(cause: <i class="t">IoError</i>),
+}</code></pre></figure>
+<h2 id="testing">Testing</h2>
+<p><code>tui.test</code> runs an app on a virtual terminal of a fixed size: no real terminal, no raw mode. Events are sent one at a time, and the screen is read as text, so tests check what the user would see. Under <code>@deterministic</code>, messages from background tasks arrive in a reproducible order (<a href="../book/11-testing.html#testing-concurrent-code">11</a>).</p>
+<div class="tw"><table><thead>
+<tr>
+<th>Signature</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>tui.test&lt;A: App&gt;(own app: A, size: (Int, Int)) -&gt; TestTerminal&lt;A&gt;</code></td>
+<td>a virtual terminal of <code>size</code> columns and rows</td>
+</tr>
+<tr>
+<td><code>fn key(mut self, k: Str) -&gt; ()</code></td>
+<td><code>&quot;j&quot;</code>, <code>&quot;enter&quot;</code>, <code>&quot;ctrl+c&quot;</code>, <code>&quot;up&quot;</code>; also <code>fn send(mut self, e: Event&lt;A.Msg&gt;) -&gt; ()</code> for any event</td>
+</tr>
+<tr>
+<td><code>fn type_text(mut self, s: Str) -&gt; ()</code></td>
+<td>one key event per character</td>
+</tr>
+<tr>
+<td><code>fn msg(mut self, m: A.Msg) -&gt; ()</code></td>
+<td>as if a background task had sent it</td>
+</tr>
+<tr>
+<td><code>fn screen(self) -&gt; Str</code></td>
+<td>the screen as lines of text, without styles</td>
+</tr>
+<tr>
+<td><code>fn style_at(self, col: Int, row: Int) -&gt; Style</code></td>
+<td>to check a highlight or a colour</td>
+</tr>
+<tr>
+<td><code>fn state(self) -&gt; A</code></td>
+<td>the app's current state</td>
+</tr>
+<tr>
+<td><code>fn quit_requested(self) -&gt; Bool</code></td>
+<td>whether the app returned <code>.Quit</code></td>
+</tr>
+</tbody>
+</table></div><figure class="code"><pre tabindex="0"><code><i class="k">test</i> <i class="s">&quot;j moves the selection and q quits&quot;</i> {
+    <i class="k">mut</i> t = tui.<i class="k">test</i>(<i class="t">QueueView</i> { queues: [], selected: <i class="t">ListState</i>.<i class="f">new</i>(), history: [] }, size: (<i class="n">60</i>, <i class="n">12</i>));
+    t.<i class="f">msg</i>([<i class="t">QueueStats</i>.<i class="f">sample</i>(<i class="s">&quot;emails&quot;</i>), <i class="t">QueueStats</i>.<i class="f">sample</i>(<i class="s">&quot;reports&quot;</i>)]);
+    t.<i class="f">key</i>(<i class="s">&quot;j&quot;</i>);
+    <i class="f">expect_eq</i>(t.<i class="f">state</i>().selected.<i class="f">selected</i>(), <i class="f">some</i>(<i class="n">1</i>));
+    <i class="f">expect_snapshot</i>(t.<i class="f">screen</i>());
+    t.<i class="f">key</i>(<i class="s">&quot;q&quot;</i>);
+    <i class="f">expect</i>(t.<i class="f">quit_requested</i>());
+}</code></pre></figure>
+<p><code>expect_snapshot(t.screen())</code> stores the rendered screen as text and shows a diff when it changes (<a href="../book/11-testing.html">11</a>).</p>
+<h2 id="see-also">See also</h2>
+<ul>
+<li><a href="term.html">term</a> for styled text and simpler line-by-line programs.</li>
+<li><a href="task.html#channels">task</a> for the channel that feeds <code>Msg</code> events.</li>
+<li><a href="testing.html">testing</a> for snapshots.</li>
+</ul>
+<h2 id="design-rationale">Design rationale</h2>
+<ul>
+<li><strong>The screen is a function of the state.</strong> <code>view</code> draws everything from the app's state each time; the module compares frames and redraws only what changed. There is no widget tree to keep in sync with the data.</li>
+<li><strong>Events, including background messages, go through <code>update</code>.</strong> All changes to the state happen in one place, one event at a time, so there are no races between the interface and the task that loads data.</li>
+<li><strong>A virtual terminal for tests.</strong> Reading the screen as text lets tests check what the user sees, without a real terminal or raw mode.</li>
+</ul>
+<p class="edit"><a href="https://github.com/tsootr/std-docs/blob/main/tui.md">See this page on GitHub</a></p><nav class="step" aria-label="Previous and next"><a href="term.html"><span>Previous</span>std/term</a><a class="nx" href="os.html" style="background:#6db351"><span>Next</span>std/os</a></nav></main>
+<aside class="toc"><nav aria-label="On this page"><h2>On this page</h2><ul><li><a href="#running-an-app">Running an app</a></li><li><a href="#the-app-trait">The App trait</a></li><li><a href="#layout">Layout</a></li><li><a href="#frame">Frame</a></li><li><a href="#widgets">Widgets</a></li><li><a href="#errors">Errors</a></li><li><a href="#testing">Testing</a></li><li><a href="#see-also">See also</a></li><li><a href="#design-rationale">Design rationale</a></li></ul></nav></aside></div>
+<footer class="g ink"><span>Tsootr is open source under MIT or Apache 2.0, as you choose.</span><a href="https://github.com/tsootr/">github.com/tsootr</a></footer>
+</body></html>

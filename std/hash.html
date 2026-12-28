@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hashing: std/hash · Tsootr</title>
+<meta name="description" content="Fast, non-cryptographic hash functions: the Hasher that the Hash trait writes into, and functions that turn data into a number for sharding, deduplication, caching keys and checksums.">
+<link rel="icon" href="../assets/favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;600;700&family=Geist+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar g" style="background:#6db351"><a class="brand" href="../index.html"><svg class="word" viewBox="281 863 684 127" role="img" aria-label="Tsootr" fill="currentColor" fill-rule="evenodd"><path d="M281 865.3H421.1L403.5 886.9H359.5V988.7H331.9V886.9H281Z"/><path d="M508.4 891.4H437C421 891.4 404.9 900 404.9 921C404.9 937 415 946.3 434 948.6L470 953.2C478 954.2 482 956.5 482 961C482 966 478 968.8 470 968.8H405.2V988.7H474C492 988.7 512.1 979 512.1 961C512.1 946.5 497 937.6 484 935.9L443 930.4C436 929.4 432.9 926 432.9 921C432.9 915 437 911 446 911H498.1Z"/><path d="M558.6 889.9H608.3a36 36 0 0 1 36 36V952.9a36 36 0 0 1-36 36H558.6a36 36 0 0 1-36-36V925.9a36 36 0 0 1 36-36ZM565.9 910.7a16 16 0 0 0-16 16V952.9a16 16 0 0 0 16 16H601.5a16 16 0 0 0 16-16V926.7a16 16 0 0 0-16-16Z"/><path d="M695.4 889.9H745.1a36 36 0 0 1 36 36V952.9a36 36 0 0 1-36 36H695.4a36 36 0 0 1-36-36V925.9a36 36 0 0 1 36-36ZM702.7 910.7a16 16 0 0 0-16 16V952.9a16 16 0 0 0 16 16H738.3a16 16 0 0 0 16-16V926.7a16 16 0 0 0-16-16Z"/><path d="M803.1 863.7H830.8V890.4H876V911H830.8V952.5a16 16 0 0 0 16 16H876V988.7H837.1a34 34 0 0 1-34-34Z"/><path d="M964.2 889.9V910.7H937.5a16 16 0 0 0-16 16V988.7H893.9V925.9a36 36 0 0 1 36-36Z"/></svg></a><nav aria-label="Main"><a href="../book/index.html">Book</a><a href="../reference/index.html">Reference</a><a href="index.html" class=in>Standard library</a><a href="../examples/index.html">Examples</a><a href="https://github.com/tsootr/">GitHub</a></nav></header><div class="title" style="background:#6db351"><div class="g"><a class="up" href="index.html">Standard library</a><h1>Hashing: <code>std/hash</code></h1></div><svg preserveAspectRatio="xMidYMid slice" viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" fill="#f3d559"/><path d="M18 24V78A32 13 0 0 0 82 78V24Z" fill="#3a9bc8"/><path d="M18 42A32 13 0 0 0 82 42V60A32 13 0 0 1 18 60Z" fill="#fff"/><ellipse cx="50" cy="24" rx="32" ry="13" fill="#f4813e"/></svg></div>
+<div class="doc"><div class="side"><button class="menu" aria-expanded="false" aria-controls="side">All of standard library</button><nav id="side" aria-label="Standard library"><h2>Always there</h2><ul><li><a href="prelude.html">prelude</a></li><li><a href="str.html">str</a></li><li><a href="list.html">list</a></li><li><a href="map.html">map</a></li><li><a href="set.html">set</a></li><li><a href="iter.html">iter</a></li><li><a href="option-result.html">option-result</a></li><li><a href="task.html">task</a></li><li><a href="sync.html">sync</a></li></ul><h2>With an import</h2><ul><li><a href="collections.html">std/collections <small>planned</small></a></li><li><a href="time.html">std/time <small>planned</small></a></li><li><a href="time-locale.html">std/time/locale <small>planned</small></a></li><li><a href="fs.html">std/fs</a></li><li><a href="io.html">std/io</a></li><li><a href="cli.html">std/cli</a></li><li><a href="term.html">std/term</a></li><li><a href="tui.html">std/tui <small>planned</small></a></li><li><a href="os.html">std/os</a></li><li><a href="net.html">std/net</a></li><li><a href="tls.html">std/tls <small>planned</small></a></li><li><a href="http.html">std/http</a></li><li><a href="json.html">std/json</a></li><li><a href="toml.html">std/toml <small>planned</small></a></li><li><a href="yaml.html">std/yaml <small>planned</small></a></li><li><a href="html.html">std/html <small>planned</small></a></li><li><a href="xml.html">std/xml <small>planned</small></a></li><li><a href="sql.html">std/sql <small>planned</small></a></li><li><a href="redis.html">std/redis <small>planned</small></a></li><li><a href="mail.html">std/mail <small>planned</small></a></li><li><a href="log.html">std/log <small>planned</small></a></li><li><a href="metrics.html">std/metrics <small>planned</small></a></li><li><a href="config.html">std/config <small>planned</small></a></li><li><a href="crypto.html">std/crypto <small>planned</small></a></li><li><a href="crypto-raw.html">std/crypto/raw <small>planned</small></a></li><li><a href="hash.html" aria-current=page>std/hash</a></li><li><a href="uuid.html">std/uuid <small>planned</small></a></li><li><a href="image.html">std/image <small>planned</small></a></li><li><a href="compress.html">std/compress <small>planned</small></a></li><li><a href="archive.html">std/archive <small>planned</small></a></li><li><a href="wire.html">std/wire <small>planned</small></a></li><li><a href="encoding.html">std/encoding <small>planned</small></a></li><li><a href="math.html">std/math <small>planned</small></a></li><li><a href="simd.html">std/simd <small>planned</small></a></li><li><a href="gpu.html">std/gpu <small>planned</small></a></li><li><a href="gpu-ops.html">std/gpu/ops <small>planned</small></a></li><li><a href="unicode.html">std/unicode <small>planned</small></a></li><li><a href="regex.html">std/regex <small>planned</small></a></li><li><a href="interop.html">std/interop</a></li><li><a href="template.html">std/template</a></li><li><a href="testing.html">std/testing</a></li></ul></nav></div>
+<main id="main" class="text"><p class="intro">Fast, non-cryptographic hash functions: the <code>Hasher</code> that the <code>Hash</code> trait writes into, and functions that turn data into a number for sharding, deduplication, caching keys and checksums.</p><p><code>Hasher</code> is in the prelude. The functions are imported:</p>
+<figure class="code"><pre tabindex="0"><code><i class="k">import</i> std/hash;
+<i class="k">import</i> std/hash.{xxh3, fnv1a, crc32, crc32c, <i class="t">Seed</i>};</code></pre></figure>
+<p>No capability is needed, except <code>Rand</code> to create a random <code>Seed</code>.</p>
+<figure class="code"><pre tabindex="0"><code><i class="c">// Send each user to the same one of n workers, on every machine and every run.</i>
+<i class="k">fn</i> <i class="f">shard</i>(user_id: <i class="t">Int</i>, n: <i class="t">Int</i>) -&gt; <i class="t">Int</i> =&gt; <i class="t">Int</i>(<i class="f">xxh3</i>(user_id.<i class="f">to_str</i>().<i class="f">to_bytes</i>()) % <i class="t">UInt64</i>(n));
+
+<i class="c">// Skip uploads whose content was already seen in this batch.</i>
+<i class="k">fn</i> <i class="f">dedupe</i>(files: <i class="t">List</i>&lt;<i class="t">Bytes</i>&gt;) -&gt; <i class="t">List</i>&lt;<i class="t">Bytes</i>&gt; {
+    <i class="k">mut</i> seen: <i class="t">Set</i>&lt;<i class="t">UInt64</i>&gt; = <i class="t">Set</i>.<i class="f">new</i>();
+    files.<i class="f">filter</i>(<i class="k">fn</i>(f) =&gt; seen.<i class="f">insert</i>(<i class="f">xxh3</i>(f)))
+}
+
+<i class="f">println</i>(<i class="f">shard</i>(<i class="n">42</i>, <i class="n">8</i>) == <i class="f">shard</i>(<i class="n">42</i>, <i class="n">8</i>));
+<i class="f">println</i>(<i class="f">dedupe</i>([<i class="s">b&quot;cat.jpg bytes&quot;</i>, <i class="s">b&quot;dog.jpg bytes&quot;</i>, <i class="s">b&quot;cat.jpg bytes&quot;</i>]).<i class="f">len</i>());
+<i class="f">println</i>(<i class="f">crc32c</i>(<i class="s">&quot;123456789&quot;</i>));
+<i class="c">// Output:</i>
+<i class="c">// true</i>
+<i class="c">// 2</i>
+<i class="c">// 3808858755</i></code></pre></figure>
+<p>Guide: <a href="../book/09-traits-and-generics.html">09 — Traits and generics</a> for the <code>Hash</code> trait.</p>
+<p><strong>These hashes are not secure.</strong> Anyone can find two inputs with the same hash on purpose. For content that an attacker controls and that must not be forged (signatures, content ids that others trust, passwords), use <a href="crypto.html#hashing">crypto</a>.</p>
+<div class="tw"><table><thead>
+<tr>
+<th>Task</th>
+<th>Use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>a <code>Map</code> or <code>Set</code> key</td>
+<td>nothing: implement or derive <code>Hash</code>; the map hashes it for you</td>
+</tr>
+<tr>
+<td>sharding, partitioning, consistent bucketing</td>
+<td><code>xxh3</code> (the same result on every machine and every run)</td>
+</tr>
+<tr>
+<td>a checksum in a file format or a network protocol</td>
+<td><code>crc32</code> or <code>crc32c</code>, whichever the format specifies</td>
+</tr>
+<tr>
+<td>a short id for a cache key</td>
+<td><code>xxh3</code> (64 bits) or <code>xxh3_128</code></td>
+</tr>
+<tr>
+<td>a hash that an attacker must not be able to predict</td>
+<td><code>xxh3_seeded</code> with a random <code>Seed</code>, or <code>Hasher.keyed</code></td>
+</tr>
+<tr>
+<td>a hash that must resist forgery</td>
+<td><code>sha256</code>, <code>blake3</code> (<a href="crypto.html">crypto</a>)</td>
+</tr>
+</tbody>
+</table></div><h2 id="hasher-and-the-hash-trait"><code>Hasher</code> and the <code>Hash</code> trait</h2>
+<p>The <code>Hash</code> trait's one method feeds a value into a <code>Hasher</code> (<a href="../reference/builtin-types.html#core-traits">built-in types</a>). Values that are <code>==</code> must feed the same data. A derived <code>Hash</code> feeds each field in order; a hand-written one feeds exactly what <code>eq</code> compares (<a href="../examples/traits/hash.html">hash.tsr</a>):</p>
+<figure class="code"><pre tabindex="0"><code><i class="k">struct</i> <i class="t">Email</i> { text: <i class="t">Str</i> }
+
+<i class="k">impl</i> <i class="t">Eq</i> <i class="k">for</i> <i class="t">Email</i> {
+    <i class="k">fn</i> <i class="f">eq</i>(<i class="k">self</i>, other: <i class="t">Email</i>) -&gt; <i class="t">Bool</i> =&gt; <i class="k">self</i>.text.<i class="f">to_lower</i>() == other.text.<i class="f">to_lower</i>();
+}
+
+<i class="k">impl</i> <i class="t">Hash</i> <i class="k">for</i> <i class="t">Email</i> {
+    <i class="k">fn</i> <i class="f">hash</i>(<i class="k">self</i>, <i class="k">mut</i> h: <i class="t">Hasher</i>) -&gt; () {
+        <i class="k">self</i>.text.<i class="f">to_lower</i>().<i class="f">hash</i>(&amp;h);
+    }
+}
+
+<i class="k">mut</i> seen: <i class="t">Set</i>&lt;<i class="t">Email</i>&gt; = <i class="t">Set</i>.<i class="f">new</i>();
+_ = seen.<i class="f">insert</i>(<i class="t">Email</i> { text: <i class="s">&quot;Ada@Example.com&quot;</i> });
+<i class="f">println</i>(seen.<i class="f">insert</i>(<i class="t">Email</i> { text: <i class="s">&quot;ada@example.com&quot;</i> }));   <i class="c">// equal, so already present</i>
+<i class="c">// Output: false</i></code></pre></figure>
+<div class="tw"><table><thead>
+<tr>
+<th>Signature</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>fn write(mut self, b: Bytes) -&gt; ()</code></td>
+<td>feeds raw bytes</td>
+</tr>
+<tr>
+<td><code>fn write_int(mut self, n: Int) -&gt; ()</code></td>
+<td>also <code>write_uint64</code>, <code>write_byte</code>; integers are fed in a fixed byte order, so results are the same on every platform</td>
+</tr>
+<tr>
+<td><code>fn finish(self) -&gt; UInt64</code></td>
+<td>the hash of everything fed so far</td>
+</tr>
+<tr>
+<td><code>Hasher.new() -&gt; Hasher</code></td>
+<td>a hasher with the process's random key, the one <code>Map</code> and <code>Set</code> use</td>
+</tr>
+<tr>
+<td><code>Hasher.keyed(seed: Seed) -&gt; Hasher</code></td>
+<td>a hasher with your key</td>
+</tr>
+<tr>
+<td><code>Hasher.fixed() -&gt; Hasher</code></td>
+<td>no key: the same results on every run and every machine</td>
+</tr>
+<tr>
+<td><code>hash.of&lt;T: Hash&gt;(x: T) -&gt; UInt64</code></td>
+<td>shorthand for <code>Hasher.fixed()</code>, <code>x.hash(&amp;h)</code>, <code>h.finish()</code></td>
+</tr>
+</tbody>
+</table></div><p><code>Map</code> and <code>Set</code> use SipHash-1-3 with a key chosen at random when the process starts, so the hashes change on every run. Never store them or send them to another process: use <code>hash.of</code> or <code>xxh3</code> for that.</p>
+<h2 id="hash-functions">Hash functions</h2>
+<div class="tw"><table><thead>
+<tr>
+<th>Signature</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>xxh3(data: Bytes) -&gt; UInt64</code></td>
+<td>very fast on both short and long inputs</td>
+</tr>
+<tr>
+<td><code>xxh3_128(data: Bytes) -&gt; UInt128</code></td>
+<td>fewer collisions for large sets of ids</td>
+</tr>
+<tr>
+<td><code>xxh3_seeded(data: Bytes, seed: Seed) -&gt; UInt64</code></td>
+<td><code>xxh3</code> mixed with a secret seed, so outsiders can't predict or collide the values</td>
+</tr>
+<tr>
+<td><code>fnv1a(data: Bytes) -&gt; UInt64</code></td>
+<td>small and simple; <code>fnv1a_32</code> returns a <code>UInt32</code></td>
+</tr>
+<tr>
+<td><code>crc32(data: Bytes) -&gt; UInt32</code></td>
+<td>the CRC used by gzip, zip and PNG (<a href="compress.html">compress</a>, <a href="archive.html">archive</a>, <a href="image.html">image</a>)</td>
+</tr>
+<tr>
+<td><code>crc32c(data: Bytes) -&gt; UInt32</code></td>
+<td>the CRC used by storage systems and network protocols; uses a dedicated processor instruction where there is one (<a href="crypto-raw.html#carry-less-multiplication">crypto/raw</a>)</td>
+</tr>
+<tr>
+<td><code>Xxh3.new(seed: Option&lt;Seed&gt; = none) -&gt; Xxh3</code></td>
+<td>incremental: <code>fn update(mut self, data: Bytes) -&gt; ()</code>, <code>fn finish(self) -&gt; UInt64</code>; <code>Crc32</code> and <code>Crc32c</code> have the same shape</td>
+</tr>
+<tr>
+<td><code>Seed.random() -&gt; Seed with Rand</code></td>
+<td>a new random seed; keep it for as long as the hashes must stay comparable</td>
+</tr>
+<tr>
+<td><code>Seed.from_bytes(b: [Byte; 16]) -&gt; Seed</code></td>
+<td>for a seed kept in configuration, so several instances agree</td>
+</tr>
+</tbody>
+</table></div><p>A string literal can be given where <code>Bytes</code> is expected; for a <code>Str</code> in a variable, write <code>xxh3(text.to_bytes())</code>.</p>
+<p>The incremental forms give the same result as the one-call forms: <code>Xxh3</code> fed <code>a</code> then <code>b</code> equals <code>xxh3(a + b)</code>.</p>
+<h2 id="testing">Testing</h2>
+<p><code>Hasher.fixed()</code>, <code>xxh3</code>, <code>fnv1a</code> and the CRCs are pure and the same on every platform, so tests compare their results with literal values. Code that uses <code>Seed.random()</code> gets repeatable seeds from <code>SeededRand</code> (<a href="testing.html#fakes">testing</a>).</p>
+<figure class="code"><pre tabindex="0"><code><i class="k">test</i> <i class="s">&quot;crc32c of a known input&quot;</i> {
+    <i class="f">expect_eq</i>(<i class="f">crc32c</i>(<i class="s">&quot;123456789&quot;</i>), <i class="n">0xE306_9283</i>);
+}</code></pre></figure>
+<h2 id="see-also">See also</h2>
+<ul>
+<li><a href="crypto.html">crypto</a> for hashes that resist forgery (<code>sha256</code>, <code>blake3</code>) and for MACs.</li>
+<li><a href="map.html">map</a> and <a href="set.html">set</a>, which use <code>Hash</code>.</li>
+<li><a href="../reference/builtin-types.html#core-traits">built-in types</a> for the <code>Hash</code> and <code>Eq</code> rules.</li>
+</ul>
+<h2 id="design-rationale">Design rationale</h2>
+<ul>
+<li><strong>Fast hashes separate from cryptographic ones.</strong> The two are for different jobs; a separate module makes it visible which one a piece of code relies on.</li>
+<li><strong>Stable results.</strong> <code>xxh3</code>, <code>fnv1a</code> and the CRCs give the same value on every machine and every run, so they can be stored and compared across processes. <code>Map</code> and <code>Set</code> use a randomly keyed hasher instead, which is why their iteration order is defined by insertion, not by hash.</li>
+</ul>
+<p class="edit"><a href="https://github.com/tsootr/std-docs/blob/main/hash.md">See this page on GitHub</a></p><nav class="step" aria-label="Previous and next"><a href="crypto-raw.html"><span>Previous</span>std/crypto/raw</a><a class="nx" href="uuid.html" style="background:#6db351"><span>Next</span>std/uuid</a></nav></main>
+<aside class="toc"><nav aria-label="On this page"><h2>On this page</h2><ul><li><a href="#hasher-and-the-hash-trait">Hasher and the Hash trait</a></li><li><a href="#hash-functions">Hash functions</a></li><li><a href="#testing">Testing</a></li><li><a href="#see-also">See also</a></li><li><a href="#design-rationale">Design rationale</a></li></ul></nav></aside></div>
+<footer class="g ink"><span>Tsootr is open source under MIT or Apache 2.0, as you choose.</span><a href="https://github.com/tsootr/">github.com/tsootr</a></footer>
+</body></html>

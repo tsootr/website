@@ -1,0 +1,760 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Numbers and math: std/math · Tsootr</title>
+<meta name="description" content="Everything for computing with numbers: the methods of the built-in integer and float types, mathematical constants, exact decimal numbers for money (Decimal), integers of any size (BigInt), rounding m">
+<link rel="icon" href="../assets/favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;600;700&family=Geist+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar g" style="background:#6db351"><a class="brand" href="../index.html"><svg class="word" viewBox="281 863 684 127" role="img" aria-label="Tsootr" fill="currentColor" fill-rule="evenodd"><path d="M281 865.3H421.1L403.5 886.9H359.5V988.7H331.9V886.9H281Z"/><path d="M508.4 891.4H437C421 891.4 404.9 900 404.9 921C404.9 937 415 946.3 434 948.6L470 953.2C478 954.2 482 956.5 482 961C482 966 478 968.8 470 968.8H405.2V988.7H474C492 988.7 512.1 979 512.1 961C512.1 946.5 497 937.6 484 935.9L443 930.4C436 929.4 432.9 926 432.9 921C432.9 915 437 911 446 911H498.1Z"/><path d="M558.6 889.9H608.3a36 36 0 0 1 36 36V952.9a36 36 0 0 1-36 36H558.6a36 36 0 0 1-36-36V925.9a36 36 0 0 1 36-36ZM565.9 910.7a16 16 0 0 0-16 16V952.9a16 16 0 0 0 16 16H601.5a16 16 0 0 0 16-16V926.7a16 16 0 0 0-16-16Z"/><path d="M695.4 889.9H745.1a36 36 0 0 1 36 36V952.9a36 36 0 0 1-36 36H695.4a36 36 0 0 1-36-36V925.9a36 36 0 0 1 36-36ZM702.7 910.7a16 16 0 0 0-16 16V952.9a16 16 0 0 0 16 16H738.3a16 16 0 0 0 16-16V926.7a16 16 0 0 0-16-16Z"/><path d="M803.1 863.7H830.8V890.4H876V911H830.8V952.5a16 16 0 0 0 16 16H876V988.7H837.1a34 34 0 0 1-34-34Z"/><path d="M964.2 889.9V910.7H937.5a16 16 0 0 0-16 16V988.7H893.9V925.9a36 36 0 0 1 36-36Z"/></svg></a><nav aria-label="Main"><a href="../book/index.html">Book</a><a href="../reference/index.html">Reference</a><a href="index.html" class=in>Standard library</a><a href="../examples/index.html">Examples</a><a href="https://github.com/tsootr/">GitHub</a></nav></header><div class="title" style="background:#6db351"><div class="g"><a class="up" href="index.html">Standard library</a><h1>Numbers and math: <code>std/math</code></h1></div><svg preserveAspectRatio="xMidYMid slice" viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" fill="#f3d559"/><path d="M18 24V78A32 13 0 0 0 82 78V24Z" fill="#3a9bc8"/><path d="M18 42A32 13 0 0 0 82 42V60A32 13 0 0 1 18 60Z" fill="#fff"/><ellipse cx="50" cy="24" rx="32" ry="13" fill="#f4813e"/></svg></div>
+<div class="doc"><div class="side"><button class="menu" aria-expanded="false" aria-controls="side">All of standard library</button><nav id="side" aria-label="Standard library"><h2>Always there</h2><ul><li><a href="prelude.html">prelude</a></li><li><a href="str.html">str</a></li><li><a href="list.html">list</a></li><li><a href="map.html">map</a></li><li><a href="set.html">set</a></li><li><a href="iter.html">iter</a></li><li><a href="option-result.html">option-result</a></li><li><a href="task.html">task</a></li><li><a href="sync.html">sync</a></li></ul><h2>With an import</h2><ul><li><a href="collections.html">std/collections <small>planned</small></a></li><li><a href="time.html">std/time <small>planned</small></a></li><li><a href="time-locale.html">std/time/locale <small>planned</small></a></li><li><a href="fs.html">std/fs</a></li><li><a href="io.html">std/io</a></li><li><a href="cli.html">std/cli</a></li><li><a href="term.html">std/term</a></li><li><a href="tui.html">std/tui <small>planned</small></a></li><li><a href="os.html">std/os</a></li><li><a href="net.html">std/net</a></li><li><a href="tls.html">std/tls <small>planned</small></a></li><li><a href="http.html">std/http</a></li><li><a href="json.html">std/json</a></li><li><a href="toml.html">std/toml <small>planned</small></a></li><li><a href="yaml.html">std/yaml <small>planned</small></a></li><li><a href="html.html">std/html <small>planned</small></a></li><li><a href="xml.html">std/xml <small>planned</small></a></li><li><a href="sql.html">std/sql <small>planned</small></a></li><li><a href="redis.html">std/redis <small>planned</small></a></li><li><a href="mail.html">std/mail <small>planned</small></a></li><li><a href="log.html">std/log <small>planned</small></a></li><li><a href="metrics.html">std/metrics <small>planned</small></a></li><li><a href="config.html">std/config <small>planned</small></a></li><li><a href="crypto.html">std/crypto <small>planned</small></a></li><li><a href="crypto-raw.html">std/crypto/raw <small>planned</small></a></li><li><a href="hash.html">std/hash</a></li><li><a href="uuid.html">std/uuid <small>planned</small></a></li><li><a href="image.html">std/image <small>planned</small></a></li><li><a href="compress.html">std/compress <small>planned</small></a></li><li><a href="archive.html">std/archive <small>planned</small></a></li><li><a href="wire.html">std/wire <small>planned</small></a></li><li><a href="encoding.html">std/encoding <small>planned</small></a></li><li><a href="math.html" aria-current=page>std/math <small>planned</small></a></li><li><a href="simd.html">std/simd <small>planned</small></a></li><li><a href="gpu.html">std/gpu <small>planned</small></a></li><li><a href="gpu-ops.html">std/gpu/ops <small>planned</small></a></li><li><a href="unicode.html">std/unicode <small>planned</small></a></li><li><a href="regex.html">std/regex <small>planned</small></a></li><li><a href="interop.html">std/interop</a></li><li><a href="template.html">std/template</a></li><li><a href="testing.html">std/testing</a></li></ul></nav></div>
+<main id="main" class="text"><p class="warn"><b>This module is planned.</b> The compiler doesn’t include it yet. The page describes how it will work.</p><p class="intro">Everything for computing with numbers: the methods of the built-in integer and float types, mathematical constants, exact decimal numbers for money (<code>Decimal</code>), integers of any size (<code>BigInt</code>), rounding modes, and statistics.</p><p>The methods of <code>Int</code>, <code>Float</code> and the other number types are part of the prelude and need no import. The rest comes from the module:</p>
+<figure class="code"><pre tabindex="0"><code><i class="k">import</i> std/math.{<i class="t">Decimal</i>, <i class="t">BigInt</i>, <i class="t">Rounding</i>};
+<i class="k">import</i> std/math/stats;</code></pre></figure>
+<figure class="code"><pre tabindex="0"><code><i class="k">val</i> price: <i class="t">Decimal</i> = <i class="n">19.99</i>;                    <i class="c">// exact: no binary rounding</i>
+<i class="k">val</i> qty = <i class="n">3</i>;
+<i class="k">val</i> net = price * <i class="t">Decimal</i>.<i class="f">from</i>(qty);           <i class="c">// 59.97</i>
+<i class="k">val</i> vat = (net * <i class="n">0.20</i>).<i class="f">round</i>(<i class="n">2</i>, .<i class="t">HalfUp</i>);      <i class="c">// 11.99 (11.994 rounded)</i>
+<i class="f">println</i>(<i class="s">&quot;total </i>{net + vat}<i class="s">&quot;</i>);
+<i class="c">// Output: total 71.96</i></code></pre></figure>
+<p>Guide: <a href="../book/02-basics.html#arithmetic-and-overflow">02 — Arithmetic and overflow</a>.</p>
+<h2 id="integers">Integers</h2>
+<p>The integer types are <code>Int</code> (64-bit, the default), <code>Int8</code> … <code>Int128</code>, <code>UInt</code> and <code>UInt8</code> (<code>Byte</code>) … <code>UInt128</code> (<a href="../reference/builtin-types.html#scalars">built-in types</a>). Every method below exists on each of them; <code>T</code> stands for the type itself.</p>
+<p><strong>Constants:</strong> <code>T.MIN</code>, <code>T.MAX</code>, <code>T.BITS</code> (<code>Int32.MAX</code> is 2147483647, <code>UInt8.BITS</code> is 8).</p>
+<h3 id="conversions">Conversions</h3>
+<p>These two exist on every number type, integer or float. <code>S</code> stands for any other number type.</p>
+<div class="tw"><table><thead>
+<tr>
+<th>Signature</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>fn T.try_from(x: S) -&gt; Option&lt;T&gt;</code></td>
+<td><code>T(x)</code>, or <code>none</code> where that panics</td>
+</tr>
+<tr>
+<td><code>fn truncate&lt;S&gt;(self) -&gt; S</code></td>
+<td>never panics: an integer keeps its lowest bits; a float outside the type gives the smallest or the largest value, and <code>NAN</code> gives <code>0</code></td>
+</tr>
+</tbody>
+</table></div><figure class="code"><pre tabindex="0"><code><i class="k">val</i> total = <i class="n">300</i>;
+<i class="f">println</i>(<i class="s">&quot;</i>{<i class="t">UInt8</i>.<i class="f">try_from</i>(total)}<i class="s"> </i>{<i class="t">Int16</i>.<i class="f">try_from</i>(total)}<i class="s"> </i>{total.truncate&lt;<i class="t">UInt8</i>&gt;()}<i class="s"> </i>{(-<i class="n">2.9</i>).truncate&lt;<i class="t">Int</i>&gt;()}<i class="s"> </i>{(<i class="n">1e30</i>).truncate&lt;<i class="t">Int32</i>&gt;()}<i class="s">&quot;</i>);
+<i class="c">// Output: none some(300) 44 -2 2147483647</i></code></pre></figure>
+<h3 id="arithmetic">Arithmetic</h3>
+<p>Ordinary <code>+ - *</code> panic when the result doesn't fit the type (<a href="../book/02-basics.html#arithmetic-and-overflow">02</a>). These methods choose another behaviour on purpose:</p>
+<div class="tw"><table><thead>
+<tr>
+<th>Signature</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>fn checked_add(self, b: T) -&gt; Option&lt;T&gt;</code></td>
+<td><code>none</code> on overflow; also <code>checked_sub</code>, <code>checked_mul</code>, <code>checked_div</code> (<code>none</code> when dividing by zero), <code>checked_pow</code></td>
+</tr>
+<tr>
+<td><code>fn saturating_add(self, b: T) -&gt; T</code></td>
+<td>stops at <code>T.MAX</code> or <code>T.MIN</code>; also <code>saturating_sub</code>, <code>saturating_mul</code></td>
+</tr>
+<tr>
+<td><code>fn wrapping_add(self, b: T) -&gt; T</code></td>
+<td>wraps around, like <code>+%</code>; also <code>wrapping_sub</code> (<code>-%</code>), <code>wrapping_mul</code> (<code>*%</code>), <code>wrapping_neg</code>, <code>wrapping_shl</code></td>
+</tr>
+<tr>
+<td><code>fn mul_wide(self, b: T) -&gt; (T, T)</code></td>
+<td>the full product, twice as wide, as <code>(high, low)</code> halves; never overflows. On <code>Int64</code>/<code>UInt64</code>, <code>Int128(a) * Int128(b)</code> gives the same value</td>
+</tr>
+<tr>
+<td><code>fn abs(self) -&gt; T</code></td>
+<td>panics on <code>T.MIN</code> for signed types; <code>unsigned_abs()</code> returns the unsigned type and never panics</td>
+</tr>
+<tr>
+<td><code>fn signum(self) -&gt; T</code></td>
+<td><code>-1</code>, <code>0</code> or <code>1</code></td>
+</tr>
+<tr>
+<td><code>fn pow(self, exp: Int) -&gt; T</code></td>
+<td>panics on overflow</td>
+</tr>
+<tr>
+<td><code>fn min(self, b: T) -&gt; T</code>, <code>fn max(self, b: T) -&gt; T</code>, <code>fn clamp(self, lo: T, hi: T) -&gt; T</code></td>
+<td>the smaller; the larger; <code>self</code> limited to <code>lo..=hi</code> (panics if <code>lo &gt; hi</code>)</td>
+</tr>
+</tbody>
+</table></div><figure class="code"><pre tabindex="0"><code><i class="k">val</i> stock: <i class="t">UInt8</i> = <i class="n">250</i>;
+<i class="f">println</i>(stock.<i class="f">checked_add</i>(<i class="n">10</i>));
+<i class="f">println</i>(stock.<i class="f">saturating_add</i>(<i class="n">10</i>));
+<i class="f">println</i>(stock.<i class="f">wrapping_add</i>(<i class="n">10</i>));
+<i class="f">println</i>(<i class="t">UInt32</i>.<i class="t">MAX</i>.<i class="f">mul_wide</i>(<i class="n">4</i>));
+<i class="f">println</i>((-<i class="n">7</i>).<i class="f">rem_euclid</i>(<i class="n">3</i>));
+<i class="f">println</i>(<i class="n">10.div_ceil</i>(<i class="n">3</i>));
+<i class="c">// Output:</i>
+<i class="c">// none</i>
+<i class="c">// 255</i>
+<i class="c">// 4</i>
+<i class="c">// (3, 4294967292)</i>
+<i class="c">// 2</i>
+<i class="c">// 4</i></code></pre></figure>
+<h3 id="division">Division</h3>
+<p><code>/</code> truncates toward zero and <code>%</code> takes the sign of the left operand: <code>-7 / 2</code> is <code>-3</code> and <code>-7 % 2</code> is <code>-1</code>. For computations where the result must never be negative (a position in a circular buffer, a day of the week), use the <em>Euclidean</em> forms:</p>
+<div class="tw"><table><thead>
+<tr>
+<th>Signature</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>fn div_euclid(self, b: T) -&gt; T</code></td>
+<td><code>(-7).div_euclid(2)</code> is <code>-4</code></td>
+</tr>
+<tr>
+<td><code>fn rem_euclid(self, b: T) -&gt; T</code></td>
+<td>always between <code>0</code> and <code>b - 1</code> for a positive <code>b</code>: <code>(-7).rem_euclid(2)</code> is <code>1</code></td>
+</tr>
+<tr>
+<td><code>fn div_ceil(self, b: T) -&gt; T</code></td>
+<td>rounds up: 10 with <code>div_ceil(3)</code> is <code>4</code> (pages needed for 10 items, 3 per page)</td>
+</tr>
+</tbody>
+</table></div><h3 id="roots-logarithms-and-number-theory">Roots, logarithms and number theory</h3>
+<div class="tw"><table><thead>
+<tr>
+<th>Signature</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>fn isqrt(self) -&gt; T</code></td>
+<td>the largest <code>r</code> with <code>r * r &lt;= self</code>; panics on a negative value</td>
+</tr>
+<tr>
+<td><code>fn ilog2(self) -&gt; Int</code>, <code>fn ilog10(self) -&gt; Int</code></td>
+<td>the integer part of the logarithm: <code>1000.ilog10()</code> is <code>3</code>; panics on <code>0</code> or less</td>
+</tr>
+<tr>
+<td><code>fn gcd(self, b: T) -&gt; T</code>, <code>fn lcm(self, b: T) -&gt; T</code></td>
+<td>greatest common divisor, least common multiple</td>
+</tr>
+<tr>
+<td><code>fn is_power_of_two(self) -&gt; Bool</code>, <code>fn next_power_of_two(self) -&gt; T</code></td>
+<td>whether <code>self</code> is 1, 2, 4, 8…; the smallest power of two <code>&gt;= self</code> (panics if it doesn't fit)</td>
+</tr>
+</tbody>
+</table></div><h3 id="bits-and-bytes">Bits and bytes</h3>
+<p>A number is stored as a row of bits (binary digits). The operators <code>&amp;</code>, <code>|</code>, <code>^</code>, <code>~</code>, <code>&lt;&lt;</code> and <code>&gt;&gt;</code> work on that row directly (<a href="../reference/operators.html#bitwise-operators">operators</a>), and so do these methods. They are used by hashes, checksums, compression and binary formats (<a href="../book/18-writing-libraries.html">18</a>).</p>
+<div class="tw"><table><thead>
+<tr>
+<th>Signature</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>fn rotate_left(self, n: Int) -&gt; T</code>, <code>fn rotate_right(self, n: Int) -&gt; T</code></td>
+<td>like a shift, but the bits that fall off one end come back at the other</td>
+</tr>
+<tr>
+<td><code>fn count_ones(self) -&gt; Int</code>, <code>fn count_zeros(self) -&gt; Int</code></td>
+<td>the number of one bits; of zero bits</td>
+</tr>
+<tr>
+<td><code>fn leading_zeros(self) -&gt; Int</code>, <code>fn trailing_zeros(self) -&gt; Int</code></td>
+<td>zero bits before the first one bit, from the top or from the bottom</td>
+</tr>
+<tr>
+<td><code>fn swap_bytes(self) -&gt; T</code>, <code>fn reverse_bits(self) -&gt; T</code></td>
+<td>the bytes in reverse order; the bits in reverse order</td>
+</tr>
+<tr>
+<td><code>fn to_le_bytes(self) -&gt; [Byte; N]</code>, <code>fn to_be_bytes(self) -&gt; [Byte; N]</code></td>
+<td>the bytes in little-endian order (lowest byte first) or big-endian order (highest byte first); <code>N</code> is <code>T.BITS / 8</code></td>
+</tr>
+<tr>
+<td><code>T.from_le_bytes(b: [Byte; N]) -&gt; T</code>, <code>T.from_be_bytes(b: [Byte; N]) -&gt; T</code></td>
+<td>the reverse of <code>to_le_bytes</code> and <code>to_be_bytes</code></td>
+</tr>
+</tbody>
+</table></div><figure class="code"><pre tabindex="0"><code><i class="k">val</i> flags: <i class="t">UInt8</i> = <i class="n">0b1011_0000</i>;
+<i class="f">println</i>(flags.<i class="f">count_ones</i>());
+<i class="f">println</i>(flags.<i class="f">leading_zeros</i>());
+<i class="f">println</i>(flags.<i class="f">trailing_zeros</i>());
+<i class="f">println</i>(flags.<i class="f">rotate_left</i>(<i class="n">2</i>));
+<i class="f">println</i>(<i class="t">UInt16</i>(<i class="n">0x1234</i>).<i class="f">to_be_bytes</i>());
+<i class="c">// Output:</i>
+<i class="c">// 3</i>
+<i class="c">// 0</i>
+<i class="c">// 4</i>
+<i class="c">// 194</i>
+<i class="c">// [18, 52]</i></code></pre></figure>
+<p>To read numbers at a position in a <code>Bytes</code> value, use <code>b.u32_le(at)</code> and its siblings (<a href="str.html#bytes-and-bytesbuilder">str</a>).</p>
+<h2 id="floats">Floats</h2>
+<p><code>Float</code> (64 bits) and <code>Float32</code> follow the IEEE 754 standard, which nearly all processors implement: a float stores about 16 significant decimal digits (7 for <code>Float32</code>) and an exponent, so it covers both tiny and huge values, but most decimal fractions are stored as the nearest binary value, not exactly.</p>
+<p><strong>Constants:</strong> <code>Float.INFINITY</code>, <code>Float.NEG_INFINITY</code>, <code>Float.NAN</code> (&quot;not a number&quot;, the result of <code>0.0 / 0.0</code> or <code>(-1.0).sqrt()</code>), <code>Float.EPSILON</code> (the gap between <code>1.0</code> and the next float), <code>Float.MAX</code>, <code>Float.MIN_POSITIVE</code>. Float division by zero gives an infinity or <code>NAN</code>; it doesn't panic.</p>
+<h3 id="float-is-approximate">Float is approximate</h3>
+<figure class="code"><pre tabindex="0"><code><i class="f">println</i>(<i class="n">0.1</i> + <i class="n">0.2</i> == <i class="n">0.3</i>);
+<i class="f">println</i>(<i class="s">&quot;</i>{<i class="n">0.1</i> + <i class="n">0.2</i>}<i class="s">&quot;</i>);
+<i class="c">// Output:</i>
+<i class="c">// false</i>
+<i class="c">// 0.30000000000000004</i></code></pre></figure>
+<p>Neither <code>0.1</code> nor <code>0.2</code> has an exact binary form, and the small errors add up. That is fine for measurements, physics, graphics and statistics, where values are approximate anyway. It is <strong>wrong for money</strong>: use <a href="#decimal"><code>Decimal</code></a> for prices, taxes and balances. To compare floats, use <code>approx_eq</code> (below) or <code>expect_approx</code> in tests.</p>
+<h3 id="rounding">Rounding</h3>
+<div class="tw"><table><thead>
+<tr>
+<th>Signature</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>fn floor(self) -&gt; Float</code>, <code>fn ceil(self) -&gt; Float</code></td>
+<td>down, up</td>
+</tr>
+<tr>
+<td><code>fn round(self) -&gt; Float</code></td>
+<td>to the nearest integer; halves go away from zero (<code>2.5</code> → <code>3.0</code>, <code>-2.5</code> → <code>-3.0</code>)</td>
+</tr>
+<tr>
+<td><code>fn round_even(self) -&gt; Float</code></td>
+<td>halves go to the even neighbour (<code>2.5</code> → <code>2.0</code>, <code>3.5</code> → <code>4.0</code>)</td>
+</tr>
+<tr>
+<td><code>fn round_with(self, mode: Rounding) -&gt; Float</code></td>
+<td>any <a href="#rounding-modes">rounding mode</a></td>
+</tr>
+<tr>
+<td><code>fn trunc(self) -&gt; Float</code>, <code>fn fract(self) -&gt; Float</code></td>
+<td>the integer part and the fractional part: <code>(-2.7).trunc()</code> is <code>-2.0</code></td>
+</tr>
+<tr>
+<td><code>fn to_int(self) -&gt; Option&lt;Int&gt;</code></td>
+<td>the integer part; <code>none</code> for <code>NAN</code>, infinities and values beyond <code>Int</code>; <code>x.truncate&lt;Int&gt;()</code> saturates instead</td>
+</tr>
+</tbody>
+</table></div><h3 id="functions">Functions</h3>
+<div class="tw"><table><thead>
+<tr>
+<th>Signature</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>fn sqrt(self) -&gt; Float</code>, <code>fn cbrt(self) -&gt; Float</code></td>
+<td>square and cube root</td>
+</tr>
+<tr>
+<td><code>fn pow(self, e: Float) -&gt; Float</code>, <code>fn powi(self, e: Int) -&gt; Float</code></td>
+<td><code>powi</code> is faster for an integer exponent</td>
+</tr>
+<tr>
+<td><code>fn exp(self) -&gt; Float</code>, <code>fn ln(self) -&gt; Float</code></td>
+<td>e to the power <code>self</code>; natural logarithm</td>
+</tr>
+<tr>
+<td><code>fn log2(self) -&gt; Float</code>, <code>fn log10(self) -&gt; Float</code>, <code>fn log(self, base: Float) -&gt; Float</code></td>
+<td>logarithms in base 2, 10 and <code>base</code>; <code>NAN</code> for negative values, <code>NEG_INFINITY</code> for <code>0.0</code></td>
+</tr>
+<tr>
+<td><code>fn hypot(self, b: Float) -&gt; Float</code></td>
+<td><code>(self² + b²).sqrt()</code> without overflow on large values</td>
+</tr>
+<tr>
+<td><code>fn sin(self) -&gt; Float</code>, <code>cos</code>, <code>tan</code>, <code>asin</code>, <code>acos</code>, <code>atan</code></td>
+<td>angles in radians</td>
+</tr>
+<tr>
+<td><code>fn atan2(self, x: Float) -&gt; Float</code></td>
+<td>the angle of the point <code>(x, self)</code>, in the right quadrant</td>
+</tr>
+<tr>
+<td><code>fn sinh(self) -&gt; Float</code>, <code>cosh</code>, <code>tanh</code></td>
+<td>hyperbolic functions</td>
+</tr>
+<tr>
+<td><code>fn to_radians(self) -&gt; Float</code>, <code>fn to_degrees(self) -&gt; Float</code></td>
+<td>converts an angle between degrees and radians</td>
+</tr>
+<tr>
+<td><code>fn fma(self, a: Float, b: Float) -&gt; Float</code></td>
+<td><code>self * a + b</code> with a single rounding: more precise, and one instruction on most processors</td>
+</tr>
+<tr>
+<td><code>fn abs(self) -&gt; Float</code>, <code>fn signum(self) -&gt; Float</code>, <code>fn copysign(self, sign: Float) -&gt; Float</code></td>
+<td>the value without its sign; <code>-1.0</code>, <code>1.0</code> or <code>NAN</code>; <code>self</code>'s size with <code>sign</code>'s sign</td>
+</tr>
+</tbody>
+</table></div><p>The results of <code>exp</code>, <code>ln</code>, <code>log2</code>, <code>log10</code>, <code>pow</code>, <code>sin</code>, <code>cos</code> and <code>tan</code> are less than one unit in the last digit away from the exact ones, and the same on every computer. For <code>Float32</code>, they are calculated as <code>Float</code> and then rounded. This is also true for very large angles: <code>(1e22).sin()</code> is <code>-0.8522008497671888</code>. For an infinite angle, the result is <code>NAN</code>.</p>
+<p><code>pow</code> has a result for every pair of numbers: <code>x.pow(0.0)</code> and <code>(1.0).pow(y)</code> are <code>1.0</code>, even with <code>NAN</code>. A negative number to a power that isn't whole is <code>NAN</code>.</p>
+<h3 id="comparing-and-checking">Comparing and checking</h3>
+<div class="tw"><table><thead>
+<tr>
+<th>Signature</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>fn is_nan(self) -&gt; Bool</code>, <code>fn is_finite(self) -&gt; Bool</code>, <code>fn is_infinite(self) -&gt; Bool</code></td>
+<td>whether the value is <code>NAN</code>; neither <code>NAN</code> nor an infinity; an infinity</td>
+</tr>
+<tr>
+<td><code>fn approx_eq(self, b: Float, rel: Float = 1e-9, abs: Float = 0.0) -&gt; Bool</code></td>
+<td>true when the difference is at most <code>abs</code>, or at most <code>rel</code> times the larger of the two values</td>
+</tr>
+<tr>
+<td><code>fn min(self, b: Float) -&gt; Float</code>, <code>fn max(self, b: Float) -&gt; Float</code></td>
+<td>if one value is <code>NAN</code>, returns the other</td>
+</tr>
+<tr>
+<td><code>fn clamp(self, lo: Float, hi: Float) -&gt; Float</code></td>
+<td><code>NAN</code> stays <code>NAN</code></td>
+</tr>
+<tr>
+<td><code>fn total_cmp(self, b: Float) -&gt; Ordering</code></td>
+<td>an order of all values, for sorting: <code>-0.0</code> comes before <code>0.0</code>, and <code>NAN</code> after every number and equal to itself: <code>xs.sort_by(fn(a, b) =&gt; a.total_cmp(b))</code></td>
+</tr>
+<tr>
+<td><code>fn to_bits(self) -&gt; UInt64</code>, <code>Float.from_bits(b: UInt64) -&gt; Float</code></td>
+<td>the raw IEEE 754 bits, for binary formats. The bits of <code>NAN</code> are always the same</td>
+</tr>
+</tbody>
+</table></div><p><code>NAN</code> is not equal to anything, itself included, so <code>x == x</code> is false when <code>x</code> is <code>NAN</code> (<a href="../reference/operators.html#arithmetic">operators</a>).</p>
+<h2 id="constants">Constants</h2>
+<div class="tw"><table><thead>
+<tr>
+<th>Name</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>math.PI</code></td>
+<td>π, 3.141592653589793</td>
+</tr>
+<tr>
+<td><code>math.TAU</code></td>
+<td>2π, a full turn in radians</td>
+</tr>
+<tr>
+<td><code>math.E</code></td>
+<td>e, 2.718281828459045</td>
+</tr>
+<tr>
+<td><code>math.SQRT_2</code></td>
+<td>√2</td>
+</tr>
+<tr>
+<td><code>math.LN_2</code>, <code>math.LN_10</code></td>
+<td>natural logarithms of 2 and 10</td>
+</tr>
+</tbody>
+</table></div><h2 id="rounding-modes">Rounding modes</h2>
+<p>Rounding throws away digits, and a rule must say which way to go. Laws, tax authorities and accounting standards each prescribe one, so <code>Decimal</code> and <code>Float.round_with</code> take the rule as a value:</p>
+<figure class="code"><pre tabindex="0"><code><i class="c">// declared in std/math</i>
+<i class="k">enum</i> <i class="t">Rounding</i> { <i class="t">HalfEven</i>, <i class="t">HalfUp</i>, <i class="t">HalfDown</i>, <i class="t">Up</i>, <i class="t">Down</i>, <i class="t">Ceiling</i>, <i class="t">Floor</i> }</code></pre></figure>
+<div class="tw"><table><thead>
+<tr>
+<th>Mode</th>
+<th>Rule</th>
+<th>2.5</th>
+<th>3.5</th>
+<th>-2.5</th>
+<th>2.45 → 1 digit</th>
+<th>2.41 → 1 digit</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>HalfEven</code></td>
+<td>nearest; a tie goes to the even digit (&quot;banker's rounding&quot;)</td>
+<td>2</td>
+<td>4</td>
+<td>-2</td>
+<td>2.4</td>
+<td>2.4</td>
+</tr>
+<tr>
+<td><code>HalfUp</code></td>
+<td>nearest; a tie goes away from zero (the rule taught at school)</td>
+<td>3</td>
+<td>4</td>
+<td>-3</td>
+<td>2.5</td>
+<td>2.4</td>
+</tr>
+<tr>
+<td><code>HalfDown</code></td>
+<td>nearest; a tie goes toward zero</td>
+<td>2</td>
+<td>3</td>
+<td>-2</td>
+<td>2.4</td>
+<td>2.4</td>
+</tr>
+<tr>
+<td><code>Up</code></td>
+<td>away from zero</td>
+<td>3</td>
+<td>4</td>
+<td>-3</td>
+<td>2.5</td>
+<td>2.5</td>
+</tr>
+<tr>
+<td><code>Down</code></td>
+<td>toward zero (cut off the digits)</td>
+<td>2</td>
+<td>3</td>
+<td>-2</td>
+<td>2.4</td>
+<td>2.4</td>
+</tr>
+<tr>
+<td><code>Ceiling</code></td>
+<td>toward plus infinity</td>
+<td>3</td>
+<td>4</td>
+<td>-2</td>
+<td>2.5</td>
+<td>2.5</td>
+</tr>
+<tr>
+<td><code>Floor</code></td>
+<td>toward minus infinity</td>
+<td>2</td>
+<td>3</td>
+<td>-3</td>
+<td>2.4</td>
+<td>2.4</td>
+</tr>
+</tbody>
+</table></div><figure class="code"><pre tabindex="0"><code><i class="f">println</i>(<i class="n">2.5.round_with</i>(.<i class="t">HalfEven</i>));
+<i class="f">println</i>(<i class="n">2.5.round_with</i>(.<i class="t">HalfUp</i>));
+<i class="f">println</i>((-<i class="n">2.5</i>).<i class="f">round_with</i>(.<i class="t">Floor</i>));
+<i class="k">val</i> d: <i class="t">Decimal</i> = <i class="n">2.45</i>;
+<i class="f">println</i>(d.<i class="f">round</i>(<i class="n">1</i>, .<i class="t">HalfEven</i>));
+<i class="f">println</i>(d.<i class="f">round</i>(<i class="n">1</i>, .<i class="t">Up</i>));
+<i class="c">// Output:</i>
+<i class="c">// 2.0</i>
+<i class="c">// 3.0</i>
+<i class="c">// -3.0</i>
+<i class="c">// 2.4</i>
+<i class="c">// 2.5</i></code></pre></figure>
+<p><code>HalfEven</code> is the default where a mode can be left out: over many roundings, ties go up as often as down, so totals don't drift.</p>
+<h2 id="decimal"><code>Decimal</code></h2>
+<p>A <code>Decimal</code> is an exact base-10 number: <code>19.99</code> is stored as the digits <code>1999</code> with a <em>scale</em> of 2 (two digits after the point). Sums and products of decimals are exact, so <code>0.1 + 0.2 == 0.3</code> holds. It has no size limit: very large or very precise values simply use more memory. Use it for money, quantities with a fixed number of decimals, and SQL <code>numeric</code> columns (<a href="sql.html#mapping-rows-deriverow">sql</a>).</p>
+<h3 id="creating">Creating</h3>
+<div class="tw"><table><thead>
+<tr>
+<th>Signature</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>a float or integer literal where a <code>Decimal</code> is expected</td>
+<td><code>val price: Decimal = 19.99;</code> is exact: the literal's digits are used, never a float</td>
+</tr>
+<tr>
+<td><code>Decimal.parse(s: Str, max_digits: Int = 1000) -&gt; Decimal fails ParseDecimalError</code></td>
+<td><code>&quot;12.50&quot;</code>, <code>&quot;-3&quot;</code>, <code>&quot;1e-3&quot;</code>; no thousands separators. More than <code>max_digits</code> digits is an error, so hostile input can't make a number with millions of digits</td>
+</tr>
+<tr>
+<td><code>Decimal.from(i: Int) -&gt; Decimal</code></td>
+<td>from any integer type; scale 0</td>
+</tr>
+<tr>
+<td><code>Decimal.from_float(f: Float) -&gt; Option&lt;Decimal&gt;</code></td>
+<td>the exact value of the float, which is rarely what you want: <code>Decimal.from_float(0.1)</code> is <code>0.1000000000000000055511151231257827…</code>; round it afterwards. <code>none</code> for <code>NAN</code> and infinities</td>
+</tr>
+<tr>
+<td><code>Decimal.ZERO</code>, <code>Decimal.ONE</code></td>
+<td>0 and 1, scale 0</td>
+</tr>
+</tbody>
+</table></div><p>There is no implicit conversion between <code>Float</code> and <code>Decimal</code> in either direction.</p>
+<h3 id="arithmetic-1">Arithmetic</h3>
+<p><code>+</code>, <code>-</code>, <code>*</code>, unary <code>-</code>, <code>==</code> and the comparisons work between two <code>Decimal</code> values. <code>Decimal</code> also implements <code>Hash</code>, <code>Show</code>, <code>Debug</code>, <code>Copy</code> and <code>Data</code>. It is not <code>Plain</code>, because a large value lives on the heap, so a duplicate is made with <code>.copy()</code>, which is cheap. An integer variable must be converted first: <code>price * Decimal.from(qty)</code>.</p>
+<p>The scale of a result follows fixed rules, so it never depends on the values:</p>
+<div class="tw"><table><thead>
+<tr>
+<th>Operation</th>
+<th>Scale of the result</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>a + b</code>, <code>a - b</code></td>
+<td>the larger of the two scales</td>
+<td><code>1.5 + 2.25</code> is <code>3.75</code></td>
+</tr>
+<tr>
+<td><code>a * b</code></td>
+<td>the sum of the two scales</td>
+<td><code>19.99 * 0.20</code> is <code>3.9980</code></td>
+</tr>
+<tr>
+<td><code>a == b</code>, <code>a &lt; b</code></td>
+<td>compares values, ignoring scale</td>
+<td><code>2.5 == 2.50</code> is true</td>
+</tr>
+</tbody>
+</table></div><p><strong>There is no <code>/</code> operator.</strong> One divided by three has no exact decimal result, so a division must say how many digits to keep and how to round. Writing <code>a / b</code> on decimals is a compile error that suggests <code>div</code>:</p>
+<div class="tw"><table><thead>
+<tr>
+<th>Signature</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>fn div(self, b: Decimal, scale: Int, rounding: Rounding = .HalfEven) -&gt; Decimal</code></td>
+<td>10.00 divided by 3 with <code>scale: 2</code> is <code>3.33</code>; panics when <code>b</code> is zero, like integer division</td>
+</tr>
+<tr>
+<td><code>fn checked_div(self, b: Decimal, scale: Int, rounding: Rounding = .HalfEven) -&gt; Option&lt;Decimal&gt;</code></td>
+<td><code>none</code> when <code>b</code> is zero</td>
+</tr>
+<tr>
+<td><code>fn div_rem(self, b: Decimal) -&gt; (Decimal, Decimal)</code></td>
+<td>the integer quotient and the exact remainder: for 10.00 and 3 it is <code>(3, 1.00)</code></td>
+</tr>
+</tbody>
+</table></div><h3 id="rounding-and-scale">Rounding and scale</h3>
+<div class="tw"><table><thead>
+<tr>
+<th>Signature</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>fn round(self, scale: Int, mode: Rounding = .HalfEven) -&gt; Decimal</code></td>
+<td>2.345 rounded with <code>round(2, .HalfUp)</code> is <code>2.35</code>; the result has exactly <code>scale</code> digits after the point (2.5 with <code>round(2)</code> is <code>2.50</code>)</td>
+</tr>
+<tr>
+<td><code>fn trunc(self) -&gt; Decimal</code></td>
+<td>drops the fraction: <code>-2.7</code> → <code>-2</code></td>
+</tr>
+<tr>
+<td><code>fn scale(self) -&gt; Int</code></td>
+<td><code>2</code> for <code>12.50</code></td>
+</tr>
+<tr>
+<td><code>fn normalize(self) -&gt; Decimal</code></td>
+<td>removes trailing zeros: <code>12.50</code> → <code>12.5</code></td>
+</tr>
+<tr>
+<td><code>fn abs(self) -&gt; Decimal</code>, <code>fn signum(self) -&gt; Int</code>, <code>fn is_zero(self) -&gt; Bool</code></td>
+<td>the value without its sign; <code>-1</code>, <code>0</code> or <code>1</code>; whether the value is 0 at any scale</td>
+</tr>
+<tr>
+<td><code>fn to_int(self) -&gt; Option&lt;Int&gt;</code></td>
+<td><code>none</code> if there is a fraction or the value doesn't fit <code>Int</code></td>
+</tr>
+<tr>
+<td><code>fn to_float(self) -&gt; Float</code></td>
+<td>the nearest float: lossy, for charts and statistics</td>
+</tr>
+</tbody>
+</table></div><figure class="code"><pre tabindex="0"><code><i class="k">val</i> total: <i class="t">Decimal</i> = <i class="n">10.00</i>;
+<i class="f">println</i>(total.<i class="f">div</i>(<i class="n">3</i>, scale: <i class="n">2</i>));
+<i class="f">println</i>(total.<i class="f">div_rem</i>(<i class="n">3</i>));
+<i class="f">println</i>(total.<i class="f">scale</i>());
+<i class="f">println</i>(total.<i class="f">normalize</i>());
+<i class="f">println</i>(<i class="t">Decimal</i>.<i class="f">from_float</i>(<i class="n">0.1</i>)?.<i class="f">round</i>(<i class="n">3</i>) ?? <i class="t">Decimal</i>.<i class="t">ZERO</i>);
+<i class="c">// Output:</i>
+<i class="c">// 3.33</i>
+<i class="c">// (3, 1.00)</i>
+<i class="c">// 2</i>
+<i class="c">// 10</i>
+<i class="c">// 0.100</i></code></pre></figure>
+<h3 id="splitting-an-amount">Splitting an amount</h3>
+<p>Dividing 100.00 among three people with <code>div</code> gives 33.33 three times, and a cent disappears. <code>allocate</code> splits an amount into shares, at the amount's scale, that always add up exactly to the original:</p>
+<div class="tw"><table><thead>
+<tr>
+<th>Signature</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>fn allocate(self, parts: Int) -&gt; List&lt;Decimal&gt;</code></td>
+<td>equal shares; the leftover units of the last digit go to the first shares: 100.00 with <code>allocate(3)</code> gives <code>[33.34, 33.33, 33.33]</code></td>
+</tr>
+<tr>
+<td><code>fn allocate_by(self, weights: List&lt;Int&gt;) -&gt; List&lt;Decimal&gt;</code></td>
+<td>shares in proportion to <code>weights</code>: 10.00 with <code>allocate_by([1, 1, 2])</code> gives <code>[2.50, 2.50, 5.00]</code>; panics if the weights are empty or all zero</td>
+</tr>
+</tbody>
+</table></div><figure class="code"><pre tabindex="0"><code><i class="k">val</i> bill: <i class="t">Decimal</i> = <i class="n">100.00</i>;
+<i class="f">println</i>(bill.<i class="f">allocate</i>(<i class="n">3</i>));
+<i class="f">println</i>(bill.<i class="f">allocate_by</i>([<i class="n">1</i>, <i class="n">1</i>, <i class="n">2</i>]));
+<i class="c">// Output:</i>
+<i class="c">// [33.34, 33.33, 33.33]</i>
+<i class="c">// [25.00, 25.00, 50.00]</i></code></pre></figure>
+<h3 id="text">Text</h3>
+<p><code>Show</code> writes the plain digits with the scale kept: <code>&quot;12.50&quot;</code>, <code>&quot;-0.003&quot;</code>, never an exponent. A format specifier rounds for display only, with <code>HalfEven</code>: <code>&quot;{d:.2}&quot;</code>. Use <code>d.round(2, mode)</code> when the rounded value matters (an invoice total), and format it after.</p>
+<p>In JSON, TOML and YAML, a <code>Decimal</code> is written as a number with its exact digits (<code>12.50</code>) and decoded from the number's text, never through a <code>Float</code>; a string such as <code>&quot;12.50&quot;</code> is accepted too (<a href="json.html#the-data-derive">json</a>).</p>
+<p>A type such as <code>Money</code> usually wraps a <code>Decimal</code> with a currency and implements <code>Add</code> and <code>Sub</code> (<a href="../book/09-traits-and-generics.html#operator-traits">09</a>).</p>
+<h2 id="bigint"><code>BigInt</code></h2>
+<p>An integer with no size limit, for exact computations on very large numbers: big identifiers, rational arithmetic, number theory, public-key cryptography written in Tsootr.</p>
+<div class="tw"><table><thead>
+<tr>
+<th>Signature</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>an integer literal where a <code>BigInt</code> is expected</td>
+<td>any size: <code>val n: BigInt = 340282366920938463463374607431768211457;</code></td>
+</tr>
+<tr>
+<td><code>BigInt.parse(s: Str, radix: Int = 10, max_digits: Int = 10_000) -&gt; BigInt fails ParseBigIntError</code></td>
+<td>reads digits in <code>radix</code> (2 to 36), with an optional leading <code>-</code>; the digit limit protects against hostile input</td>
+</tr>
+<tr>
+<td><code>BigInt.from(i: Int) -&gt; BigInt</code></td>
+<td>from any integer type</td>
+</tr>
+<tr>
+<td><code>BigInt.from_bytes_be(b: Bytes, signed: Bool = false) -&gt; BigInt</code></td>
+<td><code>fn to_bytes_be(self) -&gt; Bytes</code> is the reverse</td>
+</tr>
+<tr>
+<td><code>fn to_str(self, radix: Int = 10) -&gt; Str</code></td>
+<td><code>Show</code> uses radix 10</td>
+</tr>
+<tr>
+<td><code>fn to_int(self) -&gt; Option&lt;Int&gt;</code></td>
+<td><code>none</code> if it doesn't fit</td>
+</tr>
+<tr>
+<td><code>fn pow(self, e: Int) -&gt; BigInt</code>, <code>fn isqrt(self) -&gt; BigInt</code>, <code>fn gcd(self, b: BigInt) -&gt; BigInt</code></td>
+<td>the same as on the fixed-size integers, without overflow</td>
+</tr>
+<tr>
+<td><code>fn mod_pow(self, e: BigInt, m: BigInt) -&gt; BigInt</code></td>
+<td><code>self</code> to the power <code>e</code>, modulo <code>m</code>, without building the huge power</td>
+</tr>
+<tr>
+<td><code>fn mod_inverse(self, m: BigInt) -&gt; Option&lt;BigInt&gt;</code></td>
+<td><code>x</code> with <code>self * x % m == 1</code>, if it exists</td>
+</tr>
+<tr>
+<td><code>fn bits(self) -&gt; Int</code></td>
+<td>the number of bits needed to write the value</td>
+</tr>
+</tbody>
+</table></div><p><code>+ - * / %</code> follow the integer rules (<code>/</code> truncates toward zero, division by zero panics) and never overflow. <code>BigInt</code> implements <code>Eq</code>, <code>Ord</code>, <code>Hash</code>, <code>Show</code>, <code>Debug</code> and <code>Data</code> (as a JSON number with all its digits).</p>
+<figure class="code"><pre tabindex="0"><code><i class="k">val</i> big: <i class="t">BigInt</i> = <i class="n">2</i>;
+<i class="f">println</i>(big.<i class="f">pow</i>(<i class="n">100</i>));
+<i class="f">println</i>(<i class="t">BigInt</i>.<i class="f">from</i>(<i class="n">255</i>).<i class="f">to_str</i>(<i class="n">16</i>));
+<i class="f">println</i>(<i class="t">BigInt</i>.<i class="f">from</i>(<i class="n">4</i>).<i class="f">mod_pow</i>(<i class="t">BigInt</i>.<i class="f">from</i>(<i class="n">13</i>), <i class="t">BigInt</i>.<i class="f">from</i>(<i class="n">497</i>)));
+<i class="f">println</i>(<i class="t">BigInt</i>.<i class="f">from</i>(<i class="n">3</i>).<i class="f">mod_inverse</i>(<i class="t">BigInt</i>.<i class="f">from</i>(<i class="n">11</i>)));
+<i class="c">// Output:</i>
+<i class="c">// 1267650600228229401496703205376</i>
+<i class="c">// ff</i>
+<i class="c">// 445</i>
+<i class="c">// some(4)</i></code></pre></figure>
+<p><code>BigInt</code> operations take more time on some values than on others, which can leak secrets through timing. Cryptographic code uses the constant-time operations of <a href="crypto.html#constant-time-operations">crypto</a> instead.</p>
+<h2 id="statistics-stdmathstats">Statistics: <code>std/math/stats</code></h2>
+<p>Summaries of a list of measurements, such as response times or order values. Each function takes a <code>List&lt;Float&gt;</code> and fails with <code>EmptyInput</code> when there are no values; values that are <code>NAN</code> are a panic.</p>
+<div class="tw"><table><thead>
+<tr>
+<th>Signature</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>stats.mean(xs) -&gt; Float fails EmptyInput</code></td>
+<td>the average</td>
+</tr>
+<tr>
+<td><code>stats.median(xs) -&gt; Float fails EmptyInput</code></td>
+<td>the middle value; the mean of the two middle values for an even count</td>
+</tr>
+<tr>
+<td><code>stats.percentile(xs, p: Float) -&gt; Float fails EmptyInput</code></td>
+<td>the value below which <code>p</code> percent of the values fall (<code>p</code> from 0 to 100), interpolating linearly between the two nearest ranks: <code>percentile(xs, 95.0)</code> is &quot;p95&quot;</td>
+</tr>
+<tr>
+<td><code>stats.variance(xs, sample: Bool = true) -&gt; Float fails EmptyInput</code></td>
+<td>how spread out the values are. <code>sample: true</code> divides by <code>n - 1</code> (the values are a sample of a larger set), <code>false</code> by <code>n</code> (they are the whole set). One value has the variance 0</td>
+</tr>
+<tr>
+<td><code>stats.stddev(xs, sample: Bool = true) -&gt; Float fails EmptyInput</code></td>
+<td>the square root of the variance, in the unit of the values</td>
+</tr>
+<tr>
+<td><code>stats.min_max(xs) -&gt; (Float, Float) fails EmptyInput</code></td>
+<td>the smallest and largest value, in one pass</td>
+</tr>
+<tr>
+<td><code>stats.histogram(xs, bounds: List&lt;Float&gt;) -&gt; List&lt;Int&gt;</code></td>
+<td>counts per bucket: <code>bounds: [10.0, 50.0, 100.0]</code> gives counts for <code>&lt; 10</code>, <code>10..&lt;50</code>, <code>50..&lt;100</code>, <code>&gt;= 100</code>; never fails</td>
+</tr>
+</tbody>
+</table></div><figure class="code"><pre tabindex="0"><code><i class="k">val</i> times = [<i class="n">12.0</i>, <i class="n">15.0</i>, <i class="n">11.0</i>, <i class="n">240.0</i>, <i class="n">14.0</i>, <i class="n">13.0</i>];      <i class="c">// milliseconds</i>
+<i class="f">println</i>(<i class="s">&quot;median </i>{<i class="k">try</i> stats.<i class="f">median</i>(times)}<i class="s"> ms, p95 </i>{<i class="k">try</i> stats.<i class="f">percentile</i>(times, <i class="n">95.0</i>):.<i class="n">0</i>}<i class="s"> ms&quot;</i>);
+<i class="c">// Output: median 13.5 ms, p95 184 ms</i></code></pre></figure>
+<p>Integers and decimals are converted first: <code>stats.mean(orders.map(fn(o) =&gt; o.total.to_float()))</code>.</p>
+<h2 id="errors">Errors</h2>
+<figure class="code"><pre tabindex="0"><code><i class="c">// declared in std/math</i>
+<i class="k">@derive</i>(<i class="t">Error</i>, <i class="t">Debug</i>)
+<i class="k">enum</i> <i class="t">ParseDecimalError</i> {
+    @{ msg: <i class="s">&quot;invalid decimal at position </i>{pos}<i class="s">&quot;</i> }      <i class="t">Invalid</i>(pos: <i class="t">Int</i>),
+    @{ msg: <i class="s">&quot;decimal has more than </i>{max}<i class="s"> digits&quot;</i> }     <i class="t">TooLong</i>(max: <i class="t">Int</i>),
+}</code></pre></figure>
+<p><code>ParseBigIntError</code> has the same variants, plus <code>BadRadix(radix: Int)</code>. <code>stats.EmptyInput</code> is a struct with no fields (&quot;no values&quot;). Overflow, division by zero and a <code>NAN</code> given to <code>stats</code> are bugs and panic (<a href="../book/08-errors.html">08</a>).</p>
+<h2 id="testing">Testing</h2>
+<p>Floats are compared with a tolerance, decimals exactly:</p>
+<figure class="code"><pre tabindex="0"><code><i class="k">import</i> std/testing/gen;
+
+<i class="k">fn</i> <i class="f">vat</i>(net: <i class="t">Decimal</i>) -&gt; <i class="t">Decimal</i> =&gt; (net * <i class="n">0.20</i>).<i class="f">round</i>(<i class="n">2</i>, .<i class="t">HalfUp</i>);
+
+<i class="k">test</i> <i class="s">&quot;VAT is rounded half up to the cent&quot;</i> {
+    <i class="f">expect_eq</i>(<i class="f">vat</i>(net: <i class="n">10.05</i>), <i class="n">2.01</i>);                     <i class="c">// `Decimal` literals: exact</i>
+    <i class="f">expect_approx</i>(<i class="k">try</i> stats.<i class="f">stddev</i>([<i class="n">2.0</i>, <i class="n">4.0</i>, <i class="n">4.0</i>, <i class="n">4.0</i>, <i class="n">5.0</i>, <i class="n">5.0</i>, <i class="n">7.0</i>, <i class="n">9.0</i>], sample: <i class="k">false</i>), <i class="n">2.0</i>);
+}
+
+<i class="k">test</i> <i class="s">&quot;allocation never loses a cent&quot;</i> <i class="k">for</i> (cents: <i class="t">Int</i>) <i class="k">in</i> gen.<i class="f">range</i>(<i class="n">0..1_000_000</i>) {
+    <i class="k">val</i> total = <i class="t">Decimal</i>.<i class="f">from</i>(cents).<i class="f">div</i>(<i class="n">100</i>, scale: <i class="n">2</i>);
+    <i class="k">for</i> n <i class="k">in</i> <i class="n">1..50</i> {
+        <i class="f">expect_eq</i>(total.<i class="f">allocate</i>(n).<i class="f">iter</i>().<i class="f">sum</i>(), total);
+    }
+}</code></pre></figure>
+<h2 id="see-also">See also</h2>
+<ul>
+<li><a href="../reference/builtin-types.html#scalars">built-in types</a> for the number types and their literals.</li>
+<li><a href="../reference/operators.html">operators</a> for arithmetic, wrapping and bitwise operators.</li>
+<li><a href="simd.html">simd</a> to compute on many numbers at once, and <a href="gpu-ops.html">gpu-ops</a> for tensors.</li>
+<li><a href="sql.html#mapping-rows-deriverow">sql</a> for <code>numeric</code> columns as <code>Decimal</code>.</li>
+</ul>
+<h2 id="design-rationale">Design rationale</h2>
+<ul>
+<li><strong>Decimal has no size limit.</strong> A fixed-size decimal (about 28 digits in 128 bits) can be copied implicitly and needs no allocation, but it can overflow and can't hold every SQL <code>numeric</code> value. Correctness of money and database round trips wins; small values are still stored inline, so the common case doesn't allocate.</li>
+<li><strong>No <code>/</code> on decimals.</strong> Every division of money needs a decision about digits and rounding. Making it explicit removes a whole class of &quot;the totals are off by a cent&quot; bugs, and <code>allocate</code> covers the most common reason to divide.</li>
+<li><strong>Literals take their type from context.</strong> <code>val price: Decimal = 19.99</code> reads like the number on the invoice and is exact. A constructor taking a string would hide typos until run time; a float would already have lost the exact value.</li>
+<li><strong>HalfEven by default.</strong> It is the IEEE 754 default and doesn't bias sums. Where a law requires another rule, the mode is one argument away.</li>
+<li>Prior art: the General Decimal Arithmetic specification and IEEE 754-2008 decimal types, and the decimal types of several languages (<a href="https://github.com/tsootr/bootstrap/blob/main/docs/internals/research/design-and-research.md#prior-art-behind-each-decision">design and research</a>).</li>
+</ul>
+<p class="edit"><a href="https://github.com/tsootr/std-docs/blob/main/math.md">See this page on GitHub</a></p><nav class="step" aria-label="Previous and next"><a href="encoding.html"><span>Previous</span>std/encoding</a><a class="nx" href="simd.html" style="background:#6db351"><span>Next</span>std/simd</a></nav></main>
+<aside class="toc"><nav aria-label="On this page"><h2>On this page</h2><ul><li><a href="#integers">Integers</a></li><li><a href="#floats">Floats</a></li><li><a href="#constants">Constants</a></li><li><a href="#rounding-modes">Rounding modes</a></li><li><a href="#decimal">Decimal</a></li><li><a href="#bigint">BigInt</a></li><li><a href="#statistics-stdmathstats">Statistics: std/math/stats</a></li><li><a href="#errors">Errors</a></li><li><a href="#testing">Testing</a></li><li><a href="#see-also">See also</a></li><li><a href="#design-rationale">Design rationale</a></li></ul></nav></aside></div>
+<footer class="g ink"><span>Tsootr is open source under MIT or Apache 2.0, as you choose.</span><a href="https://github.com/tsootr/">github.com/tsootr</a></footer>
+</body></html>

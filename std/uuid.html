@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>UUIDs: std/uuid · Tsootr</title>
+<meta name="description" content="The Uuid type: a 128-bit identifier that can be generated anywhere without coordination, for record ids, idempotency keys and correlation ids.">
+<link rel="icon" href="../assets/favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;600;700&family=Geist+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar g" style="background:#6db351"><a class="brand" href="../index.html"><svg class="word" viewBox="281 863 684 127" role="img" aria-label="Tsootr" fill="currentColor" fill-rule="evenodd"><path d="M281 865.3H421.1L403.5 886.9H359.5V988.7H331.9V886.9H281Z"/><path d="M508.4 891.4H437C421 891.4 404.9 900 404.9 921C404.9 937 415 946.3 434 948.6L470 953.2C478 954.2 482 956.5 482 961C482 966 478 968.8 470 968.8H405.2V988.7H474C492 988.7 512.1 979 512.1 961C512.1 946.5 497 937.6 484 935.9L443 930.4C436 929.4 432.9 926 432.9 921C432.9 915 437 911 446 911H498.1Z"/><path d="M558.6 889.9H608.3a36 36 0 0 1 36 36V952.9a36 36 0 0 1-36 36H558.6a36 36 0 0 1-36-36V925.9a36 36 0 0 1 36-36ZM565.9 910.7a16 16 0 0 0-16 16V952.9a16 16 0 0 0 16 16H601.5a16 16 0 0 0 16-16V926.7a16 16 0 0 0-16-16Z"/><path d="M695.4 889.9H745.1a36 36 0 0 1 36 36V952.9a36 36 0 0 1-36 36H695.4a36 36 0 0 1-36-36V925.9a36 36 0 0 1 36-36ZM702.7 910.7a16 16 0 0 0-16 16V952.9a16 16 0 0 0 16 16H738.3a16 16 0 0 0 16-16V926.7a16 16 0 0 0-16-16Z"/><path d="M803.1 863.7H830.8V890.4H876V911H830.8V952.5a16 16 0 0 0 16 16H876V988.7H837.1a34 34 0 0 1-34-34Z"/><path d="M964.2 889.9V910.7H937.5a16 16 0 0 0-16 16V988.7H893.9V925.9a36 36 0 0 1 36-36Z"/></svg></a><nav aria-label="Main"><a href="../book/index.html">Book</a><a href="../reference/index.html">Reference</a><a href="index.html" class=in>Standard library</a><a href="../examples/index.html">Examples</a><a href="https://github.com/tsootr/">GitHub</a></nav></header><div class="title" style="background:#6db351"><div class="g"><a class="up" href="index.html">Standard library</a><h1>UUIDs: <code>std/uuid</code></h1></div><svg preserveAspectRatio="xMidYMid slice" viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" fill="#f3d559"/><path d="M18 24V78A32 13 0 0 0 82 78V24Z" fill="#3a9bc8"/><path d="M18 42A32 13 0 0 0 82 42V60A32 13 0 0 1 18 60Z" fill="#fff"/><ellipse cx="50" cy="24" rx="32" ry="13" fill="#f4813e"/></svg></div>
+<div class="doc"><div class="side"><button class="menu" aria-expanded="false" aria-controls="side">All of standard library</button><nav id="side" aria-label="Standard library"><h2>Always there</h2><ul><li><a href="prelude.html">prelude</a></li><li><a href="str.html">str</a></li><li><a href="list.html">list</a></li><li><a href="map.html">map</a></li><li><a href="set.html">set</a></li><li><a href="iter.html">iter</a></li><li><a href="option-result.html">option-result</a></li><li><a href="task.html">task</a></li><li><a href="sync.html">sync</a></li></ul><h2>With an import</h2><ul><li><a href="collections.html">std/collections <small>planned</small></a></li><li><a href="time.html">std/time <small>planned</small></a></li><li><a href="time-locale.html">std/time/locale <small>planned</small></a></li><li><a href="fs.html">std/fs</a></li><li><a href="io.html">std/io</a></li><li><a href="cli.html">std/cli</a></li><li><a href="term.html">std/term</a></li><li><a href="tui.html">std/tui <small>planned</small></a></li><li><a href="os.html">std/os</a></li><li><a href="net.html">std/net</a></li><li><a href="tls.html">std/tls <small>planned</small></a></li><li><a href="http.html">std/http</a></li><li><a href="json.html">std/json</a></li><li><a href="toml.html">std/toml <small>planned</small></a></li><li><a href="yaml.html">std/yaml <small>planned</small></a></li><li><a href="html.html">std/html <small>planned</small></a></li><li><a href="xml.html">std/xml <small>planned</small></a></li><li><a href="sql.html">std/sql <small>planned</small></a></li><li><a href="redis.html">std/redis <small>planned</small></a></li><li><a href="mail.html">std/mail <small>planned</small></a></li><li><a href="log.html">std/log <small>planned</small></a></li><li><a href="metrics.html">std/metrics <small>planned</small></a></li><li><a href="config.html">std/config <small>planned</small></a></li><li><a href="crypto.html">std/crypto <small>planned</small></a></li><li><a href="crypto-raw.html">std/crypto/raw <small>planned</small></a></li><li><a href="hash.html">std/hash</a></li><li><a href="uuid.html" aria-current=page>std/uuid <small>planned</small></a></li><li><a href="image.html">std/image <small>planned</small></a></li><li><a href="compress.html">std/compress <small>planned</small></a></li><li><a href="archive.html">std/archive <small>planned</small></a></li><li><a href="wire.html">std/wire <small>planned</small></a></li><li><a href="encoding.html">std/encoding <small>planned</small></a></li><li><a href="math.html">std/math <small>planned</small></a></li><li><a href="simd.html">std/simd <small>planned</small></a></li><li><a href="gpu.html">std/gpu <small>planned</small></a></li><li><a href="gpu-ops.html">std/gpu/ops <small>planned</small></a></li><li><a href="unicode.html">std/unicode <small>planned</small></a></li><li><a href="regex.html">std/regex <small>planned</small></a></li><li><a href="interop.html">std/interop</a></li><li><a href="template.html">std/template</a></li><li><a href="testing.html">std/testing</a></li></ul></nav></div>
+<main id="main" class="text"><p class="warn"><b>This module is planned.</b> The compiler doesn’t include it yet. The page describes how it will work.</p><p class="intro">The <code>Uuid</code> type: a 128-bit identifier that can be generated anywhere without coordination, for record ids, idempotency keys and correlation ids.</p><figure class="code"><pre tabindex="0"><code><i class="k">import</i> std/uuid.{<i class="t">Uuid</i>};</code></pre></figure>
+<p>Generating needs <code>Rand</code>; version 7 also needs <code>Clock</code>.</p>
+<figure class="code"><pre tabindex="0"><code><i class="k">@derive</i>(<i class="t">Data</i>, <i class="t">Debug</i>)
+<i class="k">struct</i> <i class="t">Order</i> { id: <i class="t">Uuid</i>, total: <i class="t">Decimal</i> }
+
+<i class="k">fn</i> <i class="f">new_order</i>(total: <i class="t">Decimal</i>) -&gt; <i class="t">Order</i> <i class="k">with</i> <i class="t">Rand</i>, <i class="t">Clock</i> =&gt; <i class="t">Order</i> { id: <i class="t">Uuid</i>.<i class="f">v7</i>(), total };
+
+<i class="k">val</i> a = <i class="f">new_order</i>(<i class="n">10.00</i>);
+<i class="k">val</i> b = <i class="f">new_order</i>(<i class="n">25.00</i>);
+<i class="f">println</i>(a.id.<i class="f">version</i>());
+<i class="f">println</i>(a.id &lt; b.id);                              <i class="c">// version 7 ids sort by creation time</i>
+<i class="f">println</i>(<i class="k">try</i> <i class="t">Uuid</i>.<i class="f">parse</i>(<i class="s">&quot;0190F2A4-7C1E-7B3A-9F00-2D4C8E6B1A55&quot;</i>));
+<i class="c">// Output:</i>
+<i class="c">// 7</i>
+<i class="c">// true</i>
+<i class="c">// 0190f2a4-7c1e-7b3a-9f00-2d4c8e6b1a55</i></code></pre></figure>
+<p>Guide: <a href="../book/14-building-a-web-service.html">14 — Building a web service</a>.</p>
+<p>In a handler, a <code>Path&lt;Uuid&gt;</code> parameter parses the id from the URL:</p>
+<figure class="code"><pre tabindex="0"><code><i class="k">import</i> std/http;
+
+<i class="k">fn</i> <i class="f">show_order</i>(id: http.<i class="t">Path</i>&lt;<i class="t">Uuid</i>&gt;) -&gt; <i class="t">Str</i> =&gt; <i class="s">&quot;order </i>{id}<i class="s">&quot;</i>;
+
+<i class="k">val</i> app = http.<i class="t">TestClient</i>.<i class="f">new</i>(http.<i class="t">Router</i>.<i class="f">new</i>().<i class="f">get</i>(<i class="s">&quot;/orders/:id&quot;</i>, show_order));
+<i class="f">println</i>(app.<i class="f">get</i>(<i class="s">&quot;/orders/0190f2a4-7c1e-7b3a-9f00-2d4c8e6b1a55&quot;</i>).<i class="f">text</i>());
+<i class="f">println</i>(app.<i class="f">get</i>(<i class="s">&quot;/orders/42&quot;</i>).status.<i class="f">code</i>());      <i class="c">// a malformed id is a 400</i>
+<i class="c">// Output:</i>
+<i class="c">// order 0190f2a4-7c1e-7b3a-9f00-2d4c8e6b1a55</i>
+<i class="c">// 400</i></code></pre></figure>
+<p><strong>Which version to use:</strong></p>
+<div class="tw"><table><thead>
+<tr>
+<th>Version</th>
+<th>Made of</th>
+<th>Use it for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Uuid.v7()</code></td>
+<td>the current time in milliseconds, then random bits</td>
+<td><strong>database keys</strong>: new ids sort after older ones, so inserts stay at the end of the index</td>
+</tr>
+<tr>
+<td><code>Uuid.v4()</code></td>
+<td>random bits only</td>
+<td>ids that must not reveal when they were created</td>
+</tr>
+<tr>
+<td><code>Uuid.v5(namespace, name)</code></td>
+<td>a SHA-1 hash of a namespace and a name</td>
+<td>the same id every time for the same name, such as an id derived from a URL</td>
+</tr>
+</tbody>
+</table></div><p>A UUID is an identifier, not a secret: anyone who sees it can copy it. For session ids, API keys and reset links, use <code>token.url_safe</code> from <a href="crypto.html#random-tokens">crypto</a>.</p>
+<h2 id="uuid"><code>Uuid</code></h2>
+<div class="tw"><table><thead>
+<tr>
+<th>Signature</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Uuid.v4() -&gt; Uuid with Rand</code></td>
+<td>also <code>rand.uuid()</code> (<a href="os.html#randomness-rand-capability-rand">os</a>)</td>
+</tr>
+<tr>
+<td><code>Uuid.v7() -&gt; Uuid with Rand, Clock</code></td>
+<td>ids made in the same millisecond by one process still sort in creation order</td>
+</tr>
+<tr>
+<td><code>Uuid.v5(namespace: Uuid, name: Str) -&gt; Uuid</code></td>
+<td>deterministic; <code>Uuid.ns_dns</code>, <code>Uuid.ns_url</code> are the standard namespaces</td>
+</tr>
+<tr>
+<td><code>Uuid.parse(s: Str) -&gt; Uuid fails UuidError</code></td>
+<td><code>&quot;0190f2a4-7c1e-7b3a-9f00-2d4c8e6b1a55&quot;</code>; either case, with or without braces or hyphens</td>
+</tr>
+<tr>
+<td><code>Uuid.from_bytes(b: [Byte; 16]) -&gt; Uuid</code></td>
+<td>from the 16 bytes, most significant first</td>
+</tr>
+<tr>
+<td><code>Uuid.nil</code></td>
+<td>all zeros; <code>Uuid.max</code> is all ones</td>
+</tr>
+<tr>
+<td><code>fn to_bytes(self) -&gt; [Byte; 16]</code></td>
+<td>the 16 bytes, most significant first: the compact form for storage</td>
+</tr>
+<tr>
+<td><code>fn to_str(self) -&gt; Str</code></td>
+<td>lowercase with hyphens; also its <code>Show</code> form</td>
+</tr>
+<tr>
+<td><code>fn simple(self) -&gt; Str</code></td>
+<td>lowercase without hyphens</td>
+</tr>
+<tr>
+<td><code>fn version(self) -&gt; Int</code></td>
+<td><code>4</code>, <code>5</code>, <code>7</code>, …</td>
+</tr>
+<tr>
+<td><code>fn time(self) -&gt; Option&lt;Time&gt;</code></td>
+<td>for a version 7 UUID, when it was created; <code>none</code> for other versions</td>
+</tr>
+</tbody>
+</table></div><p><code>Uuid</code> is <code>Plain</code>, <code>Eq</code>, <code>Ord</code> (byte order, which is creation order for version 7), <code>Hash</code> and <code>Parse</code>, so it works as a map key, in <code>config</code> and in path extraction.</p>
+<h2 id="how-it-is-stored">How it is stored</h2>
+<div class="tw"><table><thead>
+<tr>
+<th>Format</th>
+<th>Form</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="json.html">json</a>, <a href="toml.html">toml</a>, <a href="yaml.html">yaml</a> (<code>Data</code>)</td>
+<td>the hyphenated string</td>
+</tr>
+<tr>
+<td><a href="sql.html#mapping-rows-deriverow">sql</a></td>
+<td>the native <code>uuid</code> column in PostgreSQL and MariaDB; <code>binary(16)</code> in MySQL; <code>TEXT</code> in SQLite</td>
+</tr>
+<tr>
+<td><a href="wire.html">wire</a></td>
+<td>16 bytes</td>
+</tr>
+<tr>
+<td><a href="redis.html">redis</a> keys</td>
+<td>interpolate it: <code>&quot;order:{id}&quot;</code></td>
+</tr>
+</tbody>
+</table></div><h2 id="errors">Errors</h2>
+<figure class="code"><pre tabindex="0"><code><i class="c">// declared in std/uuid</i>
+<i class="k">@derive</i>(<i class="t">Error</i>, <i class="t">Eq</i>, <i class="t">Debug</i>)
+@{ msg: <i class="s">&quot;invalid UUID </i>{input:?}<i class="s">: </i>{reason}<i class="s">&quot;</i> }
+<i class="k">struct</i> <i class="t">UuidError</i> { input: <i class="t">Str</i>, reason: <i class="t">Str</i> }</code></pre></figure>
+<h2 id="testing">Testing</h2>
+<p>With <code>SeededRand</code> and <code>FakeClock</code>, generated UUIDs are the same on every run, so tests can compare them exactly:</p>
+<figure class="code"><pre tabindex="0"><code><i class="k">import</i> std/testing.{<i class="t">FakeClock</i>, <i class="t">SeededRand</i>};
+
+<i class="k">test</i> <i class="s">&quot;order ids are repeatable&quot;</i> {
+    <i class="k">using</i> <i class="t">Rand</i> = <i class="t">SeededRand</i>.<i class="f">new</i>(<i class="n">1</i>), <i class="t">Clock</i> = <i class="t">FakeClock</i>.<i class="f">at</i>(<i class="s">&quot;2026-03-01T00:00:00Z&quot;</i>) {
+        <i class="k">val</i> a = <i class="f">new_order</i>(<i class="n">10.00</i>);
+        <i class="f">expect_eq</i>(a.id.<i class="f">version</i>(), <i class="n">7</i>);
+        <i class="f">expect_eq</i>(a.id.<i class="f">time</i>(), <i class="f">some</i>(<i class="t">Time</i>.<i class="f">from_unix</i>(<i class="n">1_772_323_200</i>)));   <i class="c">// 2026-03-01T00:00:00Z</i>
+    }
+}</code></pre></figure>
+<h2 id="see-also">See also</h2>
+<ul>
+<li><a href="os.html">os</a> for <code>rand.uuid()</code>.</li>
+<li><a href="sql.html">sql</a> and <a href="json.html">json</a>, which store and encode <code>Uuid</code>.</li>
+<li><a href="crypto.html#random-tokens">crypto</a> for secret tokens: a UUID is an identifier, not a secret.</li>
+</ul>
+<h2 id="design-rationale">Design rationale</h2>
+<ul>
+<li><strong>Version 7 for keys.</strong> Random ids scatter inserts across an index; ids that start with the time keep new rows together, which keeps databases fast. Version 4 remains for ids that must not reveal a time.</li>
+<li><strong>Generation is a capability call.</strong> <code>Uuid.v7()</code> needs <code>Rand</code> and <code>Clock</code>, so tests get repeatable ids from <code>SeededRand</code> and <code>FakeClock</code>.</li>
+<li><strong>A UUID is not a secret.</strong> Its format is public and version 7 includes the time; the page points to <code>crypto</code> for tokens that must not be guessed.</li>
+</ul>
+<p class="edit"><a href="https://github.com/tsootr/std-docs/blob/main/uuid.md">See this page on GitHub</a></p><nav class="step" aria-label="Previous and next"><a href="hash.html"><span>Previous</span>std/hash</a><a class="nx" href="image.html" style="background:#6db351"><span>Next</span>std/image</a></nav></main>
+<aside class="toc"><nav aria-label="On this page"><h2>On this page</h2><ul><li><a href="#uuid">Uuid</a></li><li><a href="#how-it-is-stored">How it is stored</a></li><li><a href="#errors">Errors</a></li><li><a href="#testing">Testing</a></li><li><a href="#see-also">See also</a></li><li><a href="#design-rationale">Design rationale</a></li></ul></nav></aside></div>
+<footer class="g ink"><span>Tsootr is open source under MIT or Apache 2.0, as you choose.</span><a href="https://github.com/tsootr/">github.com/tsootr</a></footer>
+</body></html>

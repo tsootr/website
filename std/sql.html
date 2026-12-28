@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Databases: std/sql · Tsootr</title>
+<meta name="description" content="A database interface with a connection pool, transactions and migrations, plus four drivers: std/sql/postgres, std/sql/mysql, std/sql/mariadb and std/sql/sqlite. Code written against Db works with all">
+<link rel="icon" href="../assets/favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;600;700&family=Geist+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar g" style="background:#6db351"><a class="brand" href="../index.html"><svg class="word" viewBox="281 863 684 127" role="img" aria-label="Tsootr" fill="currentColor" fill-rule="evenodd"><path d="M281 865.3H421.1L403.5 886.9H359.5V988.7H331.9V886.9H281Z"/><path d="M508.4 891.4H437C421 891.4 404.9 900 404.9 921C404.9 937 415 946.3 434 948.6L470 953.2C478 954.2 482 956.5 482 961C482 966 478 968.8 470 968.8H405.2V988.7H474C492 988.7 512.1 979 512.1 961C512.1 946.5 497 937.6 484 935.9L443 930.4C436 929.4 432.9 926 432.9 921C432.9 915 437 911 446 911H498.1Z"/><path d="M558.6 889.9H608.3a36 36 0 0 1 36 36V952.9a36 36 0 0 1-36 36H558.6a36 36 0 0 1-36-36V925.9a36 36 0 0 1 36-36ZM565.9 910.7a16 16 0 0 0-16 16V952.9a16 16 0 0 0 16 16H601.5a16 16 0 0 0 16-16V926.7a16 16 0 0 0-16-16Z"/><path d="M695.4 889.9H745.1a36 36 0 0 1 36 36V952.9a36 36 0 0 1-36 36H695.4a36 36 0 0 1-36-36V925.9a36 36 0 0 1 36-36ZM702.7 910.7a16 16 0 0 0-16 16V952.9a16 16 0 0 0 16 16H738.3a16 16 0 0 0 16-16V926.7a16 16 0 0 0-16-16Z"/><path d="M803.1 863.7H830.8V890.4H876V911H830.8V952.5a16 16 0 0 0 16 16H876V988.7H837.1a34 34 0 0 1-34-34Z"/><path d="M964.2 889.9V910.7H937.5a16 16 0 0 0-16 16V988.7H893.9V925.9a36 36 0 0 1 36-36Z"/></svg></a><nav aria-label="Main"><a href="../book/index.html">Book</a><a href="../reference/index.html">Reference</a><a href="index.html" class=in>Standard library</a><a href="../examples/index.html">Examples</a><a href="https://github.com/tsootr/">GitHub</a></nav></header><div class="title" style="background:#6db351"><div class="g"><a class="up" href="index.html">Standard library</a><h1>Databases: <code>std/sql</code></h1></div><svg preserveAspectRatio="xMidYMid slice" viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" fill="#f3d559"/><path d="M18 24V78A32 13 0 0 0 82 78V24Z" fill="#3a9bc8"/><path d="M18 42A32 13 0 0 0 82 42V60A32 13 0 0 1 18 60Z" fill="#fff"/><ellipse cx="50" cy="24" rx="32" ry="13" fill="#f4813e"/></svg></div>
+<div class="doc"><div class="side"><button class="menu" aria-expanded="false" aria-controls="side">All of standard library</button><nav id="side" aria-label="Standard library"><h2>Always there</h2><ul><li><a href="prelude.html">prelude</a></li><li><a href="str.html">str</a></li><li><a href="list.html">list</a></li><li><a href="map.html">map</a></li><li><a href="set.html">set</a></li><li><a href="iter.html">iter</a></li><li><a href="option-result.html">option-result</a></li><li><a href="task.html">task</a></li><li><a href="sync.html">sync</a></li></ul><h2>With an import</h2><ul><li><a href="collections.html">std/collections <small>planned</small></a></li><li><a href="time.html">std/time <small>planned</small></a></li><li><a href="time-locale.html">std/time/locale <small>planned</small></a></li><li><a href="fs.html">std/fs</a></li><li><a href="io.html">std/io</a></li><li><a href="cli.html">std/cli</a></li><li><a href="term.html">std/term</a></li><li><a href="tui.html">std/tui <small>planned</small></a></li><li><a href="os.html">std/os</a></li><li><a href="net.html">std/net</a></li><li><a href="tls.html">std/tls <small>planned</small></a></li><li><a href="http.html">std/http</a></li><li><a href="json.html">std/json</a></li><li><a href="toml.html">std/toml <small>planned</small></a></li><li><a href="yaml.html">std/yaml <small>planned</small></a></li><li><a href="html.html">std/html <small>planned</small></a></li><li><a href="xml.html">std/xml <small>planned</small></a></li><li><a href="sql.html" aria-current=page>std/sql <small>planned</small></a></li><li><a href="redis.html">std/redis <small>planned</small></a></li><li><a href="mail.html">std/mail <small>planned</small></a></li><li><a href="log.html">std/log <small>planned</small></a></li><li><a href="metrics.html">std/metrics <small>planned</small></a></li><li><a href="config.html">std/config <small>planned</small></a></li><li><a href="crypto.html">std/crypto <small>planned</small></a></li><li><a href="crypto-raw.html">std/crypto/raw <small>planned</small></a></li><li><a href="hash.html">std/hash</a></li><li><a href="uuid.html">std/uuid <small>planned</small></a></li><li><a href="image.html">std/image <small>planned</small></a></li><li><a href="compress.html">std/compress <small>planned</small></a></li><li><a href="archive.html">std/archive <small>planned</small></a></li><li><a href="wire.html">std/wire <small>planned</small></a></li><li><a href="encoding.html">std/encoding <small>planned</small></a></li><li><a href="math.html">std/math <small>planned</small></a></li><li><a href="simd.html">std/simd <small>planned</small></a></li><li><a href="gpu.html">std/gpu <small>planned</small></a></li><li><a href="gpu-ops.html">std/gpu/ops <small>planned</small></a></li><li><a href="unicode.html">std/unicode <small>planned</small></a></li><li><a href="regex.html">std/regex <small>planned</small></a></li><li><a href="interop.html">std/interop</a></li><li><a href="template.html">std/template</a></li><li><a href="testing.html">std/testing</a></li></ul></nav></div>
+<main id="main" class="text"><p class="warn"><b>This module is planned.</b> The compiler doesn’t include it yet. The page describes how it will work.</p><p class="intro">A database interface with a connection pool, transactions and migrations, plus four drivers: <code>std/sql/postgres</code>, <code>std/sql/mysql</code>, <code>std/sql/mariadb</code> and <code>std/sql/sqlite</code>. Code written against <code>Db</code> works with all of them. The SQL inside the queries is sent as you wrote it, so it must be SQL that your database understands (<a href="#mysql-and-mariadb">MySQL and MariaDB</a>).</p><figure class="code"><pre tabindex="0"><code><i class="k">import</i> std/sql;
+<i class="k">import</i> std/sql.{<i class="t">Db</i>, <i class="t">Tx</i>, <i class="t">Row</i>, <i class="t">SqlTemplate</i>};
+<i class="k">import</i> std/sql/postgres;</code></pre></figure>
+<figure class="code"><pre tabindex="0"><code><i class="k">import</i> std/sql/sqlite;
+
+<i class="k">@derive</i>(<i class="t">Row</i>, <i class="t">Data</i>, <i class="t">Debug</i>)
+<i class="k">struct</i> <i class="t">User</i> { id: <i class="t">Int</i>, email: <i class="t">Str</i>, name: <i class="t">Str</i> }
+
+<i class="k">fn</i> <i class="f">find_by_email</i>(db: <i class="t">Db</i>, email: <i class="t">Str</i>) -&gt; <i class="t">Option</i>&lt;<i class="t">User</i>&gt; <i class="k">fails</i> sql.<i class="t">Error</i> {
+    <i class="k">try</i> db.query_opt&lt;<i class="t">User</i>&gt;(<i class="s">sql&quot;SELECT id, email, name FROM users WHERE email = </i>{email}<i class="s">&quot;</i>)
+}
+
+<i class="k">fn</i> <i class="f">sample_db</i>() -&gt; <i class="t">Db</i> <i class="k">fails</i> sql.<i class="t">Error</i> <i class="k">with</i> <i class="t">Fs</i> {
+    <i class="k">val</i> db = <i class="k">try</i> sqlite.<i class="f">open</i>(<i class="s">&quot;:memory:&quot;</i>);
+    _ = <i class="k">try</i> db.<i class="f">execute</i>(<i class="s">sql&quot;CREATE TABLE users (id INTEGER PRIMARY KEY, email TEXT UNIQUE, name TEXT)&quot;</i>);
+    _ = <i class="k">try</i> db.<i class="f">execute</i>(<i class="s">sql&quot;INSERT INTO users (email, name) VALUES (&#x27;ada@example.com&#x27;, &#x27;Ada&#x27;)&quot;</i>);
+    _ = <i class="k">try</i> db.<i class="f">execute</i>(<i class="s">sql&quot;CREATE TABLE accounts (id INTEGER PRIMARY KEY, balance INTEGER)&quot;</i>);
+    _ = <i class="k">try</i> db.<i class="f">execute</i>(<i class="s">sql&quot;INSERT INTO accounts (id, balance) VALUES (1, 5000), (2, 0)&quot;</i>);
+    db
+}
+
+<i class="k">val</i> db = <i class="k">try</i> <i class="f">sample_db</i>();
+<i class="f">println</i>(<i class="s">&quot;</i>{(<i class="k">try</i> <i class="f">find_by_email</i>(db, <i class="s">&quot;ada@example.com&quot;</i>)):?}<i class="s">&quot;</i>);
+<i class="f">println</i>(<i class="s">&quot;</i>{(<i class="k">try</i> <i class="f">find_by_email</i>(db, <i class="s">&quot;bob@example.com&quot;</i>)):?}<i class="s">&quot;</i>);
+<i class="c">// Output:</i>
+<i class="c">// some(User { id: 1, email: &quot;ada@example.com&quot;, name: &quot;Ada&quot; })</i>
+<i class="c">// none</i></code></pre></figure>
+<p>The examples use an in-memory SQLite database so they can run anywhere; with <code>postgres.connect(url)</code> the same functions run on PostgreSQL.</p>
+<p>Guide: <a href="../book/14-building-a-web-service.html#sql">14 — SQL</a>.</p>
+<h2 id="queries-are-templates-never-strings">Queries are templates, never strings</h2>
+<p>A query is written as a <code>sql&quot;…&quot;</code> <strong>template literal</strong>. Each <code>{value}</code> becomes a bound parameter sent separately from the query text, so user input can never change the query: SQL injection is impossible by construction. Every query function takes a <code>SqlTemplate</code>, and passing a plain <code>Str</code> is a compile error.</p>
+<div class="tw"><table><thead>
+<tr>
+<th>Template feature</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>a value</td>
+<td><code>sql&quot;… WHERE id = {id}&quot;</code></td>
+</tr>
+<tr>
+<td>a list, for <code>IN</code></td>
+<td><code>sql&quot;… WHERE id IN {ids}&quot;</code> with <code>ids: List&lt;Int&gt;</code> expands to <code>($1, $2, …)</code></td>
+</tr>
+<tr>
+<td>an identifier (table or column name chosen at run time)</td>
+<td><code>sql&quot;SELECT * FROM {sql.ident(table)}&quot;</code>; checked against <code>[A-Za-z_][A-Za-z0-9_]*</code></td>
+</tr>
+<tr>
+<td>a fragment</td>
+<td><code>val filter = sql&quot;AND active&quot;; sql&quot;SELECT … WHERE org = {org} {filter}&quot;</code></td>
+</tr>
+<tr>
+<td>raw text (rarely needed)</td>
+<td><code>sql.raw(text)</code> is flagged by the lint <code>raw-sql</code></td>
+</tr>
+</tbody>
+</table></div><p>With <code>tsootr build --check-sql</code>, the compiler checks every query against the database schema (from a dev database or a schema file): table and column names, parameter types and result types (<a href="../reference/cli.html">CLI</a>).</p>
+<h2 id="connecting">Connecting</h2>
+<div class="tw"><table><thead>
+<tr>
+<th>Signature</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>postgres.connect(url: Str) -&gt; Db fails sql.Error with Net</code></td>
+<td><code>&quot;postgres://user:pass@host:5432/db?sslmode=require&quot;</code>; opens a pool</td>
+</tr>
+<tr>
+<td><code>postgres.connect_with(url: Str, opts: PoolOptions) -&gt; Db fails sql.Error with Net</code></td>
+<td>the same, with pool options</td>
+</tr>
+<tr>
+<td><code>mysql.connect(url: Str) -&gt; Db fails sql.Error with Net</code></td>
+<td><code>&quot;mysql://user:pass@host:3306/db?sslmode=require&quot;</code>; MySQL 8.4 or later. Also <code>connect_with</code></td>
+</tr>
+<tr>
+<td><code>mariadb.connect(url: Str) -&gt; Db fails sql.Error with Net</code></td>
+<td><code>&quot;mariadb://user:pass@host:3306/db?sslmode=require&quot;</code>; MariaDB 10.11 or later. Also <code>connect_with</code></td>
+</tr>
+<tr>
+<td><code>sqlite.open(path: Path) -&gt; Db fails sql.Error with Fs</code></td>
+<td><code>&quot;:memory:&quot;</code> for an in-memory database</td>
+</tr>
+<tr>
+<td><code>PoolOptions { max: Int = 10, min_idle: Int = 0, acquire_timeout: Duration = 5s, idle_timeout: Duration = 10m }</code></td>
+<td>connections at most; kept open when idle; how long a query waits for a free connection (<code>PoolTimeout</code> after); when an idle connection is closed</td>
+</tr>
+</tbody>
+</table></div><p>A <code>Db</code> is a handle to the pool: <code>db.copy()</code> is cheap and shares the pool, and it is <code>Send</code>, so every request task can use it. Connections are taken from the pool for each query and returned automatically.</p>
+<h2 id="db-methods"><code>Db</code> methods</h2>
+<div class="tw"><table><thead>
+<tr>
+<th>Signature</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>fn query&lt;T: Row&gt;(self, q: SqlTemplate) -&gt; List&lt;T&gt; fails sql.Error</code></td>
+<td>every row</td>
+</tr>
+<tr>
+<td><code>fn query_one&lt;T: Row&gt;(self, q: SqlTemplate) -&gt; T fails sql.Error</code></td>
+<td>exactly one row; fails with <code>.NotFound</code> or <code>.TooManyRows</code></td>
+</tr>
+<tr>
+<td><code>fn query_opt&lt;T: Row&gt;(self, q: SqlTemplate) -&gt; Option&lt;T&gt; fails sql.Error</code></td>
+<td>zero or one row</td>
+</tr>
+<tr>
+<td><code>fn query_scalar&lt;T: Column&gt;(self, q: SqlTemplate) -&gt; T fails sql.Error</code></td>
+<td>one value: <code>SELECT count(*) …</code></td>
+</tr>
+<tr>
+<td><code>fn query_stream&lt;T: Row&gt;(self, q: SqlTemplate) -&gt; Iter&lt;T&gt; fails sql.Error</code></td>
+<td>rows one at a time, for large results</td>
+</tr>
+<tr>
+<td><code>fn execute(self, q: SqlTemplate) -&gt; Int fails sql.Error</code></td>
+<td><code>INSERT</code>/<code>UPDATE</code>/<code>DELETE</code>; returns the number of rows affected</td>
+</tr>
+<tr>
+<td><code>fn begin(self) -&gt; Tx fails sql.Error</code></td>
+<td>starts a transaction</td>
+</tr>
+<tr>
+<td><code>fn transaction&lt;R&gt;(self, f: fn(Tx) -&gt; R fails E) -&gt; R fails E, sql.Error</code></td>
+<td>runs <code>f</code> in a transaction: commits if it returns, rolls back if it fails or panics, retries on serialisation failures</td>
+</tr>
+<tr>
+<td><code>fn ping(self) -&gt; () fails sql.Error</code></td>
+<td>for health checks</td>
+</tr>
+</tbody>
+</table></div><p>All methods need <code>Net</code> (or <code>Fs</code> for SQLite) through the capability the <code>Db</code> was created with.</p>
+<h2 id="transactions-tx">Transactions: <code>Tx</code></h2>
+<p>A <code>Tx</code> has the same query methods as <code>Db</code>, all running on one connection inside the transaction. It is a resource: <strong>if it is dropped without <code>commit()</code>, it rolls back</strong>, so an early <code>return</code> or a failure can never leave a half-done change.</p>
+<figure class="code"><pre tabindex="0"><code><i class="k">fn</i> <i class="f">transfer</i>(db: <i class="t">Db</i>, from: <i class="t">Int</i>, to: <i class="t">Int</i>, cents: <i class="t">Int</i>) -&gt; () <i class="k">fails</i> sql.<i class="t">Error</i> {
+    <i class="k">val</i> tx = <i class="k">try</i> db.<i class="f">begin</i>();
+    <i class="k">try</i> tx.<i class="f">execute</i>(<i class="s">sql&quot;UPDATE accounts SET balance = balance - </i>{cents}<i class="s"> WHERE id = </i>{from}<i class="s">&quot;</i>);
+    <i class="k">try</i> tx.<i class="f">execute</i>(<i class="s">sql&quot;UPDATE accounts SET balance = balance + </i>{cents}<i class="s"> WHERE id = </i>{to}<i class="s">&quot;</i>);
+    <i class="k">try</i> tx.<i class="f">commit</i>();
+}
+
+<i class="k">val</i> db = <i class="k">try</i> <i class="f">sample_db</i>();
+<i class="k">try</i> <i class="f">transfer</i>(db, from: <i class="n">1</i>, to: <i class="n">2</i>, cents: <i class="n">1250</i>);
+<i class="f">println</i>(<i class="k">try</i> db.query&lt;(<i class="t">Int</i>, <i class="t">Int</i>)&gt;(<i class="s">sql&quot;SELECT id, balance FROM accounts ORDER BY id&quot;</i>));
+<i class="c">// Output: [(1, 3750), (2, 1250)]</i></code></pre></figure>
+<div class="tw"><table><thead>
+<tr>
+<th>Signature</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>fn commit(own self) -&gt; () fails sql.Error</code></td>
+<td>makes the changes permanent and ends the transaction</td>
+</tr>
+<tr>
+<td><code>fn rollback(own self) -&gt; () fails sql.Error</code></td>
+<td>explicit rollback; dropping does the same</td>
+</tr>
+<tr>
+<td><code>fn savepoint(mut self) -&gt; Savepoint fails sql.Error</code></td>
+<td>a nested transaction with the same drop rule</td>
+</tr>
+</tbody>
+</table></div><h2 id="mapping-rows-deriverow">Mapping rows: <code>@derive(Row)</code></h2>
+<p><code>@derive(Row)</code> maps the columns of a result to struct fields <strong>by name</strong>. A missing column or a type mismatch is a <code>sql.Error.Mapping</code> naming the column, or a compile error with <code>--check-sql</code>.</p>
+<div class="tw"><table><thead>
+<tr>
+<th>Attribute (on a field)</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>sql: (column: &quot;x&quot;)</code></td>
+<td>read column <code>x</code></td>
+</tr>
+<tr>
+<td><code>sql: (flatten)</code></td>
+<td>fill a nested struct from the same row</td>
+</tr>
+<tr>
+<td><code>sql: (json)</code></td>
+<td>decode a JSON column into the field type</td>
+</tr>
+</tbody>
+</table></div><div class="tw"><table><thead>
+<tr>
+<th>Tsootr type</th>
+<th>PostgreSQL</th>
+<th>MySQL</th>
+<th>MariaDB</th>
+<th>SQLite</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Int</code>, <code>Int32</code></td>
+<td><code>bigint</code>, <code>integer</code></td>
+<td><code>bigint</code>, <code>int</code></td>
+<td><code>bigint</code>, <code>int</code></td>
+<td><code>INTEGER</code></td>
+</tr>
+<tr>
+<td><code>Float</code></td>
+<td><code>double precision</code></td>
+<td><code>double</code></td>
+<td><code>double</code></td>
+<td><code>REAL</code></td>
+</tr>
+<tr>
+<td><code>Decimal</code></td>
+<td><code>numeric</code></td>
+<td><code>decimal(p, s)</code></td>
+<td><code>decimal(p, s)</code></td>
+<td><code>TEXT</code></td>
+</tr>
+<tr>
+<td><code>Bool</code></td>
+<td><code>boolean</code></td>
+<td><code>tinyint(1)</code></td>
+<td><code>tinyint(1)</code></td>
+<td><code>INTEGER</code></td>
+</tr>
+<tr>
+<td><code>Str</code></td>
+<td><code>text</code>, <code>varchar</code></td>
+<td><code>varchar(n)</code>, <code>text</code></td>
+<td><code>varchar(n)</code>, <code>text</code></td>
+<td><code>TEXT</code></td>
+</tr>
+<tr>
+<td><code>Bytes</code></td>
+<td><code>bytea</code></td>
+<td><code>varbinary(n)</code>, <code>blob</code></td>
+<td><code>varbinary(n)</code>, <code>blob</code></td>
+<td><code>BLOB</code></td>
+</tr>
+<tr>
+<td><code>Time</code></td>
+<td><code>timestamptz</code></td>
+<td><code>datetime(6)</code>, in UTC</td>
+<td><code>datetime(6)</code>, in UTC</td>
+<td><code>TEXT</code> (RFC 3339)</td>
+</tr>
+<tr>
+<td><code>Date</code></td>
+<td><code>date</code></td>
+<td><code>date</code></td>
+<td><code>date</code></td>
+<td><code>TEXT</code></td>
+</tr>
+<tr>
+<td><a href="uuid.html"><code>Uuid</code></a></td>
+<td><code>uuid</code></td>
+<td><code>binary(16)</code></td>
+<td><code>uuid</code></td>
+<td><code>TEXT</code></td>
+</tr>
+<tr>
+<td><code>Json</code> (the dynamic value) or a <code>@derive(Data)</code> type with <code>sql: (json)</code></td>
+<td><code>jsonb</code></td>
+<td><code>json</code></td>
+<td><code>json</code> (stored as text)</td>
+<td><code>TEXT</code></td>
+</tr>
+<tr>
+<td><code>Option&lt;T&gt;</code></td>
+<td>nullable column</td>
+<td>nullable column</td>
+<td>nullable column</td>
+<td>nullable column</td>
+</tr>
+<tr>
+<td><code>@repr(Int)</code> enum / enum without data</td>
+<td><code>integer</code> / <code>text</code></td>
+<td><code>int</code> / <code>varchar(n)</code></td>
+<td><code>int</code> / <code>varchar(n)</code></td>
+<td><code>INTEGER</code> / <code>TEXT</code></td>
+</tr>
+</tbody>
+</table></div><p>On MySQL and MariaDB, use <code>datetime(6)</code> for a <code>Time</code>, not <code>timestamp</code>: a MySQL <code>timestamp</code> can't hold dates after January 2038.</p>
+<h2 id="mysql-and-mariadb">MySQL and MariaDB</h2>
+<p>The two servers are related but not interchangeable, so each has its own module. Connecting to a MariaDB server with <code>mysql</code>, or the reverse, fails with <code>Connect</code>, and the message names the right module.</p>
+<h3 id="what-the-drivers-take-care-of">What the drivers take care of</h3>
+<p>The drivers configure each connection so that <code>Db</code> behaves as it does with the other databases:</p>
+<ul>
+<li><strong><code>execute</code> counts the rows that matched</strong>, even if an <code>UPDATE</code> wrote the value that was already there. By default these servers count only the rows whose values changed, and code such as <code>guard n == 1 else { fail .NotFound(id); }</code> would report an existing row as missing.</li>
+<li><strong>Strict mode is on</strong>: a value that doesn't fit its column is an error, not cut short.</li>
+<li><strong>Times are in UTC</strong>, and text is sent as <code>utf8mb4</code>, which covers all of Unicode.</li>
+<li><strong>One statement per query</strong>, and the server can't ask the client for local files (<code>LOAD DATA LOCAL</code> is off).</li>
+<li><strong>Transactions fail as a whole.</strong> After a lock timeout, the server undoes only the statement that was waiting; the driver rolls back the transaction. <code>db.transaction</code> runs <code>f</code> again after a deadlock.</li>
+</ul>
+<h3 id="what-to-know-when-writing-the-sql">What to know when writing the SQL</h3>
+<div class="tw"><table><thead>
+<tr>
+<th></th>
+<th>MySQL</th>
+<th>MariaDB</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>the id generated by an <code>INSERT</code></td>
+<td><code>mysql.insert_id</code></td>
+<td><code>mariadb.insert_id</code>, or <code>INSERT … RETURNING id</code></td>
+</tr>
+<tr>
+<td><code>UPDATE … RETURNING</code></td>
+<td>not available</td>
+<td>from version 13.0</td>
+</tr>
+<tr>
+<td>insert, or update if the key exists</td>
+<td><code>INSERT … ON DUPLICATE KEY UPDATE …</code></td>
+<td>the same</td>
+</tr>
+<tr>
+<td>default isolation of a transaction</td>
+<td>repeatable read (PostgreSQL: read committed)</td>
+<td>the same</td>
+</tr>
+<tr>
+<td>default character set</td>
+<td><code>utf8mb4</code></td>
+<td><code>utf8mb4</code> from version 11.6; before that <code>latin1</code>, which can't store all of Unicode: write <code>CHARACTER SET utf8mb4</code> when you create the database</td>
+</tr>
+</tbody>
+</table></div><p><strong>Text comparison ignores case and accents by default.</strong> <code>WHERE name = 'jose'</code> also finds <code>José</code>, and a unique column refuses <code>ada@example.com</code> if <code>Ada@example.com</code> exists. PostgreSQL and SQLite treat these as different. For exact comparison, give the column a binary collation: <code>code varchar(20) COLLATE utf8mb4_bin</code>.</p>
+<div class="tw"><table><thead>
+<tr>
+<th>Signature</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>mysql.insert_id(db: Db, q: SqlTemplate) -&gt; Int fails sql.Error</code>, <code>mariadb.insert_id(…)</code></td>
+<td>runs an <code>INSERT</code> and returns the <code>AUTO_INCREMENT</code> id it generated; also accepts a <code>Tx</code>. For several rows, the id of the first. Fails with <code>.NotFound</code> if no id was generated</td>
+</tr>
+</tbody>
+</table></div><figure class="code"><figcaption>Not run</figcaption><pre tabindex="0"><code><i class="k">import</i> std/sql/mysql;
+
+<i class="k">fn</i> <i class="f">add_user</i>(db: <i class="t">Db</i>, email: <i class="t">Str</i>, name: <i class="t">Str</i>) -&gt; <i class="t">Int</i> <i class="k">fails</i> sql.<i class="t">Error</i> =&gt;
+    <i class="k">try</i> mysql.<i class="f">insert_id</i>(db, <i class="s">sql&quot;INSERT INTO users (email, name) VALUES (</i>{email}<i class="s">, </i>{name}<i class="s">)&quot;</i>);</code></pre></figure>
+<p>Don't run the <code>INSERT</code> and <code>SELECT LAST_INSERT_ID()</code> as two queries on a <code>Db</code>: they may use different connections of the pool, and the second would return the wrong id.</p>
+<h2 id="migrations">Migrations</h2>
+<p>Migrations are SQL files in <code>migrations/</code>, named <code>0001_create_users.sql</code>, <code>0002_add_email_index.sql</code>, …, applied in order and recorded in a <code>_migrations</code> table.</p>
+<div class="tw"><table><thead>
+<tr>
+<th>Signature</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>sql.migrate(db: Db, dir: Path = &quot;migrations&quot;) -&gt; List&lt;Str&gt; fails sql.Error, FsError with Fs</code></td>
+<td>applies the pending migrations, returns their names</td>
+</tr>
+<tr>
+<td><code>sql.embedded_migrations()</code></td>
+<td>the files of <code>migrations/</code>, embedded in the binary at compile time; pass instead of <code>dir</code></td>
+</tr>
+</tbody>
+</table></div><p>From the command line: <code>tsootr db migrate</code>, <code>tsootr db new &lt;name&gt;</code>, <code>tsootr db status</code> (<a href="../reference/cli.html">CLI</a>).</p>
+<p><strong>On MySQL and MariaDB, a failed migration can leave part of its changes behind.</strong> Statements such as <code>CREATE TABLE</code> and <code>ALTER TABLE</code> commit at once on these servers and can't be rolled back. Put one schema change in each file, so there is no &quot;half done&quot;. For these two databases, <code>_migrations</code> records each file before it runs and marks it complete afterwards. If a file stops partway, the next <code>sql.migrate</code> fails and names it instead of running it a second time: repair the schema by hand, then mark the file with <code>tsootr db migrate --resolved &lt;name&gt;</code>.</p>
+<h2 id="errors">Errors</h2>
+<figure class="code"><pre tabindex="0"><code><i class="c">// declared in std/sql</i>
+<i class="k">@derive</i>(<i class="t">Error</i>, <i class="t">Debug</i>)
+<i class="k">enum</i> <i class="t">Error</i> {                                     <i class="c">// sql.Error</i>
+    @{ msg: <i class="s">&quot;no row found&quot;</i> }
+    <i class="t">NotFound</i>,
+
+    @{ msg: <i class="s">&quot;expected one row, got </i>{count}<i class="s">&quot;</i> }
+    <i class="t">TooManyRows</i>(count: <i class="t">Int</i>),
+
+    @{ msg: <i class="s">&quot;unique constraint </i>{constraint}<i class="s"> violated&quot;</i> }
+    <i class="t">UniqueViolation</i>(constraint: <i class="t">Str</i>),
+
+    @{ msg: <i class="s">&quot;foreign key constraint </i>{constraint}<i class="s"> violated&quot;</i> }
+    <i class="t">ForeignKeyViolation</i>(constraint: <i class="t">Str</i>),
+
+    @{ msg: <i class="s">&quot;cannot map column </i>{column}<i class="s">: </i>{reason}<i class="s">&quot;</i> }
+    <i class="t">Mapping</i>(column: <i class="t">Str</i>, reason: <i class="t">Str</i>),
+
+    @{ msg: <i class="s">&quot;could not connect to the database: </i>{reason}<i class="s">&quot;</i> }
+    <i class="t">Connect</i>(reason: <i class="t">Str</i>),
+
+    @{ msg: <i class="s">&quot;timed out waiting for a connection&quot;</i> }
+    <i class="t">PoolTimeout</i>,
+
+    @{ msg: <i class="s">&quot;database error </i>{code}<i class="s">: </i>{message}<i class="s">&quot;</i> }
+    <i class="t">Database</i>(code: <i class="t">Str</i>, message: <i class="t">Str</i>),
+}</code></pre></figure>
+<p>The variants are the same for every database. <code>constraint</code> is the name of the constraint, or of the key on MySQL and MariaDB (<code>email</code>, without the table name that MySQL puts in front). <code>Database.code</code> is the server's own code: <code>&quot;42601&quot;</code> for a syntax error on PostgreSQL, <code>&quot;1064&quot;</code> on MySQL and MariaDB.</p>
+<p><code>UniqueViolation</code> makes &quot;already exists&quot; easy to report without checking first:</p>
+<figure class="code"><pre tabindex="0"><code><i class="k">@derive</i>(<i class="t">Error</i>, <i class="t">Debug</i>)
+<i class="k">enum</i> <i class="t">UserError</i> {
+    @{ msg: <i class="s">&quot;</i>{email}<i class="s"> is already registered&quot;</i> }
+    <i class="t">Duplicate</i>(email: <i class="t">Str</i>),
+
+    @{ msg: <i class="s">&quot;database error&quot;</i>, source: cause }
+    <i class="t">Db</i>(cause: sql.<i class="t">Error</i>),
+}
+
+<i class="k">fn</i> <i class="f">register</i>(db: <i class="t">Db</i>, email: <i class="t">Str</i>) -&gt; () <i class="k">fails</i> <i class="t">UserError</i> {
+    _ = db.<i class="f">execute</i>(<i class="s">sql&quot;INSERT INTO users (email, name) VALUES (</i>{email}<i class="s">, &#x27;&#x27;)&quot;</i>) <i class="k">catch</i> {
+        .<i class="t">UniqueViolation</i>(_) =&gt; <i class="k">fail</i> <i class="t">UserError</i>.<i class="t">Duplicate</i>(email: email),
+        e =&gt; <i class="k">fail</i> <i class="t">UserError</i>.<i class="t">Db</i>(cause: e),
+    };
+}
+
+<i class="k">val</i> db = <i class="k">try</i> <i class="f">sample_db</i>();
+<i class="f">register</i>(db, <i class="s">&quot;ada@example.com&quot;</i>) <i class="k">catch</i> { e =&gt; <i class="f">println</i>(e) };
+<i class="c">// Output: ada@example.com is already registered</i></code></pre></figure>
+<h2 id="testing">Testing</h2>
+<div class="tw"><table><thead>
+<tr>
+<th>Option</th>
+<th>Use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>sqlite.open(&quot;:memory:&quot;)</code></td>
+<td>fast tests of code that sticks to standard SQL. It doesn't show how another server compares text, or run syntax such as <code>ON DUPLICATE KEY UPDATE</code></td>
+</tr>
+<tr>
+<td><code>testing.postgres()</code>, <code>testing.mysql()</code>, <code>testing.mariadb()</code></td>
+<td>a real, throwaway server in a container, dropped at the end of the test (<a href="testing.html#throwaway-services">testing</a>)</td>
+</tr>
+<tr>
+<td>a capability trait over the repository</td>
+<td>the usual choice for handler tests: fake the repository, not the database (<a href="../book/12-capabilities.html#user-defined-capabilities-dependency-injection">12</a>)</td>
+</tr>
+</tbody>
+</table></div><h2 id="see-also">See also</h2>
+<ul>
+<li><a href="../book/14-building-a-web-service.html#sql">14</a> for a service built on it.</li>
+<li><a href="redis.html">redis</a> for caching query results.</li>
+<li><a href="math.html#decimal">math</a> for <code>numeric</code> columns, and <a href="uuid.html">uuid</a> for <code>uuid</code> columns.</li>
+<li><a href="testing.html#throwaway-services">testing</a> for throwaway database servers.</li>
+</ul>
+<h2 id="design-rationale">Design rationale</h2>
+<ul>
+<li><strong>Queries are templates.</strong> A query built by joining strings is one forgotten escape away from SQL injection. <code>sql&quot;…&quot;</code> sends every interpolated value as a parameter, and a plain <code>Str</code> isn't accepted where a query is expected.</li>
+<li><strong>One interface, several drivers.</strong> Code written against <code>Db</code> runs on each supported database; the SQL itself is sent as written, because hiding the differences between databases would hide their behaviour too.</li>
+<li><strong>Transactions roll back unless committed.</strong> A <code>Tx</code> dropped without <code>commit()</code> rolls back, so an early return or a failure can't leave half a change.</li>
+<li><strong>Errors by meaning.</strong> <code>UniqueViolation</code> and <code>ForeignKeyViolation</code> are the same on every database, so &quot;already exists&quot; is handled without parsing server messages.</li>
+</ul>
+<p class="edit"><a href="https://github.com/tsootr/std-docs/blob/main/sql.md">See this page on GitHub</a></p><nav class="step" aria-label="Previous and next"><a href="xml.html"><span>Previous</span>std/xml</a><a class="nx" href="redis.html" style="background:#6db351"><span>Next</span>std/redis</a></nav></main>
+<aside class="toc"><nav aria-label="On this page"><h2>On this page</h2><ul><li><a href="#queries-are-templates-never-strings">Queries are templates, never strings</a></li><li><a href="#connecting">Connecting</a></li><li><a href="#db-methods">Db methods</a></li><li><a href="#transactions-tx">Transactions: Tx</a></li><li><a href="#mapping-rows-deriverow">Mapping rows: @derive(Row)</a></li><li><a href="#mysql-and-mariadb">MySQL and MariaDB</a></li><li><a href="#migrations">Migrations</a></li><li><a href="#errors">Errors</a></li><li><a href="#testing">Testing</a></li><li><a href="#see-also">See also</a></li><li><a href="#design-rationale">Design rationale</a></li></ul></nav></aside></div>
+<footer class="g ink"><span>Tsootr is open source under MIT or Apache 2.0, as you choose.</span><a href="https://github.com/tsootr/">github.com/tsootr</a></footer>
+</body></html>

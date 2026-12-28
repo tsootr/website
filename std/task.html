@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tasks, scopes and channels: std/task · Tsootr</title>
+<meta name="description" content="Running work concurrently. Everything on this page is in the prelude: scope, spawn, select and parallel for are part of the language (13), and the types and functions below support them.">
+<link rel="icon" href="../assets/favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;600;700&family=Geist+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar g" style="background:#6db351"><a class="brand" href="../index.html"><svg class="word" viewBox="281 863 684 127" role="img" aria-label="Tsootr" fill="currentColor" fill-rule="evenodd"><path d="M281 865.3H421.1L403.5 886.9H359.5V988.7H331.9V886.9H281Z"/><path d="M508.4 891.4H437C421 891.4 404.9 900 404.9 921C404.9 937 415 946.3 434 948.6L470 953.2C478 954.2 482 956.5 482 961C482 966 478 968.8 470 968.8H405.2V988.7H474C492 988.7 512.1 979 512.1 961C512.1 946.5 497 937.6 484 935.9L443 930.4C436 929.4 432.9 926 432.9 921C432.9 915 437 911 446 911H498.1Z"/><path d="M558.6 889.9H608.3a36 36 0 0 1 36 36V952.9a36 36 0 0 1-36 36H558.6a36 36 0 0 1-36-36V925.9a36 36 0 0 1 36-36ZM565.9 910.7a16 16 0 0 0-16 16V952.9a16 16 0 0 0 16 16H601.5a16 16 0 0 0 16-16V926.7a16 16 0 0 0-16-16Z"/><path d="M695.4 889.9H745.1a36 36 0 0 1 36 36V952.9a36 36 0 0 1-36 36H695.4a36 36 0 0 1-36-36V925.9a36 36 0 0 1 36-36ZM702.7 910.7a16 16 0 0 0-16 16V952.9a16 16 0 0 0 16 16H738.3a16 16 0 0 0 16-16V926.7a16 16 0 0 0-16-16Z"/><path d="M803.1 863.7H830.8V890.4H876V911H830.8V952.5a16 16 0 0 0 16 16H876V988.7H837.1a34 34 0 0 1-34-34Z"/><path d="M964.2 889.9V910.7H937.5a16 16 0 0 0-16 16V988.7H893.9V925.9a36 36 0 0 1 36-36Z"/></svg></a><nav aria-label="Main"><a href="../book/index.html">Book</a><a href="../reference/index.html">Reference</a><a href="index.html" class=in>Standard library</a><a href="../examples/index.html">Examples</a><a href="https://github.com/tsootr/">GitHub</a></nav></header><div class="title" style="background:#6db351"><div class="g"><a class="up" href="index.html">Standard library</a><h1>Tasks, scopes and channels: <code>std/task</code></h1></div><svg preserveAspectRatio="xMidYMid slice" viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" fill="#f3d559"/><path d="M18 24V78A32 13 0 0 0 82 78V24Z" fill="#3a9bc8"/><path d="M18 42A32 13 0 0 0 82 42V60A32 13 0 0 1 18 60Z" fill="#fff"/><ellipse cx="50" cy="24" rx="32" ry="13" fill="#f4813e"/></svg></div>
+<div class="doc"><div class="side"><button class="menu" aria-expanded="false" aria-controls="side">All of standard library</button><nav id="side" aria-label="Standard library"><h2>Always there</h2><ul><li><a href="prelude.html">prelude</a></li><li><a href="str.html">str</a></li><li><a href="list.html">list</a></li><li><a href="map.html">map</a></li><li><a href="set.html">set</a></li><li><a href="iter.html">iter</a></li><li><a href="option-result.html">option-result</a></li><li><a href="task.html" aria-current=page>task</a></li><li><a href="sync.html">sync</a></li></ul><h2>With an import</h2><ul><li><a href="collections.html">std/collections <small>planned</small></a></li><li><a href="time.html">std/time <small>planned</small></a></li><li><a href="time-locale.html">std/time/locale <small>planned</small></a></li><li><a href="fs.html">std/fs</a></li><li><a href="io.html">std/io</a></li><li><a href="cli.html">std/cli</a></li><li><a href="term.html">std/term</a></li><li><a href="tui.html">std/tui <small>planned</small></a></li><li><a href="os.html">std/os</a></li><li><a href="net.html">std/net</a></li><li><a href="tls.html">std/tls <small>planned</small></a></li><li><a href="http.html">std/http</a></li><li><a href="json.html">std/json</a></li><li><a href="toml.html">std/toml <small>planned</small></a></li><li><a href="yaml.html">std/yaml <small>planned</small></a></li><li><a href="html.html">std/html <small>planned</small></a></li><li><a href="xml.html">std/xml <small>planned</small></a></li><li><a href="sql.html">std/sql <small>planned</small></a></li><li><a href="redis.html">std/redis <small>planned</small></a></li><li><a href="mail.html">std/mail <small>planned</small></a></li><li><a href="log.html">std/log <small>planned</small></a></li><li><a href="metrics.html">std/metrics <small>planned</small></a></li><li><a href="config.html">std/config <small>planned</small></a></li><li><a href="crypto.html">std/crypto <small>planned</small></a></li><li><a href="crypto-raw.html">std/crypto/raw <small>planned</small></a></li><li><a href="hash.html">std/hash</a></li><li><a href="uuid.html">std/uuid <small>planned</small></a></li><li><a href="image.html">std/image <small>planned</small></a></li><li><a href="compress.html">std/compress <small>planned</small></a></li><li><a href="archive.html">std/archive <small>planned</small></a></li><li><a href="wire.html">std/wire <small>planned</small></a></li><li><a href="encoding.html">std/encoding <small>planned</small></a></li><li><a href="math.html">std/math <small>planned</small></a></li><li><a href="simd.html">std/simd <small>planned</small></a></li><li><a href="gpu.html">std/gpu <small>planned</small></a></li><li><a href="gpu-ops.html">std/gpu/ops <small>planned</small></a></li><li><a href="unicode.html">std/unicode <small>planned</small></a></li><li><a href="regex.html">std/regex <small>planned</small></a></li><li><a href="interop.html">std/interop</a></li><li><a href="template.html">std/template</a></li><li><a href="testing.html">std/testing</a></li></ul></nav></div>
+<main id="main" class="text"><p class="intro">Running work concurrently. Everything on this page is in the prelude: <code>scope</code>, <code>spawn</code>, <code>select</code> and <code>parallel for</code> are part of the language (<a href="../book/13-concurrency.html">13</a>), and the types and functions below support them.</p><figure class="code"><pre tabindex="0"><code><i class="k">fn</i> <i class="f">fetch</i>(what: <i class="t">Str</i>, d: <i class="t">Duration</i>) -&gt; <i class="t">Str</i> <i class="k">with</i> <i class="t">Clock</i> {
+    <i class="f">sleep</i>(d);                                       <i class="c">// stands for a network call</i>
+    what
+}
+
+<i class="k">val</i> started = <i class="t">Time</i>.<i class="f">now</i>();
+<i class="k">val</i> page = <i class="k">scope</i> {
+    <i class="k">val</i> user = <i class="k">spawn</i> <i class="f">fetch</i>(<i class="s">&quot;user&quot;</i>, <i class="n">100ms</i>);          <i class="c">// both calls run at the same time</i>
+    <i class="k">val</i> orders = <i class="k">spawn</i> <i class="f">fetch</i>(<i class="s">&quot;orders&quot;</i>, <i class="n">100ms</i>);
+    <i class="s">&quot;</i>{user.<i class="f">join</i>()}<i class="s"> + </i>{orders.<i class="f">join</i>()}<i class="s">&quot;</i>
+};                                                  <i class="c">// the scope waits for both tasks</i>
+<i class="f">println</i>(<i class="s">&quot;</i>{page}<i class="s"> in </i>{<i class="t">Time</i>.<i class="f">now</i>() - started}<i class="s">&quot;</i>);
+<i class="c">// Output: user + orders in 100ms</i></code></pre></figure>
+<p>Guide: <a href="../book/13-concurrency.html">13 — Concurrency</a>. The exact rules are in <a href="../reference/concurrency.html">concurrency</a>.</p>
+<p>The rules in brief: <code>spawn</code> is only allowed inside a <code>scope</code> (or with a <code>Spawner</code>), the scope doesn't end until all its tasks have finished, and a failure or panic in one task cancels the others.</p>
+<h2 id="taskt-e"><code>Task&lt;T, E&gt;</code></h2>
+<p>What <code>spawn expr</code> returns: a handle to a running task whose result is a <code>T</code> or a failure <code>E</code> (<code>Never</code> if it can't fail). It is second-class: it can't be stored or returned, so it can't outlive its scope.</p>
+<div class="tw"><table><thead>
+<tr>
+<th>Signature</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>fn join(own self) -&gt; T fails E</code></td>
+<td>waits for the task and returns its result</td>
+</tr>
+<tr>
+<td><code>fn cancel(own self) -&gt; ()</code></td>
+<td>asks the task to stop at its next suspension point; the handle is used up, so the task can't be joined afterwards</td>
+</tr>
+<tr>
+<td><code>fn is_done(self) -&gt; Bool</code></td>
+<td>whether the task has finished, without waiting</td>
+</tr>
+</tbody>
+</table></div><p>A task that is never joined still runs to the end of the scope. If it fails and nobody joins it, the scope cancels the others and re-raises the failure. The exact rule for the types of these errors is in <a href="../reference/concurrency.html#failure-and-cancellation">concurrency</a>.</p>
+<h2 id="spawner"><code>Spawner</code></h2>
+<p>The scope itself, named with <code>scope as s</code>, so that a helper function can start tasks in it: <code>s.spawn work()</code>. Second-class, like <code>Task</code>.</p>
+<h2 id="functions">Functions</h2>
+<div class="tw"><table><thead>
+<tr>
+<th>Signature</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>sleep(d: Duration) -&gt; () with Clock</code></td>
+<td>suspends the task; under <code>FakeClock</code> it completes instantly once every task is waiting</td>
+</tr>
+<tr>
+<td><code>timeout(d: Duration) { … }</code> with <code>Clock</code></td>
+<td>a scope with a deadline; fails with <code>TimedOut</code> when it passes, cancelling everything inside</td>
+</tr>
+<tr>
+<td><code>race { spawn a; spawn b }</code></td>
+<td>the first successful result wins and the others are cancelled; fails only if all fail</td>
+</tr>
+<tr>
+<td><code>check_cancel() -&gt; ()</code></td>
+<td>a suspension point for long CPU loops</td>
+</tr>
+<tr>
+<td><code>isolate&lt;T, E&gt;(f: fn() -&gt; T fails E) -&gt; Result&lt;T, TaskPanicked&gt; fails E</code></td>
+<td>runs <code>f</code> in its own task scope; a panic inside becomes <code>err(TaskPanicked)</code>, errors of <code>f</code> propagate (<a href="../book/16-contracts.html#handling-violations">16</a>)</td>
+</tr>
+<tr>
+<td><code>after(d: Duration)</code> with <code>Clock</code></td>
+<td>a <code>select</code> arm that fires after <code>d</code></td>
+</tr>
+<tr>
+<td><code>spawn_blocking(f: fn() -&gt; T) -&gt; Task&lt;T, Never&gt;</code></td>
+<td>runs code that blocks its thread (a call into a foreign library) on a separate thread pool</td>
+</tr>
+</tbody>
+</table></div><figure class="code"><pre tabindex="0"><code><i class="k">val</i> slow = <i class="f">timeout</i>(<i class="n">50ms</i>) { <i class="f">sleep</i>(<i class="n">1s</i>); <i class="s">&quot;done&quot;</i> } <i class="k">catch</i> { _ =&gt; <i class="s">&quot;gave up&quot;</i> };
+<i class="f">println</i>(slow);
+<i class="k">val</i> first = race {
+    <i class="k">spawn</i> { <i class="f">sleep</i>(<i class="n">30ms</i>); <i class="s">&quot;replica a&quot;</i> };
+    <i class="k">spawn</i> { <i class="f">sleep</i>(<i class="n">10ms</i>); <i class="s">&quot;replica b&quot;</i> }
+};
+<i class="f">println</i>(first);
+<i class="k">val</i> outcome = <i class="f">isolate</i>(<i class="k">fn</i>() =&gt; { <i class="f">panic</i>(<i class="s">&quot;bug in job 7&quot;</i>); <i class="n">0</i> });
+<i class="f">println</i>(outcome.<i class="f">is_err</i>());
+<i class="c">// Output:</i>
+<i class="c">// gave up</i>
+<i class="c">// replica b</i>
+<i class="c">// true</i></code></pre></figure>
+<h2 id="standard-errors">Standard errors</h2>
+<figure class="code"><pre tabindex="0"><code><i class="c">// declared in the prelude</i>
+<i class="k">@derive</i>(<i class="t">Error</i>, <i class="t">Eq</i>, <i class="t">Debug</i>)
+@{ msg: <i class="s">&quot;deadline of </i>{after}<i class="s"> exceeded&quot;</i> }
+<i class="k">struct</i> <i class="t">TimedOut</i> { after: <i class="t">Duration</i> }
+
+<i class="k">@derive</i>(<i class="t">Error</i>, <i class="t">Debug</i>)
+@{ msg: <i class="s">&quot;task panicked: </i>{message}<i class="s">&quot;</i> }
+<i class="k">struct</i> <i class="t">TaskPanicked</i> { message: <i class="t">Str</i>, backtrace: <i class="t">Backtrace</i> }
+
+<i class="c">/// The functions that were active, the innermost first. Shown with one</i>
+<i class="c">/// line for each: `at src/main.tsr:2:5 in `third``.</i>
+<i class="k">struct</i> <i class="t">Backtrace</i> { … }</code></pre></figure>
+<p>A cancelled task has no error: it stops at its next suspension point (I/O, <code>sleep</code>, <code>join</code>, a channel operation, a lock, <code>check_cancel()</code>). <code>defer</code> and <code>Drop</code> run normally while it unwinds, and no <code>catch</code> stops it. A <code>defer</code> action or a <code>drop</code> that has begun is always finished first.</p>
+<h2 id="channels">Channels</h2>
+<p>A channel passes values from one task to another. It comes as a pair: a <code>Sender&lt;T&gt;</code> and a <code>Receiver&lt;T&gt;</code>. Channels are bounded: <code>send</code> waits when the buffer is full, which slows down a producer that is faster than its consumer.</p>
+<figure class="code"><pre tabindex="0"><code><i class="k">val</i> incoming = [<i class="s">&quot;order-1&quot;</i>, <i class="s">&quot;order-2&quot;</i>, <i class="s">&quot;order-3&quot;</i>];
+<i class="k">val</i> (tx, rx) = channel&lt;<i class="t">Str</i>&gt;(capacity: <i class="n">100</i>);
+<i class="k">scope</i> {
+    <i class="k">spawn</i> {
+        <i class="k">for</i> order <i class="k">in</i> <i class="k">own</i> incoming { tx.<i class="f">send</i>(order) <i class="k">catch</i> { _ =&gt; <i class="k">break</i> }; }
+        tx.<i class="f">close</i>();
+    }
+    <i class="k">spawn</i> {
+        <i class="k">for</i> order <i class="k">in</i> rx { <i class="f">println</i>(<i class="s">&quot;shipping </i>{order}<i class="s">&quot;</i>); }   <i class="c">// ends when the channel is closed and empty</i>
+    }
+}
+<i class="c">// Output:</i>
+<i class="c">// shipping order-1</i>
+<i class="c">// shipping order-2</i>
+<i class="c">// shipping order-3</i></code></pre></figure>
+<div class="tw"><table><thead>
+<tr>
+<th>Signature</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>channel&lt;T&gt;(capacity: Int) -&gt; (Sender&lt;T&gt;, Receiver&lt;T&gt;)</code></td>
+<td><code>capacity: 0</code> hands each value over directly; there is no channel without a limit</td>
+</tr>
+<tr>
+<td><code>channel.broadcast&lt;T&gt;(capacity: Int = 64) -&gt; (Sender&lt;T&gt;, Subscriber&lt;T&gt;)</code></td>
+<td>every subscriber receives every value; <code>sub.copy()</code> adds a subscriber. Senders never wait for slow subscribers: one that falls <code>capacity</code> values behind skips the oldest, and <code>fn missed(self) -&gt; Int</code> on <code>Subscriber</code> counts them</td>
+</tr>
+<tr>
+<td><strong><code>Sender&lt;T&gt;</code></strong></td>
+<td>the sending end; <code>Copy</code>, so several tasks can produce</td>
+</tr>
+<tr>
+<td><code>fn send(self, own x: T) -&gt; () fails Closed</code></td>
+<td>waits while full; fails if the receiver is gone</td>
+</tr>
+<tr>
+<td><code>fn try_send(self, own x: T) -&gt; () fails Closed, Full</code></td>
+<td>doesn't wait</td>
+</tr>
+<tr>
+<td><code>fn close(self) -&gt; ()</code></td>
+<td>dropping the last sender also closes the channel</td>
+</tr>
+<tr>
+<td><code>fn copy(self) -&gt; Sender&lt;T&gt;</code></td>
+<td>another producer</td>
+</tr>
+<tr>
+<td><strong><code>Receiver&lt;T&gt;</code></strong></td>
+<td>the receiving end; one per channel</td>
+</tr>
+<tr>
+<td><code>fn recv(self) -&gt; Option&lt;T&gt;</code></td>
+<td>waits; <code>none</code> once closed and empty</td>
+</tr>
+<tr>
+<td><code>fn try_recv(self) -&gt; Option&lt;T&gt;</code></td>
+<td>doesn't wait</td>
+</tr>
+<tr>
+<td><code>fn len(self) -&gt; Int</code></td>
+<td>values waiting in the buffer</td>
+</tr>
+<tr>
+<td><code>for x in rx { … }</code></td>
+<td><code>Receiver</code> is iterable</td>
+</tr>
+</tbody>
+</table></div><p><code>Receiver</code> is not <code>Copy</code>: a channel has one consumer. For several consumers that share the work, use <a href="sync.html#workqueuet"><code>WorkQueue</code></a>; for several consumers that each see everything, use <code>channel.broadcast</code>.</p>
+<figure class="code"><pre tabindex="0"><code><i class="c">// declared in the prelude</i>
+<i class="k">@derive</i>(<i class="t">Error</i>, <i class="t">Eq</i>, <i class="t">Debug</i>)
+@{ msg: <i class="s">&quot;the channel is closed&quot;</i> }
+<i class="k">struct</i> <i class="t">Closed</i> {}
+
+<i class="k">@derive</i>(<i class="t">Error</i>, <i class="t">Eq</i>, <i class="t">Debug</i>)
+@{ msg: <i class="s">&quot;the channel is full&quot;</i> }
+<i class="k">struct</i> <i class="t">Full</i> {}</code></pre></figure>
+<h2 id="select"><code>select</code></h2>
+<p>Waits on several channel operations and runs the first that is ready (<a href="../book/13-concurrency.html#select">13</a>):</p>
+<figure class="code"><pre tabindex="0"><code><i class="k">val</i> (jobs_tx, jobs) = channel&lt;<i class="t">Str</i>&gt;(capacity: <i class="n">10</i>);
+<i class="k">val</i> (stop_tx, shutdown) = channel&lt;()&gt;(capacity: <i class="n">1</i>);
+<i class="k">scope</i> {
+    <i class="k">spawn</i> {
+        <i class="k">try</i> jobs_tx.<i class="f">send</i>(<i class="s">&quot;resize&quot;</i>);
+        <i class="f">sleep</i>(<i class="n">45s</i>);                                 <i class="c">// a quiet period</i>
+        <i class="k">try</i> stop_tx.<i class="f">send</i>(());
+    }
+    <i class="k">loop</i> {
+        <i class="k">select</i> {
+            job = jobs.<i class="f">recv</i>()       =&gt; <i class="f">println</i>(<i class="s">&quot;job </i>{job ?? <i class="k">break</i>}<i class="s">&quot;</i>),
+            _   = shutdown.<i class="f">recv</i>()   =&gt; <i class="k">break</i>,
+            <i class="f">after</i>(<i class="n">30s</i>)              =&gt; <i class="f">println</i>(<i class="s">&quot;idle&quot;</i>),
+        }
+    }
+}
+<i class="f">println</i>(<i class="s">&quot;stopped&quot;</i>);
+<i class="c">// Output:</i>
+<i class="c">// job resize</i>
+<i class="c">// idle</i>
+<i class="c">// stopped</i></code></pre></figure>
+<h2 id="errors">Errors</h2>
+<p><code>TimedOut</code> and <code>TaskPanicked</code> are described in <a href="#standard-errors">Standard errors</a>, and <code>Closed</code> and <code>Full</code> with <a href="#channels">channels</a>. All are in the prelude.</p>
+<h2 id="testing">Testing</h2>
+<ul>
+<li>Under <code>FakeClock</code>, <code>sleep</code>, <code>timeout</code> and <code>after</code> take no real time: a sleeping task resumes when every other task is waiting, so tests of timeouts are instant and repeatable (<a href="testing.html#fakes">testing</a>).</li>
+<li><code>@deterministic</code> tests run tasks in a reproducible order and replay a failing interleaving from its seed (<a href="../book/11-testing.html#testing-concurrent-code">11</a>).</li>
+</ul>
+<h2 id="see-also">See also</h2>
+<ul>
+<li><a href="sync.html">sync</a> for shared state: <code>Arc</code>, <code>Mutex</code>, <code>Atomic</code>, <code>WorkQueue</code>.</li>
+<li><a href="../book/13-concurrency.html">13</a> for the guide, and <a href="../reference/concurrency.html">concurrency</a> for the exact rules.</li>
+<li><a href="../reference/runtime.html#scheduler">runtime</a> for how tasks are scheduled.</li>
+</ul>
+<h2 id="design-rationale">Design rationale</h2>
+<ul>
+<li><strong>Structured concurrency.</strong> Every task belongs to a scope that waits for it, so no task outlives the values it borrows, and no failure is lost in a task nobody watches.</li>
+<li><strong>Bounded channels.</strong> An unbounded queue hides a producer that is faster than its consumer until memory runs out. A bound makes the producer wait, which spreads back-pressure to where the work comes from.</li>
+<li><strong>Panics are not errors.</strong> <code>catch</code> handles expected failures; a panic is a bug. <code>isolate</code> is the one place that turns a panic into a value, for workers that must keep going after one job crashes.</li>
+</ul>
+<p class="edit"><a href="https://github.com/tsootr/std-docs/blob/main/task.md">See this page on GitHub</a></p><nav class="step" aria-label="Previous and next"><a href="option-result.html"><span>Previous</span>option-result</a><a class="nx" href="sync.html" style="background:#6db351"><span>Next</span>sync</a></nav></main>
+<aside class="toc"><nav aria-label="On this page"><h2>On this page</h2><ul><li><a href="#taskt-e">Task&lt;T, E&gt;</a></li><li><a href="#spawner">Spawner</a></li><li><a href="#functions">Functions</a></li><li><a href="#standard-errors">Standard errors</a></li><li><a href="#channels">Channels</a></li><li><a href="#select">select</a></li><li><a href="#errors">Errors</a></li><li><a href="#testing">Testing</a></li><li><a href="#see-also">See also</a></li><li><a href="#design-rationale">Design rationale</a></li></ul></nav></aside></div>
+<footer class="g ink"><span>Tsootr is open source under MIT or Apache 2.0, as you choose.</span><a href="https://github.com/tsootr/">github.com/tsootr</a></footer>
+</body></html>

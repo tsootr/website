@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Memory · Tsootr</title>
+<meta name="description" content="The rules of ownership, copies, moves, borrows, exclusivity and destruction. The book explains them in 06. How the runtime allocates and frees memory is in runtime.">
+<link rel="icon" href="../assets/favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;600;700&family=Geist+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar g" style="background:#63bcda"><a class="brand" href="../index.html"><svg class="word" viewBox="281 863 684 127" role="img" aria-label="Tsootr" fill="currentColor" fill-rule="evenodd"><path d="M281 865.3H421.1L403.5 886.9H359.5V988.7H331.9V886.9H281Z"/><path d="M508.4 891.4H437C421 891.4 404.9 900 404.9 921C404.9 937 415 946.3 434 948.6L470 953.2C478 954.2 482 956.5 482 961C482 966 478 968.8 470 968.8H405.2V988.7H474C492 988.7 512.1 979 512.1 961C512.1 946.5 497 937.6 484 935.9L443 930.4C436 929.4 432.9 926 432.9 921C432.9 915 437 911 446 911H498.1Z"/><path d="M558.6 889.9H608.3a36 36 0 0 1 36 36V952.9a36 36 0 0 1-36 36H558.6a36 36 0 0 1-36-36V925.9a36 36 0 0 1 36-36ZM565.9 910.7a16 16 0 0 0-16 16V952.9a16 16 0 0 0 16 16H601.5a16 16 0 0 0 16-16V926.7a16 16 0 0 0-16-16Z"/><path d="M695.4 889.9H745.1a36 36 0 0 1 36 36V952.9a36 36 0 0 1-36 36H695.4a36 36 0 0 1-36-36V925.9a36 36 0 0 1 36-36ZM702.7 910.7a16 16 0 0 0-16 16V952.9a16 16 0 0 0 16 16H738.3a16 16 0 0 0 16-16V926.7a16 16 0 0 0-16-16Z"/><path d="M803.1 863.7H830.8V890.4H876V911H830.8V952.5a16 16 0 0 0 16 16H876V988.7H837.1a34 34 0 0 1-34-34Z"/><path d="M964.2 889.9V910.7H937.5a16 16 0 0 0-16 16V988.7H893.9V925.9a36 36 0 0 1 36-36Z"/></svg></a><nav aria-label="Main"><a href="../book/index.html">Book</a><a href="index.html" class=in>Reference</a><a href="../std/index.html">Standard library</a><a href="../examples/index.html">Examples</a><a href="https://github.com/tsootr/">GitHub</a></nav></header><div class="title" style="background:#63bcda"><div class="g"><a class="up" href="index.html">Reference</a><h1>Memory</h1></div><svg preserveAspectRatio="xMidYMid slice" viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" fill="#f3d559"/><path d="M12 18H88V82H12Z" fill="#171310"/><path d="M12 18H88V32H12Z" fill="#fff"/><path d="M25 44L39 56L25 68M47 69H69" stroke="#f3d559" stroke-width="8" fill="none"/></svg></div>
+<div class="doc"><div class="side"><button class="menu" aria-expanded="false" aria-controls="side">All of reference</button><nav id="side" aria-label="Reference"><h2>The language</h2><ul><li><a href="names-and-bindings.html">Names and bindings</a></li><li><a href="expressions.html">Expressions and control flow</a></li><li><a href="functions.html">Functions</a></li><li><a href="types.html">Types</a></li><li><a href="memory.html" aria-current=page>Memory</a></li><li><a href="errors.html">Errors</a></li><li><a href="modules.html">Modules and packages</a></li><li><a href="capabilities.html">Capabilities</a></li><li><a href="concurrency.html">Concurrency</a></li><li><a href="attributes.html">Compile-time code and attributes</a></li><li><a href="interop.html">Calling C</a></li><li><a href="contracts.html">Contracts</a></li><li><a href="testing.html">Tests</a></li><li><a href="kernels.html">Kernels</a></li><li><a href="diagnostics.html">Diagnostics</a></li></ul><h2>Syntax, types and tools</h2><ul><li><a href="grammar.html">Grammar</a></li><li><a href="keywords.html">Keywords</a></li><li><a href="operators.html">Operators</a></li><li><a href="builtin-types.html">Built-in types</a></li><li><a href="runtime.html">Runtime</a></li><li><a href="cli.html">The <code>tsootr</code> tool</a></li><li><a href="system-layer.html">The system layer</a></li><li><a href="glossary.html">Glossary</a></li></ul></nav></div>
+<main id="main" class="text"><p class="intro">The rules of ownership, copies, moves, borrows, exclusivity and destruction. The book explains them in <a href="../book/06-memory.html">06</a>. How the runtime allocates and frees memory is in <a href="runtime.html">runtime</a>.</p><h2 id="values">Values</h2>
+<ol>
+<li>Every variable owns its value. Assigning, passing or returning a value never makes two variables refer to the same mutable data.</li>
+<li>A program can't take the address of a value, and there is no pointer arithmetic. (The <a href="system-layer.html">system layer</a> of the standard library is the only exception.)</li>
+<li>Functions return owned values. A function can't return a borrow.</li>
+</ol>
+<h2 id="plain-types-and-copies">Plain types and copies</h2>
+<ol>
+<li>These types are <code>Plain</code>: the number types, <code>Bool</code>, <code>Char</code>, <code>Duration</code>, <code>Time</code>, <code>()</code>, tuples and fixed-size arrays of <code>Plain</code> types, <code>Option&lt;T&gt;</code> when <code>T</code> is <code>Plain</code>, and structs and enums declared with <code>@derive(Plain)</code>. <code>@derive(Plain)</code> requires every field to be <code>Plain</code>, and no <code>impl</code> block of the type may have a <code>with</code> clause (<code>E0609</code>). A generic type that derives it is <code>Plain</code> for the type arguments that make all its fields <code>Plain</code>. <code>Plain</code> can't be implemented by hand (<code>E0609</code>).</li>
+<li>A value of a <code>Plain</code> type is copied implicitly wherever it is used. A <code>Plain</code> type also implements <code>Copy</code>.</li>
+<li><code>@derive(Plain)</code> on a type larger than 64 bytes is rejected (lint <a href="cli.html#lints"><code>large-plain</code></a>).</li>
+<li>Any other value is duplicated only by calling <code>.copy()</code>, which exists when the type implements <code>Copy</code>. Types that represent a unique resource (<code>File</code>, <code>TcpStream</code>, <code>Mutex</code>, <code>Task</code>) don't implement <code>Copy</code>.</li>
+<li>A <code>Str</code>, a <code>Bytes</code>, an <code>Rc</code> or an <code>Arc</code> is copied implicitly too, wherever a use needs ownership and isn't the last one. So is an <code>Option</code> or a tuple made of these types and <code>Plain</code> ones. Such a copy shares what is on the heap and counts it, which takes the same short time whatever the size. What a shared <code>Str</code> or <code>Bytes</code> holds is copied when one of its owners changes it. No other type that isn't <code>Plain</code> is copied implicitly: a struct that holds a <code>Str</code> needs <code>.copy()</code>.</li>
+</ol>
+<h2 id="moves">Moves</h2>
+<ol>
+<li>Where ownership is needed (a binding, an <code>own</code> parameter, a struct field, a return value, an escaping capture), the last use of a variable moves its value. A borrow that lasts longer, such as that of a running task, a loop or a <code>using</code>, counts as a use until it ends: a value that is copied implicitly is copied before that, and moving any other value is an error (<code>E0310</code>).</li>
+<li>A use that needs ownership and is not the last use of the variable is an error, unless the type is copied implicitly. When the type implements <code>Copy</code>, the error is at that use (<code>E0302</code>), with a fix-it that inserts <code>.copy()</code>. When it doesn't, no copy is possible: the use moves the value, and the error is at the later use (<code>E0301</code>).</li>
+<li>In a loop, the uses of the next pass come after those of this one. A variable declared outside the loop is therefore moved in it only if the loop is left, or the variable gets a new value, before the next use.</li>
+<li>A value moved in one branch of an <code>if</code> or <code>match</code> counts as moved after it. Using it there is an error, whichever branch ran.</li>
+<li>Only an owner can give a value away. Moving out of something borrowed is an error (<code>E0303</code>), unless the type is copied implicitly: a default parameter, a <code>mut</code> parameter, a variable of a <code>for</code> loop without <code>own</code>, a variable of a pattern that borrows, an element <code>v[i]</code>, a module-level <code>val</code>, or a variable captured by a closure. A <code>mut</code> parameter may be moved out of when it gets a new value on every path before the function ends, and before anything that can panic, such as a call: the caller must find a value there even after a panic.</li>
+<li>A field of an owned struct or tuple can be moved on its own. The other fields stay usable, and the whole value isn't usable until the field gets a new value. When the type implements <code>Drop</code>, its fields can't be moved out (<code>E0303</code>).</li>
+</ol>
+<h3 id="moves-out-of-patterns">Moves out of patterns</h3>
+<ol>
+<li>A <code>match</code>, an <code>is</code> test or a destructuring binding borrows the value it looks at, and its variables name parts of that value.</li>
+<li>When that value is a temporary, or a variable that is owned and not used later, the parts that an arm uses in a place that needs ownership are moved to the variables of the arm. The parts that aren't moved are destroyed when the value would have been.</li>
+<li>A guard only borrows the variables of its pattern: moving one is an error (<code>E0303</code>).</li>
+</ol>
+<h2 id="parameter-conventions">Parameter conventions</h2>
+<div class="tw"><table><thead>
+<tr>
+<th>Convention</th>
+<th>Declared as</th>
+<th>The callee gets</th>
+<th>The caller writes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>default</td>
+<td><code>x: T</code></td>
+<td>a read-only borrow</td>
+<td><code>f(x)</code></td>
+</tr>
+<tr>
+<td><code>mut</code></td>
+<td><code>mut x: T</code></td>
+<td>an exclusive mutable borrow of the caller's variable</td>
+<td><code>f(&amp;x)</code></td>
+</tr>
+<tr>
+<td><code>own</code></td>
+<td><code>own x: T</code></td>
+<td>ownership</td>
+<td><code>f(x)</code>, a move on the last use, or <code>f(x.copy())</code></td>
+</tr>
+</tbody>
+</table></div><ol>
+<li>A <code>mut</code> argument is a place the caller may mutate: a <code>mut</code> variable, a <code>mut</code> or <code>own</code> parameter, or a projection of one, written with <code>&amp;</code>. Leaving the <code>&amp;</code> out, writing it for another parameter, and writing it before something that isn't a place are errors (<code>E0211</code>). The place has the type of the parameter: a <code>mut</code> argument is never converted, because the function may give it any value of that type (<code>E0201</code>). The caller sees the changes after the call.</li>
+<li>An <code>own</code> parameter is a variable the callee owns. It can be reassigned and mutated, and it is dropped at the end of the function unless its value is moved on.</li>
+<li><code>&amp;</code> is written only before such an argument, in <code>match &amp;place</code> and in <code>&amp;place is pattern</code>. Anywhere else, as in <code>mut y = &amp;x</code>, it is an error (<code>E0211</code>), because a borrow can't be kept in a variable.</li>
+<li>A method receiver takes the convention of its <code>self</code> parameter; the <code>&amp;</code> is implied. Calling a <code>mut self</code> method on a <code>val</code> binding or a default-convention parameter is an error (<code>E0120</code>).</li>
+<li>An argument of a default parameter is borrowed also when it converts to a trait type, to <code>Option&lt;T&gt;</code> or to another function type: after <code>f(x)</code>, the caller still owns <code>x</code>.</li>
+</ol>
+<h2 id="borrows">Borrows</h2>
+<ol>
+<li>A borrow is the access a parameter, a <code>for</code> loop, a closure or a projection has to a value owned elsewhere.</li>
+<li>A borrow lasts at most for the call, the loop or the block that created it. A borrow can't be stored in a variable that outlives it, a struct field, a collection or a closure that escapes, and it can't be returned.</li>
+</ol>
+<h3 id="projections">Projections</h3>
+<ol>
+<li>A field access <code>v.f</code> and an index <code>v[i]</code> or <code>v[key]</code> produce a projection: a borrow of part of <code>v</code>.</li>
+<li>A projection is used like a borrow: read, passed with <code>&amp;</code> as a <code>mut</code> argument, iterated with <code>for mut</code>, or assigned to (<code>v.f = x</code>, <code>v[i] = x</code>).</li>
+<li>The entry <code>m[k]</code> of a map may be missing, so it is a borrow only where it is looked at: in <code>match m[k] { … }</code>, in <code>m[k] is …</code>, in <code>m[k]?.method()</code>, and in <code>m[k]?.field</code> when the type of the field is copied implicitly. In <code>match &amp;m[k]</code> and <code>&amp;m[k] is …</code>, a name written <code>mut v</code> changes the value in the map. The map is borrowed as long as the value is used. Anywhere else <code>m[k]</code> is a copy, which needs a value type that implements <code>Copy</code> (<code>E0604</code>). A pattern that is a name for the whole <code>Option</code>, as in <code>match m[k] { o =&gt; … }</code>, gets such a copy too, and can't be changed in place (<code>E0120</code>).</li>
+<li>A <code>subscript</code> declaration in an <code>impl</code> block defines a projection for a type, with <code>yield</code> in place of <code>return</code>. It has at least one parameter besides <code>self</code> (<code>E0212</code>). A type can have several: the number of values in <code>x[…]</code> decides which one is used, so two with the same number of parameters are an error (<code>E1210</code>). What it yields is a part of <code>self</code> or of another parameter: not a computed value, not a constant, and not a variable (<code>E0212</code>). A name from a pattern of <code>match</code> or <code>is</code> stands for the part that it names, so <code>match self.slots[i] { some(v) =&gt; { yield v; } … }</code> lends what is inside the <code>Option</code>; a name written <code>mut v</code> is a variable. What is lent may be read, and assigned to when the base is mutable. Nothing can be changed through it when it is a part of a parameter that the <code>subscript</code> only reads, or of a value in an <code>Rc</code> or an <code>Arc</code> (<code>E0120</code>).</li>
+<li>A <code>subscript</code> runs exactly one <code>yield</code> on every path to its end; a path that panics needs none (<code>E0212</code>). The access lasts as long as the caller uses it, and what was passed to the parameters that borrow exists until then; when a <code>match</code> or an <code>is</code> test looks at it and the names of the pattern are all copies, it ends before the code after the pattern. Then the <code>subscript</code> runs what comes after the <code>yield</code>, also when the caller panics during the access. <code>return</code> ends it there, without a value: a <code>subscript</code> returns nothing. A <code>yield</code> can't be in a closure, in a function declared inside, in a task or in a <code>defer</code> statement.</li>
+</ol>
+<h2 id="exclusivity">Exclusivity</h2>
+<ol>
+<li>While a value is borrowed <code>mut</code>, no other access to it, reading or writing, overlaps that borrow.</li>
+<li>While a value is borrowed read-only, it isn't mutated (<code>E0310</code>).</li>
+<li>Passing the same variable to two <code>mut</code> parameters of one call is an error (<code>E0311</code>).</li>
+<li>Different fields of a struct are separate values: they may be borrowed independently. Two indices of the same collection are not known to be different, so they count as the same value.</li>
+<li>These checks are made during compilation, within one function.</li>
+</ol>
+<h2 id="destruction">Destruction</h2>
+<ol>
+<li>When a variable goes out of scope and still owns its value, the value is destroyed. A moved value is destroyed by its new owner.</li>
+<li>Local variables are destroyed in reverse order of declaration. The <code>defer</code> actions of the scope take part in this order: what comes last in the source is undone first.</li>
+<li>Destroying a struct runs its <code>drop</code> method, if it has one, and then destroys its fields in declaration order. A list destroys its elements from front to back.</li>
+<li>A value that isn't stored in a variable is destroyed after the call or operator that uses it: in <code>print_name(load_user())</code>, the user is destroyed when <code>print_name</code> returns. The value that a <code>match</code>, an <code>is</code> test or a <code>for</code> loop looks at is destroyed when the code that can use its parts is done.</li>
+<li>A panic unwinds the current task and destroys every value in scope (<a href="runtime.html#panics">runtime</a>).</li>
+<li>Everything that exists when a panic starts is destroyed exactly once: also the finished parts of a value that was being made, such as the first items of a list, and what a call that hadn't started was going to get. When a <code>drop</code> panics, the rest of the value is still destroyed, and then the values after it.</li>
+<li>A second panic while values are destroyed because of the first one ends the program at once, with exit code 134. Nothing else is destroyed. A panic that <code>isolate</code> stops inside a <code>drop</code> isn't such a second panic.</li>
+<li>Destroying a value never uses up the stack, however deep the value is: a chain of a million boxes is destroyed like a short one. This is about the parts of a value, and not about what a <code>drop</code> method calls itself.</li>
+</ol>
+<h3 id="drop"><code>drop</code></h3>
+<ol>
+<li>A type gets a <code>drop</code> method only through <code>impl Drop for T</code>, whose <code>drop(mut self) -&gt; ()</code> can't fail. A <code>drop</code> that needs a capability names it on the block, <code>impl Drop for T with Fs</code>: the value keeps the implementation it was created with (<a href="capabilities.html#implementations-that-need-capabilities">capabilities</a>).</li>
+<li><code>drop</code> runs exactly once per value. It can't be called directly (<code>E0602</code>); <code>discard(x)</code> destroys a value before the end of its scope.</li>
+</ol>
+<h3 id="defer-and-errdefer"><code>defer</code> and <code>errdefer</code></h3>
+<ol>
+<li><code>defer statement;</code> or <code>defer { … }</code> runs when the enclosing scope exits: by reaching its end, <code>return</code>, <code>break</code>, <code>continue</code>, <code>fail</code>, propagation by <code>try</code>, or unwinding from a panic. Nothing of its own can leave it (<code>E0207</code>): no <code>return</code>, no <code>break</code> or <code>continue</code> of a loop around it, and no error, which is handled inside with <code>catch</code>.</li>
+<li><code>errdefer</code> runs only when the scope exits through an error: <code>fail</code>, or propagation by <code>try</code>.</li>
+<li>Deferred actions run in reverse order of their <code>defer</code> statements. The variables declared before a <code>defer</code> still exist when it runs, and those declared after it are already destroyed.</li>
+</ol>
+<h2 id="initialisation">Initialisation</h2>
+<ol>
+<li>A variable is assigned before every use (<code>E0304</code>). A declaration without an initialiser, <code>val x: T;</code>, is followed by exactly one assignment on every path before the first use. A second assignment is an error too (<code>E0304</code>).</li>
+<li>No type has an implicit zero value.</li>
+</ol>
+<h2 id="shared-ownership">Shared ownership</h2>
+<ol>
+<li><code>Rc&lt;T&gt;</code> and <code>Arc&lt;T&gt;</code> give shared access to a value on the heap. The value can't be mutated through them.</li>
+<li>Shared mutation goes through a type that enforces exclusivity while the program runs: <code>Cell</code>, <code>Mutex</code>, <code>RwLock</code> or <code>Atomic</code> (<a href="../std/sync.html">std/sync</a>).</li>
+<li><code>Rc&lt;T&gt;</code> isn't <code>Send</code>; <code>Arc&lt;T&gt;</code> is <code>Send</code> when <code>T</code> is (<a href="concurrency.html#send">concurrency</a>).</li>
+</ol>
+<h3 id="reading-through-box-rc-and-arc">Reading through <code>Box</code>, <code>Rc</code> and <code>Arc</code></h3>
+<ol>
+<li>Where a value of type <code>T</code> is only read, a <code>Box&lt;T&gt;</code>, <code>Rc&lt;T&gt;</code> or <code>Arc&lt;T&gt;</code> is accepted, and the value inside is read. For a default parameter that value may also convert to the type of the parameter: a <code>Box&lt;Circle&gt;</code> is accepted for <code>s: Shape</code>, and an <code>Rc&lt;Str&gt;</code> for <code>s: Option&lt;Str&gt;</code>. This holds for field access, method calls, indexing, operators, the value of a <code>for</code> loop, a default parameter, and a pattern that looks into the value.</li>
+<li>A pattern that only names the value (<code>x</code>, <code>_</code>) matches the <code>Box</code>, <code>Rc</code> or <code>Arc</code> itself. Inside a pattern, each part is read through in the same way: <code>.Add(.Num(a), rest)</code> matches a variant with two <code>Box</code> fields.</li>
+<li>A method that <code>Box</code>, <code>Rc</code> or <code>Arc</code> has itself, such as <code>copy</code>, is chosen before one of the value inside (<a href="types.html#method-resolution">types</a>).</li>
+<li>The value in a <code>Box</code> can be changed in place, when the <code>Box</code> can: <code>b.field = v</code>, <code>f(&amp;b)</code>, or a <code>mut self</code> method. The value in an <code>Rc</code> or <code>Arc</code> can't (<code>E0120</code>).</li>
+<li>The value can't be moved out this way (<code>E0303</code>), so an <code>own</code> parameter of type <code>T</code> doesn't accept a wrapper (<code>E0201</code>). <code>into_inner()</code> takes the value out of a <code>Box</code>.</li>
+<li>When the type that a place expects isn't known yet, as for a parameter <code>x: T</code> of a generic function, the wrapper itself is passed.</li>
+</ol>
+<p class="edit"><a href="https://github.com/tsootr/reference/blob/main/memory.md">See this page on GitHub</a></p><nav class="step" aria-label="Previous and next"><a href="types.html"><span>Previous</span>Types</a><a class="nx" href="errors.html" style="background:#63bcda"><span>Next</span>Errors</a></nav></main>
+<aside class="toc"><nav aria-label="On this page"><h2>On this page</h2><ul><li><a href="#values">Values</a></li><li><a href="#plain-types-and-copies">Plain types and copies</a></li><li><a href="#moves">Moves</a></li><li><a href="#parameter-conventions">Parameter conventions</a></li><li><a href="#borrows">Borrows</a></li><li><a href="#exclusivity">Exclusivity</a></li><li><a href="#destruction">Destruction</a></li><li><a href="#initialisation">Initialisation</a></li><li><a href="#shared-ownership">Shared ownership</a></li></ul></nav></aside></div>
+<footer class="g ink"><span>Tsootr is open source under MIT or Apache 2.0, as you choose.</span><a href="https://github.com/tsootr/">github.com/tsootr</a></footer>
+</body></html>

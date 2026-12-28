@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>page.tsr · Tsootr</title>
+<meta name="description" content="An HTML page with html&quot;…&quot;: a layout, a component with a slot, :for/:if/:else, a form, an HTTP handler, and tests that query the rendered HTML (std/html)">
+<link rel="icon" href="../../assets/favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;600;700&family=Geist+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/style.css">
+<script src="../../assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar g" style="background:#f4813e"><a class="brand" href="../../index.html"><svg class="word" viewBox="281 863 684 127" role="img" aria-label="Tsootr" fill="currentColor" fill-rule="evenodd"><path d="M281 865.3H421.1L403.5 886.9H359.5V988.7H331.9V886.9H281Z"/><path d="M508.4 891.4H437C421 891.4 404.9 900 404.9 921C404.9 937 415 946.3 434 948.6L470 953.2C478 954.2 482 956.5 482 961C482 966 478 968.8 470 968.8H405.2V988.7H474C492 988.7 512.1 979 512.1 961C512.1 946.5 497 937.6 484 935.9L443 930.4C436 929.4 432.9 926 432.9 921C432.9 915 437 911 446 911H498.1Z"/><path d="M558.6 889.9H608.3a36 36 0 0 1 36 36V952.9a36 36 0 0 1-36 36H558.6a36 36 0 0 1-36-36V925.9a36 36 0 0 1 36-36ZM565.9 910.7a16 16 0 0 0-16 16V952.9a16 16 0 0 0 16 16H601.5a16 16 0 0 0 16-16V926.7a16 16 0 0 0-16-16Z"/><path d="M695.4 889.9H745.1a36 36 0 0 1 36 36V952.9a36 36 0 0 1-36 36H695.4a36 36 0 0 1-36-36V925.9a36 36 0 0 1 36-36ZM702.7 910.7a16 16 0 0 0-16 16V952.9a16 16 0 0 0 16 16H738.3a16 16 0 0 0 16-16V926.7a16 16 0 0 0-16-16Z"/><path d="M803.1 863.7H830.8V890.4H876V911H830.8V952.5a16 16 0 0 0 16 16H876V988.7H837.1a34 34 0 0 1-34-34Z"/><path d="M964.2 889.9V910.7H937.5a16 16 0 0 0-16 16V988.7H893.9V925.9a36 36 0 0 1 36-36Z"/></svg></a><nav aria-label="Main"><a href="../../book/index.html">Book</a><a href="../../reference/index.html">Reference</a><a href="../../std/index.html">Standard library</a><a href="../index.html" class=in>Examples</a><a href="https://github.com/tsootr/">GitHub</a></nav></header><div class="title" style="background:#f4813e"><div class="g"><a class="up" href="../index.html">Examples</a><h1>page.tsr</h1></div><svg preserveAspectRatio="xMidYMid slice" viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" fill="#171310"/><path d="M20 22L50 50L82 24M50 50L22 80M50 50L80 78" stroke="#fff" stroke-width="7" fill="none"/><circle cx="50" cy="50" r="19" fill="#f3d559"/><g fill="#63bcda"><circle cx="20" cy="22" r="12"/><circle cx="82" cy="24" r="12"/><circle cx="22" cy="80" r="12"/><circle cx="80" cy="78" r="12"/></g></svg></div>
+<div class="doc"><div class="side"><button class="menu" aria-expanded="false" aria-controls="side">All of examples</button><nav id="side" aria-label="Examples"><h2>Projects</h2><ul><li><a href="../projects/shorty.html">shorty</a></li><li><a href="../projects/logstat.html">logstat</a></li><li><a href="../projects/tinygen.html">tinygen</a></li><li><a href="../projects/ledger.html">ledger</a></li><li><a href="../projects/tasks.html">tasks</a></li><li><a href="../projects/crawler.html">crawler</a></li><li><a href="../projects/notes.html">notes</a></li><li><a href="../projects/gzip.html">gzip</a></li></ul><h2>Standard traits</h2><ul><li><a href="../traits/eq.html">eq.tsr</a></li><li><a href="../traits/ord.html">ord.tsr</a></li><li><a href="../traits/hash.html">hash.tsr</a></li><li><a href="../traits/show.html">show.tsr</a></li><li><a href="../traits/debug.html">debug.tsr</a></li><li><a href="../traits/copy.html">copy.tsr</a></li><li><a href="../traits/plain.html">plain.tsr</a></li><li><a href="../traits/default.html">default.tsr</a></li><li><a href="../traits/drop.html">drop.tsr</a></li><li><a href="../traits/send.html">send.tsr</a></li><li><a href="../traits/error.html">error.tsr</a></li><li><a href="../traits/iterator.html">iterator.tsr</a></li><li><a href="../traits/from.html">from.tsr</a></li><li><a href="../traits/operators.html">operators.tsr</a></li><li><a href="../traits/index.html">index.tsr</a></li><li><a href="../traits/contains.html">contains.tsr</a></li><li><a href="../traits/data.html">data.tsr</a></li></ul><h2>Templates</h2><ul><li><a href="page.html" aria-current=page>page.tsr</a></li></ul><h2>Real-time</h2><ul><li><a href="../realtime/chat.html">chat.tsr</a></li></ul><h2>Images</h2><ul><li><a href="../image/uploads.html">uploads.tsr</a></li></ul><h2>Redis</h2><ul><li><a href="../redis/cache.html">cache.tsr</a></li></ul><h2>Archives</h2><ul><li><a href="../archive/export.html">export.tsr</a></li></ul><h2>Binary data</h2><ul><li><a href="../wire/events.html">events.tsr</a></li></ul><h2>Command-line tools</h2><ul><li><a href="../cli/admin.html">admin.tsr</a></li></ul><h2>Logging</h2><ul><li><a href="../log/pipeline.html">pipeline.tsr</a></li></ul><h2>Math</h2><ul><li><a href="../math/invoice.html">invoice.tsr</a></li></ul><h2>Writing libraries</h2><ul><li><a href="../libs/crc32c.html">crc32c.tsr</a></li></ul><h2>GPU</h2><ul><li><a href="../gpu/rmsnorm.html">rmsnorm.tsr</a></li><li><a href="../gpu/tiles.html">tiles.tsr</a></li></ul></nav></div>
+<main id="main" class="text"><p class="warn"><b>This example doesn’t run yet.</b> It needs <code>std/encoding</code>, <code>std/html</code> and <code>std/time</code>, which the compiler doesn’t include yet.</p><p class="intro">An HTML page with <code>html&quot;…&quot;</code>: a layout, a component with a slot, <code>:for</code>/<code>:if</code>/<code>:else</code>, a form, an HTTP handler, and tests that query the rendered HTML (<a href="../../std/html.html">std/html</a>)</p><figure class="code"><figcaption>templates/page.tsr</figcaption><pre tabindex="0"><code><i class="c">// HTML pages: a small task list served over HTTP.</i>
+<i class="c">//</i>
+<i class="c">// Shows how to build pages with `html&quot;…&quot;` template literals:</i>
+<i class="c">//   - a layout: a component that wraps every page;</i>
+<i class="c">//   - a component with a named slot (`&lt;:footer&gt;`);</i>
+<i class="c">//   - loops and conditions with `:for`, `:if` and `:else`;</i>
+<i class="c">//   - a form with boolean attributes and a computed `class`;</i>
+<i class="c">//   - a handler returning the page, and tests that query the rendered HTML.</i>
+<i class="c">//</i>
+<i class="c">// Every `{value}` is escaped for its position, so a task title containing</i>
+<i class="c">// `&lt;script&gt;` is shown as text, never run.</i>
+<i class="c">// Reference: https://github.com/tsootr/std-docs/blob/main/html.md, https://github.com/tsootr/book/blob/main/14-building-a-web-service.md#html-pages</i>
+
+<i class="k">import</i> std/http.{<i class="t">Server</i>, <i class="t">Router</i>, <i class="t">Response</i>};
+<i class="k">import</i> std/encoding.{url};
+<i class="k">import</i> std/html;
+<i class="k">import</i> std/html.{<i class="t">Html</i>, <i class="t">Url</i>};
+<i class="k">import</i> std/time.{<i class="t">Date</i>};
+
+<i class="k">struct</i> <i class="t">Task</i> {
+    id: <i class="t">Int</i>,
+    title: <i class="t">Str</i>,
+    done: <i class="t">Bool</i>,
+    due: <i class="t">Option</i>&lt;<i class="t">Date</i>&gt;,
+}
+
+<i class="c">// ---- Layout -----------------------------------------------------------------</i>
+
+<i class="k">fn</i> <i class="f">layout</i>(title: <i class="t">Str</i>, children: <i class="t">Html</i>) -&gt; <i class="t">Html</i> =&gt; <i class="s">html&quot;&quot;&quot;
+    &lt;!DOCTYPE html&gt;
+    &lt;html lang=&quot;en&quot;&gt;
+      &lt;head&gt;
+        &lt;meta charset=&quot;utf-8&quot;&gt;
+        &lt;title&gt;</i>{title}<i class="s"> · Tasks&lt;/title&gt;
+        &lt;link rel=&quot;stylesheet&quot; href=</i>{<i class="s">url&quot;/static/app.css&quot;</i>}<i class="s">&gt;
+      &lt;/head&gt;
+      &lt;body&gt;
+        &lt;main&gt;</i>{children}<i class="s">&lt;/main&gt;
+      &lt;/body&gt;
+    &lt;/html&gt;
+    &quot;&quot;&quot;</i>;
+
+<i class="c">// ---- Components ---------------------------------------------------------------</i>
+
+<i class="c">// A panel with a title, some content and an optional footer slot.</i>
+<i class="k">fn</i> <i class="f">panel</i>(title: <i class="t">Str</i>, children: <i class="t">Html</i>, footer: <i class="t">Option</i>&lt;<i class="t">Html</i>&gt; = <i class="k">none</i>) -&gt; <i class="t">Html</i> =&gt; <i class="s">html&quot;&quot;&quot;
+    &lt;section class=&quot;panel&quot;&gt;
+      &lt;h2&gt;</i>{title}<i class="s">&lt;/h2&gt;
+      </i>{children}<i class="s">
+      &lt;footer :if=</i>{footer.<i class="f">is_some</i>()}<i class="s">&gt;</i>{footer}<i class="s">&lt;/footer&gt;
+    &lt;/section&gt;
+    &quot;&quot;&quot;</i>;
+
+<i class="c">// One row of the list. `class` gets &quot;done&quot; only when the task is done.</i>
+<i class="k">fn</i> <i class="f">task_row</i>(task: <i class="t">Task</i>) -&gt; <i class="t">Html</i> =&gt; <i class="s">html&quot;&quot;&quot;
+    &lt;li class=</i>{[<i class="s">&quot;task&quot;</i>: <i class="k">true</i>, <i class="s">&quot;done&quot;</i>: task.done]}<i class="s">&gt;
+      &lt;form method=&quot;post&quot; action=</i>{<i class="s">url&quot;/tasks/</i>{task.id}<i class="s">/toggle&quot;</i>}<i class="s">&gt;
+        &lt;input type=&quot;checkbox&quot; checked=</i>{task.done}<i class="s"> onchange=&quot;this.form.submit()&quot;&gt;
+      &lt;/form&gt;
+      &lt;span class=&quot;title&quot;&gt;</i>{task.title}<i class="s">&lt;/span&gt;
+      &lt;time :if=</i>{task.due.<i class="f">is_some</i>()}<i class="s">&gt;</i>{task.due?.<i class="f">format</i>(<i class="s">&quot;DD MMM&quot;</i>)}<i class="s">&lt;/time&gt;
+    &lt;/li&gt;
+    &quot;&quot;&quot;</i>;
+
+<i class="c">// ---- Page -------------------------------------------------------------------</i>
+
+<i class="k">fn</i> <i class="f">tasks_page</i>(tasks: <i class="t">List</i>&lt;<i class="t">Task</i>&gt;, can_add: <i class="t">Bool</i>) -&gt; <i class="t">Html</i> {
+    <i class="k">val</i> open = tasks.<i class="f">count</i>(<i class="k">fn</i>(t) =&gt; !t.done);
+    <i class="f">layout</i>(<i class="s">&quot;My tasks&quot;</i>, <i class="s">html&quot;&quot;&quot;
+        &lt;.panel title=&quot;My tasks&quot;&gt;
+          &lt;ul :if=</i>{!tasks.<i class="f">is_empty</i>()}<i class="s"> class=&quot;tasks&quot;&gt;
+            &lt;template :for=</i>{t <i class="k">in</i> tasks}<i class="s">&gt;</i>{<i class="f">task_row</i>(t)}<i class="s">&lt;/template&gt;
+          &lt;/ul&gt;
+          &lt;p :else class=&quot;empty&quot;&gt;Nothing to do. Enjoy your day.&lt;/p&gt;
+
+          &lt;:footer&gt;
+            &lt;form method=&quot;post&quot; action=</i>{<i class="s">url&quot;/tasks&quot;</i>}<i class="s">&gt;
+              &lt;input name=&quot;title&quot; required placeholder=&quot;New task&quot; disabled=</i>{!can_add}<i class="s">&gt;
+              &lt;button disabled=</i>{!can_add}<i class="s">&gt;Add&lt;/button&gt;
+            &lt;/form&gt;
+            &lt;small&gt;</i>{open}<i class="s"> open&lt;/small&gt;
+          &lt;/:footer&gt;
+        &lt;/.panel&gt;
+        &quot;&quot;&quot;</i>)
+}
+
+<i class="c">// ---- HTTP -------------------------------------------------------------------</i>
+
+<i class="k">fn</i> <i class="f">sample_tasks</i>() -&gt; <i class="t">List</i>&lt;<i class="t">Task</i>&gt; =&gt; [
+    <i class="t">Task</i> { id: <i class="n">1</i>, title: <i class="s">&quot;Write the release notes&quot;</i>, done: <i class="k">true</i>, due: <i class="k">none</i> },
+    <i class="t">Task</i> { id: <i class="n">2</i>, title: <i class="s">&quot;Review &lt;script&gt;alert(1)&lt;/script&gt;&quot;</i>, done: <i class="k">false</i>, due: <i class="t">Date</i>.<i class="f">new</i>(<i class="n">2026</i>, <i class="n">12</i>, <i class="n">24</i>) },
+];
+
+<i class="k">fn</i> <i class="f">routes</i>() -&gt; <i class="t">Router</i> =&gt; <i class="t">Router</i>.<i class="f">new</i>()
+    .<i class="f">get</i>(<i class="s">&quot;/&quot;</i>, <i class="k">fn</i>(_) =&gt; <i class="t">Response</i>.<i class="f">html</i>(<i class="f">tasks_page</i>(<i class="f">sample_tasks</i>(), can_add: <i class="k">true</i>)));
+
+<i class="k">fn</i> <i class="f">main</i>() -&gt; () <i class="k">fails</i> <i class="t">Error</i> {
+    <i class="k">val</i> server = <i class="k">try</i> <i class="t">Server</i>.<i class="f">bind</i>(<i class="s">&quot;:8080&quot;</i>);
+    <i class="k">try</i> server.<i class="f">serve</i>(<i class="f">routes</i>());
+}
+
+<i class="c">// ---- Tests ------------------------------------------------------------------</i>
+
+<i class="k">test</i> <i class="s">&quot;done tasks get the done class&quot;</i> {
+    <i class="k">val</i> page = <i class="f">tasks_page</i>(<i class="f">sample_tasks</i>(), can_add: <i class="k">true</i>);
+    <i class="f">expect_eq</i>(page.<i class="k">select</i>(<i class="s">&quot;li.done .title&quot;</i>).<i class="f">map</i>(<i class="k">fn</i>(e) =&gt; e.<i class="f">text</i>()), [<i class="s">&quot;Write the release notes&quot;</i>]);
+}
+
+<i class="k">test</i> <i class="s">&quot;titles are escaped, never run&quot;</i> {
+    <i class="k">val</i> html = <i class="f">tasks_page</i>(<i class="f">sample_tasks</i>(), can_add: <i class="k">true</i>).<i class="f">to_str</i>();
+    <i class="f">expect</i>(html.<i class="f">contains</i>(<i class="s">&quot;Review &amp;lt;script&amp;gt;alert(1)&amp;lt;/script&amp;gt;&quot;</i>));
+    <i class="f">expect</i>(!html.<i class="f">contains</i>(<i class="s">&quot;&lt;script&gt;alert&quot;</i>));
+}
+
+<i class="k">test</i> <i class="s">&quot;an empty list shows the empty message&quot;</i> {
+    <i class="k">val</i> page = <i class="f">tasks_page</i>([], can_add: <i class="k">true</i>);
+    <i class="f">expect_eq</i>(page.<i class="k">select</i>(<i class="s">&quot;p.empty&quot;</i>).<i class="f">len</i>(), <i class="n">1</i>);
+    <i class="f">expect_eq</i>(page.<i class="k">select</i>(<i class="s">&quot;ul.tasks&quot;</i>).<i class="f">len</i>(), <i class="n">0</i>);
+}
+
+<i class="k">test</i> <i class="s">&quot;the form is disabled when adding is not allowed&quot;</i> {
+    <i class="k">val</i> page = <i class="f">tasks_page</i>(<i class="f">sample_tasks</i>(), can_add: <i class="k">false</i>);
+    <i class="f">expect</i>(page.<i class="k">select</i>(<i class="s">&quot;button&quot;</i>).<i class="f">all</i>(<i class="k">fn</i>(b) =&gt; b.<i class="f">attr</i>(<i class="s">&quot;disabled&quot;</i>).<i class="f">is_some</i>()));
+}
+
+<i class="k">test</i> <i class="s">&quot;the page matches its snapshot&quot;</i> {
+    <i class="f">expect_snapshot</i>(<i class="f">tasks_page</i>(<i class="f">sample_tasks</i>(), can_add: <i class="k">true</i>));
+}</code></pre></figure><p class="edit"><a href="https://github.com/tsootr/examples/blob/main/templates/page.tsr">See this page on GitHub</a></p><nav class="step" aria-label="Previous and next"><a href="../traits/data.html"><span>Previous</span>data.tsr</a><a class="nx" href="../realtime/chat.html" style="background:#f4813e"><span>Next</span>chat.tsr</a></nav></main>
+<aside class="toc"></aside></div>
+<footer class="g ink"><span>Tsootr is open source under MIT or Apache 2.0, as you choose.</span><a href="https://github.com/tsootr/">github.com/tsootr</a></footer>
+</body></html>

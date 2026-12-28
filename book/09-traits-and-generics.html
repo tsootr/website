@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>9. Traits and generics · Tsootr</title>
+<meta name="description" content="9. Traits and generics, in the Tsootr book.">
+<link rel="icon" href="../assets/favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;600;700&family=Geist+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar g" style="background:#f3d559"><a class="brand" href="../index.html"><svg class="word" viewBox="281 863 684 127" role="img" aria-label="Tsootr" fill="currentColor" fill-rule="evenodd"><path d="M281 865.3H421.1L403.5 886.9H359.5V988.7H331.9V886.9H281Z"/><path d="M508.4 891.4H437C421 891.4 404.9 900 404.9 921C404.9 937 415 946.3 434 948.6L470 953.2C478 954.2 482 956.5 482 961C482 966 478 968.8 470 968.8H405.2V988.7H474C492 988.7 512.1 979 512.1 961C512.1 946.5 497 937.6 484 935.9L443 930.4C436 929.4 432.9 926 432.9 921C432.9 915 437 911 446 911H498.1Z"/><path d="M558.6 889.9H608.3a36 36 0 0 1 36 36V952.9a36 36 0 0 1-36 36H558.6a36 36 0 0 1-36-36V925.9a36 36 0 0 1 36-36ZM565.9 910.7a16 16 0 0 0-16 16V952.9a16 16 0 0 0 16 16H601.5a16 16 0 0 0 16-16V926.7a16 16 0 0 0-16-16Z"/><path d="M695.4 889.9H745.1a36 36 0 0 1 36 36V952.9a36 36 0 0 1-36 36H695.4a36 36 0 0 1-36-36V925.9a36 36 0 0 1 36-36ZM702.7 910.7a16 16 0 0 0-16 16V952.9a16 16 0 0 0 16 16H738.3a16 16 0 0 0 16-16V926.7a16 16 0 0 0-16-16Z"/><path d="M803.1 863.7H830.8V890.4H876V911H830.8V952.5a16 16 0 0 0 16 16H876V988.7H837.1a34 34 0 0 1-34-34Z"/><path d="M964.2 889.9V910.7H937.5a16 16 0 0 0-16 16V988.7H893.9V925.9a36 36 0 0 1 36-36Z"/></svg></a><nav aria-label="Main"><a href="index.html" class=in>Book</a><a href="../reference/index.html">Reference</a><a href="../std/index.html">Standard library</a><a href="../examples/index.html">Examples</a><a href="https://github.com/tsootr/">GitHub</a></nav></header><div class="title" style="background:#f3d559"><div class="g"><a class="up" href="index.html">Book</a><h1>9. Traits and generics</h1></div><svg preserveAspectRatio="xMidYMid slice" viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" fill="#3a9bc8"/><path d="M52 52H90V90H52Z" fill="#f3d559"/><path d="M10 52H48V90H10Z" fill="#ef4430"/><path d="M31 10H69V48H31Z" fill="#f4813e"/><path d="M50 10V24M29 52V66M71 52V66" stroke="#3a9bc8" stroke-width="8"/></svg></div>
+<div class="doc"><div class="side"><button class="menu" aria-expanded="false" aria-controls="side">All of the book</button><nav id="side" aria-label="Book"><h2>Learning the language</h2><ul><li><a href="01-getting-started.html"><b>1</b>Getting started</a></li><li><a href="02-basics.html"><b>2</b>Basics</a></li><li><a href="03-control-flow.html"><b>3</b>Control flow</a></li><li><a href="04-functions.html"><b>4</b>Functions</a></li><li><a href="05-structs-and-enums.html"><b>5</b>Structs, enums and tuples</a></li><li><a href="06-memory.html"><b>6</b>Memory</a></li><li><a href="07-strings-and-collections.html"><b>7</b>Strings and collections</a></li><li><a href="08-errors.html"><b>8</b>Errors and optional values</a></li><li><a href="09-traits-and-generics.html" aria-current=page><b>9</b>Traits and generics</a></li></ul><h2>Building programs</h2><ul><li><a href="10-modules-and-packages.html"><b>10</b>Modules and packages</a></li><li><a href="11-testing.html"><b>11</b>Testing</a></li><li><a href="12-capabilities.html"><b>12</b>Capabilities</a></li><li><a href="13-concurrency.html"><b>13</b>Concurrency and parallelism</a></li><li><a href="14-building-a-web-service.html"><b>14</b>Building a web service</a></li></ul><h2>Advanced topics</h2><ul><li><a href="15-metaprogramming.html"><b>15</b>Metaprogramming</a></li><li><a href="16-contracts.html"><b>16</b>Contracts</a></li><li><a href="17-tooling-and-ai.html"><b>17</b>Tooling and AI-assisted development</a></li><li><a href="18-writing-libraries.html"><b>18</b>Writing libraries</a></li><li><a href="19-gpu-programming.html"><b>19</b>GPU programming</a></li></ul><h2>Projects</h2><ul><li><a href="20-project-link-shortener.html"><b>20</b>A link shortener</a></li><li><a href="21-project-log-analyzer.html"><b>21</b>A command-line log analyzer</a></li><li><a href="22-project-text-generation.html"><b>22</b>A text generation service</a></li></ul></nav></div>
+<main id="main" class="text"><p>Different types often share an ability: a user and an order can both be printed, compared or turned into JSON. A <em>trait</em> names such an ability, as a set of methods, and each type says how it provides them. <em>Generics</em> then let you write one function that works for every type with a given ability, instead of one copy per type. This chapter shows how to declare and implement traits, how to write and constrain generic functions and types, how to use a trait as a type, so that the implementation is chosen at run time, and which standard traits every type can have.</p>
+<blockquote>
+<p>The exact rules of this chapter are in the reference: <a href="../reference/types.html#traits">types</a>. Error codes are explained in <a href="../reference/diagnostics.html">diagnostics</a>.</p>
+</blockquote>
+<h2 id="traits">Traits</h2>
+<p>A trait is a named set of methods that a type can implement.</p>
+<figure class="code"><pre tabindex="0"><code><i class="k">trait</i> <i class="t">Shape</i> {
+    <i class="k">fn</i> <i class="f">area</i>(<i class="k">self</i>) -&gt; <i class="t">Float</i>;
+    <i class="k">fn</i> <i class="f">name</i>(<i class="k">self</i>) -&gt; <i class="t">Str</i> =&gt; <i class="s">&quot;shape&quot;</i>;          <i class="c">// default implementation</i>
+}
+
+<i class="k">struct</i> <i class="t">Circle</i> { r: <i class="t">Float</i> }
+<i class="k">struct</i> <i class="t">Square</i> { side: <i class="t">Float</i> }
+
+<i class="k">impl</i> <i class="t">Shape</i> <i class="k">for</i> <i class="t">Circle</i> {
+    <i class="k">fn</i> <i class="f">area</i>(<i class="k">self</i>) -&gt; <i class="t">Float</i> =&gt; math.<i class="t">PI</i> * <i class="k">self</i>.r * <i class="k">self</i>.r;
+    <i class="k">fn</i> <i class="f">name</i>(<i class="k">self</i>) -&gt; <i class="t">Str</i> =&gt; <i class="s">&quot;circle&quot;</i>;
+}
+
+<i class="k">impl</i> <i class="t">Shape</i> <i class="k">for</i> <i class="t">Square</i> {
+    <i class="k">fn</i> <i class="f">area</i>(<i class="k">self</i>) -&gt; <i class="t">Float</i> =&gt; <i class="k">self</i>.side * <i class="k">self</i>.side;
+}</code></pre></figure>
+<ul>
+<li>Implementation is <strong>explicit</strong> (<code>impl Trait for Type</code>). A type implements a trait only when you write that <code>impl</code>. Having methods with the right names isn't enough, so a type never implements a trait by accident.</li>
+<li>Traits may declare associated types and constants:</li>
+</ul>
+<figure class="code"><pre tabindex="0"><code><i class="k">trait</i> <i class="t">Iterator</i> {
+    <i class="k">type</i> <i class="t">Item</i>;
+    <i class="k">fn</i> <i class="f">next</i>(<i class="k">mut</i> <i class="k">self</i>) -&gt; <i class="t">Option</i>&lt;<i class="t">Self</i>.<i class="t">Item</i>&gt;;
+}</code></pre></figure>
+<p>A constant without a value is given by each <code>impl</code>. One with a value can be left out:</p>
+<figure class="code"><pre tabindex="0"><code><i class="k">trait</i> <i class="t">Plan</i> {
+    <i class="k">val</i> <i class="t">NAME</i>: <i class="t">Str</i>;
+    <i class="k">val</i> <i class="t">MAX_USERS</i>: <i class="t">Int</i> = <i class="n">5</i>;
+}
+
+<i class="k">struct</i> <i class="t">Free</i> {}
+<i class="k">struct</i> <i class="t">Team</i> {}
+
+<i class="k">impl</i> <i class="t">Plan</i> <i class="k">for</i> <i class="t">Free</i> {
+    <i class="k">val</i> <i class="t">NAME</i>: <i class="t">Str</i> = <i class="s">&quot;free&quot;</i>;
+}
+
+<i class="k">impl</i> <i class="t">Plan</i> <i class="k">for</i> <i class="t">Team</i> {
+    <i class="k">val</i> <i class="t">NAME</i>: <i class="t">Str</i> = <i class="s">&quot;team&quot;</i>;
+    <i class="k">val</i> <i class="t">MAX_USERS</i>: <i class="t">Int</i> = <i class="n">50</i>;
+}
+
+<i class="k">fn</i> describe&lt;<i class="t">P</i>: <i class="t">Plan</i>&gt;(plan: <i class="t">P</i>) -&gt; <i class="t">Str</i> =&gt; <i class="s">&quot;</i>{<i class="t">P</i>.<i class="t">NAME</i>}<i class="s">: up to </i>{<i class="t">P</i>.<i class="t">MAX_USERS</i>}<i class="s"> users&quot;</i>;
+
+<i class="k">fn</i> <i class="f">main</i>() -&gt; () {
+    <i class="f">println</i>(<i class="f">describe</i>(<i class="t">Free</i> {}));
+    <i class="f">println</i>(<i class="f">describe</i>(<i class="t">Team</i> {}));
+    <i class="f">println</i>(<i class="s">&quot;</i>{<i class="t">Team</i>.<i class="t">MAX_USERS</i>}<i class="s">&quot;</i>);
+}
+<i class="c">// Output:</i>
+<i class="c">// free: up to 5 users</i>
+<i class="c">// team: up to 50 users</i>
+<i class="c">// 50</i></code></pre></figure>
+<ul>
+<li>A trait can require other traits: <code>trait Entity: Eq + Hash + Show { fn id(self) -&gt; Str }</code>.</li>
+<li>Traits contain only methods, associated types, constants and <a href="16-contracts.html">contracts</a>. Traits have no fields.</li>
+<li><code>requires</code>/<code>ensures</code> clauses on a trait method bind <strong>every</strong> implementation. An impl may add <code>ensures</code> clauses but not <code>requires</code> clauses (see <a href="16-contracts.html#contracts-on-trait-methods">16</a>).</li>
+</ul>
+<h2 id="generics">Generics</h2>
+<p>Type parameters go in angle brackets and are constrained by traits:</p>
+<figure class="code"><pre tabindex="0"><code><i class="k">fn</i> largest&lt;<i class="t">T</i>: <i class="t">Ord</i> + <i class="t">Copy</i>&gt;(items: <i class="t">List</i>&lt;<i class="t">T</i>&gt;) -&gt; <i class="t">Option</i>&lt;<i class="t">T</i>&gt; {
+    <i class="k">mut</i> best: <i class="t">Option</i>&lt;<i class="t">T</i>&gt; = <i class="k">none</i>;
+    <i class="k">for</i> x <i class="k">in</i> items {
+        <i class="k">val</i> is_larger = <i class="k">match</i> best { <i class="f">some</i>(b) =&gt; x &gt; b, <i class="k">none</i> =&gt; <i class="k">true</i> };
+        <i class="k">if</i> is_larger { best = x.<i class="f">copy</i>() }
+    }
+    best
+}
+
+<i class="k">struct</i> <i class="t">Page</i>&lt;<i class="t">T</i>&gt; {
+    items: <i class="t">List</i>&lt;<i class="t">T</i>&gt;,
+    next_cursor: <i class="t">Option</i>&lt;<i class="t">Str</i>&gt;,
+}
+
+<i class="k">impl</i>&lt;<i class="t">T</i>: <i class="t">Show</i>&gt; <i class="t">Show</i> <i class="k">for</i> <i class="t">Page</i>&lt;<i class="t">T</i>&gt; {
+    <i class="k">fn</i> <i class="f">show</i>(<i class="k">self</i>) -&gt; <i class="t">Str</i> =&gt; <i class="s">&quot;Page(</i>{<i class="k">self</i>.items.<i class="f">len</i>()}<i class="s"> items)&quot;</i>;
+}</code></pre></figure>
+<p>Several bounds, and <code>where</code> clauses for long ones:</p>
+<figure class="code"><pre tabindex="0"><code><i class="k">fn</i> index_by&lt;<i class="t">T</i>, <i class="t">K</i>&gt;(items: <i class="t">List</i>&lt;<i class="t">T</i>&gt;, key: <i class="k">fn</i>(<i class="t">T</i>) -&gt; <i class="t">K</i>) -&gt; <i class="t">Map</i>&lt;<i class="t">K</i>, <i class="t">T</i>&gt;
+    <i class="k">where</i> <i class="t">T</i>: <i class="t">Copy</i>, <i class="t">K</i>: <i class="t">Hash</i> + <i class="t">Eq</i>
+{
+    <i class="k">mut</i> out: <i class="t">Map</i>&lt;<i class="t">K</i>, <i class="t">T</i>&gt; = [:];
+    <i class="k">for</i> x <i class="k">in</i> items { out[<i class="f">key</i>(x)] = x.<i class="f">copy</i>(); }
+    out
+}</code></pre></figure>
+<p>A bound may also say what an associated type of its trait is. This function takes any iterator, as long as its values are <code>Int</code>:</p>
+<figure class="code"><pre tabindex="0"><code><i class="k">fn</i> sum_of_squares&lt;<i class="t">I</i>: <i class="t">Iterator</i>&lt;<i class="t">Item</i> = <i class="t">Int</i>&gt;&gt;(<i class="k">own</i> numbers: <i class="t">I</i>) -&gt; <i class="t">Int</i> {
+    <i class="k">mut</i> sum = <i class="n">0</i>;
+    <i class="k">for</i> n <i class="k">in</i> <i class="k">own</i> numbers { sum += n * n; }
+    sum
+}
+
+<i class="f">println</i>(<i class="f">sum_of_squares</i>([<i class="n">1</i>, <i class="n">2</i>, <i class="n">3</i>].<i class="f">iter</i>()));
+<i class="f">println</i>(<i class="f">sum_of_squares</i>(<i class="n">1..4</i>));
+<i class="c">// Output:</i>
+<i class="c">// 14</i>
+<i class="c">// 14</i></code></pre></figure>
+<h3 id="monomorphisation">Monomorphisation</h3>
+<p>Generic code is <strong>monomorphised</strong>: the compiler generates specialised code for each set of type arguments, which gives zero-cost abstraction. To limit binary size and compile time:</p>
+<ul>
+<li>identical instantiations are shared across the whole build;</li>
+<li>debug builds may compile generics as one shared copy that receives the trait methods at run time (slower code, faster compilation) (opt-in, <code>tsootr build --fast-generics</code>).</li>
+</ul>
+<h3 id="length-parameters">Length parameters</h3>
+<p>A generic can take a <strong>length</strong> as well as types: <code>comptime N: Int</code> declares one. It is inferred from the arguments like a type parameter, and it can be used as the length of a fixed-size array, as the length argument of another generic (<code>Simd&lt;T, N&gt;</code>, <code>Mask&lt;N&gt;</code>, <a href="../std/simd.html">simd</a>) and as a constant in the body.</p>
+<figure class="code"><pre tabindex="0"><code><i class="c">/// The sum of every element of a fixed-size array of any length.</i>
+<i class="k">fn</i> total&lt;<i class="k">comptime</i> <i class="t">N</i>: <i class="t">Int</i>&gt;(xs: [<i class="t">Int</i>; <i class="t">N</i>]) -&gt; <i class="t">Int</i> {
+    <i class="k">mut</i> sum = <i class="n">0</i>;
+    <i class="k">for</i> i <i class="k">in</i> <i class="n">0..N</i> { sum += xs[i]; }          <i class="c">// no bounds check: `i &lt; N` (chapter 18)</i>
+    sum
+}
+
+<i class="c">/// A ring buffer of at most N values, stored inline without a heap allocation.</i>
+<i class="k">struct</i> <i class="t">Ring</i>&lt;<i class="t">T</i>, <i class="k">comptime</i> <i class="t">N</i>: <i class="t">Int</i>&gt; {
+    items: [<i class="t">Option</i>&lt;<i class="t">T</i>&gt;; <i class="t">N</i>],
+    head: <i class="t">Int</i>,
+}
+
+<i class="k">val</i> t = <i class="f">total</i>([<i class="n">1</i>, <i class="n">2</i>, <i class="n">3</i>]);                     <i class="c">// N = 3</i>
+<i class="f">println</i>(t);
+<i class="c">// Output: 6</i></code></pre></figure>
+<p>In a type, the length is written like the other type arguments: <code>Ring&lt;Str, 8&gt;</code> holds at most 8 strings. It can also be the name of a constant declared outside of any function:</p>
+<figure class="code"><pre tabindex="0"><code><i class="k">struct</i> <i class="t">Row</i>&lt;<i class="t">T</i>, <i class="k">comptime</i> <i class="t">N</i>: <i class="t">Int</i>&gt; { cells: [<i class="t">T</i>; <i class="t">N</i>] }
+
+<i class="k">val</i> <i class="t">WIDTH</i>: <i class="t">Int</i> = <i class="n">3</i>;
+
+<i class="k">fn</i> <i class="f">sum</i>(row: <i class="t">Row</i>&lt;<i class="t">Int</i>, <i class="t">WIDTH</i>&gt;) -&gt; <i class="t">Int</i> =&gt; row.cells[<i class="n">0</i>] + row.cells[<i class="n">1</i>] + row.cells[<i class="n">2</i>];
+
+<i class="k">fn</i> <i class="f">main</i>() -&gt; () { <i class="f">println</i>(<i class="f">sum</i>(<i class="t">Row</i> { cells: [<i class="n">1</i>, <i class="n">2</i>, <i class="n">3</i>] })); }
+<i class="c">// Output: 6</i></code></pre></figure>
+<p><code>Row&lt;Int, 3&gt;</code> and <code>Row&lt;Int, 4&gt;</code> are different types, so a row of another width can't be passed to <code>sum</code>.</p>
+<ul>
+<li>A length parameter is always an <code>Int</code>; no other value can be a type parameter.</li>
+<li>Types can't compute with it: <code>[T; N * 2]</code> is not a type. A function that changes a length takes the result length as its own parameter (<code>fn widen&lt;comptime M: Int&gt;(…) -&gt; [T; M]</code>) and checks the relation with <code>comptime assert(M == N * 2, &quot;…&quot;)</code>, which fails at compile time at the instantiation that breaks it.</li>
+<li>Each length used compiles a separate copy, like each type (<a href="#monomorphisation">monomorphisation</a>).</li>
+</ul>
+<h3 id="what-generics-deliberately-do-not-have">What generics deliberately do not have</h3>
+<p>Generics are intentionally limited to &quot;a type (or a few types) that satisfies some traits&quot;. In particular:</p>
+<ul>
+<li>A type parameter can't itself take parameters: you can write a function over any <code>List&lt;T&gt;</code>, but not one over &quot;any container <code>C&lt;T&gt;</code>&quot;.</li>
+<li>There is no <em>specialisation</em>: a generic function has one body for every type, so behaviour never changes silently for one particular type.</li>
+<li>A generic can't take a variable number of type parameters.</li>
+<li>Values can't be type parameters, except lengths: a <code>comptime N: Int</code> parameter, used for the length of <code>[T; N]</code> and of the vector types (<a href="#length-parameters">length parameters</a>).</li>
+</ul>
+<p>These features make generic code much harder to read and to debug, and service code doesn't need them.</p>
+<h2 id="traits-as-types">Traits as types</h2>
+<p>The name of a trait is also a type: a <code>Shape</code> is a value of any type that implements <code>Shape</code>. Use it for a collection that mixes types, or for a part of a program that is chosen while it runs. Such a value is owned and stored on the heap. Which implementation of each method to call is decided at run time, through a small table of functions stored with the value (a <em>vtable</em>):</p>
+<figure class="code"><pre tabindex="0"><code><i class="k">val</i> shapes: <i class="t">List</i>&lt;<i class="t">Shape</i>&gt; = [<i class="t">Circle</i> { r: <i class="n">1.0</i> }, <i class="t">Square</i> { side: <i class="n">2.0</i> }];
+<i class="k">for</i> s <i class="k">in</i> shapes {
+    <i class="f">println</i>(<i class="s">&quot;</i>{s.<i class="f">name</i>()}<i class="s">: </i>{s.<i class="f">area</i>():.<i class="n">2</i>}<i class="s">&quot;</i>)
+}
+<i class="c">// Output:</i>
+<i class="c">// circle: 3.14</i>
+<i class="c">// shape: 4.00</i></code></pre></figure>
+<ul>
+<li>A <code>T: Shape</code> value converts to <code>Shape</code> implicitly. This is the only implicit conversion in the language, and it happens only at an explicitly typed position. Without the type, <code>[Circle { r: 1.0 }, Square { side: 2.0 }]</code> is an error: a list has one type of items, and only you can say that it is <code>Shape</code>.</li>
+<li>The type decides, not the values: a <code>List&lt;Shape&gt;</code> that holds only circles still chooses each method at run time. A <code>List&lt;Circle&gt;</code> doesn't, and it isn't a <code>List&lt;Shape&gt;</code>.</li>
+<li>A variable passed to a <code>mut s: Shape</code> parameter must itself be declared as <code>Shape</code>: <code>mut s: Shape = Circle { r: 1.0 };</code>, then <code>grow(&amp;s)</code>. The function may replace the value with another kind of shape, which a variable of type <code>Circle</code> couldn't hold.</li>
+<li>A <code>Shape</code> is a value like any other: moving it moves the box, and <code>.copy()</code> works if the trait requires <code>Copy</code>.</li>
+<li><code>A + B</code> combines traits: <code>val x: Shape + Show = …</code> has the methods of both.</li>
+<li>For a trait with an associated type, write what the type is: <code>Iterator&lt;Item = Int&gt;</code> is any iterator over <code>Int</code>.</li>
+<li>Every trait can be used as a type. Methods with type parameters, or with <code>Self</code> in an argument position, are <strong>unavailable</strong> on such a value, and the compiler says so at the call. If such a method has no default body, the trait type can't be used for a type parameter with that bound.</li>
+<li>Two values of type <code>Shape</code> can have different types, so they can't be compared with <code>==</code> or <code>&lt;</code>. To compare values of one type, use a type parameter:</li>
+</ul>
+<figure class="code"><figcaption class="bad">Does not compile: <a href="../reference/diagnostics.html#e0604">E0604</a></figcaption><pre tabindex="0"><code><i class="k">fn</i> <i class="f">larger</i>(a: <i class="t">Ord</i>, b: <i class="t">Ord</i>) -&gt; <i class="t">Bool</i> =&gt; a &gt; b;   <i class="c">// error[E0604]: the type `Ord` doesn&#x27;t implement the trait `Ord`</i></code></pre></figure>
+<figure class="code"><pre tabindex="0"><code><i class="k">fn</i> larger&lt;<i class="t">T</i>: <i class="t">Ord</i>&gt;(a: <i class="t">T</i>, b: <i class="t">T</i>) -&gt; <i class="t">Bool</i> =&gt; a &gt; b;
+
+<i class="f">println</i>(<i class="f">larger</i>(<i class="n">3</i>, <i class="n">2</i>));
+<i class="c">// Output: true</i></code></pre></figure>
+<ul>
+<li>An <code>impl</code> block is for a struct or an enum, not for a trait. To give a trait to every type that implements <code>Shape</code>, write <code>impl&lt;T: Shape&gt; Named for T</code>.</li>
+</ul>
+<p>A bound and a trait type look similar and cost differently. <code>fn f&lt;T: Shape&gt;(s: T)</code> is compiled once for each type it is called with. <code>fn f(s: Shape)</code> is compiled once, and each method call goes through the table. Storing a value as a <code>Shape</code> also allocates.</p>
+<div class="tw"><table><thead>
+<tr>
+<th>Use</th>
+<th>When</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>fn f&lt;T: Shape&gt;(s: T)</code></td>
+<td>default: fastest, inlined</td>
+</tr>
+<tr>
+<td><code>fn f(s: Shape)</code></td>
+<td>mixed types, plugins, smaller binaries</td>
+</tr>
+</tbody>
+</table></div><h2 id="method-resolution">Method resolution</h2>
+<p>A call <code>x.name(args)</code> is resolved at compile time, in this order:</p>
+<ol>
+<li><strong>Inherent methods</strong>, the ones in an <code>impl T { … }</code> block, are found first.</li>
+<li><strong>Trait methods</strong> come next, from traits that <code>T</code> implements and that are in scope: declared in the module, imported by name or with their module (<code>import std/term;</code>), or from the prelude.</li>
+<li>If <strong>two or more traits</strong> in scope provide <code>name</code> for <code>T</code> and no inherent method does, the call is a compile error that lists every candidate. Disambiguate by calling the method through its trait:</li>
+</ol>
+<figure class="code"><pre tabindex="0"><code><i class="k">trait</i> <i class="t">Named</i> { <i class="k">fn</i> <i class="f">name</i>(<i class="k">self</i>) -&gt; <i class="t">Str</i>; }
+
+<i class="k">impl</i> <i class="t">Named</i> <i class="k">for</i> <i class="t">Circle</i> { <i class="k">fn</i> <i class="f">name</i>(<i class="k">self</i>) -&gt; <i class="t">Str</i> =&gt; <i class="s">&quot;my circle&quot;</i>; }
+
+<i class="k">val</i> c = <i class="t">Circle</i> { r: <i class="n">1.0</i> };
+<i class="f">println</i>(<i class="t">Named</i>.<i class="f">name</i>(c));       <i class="c">// explicit trait</i>
+<i class="f">println</i>(<i class="t">Shape</i>.<i class="f">name</i>(c));
+<i class="f">println</i>(c.<i class="f">area</i>() &gt; <i class="n">3.0</i>);      <i class="c">// only `Shape` has `area`: no ambiguity</i>
+<i class="c">// Output:</i>
+<i class="c">// my circle</i>
+<i class="c">// circle</i>
+<i class="c">// true</i></code></pre></figure>
+<p><code>Circle</code> now has two methods called <code>name</code>, one from each trait, so the short call is rejected:</p>
+<figure class="code"><figcaption class="bad">Does not compile: <a href="../reference/diagnostics.html#e0601">E0601</a></figcaption><pre tabindex="0"><code><i class="k">val</i> c = <i class="t">Circle</i> { r: <i class="n">1.0</i> };
+<i class="f">println</i>(c.<i class="f">name</i>());   <i class="c">// error[E0601]: `name` is ambiguous: `Named.name` and `Shape.name` both apply</i></code></pre></figure>
+<p><strong>Adding an import never silently changes a call.</strong> If importing a trait would make an existing call resolve to a different method, the call becomes ambiguous and the compiler reports it (<code>E0601</code>). Code never changes behaviour without an error.</p>
+<p><strong>A type can implement one trait several times</strong>, with different type arguments. The types around a call choose the implementation. When they don't say enough, the call is ambiguous too, and you write the type argument:</p>
+<figure class="code"><pre tabindex="0"><code><i class="k">trait</i> <i class="t">Convert</i>&lt;<i class="t">T</i>&gt; { <i class="k">fn</i> <i class="f">convert</i>(<i class="k">self</i>) -&gt; <i class="t">T</i>; }
+
+<i class="k">struct</i> <i class="t">Weight</i> { grams: <i class="t">Int</i> }
+
+<i class="k">impl</i> <i class="t">Convert</i>&lt;<i class="t">Int</i>&gt; <i class="k">for</i> <i class="t">Weight</i> { <i class="k">fn</i> <i class="f">convert</i>(<i class="k">self</i>) -&gt; <i class="t">Int</i> =&gt; <i class="k">self</i>.grams; }
+<i class="k">impl</i> <i class="t">Convert</i>&lt;<i class="t">Str</i>&gt; <i class="k">for</i> <i class="t">Weight</i> { <i class="k">fn</i> <i class="f">convert</i>(<i class="k">self</i>) -&gt; <i class="t">Str</i> =&gt; <i class="s">&quot;</i>{<i class="k">self</i>.grams}<i class="s"> grams&quot;</i>; }
+
+<i class="k">val</i> w = <i class="t">Weight</i> { grams: <i class="n">250</i> };
+<i class="k">val</i> text: <i class="t">Str</i> = w.<i class="f">convert</i>();        <i class="c">// the type of `text` chooses</i>
+<i class="f">println</i>(text);
+<i class="f">println</i>(<i class="t">Convert</i>&lt;<i class="t">Int</i>&gt;.<i class="f">convert</i>(w));   <i class="c">// `w.convert()` would be ambiguous here</i>
+<i class="c">// Output:</i>
+<i class="c">// 250 grams</i>
+<i class="c">// 250</i></code></pre></figure>
+<p>When an inherent method shadows a trait method of the same name, the <code>shadowed-trait-method</code> lint warns, and the trait version stays reachable as <code>Trait.name(x)</code>.</p>
+<h3 id="reserved-method-names">Reserved method names</h3>
+<p>Two method names carry meaning that the memory model depends on, so they can only be defined by their trait:</p>
+<div class="tw"><table><thead>
+<tr>
+<th>Name</th>
+<th>Only defined in</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>copy</code></td>
+<td><code>impl Copy for T</code></td>
+<td><code>x.copy()</code> must always mean &quot;duplicate this value&quot;. It is how copies are visible in code, what the compiler suggests after a move, and what tools search for (<a href="06-memory.html#copy">06</a>).</td>
+</tr>
+<tr>
+<td><code>drop</code></td>
+<td><code>impl Drop for T</code></td>
+<td>runs automatically at end of scope and can never be called directly (<a href="06-memory.html#raii-and-drop">06</a>)</td>
+</tr>
+</tbody>
+</table></div><figure class="code"><figcaption class="bad">Does not compile: <a href="../reference/diagnostics.html#e0602">E0602</a></figcaption><pre tabindex="0"><code><i class="k">impl</i> <i class="t">Document</i> {
+    <i class="k">fn</i> <i class="f">copy</i>(<i class="k">self</i>, to: <i class="t">Path</i>) -&gt; () <i class="k">fails</i> <i class="t">IoError</i> {}
+}</code></pre></figure>
+<figure class="code"><pre tabindex="0"><code><b class="e">error[E0602]</b>: `copy` is reserved for the `Copy` trait
+  --&gt; src/doc.tsr:2:8
+   |
+ 2 |     fn copy(self, to: Path) -&gt; () fails IoError { ... }
+   |        ^^^^ `x.copy()` must always mean &quot;duplicate this value&quot;
+<b class="h">   = help:</b> rename it, e.g. `copy_to`</code></pre></figure>
+<p>The reservation applies only to <strong>methods</strong>. Variables, parameters, free functions and module functions may use these names: <code>fs.copy(from, to)</code> is fine, because it is a function in the <code>fs</code> module and not a method on a value. Traits other than <code>Copy</code> and <code>Drop</code> can't declare a method called <code>copy</code> or <code>drop</code> either.</p>
+<h2 id="coherence">Coherence</h2>
+<p>Each pair <code>(Trait, Type)</code> has at most one implementation in a whole program. <strong>Orphan rule:</strong> you can write <code>impl Trait for Type</code> only in the module that defines <code>Trait</code> or the one that defines <code>Type</code>. To adapt a foreign type to a foreign trait, wrap it in a newtype.</p>
+<h2 id="standard-traits">Standard traits</h2>
+<p>Each trait has a complete, commented example in <a href="../examples/index.html#standard-traits"><code>examples/traits/</code></a>. The methods each trait requires are listed in <a href="../reference/builtin-types.html#core-traits">built-in types</a>.</p>
+<div class="tw"><table><thead>
+<tr>
+<th>Trait</th>
+<th>Purpose</th>
+<th>Derivable</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Eq</code>, <code>Ord</code>, <code>Hash</code></td>
+<td>comparison, ordering, hashing</td>
+<td>yes</td>
+<td><a href="../examples/traits/eq.html">eq.tsr</a>, <a href="../examples/traits/ord.html">ord.tsr</a>, <a href="../examples/traits/hash.html">hash.tsr</a></td>
+</tr>
+<tr>
+<td><code>Show</code></td>
+<td>user-facing text (<code>&quot;{x}&quot;</code>)</td>
+<td>only for enums without data</td>
+<td><a href="../examples/traits/show.html">show.tsr</a></td>
+</tr>
+<tr>
+<td><code>Debug</code></td>
+<td>developer text (<code>&quot;{x:?}&quot;</code>)</td>
+<td>yes</td>
+<td><a href="../examples/traits/debug.html">debug.tsr</a></td>
+</tr>
+<tr>
+<td><code>Copy</code></td>
+<td>explicit <code>.copy()</code></td>
+<td>yes</td>
+<td><a href="../examples/traits/copy.html">copy.tsr</a></td>
+</tr>
+<tr>
+<td><code>Plain</code></td>
+<td>implicit bitwise copies (marker)</td>
+<td>yes</td>
+<td><a href="../examples/traits/plain.html">plain.tsr</a></td>
+</tr>
+<tr>
+<td><code>Default</code></td>
+<td><code>T.default()</code></td>
+<td>yes</td>
+<td><a href="../examples/traits/default.html">default.tsr</a></td>
+</tr>
+<tr>
+<td><code>Drop</code></td>
+<td>destructor</td>
+<td>no</td>
+<td><a href="../examples/traits/drop.html">drop.tsr</a></td>
+</tr>
+<tr>
+<td><code>Send</code></td>
+<td>may cross into another task (auto-implemented)</td>
+<td>auto</td>
+<td><a href="../examples/traits/send.html">send.tsr</a></td>
+</tr>
+<tr>
+<td><code>Error</code></td>
+<td>an error type: <code>Show</code> + optional <code>source()</code></td>
+<td>yes</td>
+<td><a href="../examples/traits/error.html">error.tsr</a></td>
+</tr>
+<tr>
+<td><code>Iterator</code>, <code>Iterable</code></td>
+<td><code>for</code> loops, iterator adapters</td>
+<td>no</td>
+<td><a href="../examples/traits/iterator.html">iterator.tsr</a></td>
+</tr>
+<tr>
+<td><code>From&lt;T&gt;</code> / <code>TryFrom&lt;T&gt;</code></td>
+<td>conversions: <code>Target.from(x)</code></td>
+<td>no</td>
+<td><a href="../examples/traits/from.html">from.tsr</a></td>
+</tr>
+<tr>
+<td><code>Add</code>, <code>Sub</code>, <code>Mul</code>, <code>Div</code>, <code>Rem</code>, <code>Neg</code></td>
+<td>arithmetic operators</td>
+<td>no</td>
+<td><a href="../examples/traits/operators.html">operators.tsr</a></td>
+</tr>
+<tr>
+<td><code>Index</code></td>
+<td><code>x[i]</code> read access (use <code>subscript</code> for projections)</td>
+<td>no</td>
+<td><a href="../examples/traits/index.html">index.tsr</a></td>
+</tr>
+<tr>
+<td><code>Contains&lt;T&gt;</code></td>
+<td>the <code>x in value</code> test</td>
+<td>no</td>
+<td><a href="../examples/traits/contains.html">contains.tsr</a></td>
+</tr>
+<tr>
+<td><code>Data</code>, <code>Xml</code>, <code>Row</code>, …</td>
+<td>serialisation (std library derives)</td>
+<td>yes</td>
+<td><a href="../examples/traits/data.html">data.tsr</a></td>
+</tr>
+</tbody>
+</table></div><h3 id="operator-traits">Operator traits</h3>
+<p>Operators can be implemented <strong>only</strong> through the fixed operator traits above, which suits numeric types (<code>Money</code>, <code>Vec2</code>, <code>Decimal</code>). There are no custom operator symbols, and <code>==</code> always means <code>Eq</code>.</p>
+<figure class="code"><pre tabindex="0"><code><i class="k">@derive</i>(<i class="t">Plain</i>, <i class="t">Eq</i>, <i class="t">Debug</i>)
+<i class="k">struct</i> <i class="t">Money</i> { cents: <i class="t">Int</i>, currency: <i class="t">Currency</i> }
+
+<i class="k">impl</i> <i class="t">Add</i> <i class="k">for</i> <i class="t">Money</i> {
+    <i class="k">fn</i> <i class="f">add</i>(<i class="k">self</i>, other: <i class="t">Money</i>) -&gt; <i class="t">Money</i> {
+        <i class="f">assert</i>(<i class="k">self</i>.currency == other.currency, <i class="s">&quot;currency mismatch&quot;</i>);
+        <i class="t">Money</i> { cents: <i class="k">self</i>.cents + other.cents, currency: <i class="k">self</i>.currency }
+    }
+}</code></pre></figure>
+<h2 id="derive">Derive</h2>
+<p><code>@derive(Eq, Hash, …)</code>, introduced in <a href="05-structs-and-enums.html#attributes-and-derive">05</a>, generates an <code>impl</code> of each listed trait. <code>@derive(Eq)</code> on <code>Product</code> is the same as writing <code>impl Eq for Product { … }</code> with a body that compares every field. A derived impl behaves exactly like a hand-written one. You can't have both for the same trait. If the generated behaviour isn't what you want, remove that trait from <code>@derive</code> and write the <code>impl</code> yourself. Library authors can write their own derives with <code>comptime</code> code (<a href="15-metaprogramming.html#derives">15</a>).</p>
+<h2 id="extension-through-traits">Extension through traits</h2>
+<p>Tsootr has no extension methods on foreign types. To add behaviour, define a trait in your module and implement it for the foreign type (the orphan rule allows this, because you own the trait), then import the trait where you use it:</p>
+<figure class="code"><pre tabindex="0"><code><i class="k">trait</i> <i class="t">Slugify</i> { <i class="k">fn</i> <i class="f">slugify</i>(<i class="k">self</i>) -&gt; <i class="t">Str</i>; }
+<i class="k">impl</i> <i class="t">Slugify</i> <i class="k">for</i> <i class="t">Str</i> { <i class="k">fn</i> <i class="f">slugify</i>(<i class="k">self</i>) -&gt; <i class="t">Str</i> =&gt; <i class="k">self</i>.<i class="f">to_lower</i>().<i class="f">replace</i>(<i class="s">&quot; &quot;</i>, <i class="s">&quot;-&quot;</i>); }
+
+<i class="f">println</i>(<i class="s">&quot;Hello World&quot;</i>.<i class="f">slugify</i>());
+<i class="c">// Output: hello-world</i></code></pre></figure>
+<h2 id="design-rationale">Design rationale</h2>
+<ul>
+<li><strong>Angle brackets for generics</strong> (<code>List&lt;Int&gt;</code>, as in C++, Rust, Java, C#, TypeScript, Swift and Kotlin) are what most developers, and most of the code LLMs learned from, expect. Square brackets were considered (as in Go, Scala and Mojo) but rejected: Tsootr already uses <code>[]</code> for list and map literals, indexing, capture lists and arrays, so <code>req.json[User]()</code> would read like indexing. The usual <code>&lt;&gt;</code> parsing problems are solved without a turbofish: comparisons don't chain, explicit type arguments in expressions are rare, and a deterministic lookahead rule (as in C#) handles the rest (see <a href="../reference/grammar.html#ambiguity-notes">Grammar</a>).</li>
+<li><strong>Explicit <code>impl</code></strong>, rather than Go's structural interfaces, means renaming a method cannot silently stop a type from satisfying an interface. It also tells tools exactly which types implement what.</li>
+<li><strong>Small generic system</strong>: enough for collections, generic algorithms and typed APIs. It stops before the features that make type-level code hard to read and slow to compile.</li>
+<li><strong>No word for dynamic dispatch.</strong> Rust writes <code>dyn Shape</code> and Swift <code>any Shape</code>, and both added the word after starting without it: it shows the cost, and it separates the type from the bound. Tsootr leaves it out. The type says the same thing without it, since a bound is always written <code>&lt;T: Shape&gt;</code>, and the two mistakes that the word prevents are errors here: calling a method that needs one known type, and writing an <code>impl</code> for the trait. What is lost is a visible sign of the allocation and of the call through a table.</li>
+</ul>
+<p class="edit"><a href="https://github.com/tsootr/book/blob/main/09-traits-and-generics.md">See this page on GitHub</a></p><nav class="step" aria-label="Previous and next"><a href="08-errors.html"><span>Previous</span>8. Errors and optional values</a><a class="nx" href="10-modules-and-packages.html" style="background:#f3d559"><span>Next</span>10. Modules and packages</a></nav></main>
+<aside class="toc"><nav aria-label="On this page"><h2>On this page</h2><ul><li><a href="#traits">Traits</a></li><li><a href="#generics">Generics</a></li><li><a href="#traits-as-types">Traits as types</a></li><li><a href="#method-resolution">Method resolution</a></li><li><a href="#coherence">Coherence</a></li><li><a href="#standard-traits">Standard traits</a></li><li><a href="#derive">Derive</a></li><li><a href="#extension-through-traits">Extension through traits</a></li><li><a href="#design-rationale">Design rationale</a></li></ul></nav></aside></div>
+<footer class="g ink"><span>Tsootr is open source under MIT or Apache 2.0, as you choose.</span><a href="https://github.com/tsootr/">github.com/tsootr</a></footer>
+</body></html>
