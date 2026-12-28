@@ -36,3 +36,32 @@ if(q){
   q.addEventListener('input',run);now?.addEventListener('change',run);run();
 }
 }
+
+// Google Analytics: only on the real site, and only after the visitor agrees
+if(/^(www\.)?tsootr\.org$/.test(location.hostname)){
+  const ID='G-Y5XH4LW3KN',KEY='analytics';
+  const get=()=>{try{return localStorage.getItem(KEY)}catch{return null}},set=v=>{try{localStorage.setItem(KEY,v)}catch{}};
+  let loaded=false;
+  const load=()=>{
+    if(loaded)return;loaded=true;
+    window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};
+    gtag('js',new Date());gtag('config',ID);
+    const s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id='+ID;document.head.append(s);
+  };
+  const forget=()=>{
+    window['ga-disable-'+ID]=true;
+    for(const c of document.cookie.split('; ')){const n=c.split('=')[0];if(/^_ga/.test(n))for(const d of['','; domain='+location.hostname,'; domain=.tsootr.org'])document.cookie=n+'=; max-age=0; path=/'+d}
+  };
+  const box=document.createElement('section');box.className='ask';box.hidden=true;box.setAttribute('aria-label','Cookies');
+  box.innerHTML='<p>May we use Google Analytics cookies to see which pages are read? The site works the same without them.</p><div class="act"><button class="btn" data-v="no">Decline</button><button class="btn" data-v="yes">Accept</button></div>';
+  document.querySelector('.skip').after(box);
+  const again=document.createElement('button');again.className='ck';again.textContent='Cookies';
+  document.querySelector('footer').append(again);
+  again.addEventListener('click',()=>{box.hidden=false;box.querySelector('button').focus()});
+  box.addEventListener('click',e=>{
+    const v=e.target.dataset.v;if(!v)return;
+    set(v);box.hidden=true;
+    if(v==='yes')load();else{forget();if(loaded)location.reload()}
+  });
+  const v=get();if(v==='yes')load();else if(v!=='no')box.hidden=false;
+}
