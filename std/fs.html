@@ -100,6 +100,10 @@
 <td>with missing parents</td>
 </tr>
 <tr>
+<td><code>fs.set_executable(p: Path, on: Bool) -&gt; () fails FsError with Fs</code></td>
+<td>allows that a file is started as a program, for everybody who may read it, or for nobody</td>
+</tr>
+<tr>
 <td><code>fs.read_dir(p: Path) -&gt; List&lt;DirEntry&gt; fails FsError with Fs</code></td>
 <td>sorted by name</td>
 </tr>
@@ -237,7 +241,14 @@
 <p>The separator is <code>/</code> on every system.</p>
 <h2 id="metadata-and-direntry"><code>Metadata</code> and <code>DirEntry</code></h2>
 <figure class="code"><pre tabindex="0"><code><i class="c">// declared in std/fs</i>
-<i class="k">struct</i> <i class="t">Metadata</i> { size: <i class="t">Int</i>, kind: <i class="t">FileKind</i>, modified: <i class="t">Time</i>, created: <i class="t">Option</i>&lt;<i class="t">Time</i>&gt;, read_only: <i class="t">Bool</i> }
+<i class="k">struct</i> <i class="t">Metadata</i> {
+    size: <i class="t">Int</i>,
+    kind: <i class="t">FileKind</i>,
+    modified: <i class="t">Time</i>,
+    created: <i class="t">Option</i>&lt;<i class="t">Time</i>&gt;,
+    read_only: <i class="t">Bool</i>,
+    executable: <i class="t">Bool</i> = <i class="k">false</i>,       <i class="c">// whether it can be started as a program</i>
+}
 <i class="k">enum</i> <i class="t">FileKind</i> { <i class="t">File</i>, <i class="t">Dir</i>, <i class="t">Symlink</i> }
 <i class="k">struct</i> <i class="t">DirEntry</i> { path: <i class="t">Path</i>, kind: <i class="t">FileKind</i> }</code></pre></figure>
 <p>The size of a directory is 0. <code>created</code> is <code>none</code> where the system doesn't store it.</p>
@@ -295,6 +306,10 @@
 <tr>
 <td><code>fn create_dir(self, p: Path) -&gt; () fails FsError</code></td>
 <td>one directory</td>
+</tr>
+<tr>
+<td><code>fn set_executable(self, p: Path, on: Bool) -&gt; () fails FsError</code></td>
+<td>whether a file can be started as a program; without it, this always fails</td>
 </tr>
 </tbody>
 </table></div><p>The <code>File</code> that <code>open</code> returns is made with <code>File.over(h)</code>, where <code>h</code> implements <code>FileHandle</code>:</p>

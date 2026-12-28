@@ -28,7 +28,7 @@
 <li>Error: E0124</li>
 </ul>
 <h3 id="r1004-std-stands-for-every-standard-capability">R1004 <code>Std</code> stands for every standard capability</h3>
-<p>They are <code>Clock</code>, <code>Net</code>, <code>Fs</code>, <code>Env</code>, <code>Rand</code>, <code>Log</code>, <code>Stdio</code>, <code>Process</code>, <code>Metrics</code> and <code>Gpu</code>.</p>
+<p>They are <code>Clock</code>, <code>Net</code>, <code>Fs</code>, <code>Env</code>, <code>Rand</code>, <code>Log</code>, <code>Stdio</code>, <code>Process</code>, <code>Programs</code>, <code>Metrics</code> and <code>Gpu</code>. <code>Programs</code> is in <code>std/os</code>, and the others are in the prelude.</p>
 <h3 id="r1005-gpu-log-and-metrics-arent-finished">R1005 <code>Gpu</code>, <code>Log</code> and <code>Metrics</code> aren't finished</h3>
 <ul>
 <li>Planned: <code>Gpu</code> has no name yet, and <code>Log</code> and <code>Metrics</code> have no methods.</li>
@@ -173,7 +173,7 @@
 <li>Error: E1001</li>
 </ul>
 <h3 id="r1040-the-implementations-of-the-system-are-named-only-where-the-capability-is-real">R1040 The implementations of the system are named only where the capability is real</h3>
-<p>They are <code>SystemClock</code>, <code>SystemNet</code>, <code>SystemFs</code>, <code>SystemEnv</code>, <code>SystemRand</code>, <code>SystemStdio</code> and <code>SystemProcess</code>. Only the body of <code>main</code> and of an <code>@integration</code> test can name them, each for the capabilities that it holds.</p>
+<p>They are <code>SystemClock</code>, <code>SystemNet</code>, <code>SystemFs</code>, <code>SystemEnv</code>, <code>SystemRand</code>, <code>SystemStdio</code>, <code>SystemProcess</code> and <code>SystemPrograms</code>. Only the body of <code>main</code> and of an <code>@integration</code> test can name them, each for the capabilities that it holds.</p>
 <ul>
 <li>Error: E1001</li>
 <li>Except: R1041</li>
@@ -193,6 +193,11 @@
 <p>It gets its arguments, reports a panic, and shows the error with which it fails.</p>
 <h3 id="r1044-system-code-and-c-arent-checked">R1044 System code and C aren't checked</h3>
 <p>They can reach the system without a capability. <code>tsootr audit --caps</code> lists the packages that contain any.</p>
+<h3 id="r1048-a-program-that-is-started-isnt-limited">R1048 A program that is started isn't limited</h3>
+<p>It has the rights that the operating system gives it, whatever capabilities the program has that starts it.</p>
+<ul>
+<li>Why: this is why <code>Programs</code> is a capability of its own, and not a part of <code>Process</code>.</li>
+</ul>
 <h3 id="r1045-capabilities-are-checked-only-during-compilation">R1045 Capabilities are checked only during compilation</h3>
 <p>The operating system doesn't know them and doesn't enforce them.</p>
 <h3 id="r1046-a-function-without-with-receives-nothing">R1046 A function without <code>with</code> receives nothing</h3>
