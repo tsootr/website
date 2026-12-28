@@ -24,3 +24,11 @@ $ python3 src/build.py --check-modules    # asks the compiler which modules exis
 ```
 
 `--check-modules` needs a built compiler in `../bootstrap/target/debug/tsootr`.
+
+## Hosting
+
+[Railway](https://railway.com) serves this folder as it is, at tsootr.org. `Caddyfile` has the settings of the server. The generator doesn't run there, so commit the pages that it writes.
+
+## Licence
+
+[MIT](LICENSE-MIT) or [Apache 2.0](LICENSE-APACHE), as you choose.

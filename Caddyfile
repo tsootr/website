@@ -1,0 +1,34 @@
+# How Railway serves the website. Railpack finds this file and uses it
+# in place of its own (https://railpack.com/languages/staticfile).
+{
+	admin off
+	persist_config off
+	auto_https off
+	servers {
+		trusted_proxies static private_ranges
+	}
+}
+
+:{$PORT:80} {
+	root * .
+	encode zstd gzip
+
+	header {
+		X-Content-Type-Options nosniff
+		Referrer-Policy strict-origin-when-cross-origin
+		# browsers ask for a new version each time, so a deploy shows at once
+		Cache-Control no-cache
+		-Server
+	}
+
+	# No try_files here: file_server sends /book to /book/, which the
+	# relative links of the pages need.
+	file_server {
+		hide .git .gitignore src README.md Caddyfile
+	}
+
+	handle_errors {
+		rewrite * /404.html
+		file_server
+	}
+}
