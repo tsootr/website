@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Names: files, statements, variables and scopes · Tsootr</title>
+<meta name="description" content="How the text of a program is divided into statements, how things are named, and where a name can be used. The reference explains these rules with examples. Which tokens and forms exist is in the gramm">
+<link rel="icon" href="../../assets/favicon.ico">
+<link rel="preload" href="../../assets/fonts/familjen-grotesk-v11-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/style.151df075.css">
+<script src="../../assets/site.4d4ec9cb.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar g" style="background:#63bcda"><a class="brand" href="../../index.html"><svg class="word" viewBox="281 863 684 127" role="img" aria-label="Tsootr" fill="currentColor" fill-rule="evenodd"><path d="M281 865.3H421.1L403.5 886.9H359.5V988.7H331.9V886.9H281Z"/><path d="M508.4 891.4H437C421 891.4 404.9 900 404.9 921C404.9 937 415 946.3 434 948.6L470 953.2C478 954.2 482 956.5 482 961C482 966 478 968.8 470 968.8H405.2V988.7H474C492 988.7 512.1 979 512.1 961C512.1 946.5 497 937.6 484 935.9L443 930.4C436 929.4 432.9 926 432.9 921C432.9 915 437 911 446 911H498.1Z"/><path d="M558.6 889.9H608.3a36 36 0 0 1 36 36V952.9a36 36 0 0 1-36 36H558.6a36 36 0 0 1-36-36V925.9a36 36 0 0 1 36-36ZM565.9 910.7a16 16 0 0 0-16 16V952.9a16 16 0 0 0 16 16H601.5a16 16 0 0 0 16-16V926.7a16 16 0 0 0-16-16Z"/><path d="M695.4 889.9H745.1a36 36 0 0 1 36 36V952.9a36 36 0 0 1-36 36H695.4a36 36 0 0 1-36-36V925.9a36 36 0 0 1 36-36ZM702.7 910.7a16 16 0 0 0-16 16V952.9a16 16 0 0 0 16 16H738.3a16 16 0 0 0 16-16V926.7a16 16 0 0 0-16-16Z"/><path d="M803.1 863.7H830.8V890.4H876V911H830.8V952.5a16 16 0 0 0 16 16H876V988.7H837.1a34 34 0 0 1-34-34Z"/><path d="M964.2 889.9V910.7H937.5a16 16 0 0 0-16 16V988.7H893.9V925.9a36 36 0 0 1 36-36Z"/></svg></a><nav aria-label="Main"><a href="../../book/index.html">Book</a><a href="../index.html" class=in>Reference</a><a href="../../std/index.html">Standard library</a><a href="../../examples/index.html">Examples</a><a href="https://github.com/tsootr/">GitHub</a></nav></header><div class="title" style="background:#63bcda"><div class="g"><a class="up" href="../index.html">Reference</a><h1>Names: files, statements, variables and scopes</h1></div><svg preserveAspectRatio="xMidYMid slice" viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" fill="#f3d559"/><path d="M12 18H88V82H12Z" fill="#171310"/><path d="M12 18H88V32H12Z" fill="#fff"/><path d="M25 44L39 56L25 68M47 69H69" stroke="#f3d559" stroke-width="8" fill="none"/></svg></div>
+<div class="doc"><div class="side"><button class="menu" aria-expanded="false" aria-controls="side">All of reference</button><nav id="side" aria-label="Reference"><h2>The language</h2><ul><li><a href="../names.html">Names</a></li><li><a href="../expressions.html">Expressions and control flow</a></li><li><a href="../functions.html">Functions and closures</a></li><li><a href="../types.html">Structs, enums and methods</a></li><li><a href="../traits.html">Traits</a></li><li><a href="../generics.html">Generics</a></li><li><a href="../memory.html">Memory</a></li><li><a href="../errors.html">Errors</a></li><li><a href="../modules.html">Modules and packages</a></li><li><a href="../capabilities.html">Capabilities</a></li><li><a href="../tasks.html">Tasks</a></li><li><a href="../compile-time.html">Compile-time code and attributes</a></li><li><a href="../contracts.html">Contracts</a></li><li><a href="../tests.html">Tests</a></li></ul><h2>Syntax, types and tools</h2><ul><li><a href="../grammar.html">Grammar</a></li><li><a href="../operators.html">Literals, numbers and operators</a></li><li><a href="../built-in-types.html">Built-in types</a></li><li><a href="../runtime.html">The runtime</a></li><li><a href="../tool.html">The tool <code>tsootr</code></a></li><li><a href="../calling-c.html">Calling C</a></li><li><a href="../system-layer.html">The system layer</a></li><li><a href="../programs-without-a-system.html">Programs without an operating system</a></li><li><a href="../glossary.html">Glossary</a></li></ul><h2>Rules</h2><ul><li><a href="index.html">Overview</a></li><li><a href="01-names.html" aria-current=page>Names: files, statements, variables and scopes</a></li><li><a href="02-expressions.html">Expressions and control flow</a></li><li><a href="03-memory.html">Memory: owning and borrowing</a></li><li><a href="04-functions.html">Functions and closures</a></li><li><a href="05-types.html">Structs, enums and methods</a></li><li><a href="06-traits.html">Traits</a></li><li><a href="07-errors.html">Errors</a></li><li><a href="09-tasks.html">Tasks</a></li><li><a href="10-capabilities.html">Capabilities</a></li><li><a href="12-modules.html">Modules and packages</a></li><li><a href="13-compile-time.html">Compile-time code and attributes</a></li><li><a href="17-contracts.html">Contracts</a></li><li><a href="19-system-layer.html">The system layer</a></li><li><a href="20-life-of-a-value.html">Memory: the life of a value</a></li><li><a href="21-numbers-and-operators.html">Literals, numbers and operators</a></li><li><a href="22-built-in-types.html">Built-in types</a></li><li><a href="23-generics.html">Generics</a></li><li><a href="24-tests.html">Tests</a></li><li><a href="25-calling-c.html">Calling C</a></li><li><a href="26-programs-without-a-system.html">Programs without an operating system</a></li><li><a href="27-grammar.html">Grammar</a></li><li><a href="28-runtime.html">Runtime</a></li><li><a href="29-tool.html">The tool <code>tsootr</code></a></li><li><a href="30-versions.html">Versions</a></li></ul><h2>Error codes</h2><ul><li><a href="../errors/index.html">Overview</a></li><li><a href="../errors/00-general.html">General errors</a></li><li><a href="../errors/01-names.html">Errors about names</a></li><li><a href="../errors/02-expressions.html">Errors about types, expressions and patterns</a></li><li><a href="../errors/03-memory.html">Errors about memory</a></li><li><a href="../errors/04-functions.html">Errors about functions</a></li><li><a href="../errors/06-traits.html">Errors about traits and generics</a></li><li><a href="../errors/07-errors.html">Errors about failing functions</a></li><li><a href="../errors/09-tasks.html">Errors about tasks</a></li><li><a href="../errors/10-capabilities.html">Errors about capabilities</a></li><li><a href="../errors/12-modules.html">Errors about modules and packages</a></li><li><a href="../errors/13-compile-time.html">Errors about compile-time code and attributes</a></li><li><a href="../errors/14-formats.html">Errors about texts of a format</a></li><li><a href="../errors/17-contracts.html">Errors about contracts</a></li><li><a href="../errors/19-system-layer.html">Errors about system code and calls of C</a></li></ul></nav></div>
+<main id="main" class="text"><p class="intro">How the text of a program is divided into statements, how things are named, and where a name can be used. The <a href="../names.html">reference</a> explains these rules with examples. Which tokens and forms exist is in the <a href="../grammar.html">grammar</a>.</p><h2 id="source-files">Source files</h2>
+<h3 id="r0101-a-source-file-is-utf-8-text">R0101 A source file is UTF-8 text</h3>
+<p>The name of a source file ends in <code>.tsr</code>.</p>
+<h3 id="r0102-there-is-one-layout">R0102 There is one layout</h3>
+<p>The layout that <code>tsootr fmt</code> produces is the only accepted one: indentation by 4 spaces, lines of about 100 columns at most, and a comma after the last item of a list that has several lines. <code>tsootr fmt --check</code> fails on any other layout.</p>
+<ul>
+<li>Why: nobody has to discuss or learn a style, and a change shows only what changed.</li>
+</ul>
+<h2 id="statements">Statements</h2>
+<h3 id="r0103-a-statement-ends-with-">R0103 A statement ends with <code>;</code></h3>
+<p>This holds for declarations with <code>val</code> and <code>mut</code>, assignments, expressions, <code>return</code>, <code>fail</code>, <code>break</code>, <code>continue</code>, <code>defer expr;</code> and <code>import</code>, and for items without a block: <code>val X = …;</code>, <code>type T = …;</code>, <code>fn f(x: Int) -&gt; Int =&gt; x * 2;</code>, <code>contract c(n: Int) = n &gt; 0;</code> and the signature of a method in a trait.</p>
+<ul>
+<li>Error: E0002</li>
+<li>Except: R0104, R0108</li>
+</ul>
+<h3 id="r0104-a-statement-that-ends-with-a-block-needs-no-">R0104 A statement that ends with a block needs no <code>;</code></h3>
+<p>These are <code>if</code>, <code>match</code>, <code>for</code>, <code>while</code>, <code>loop</code>, <code>scope</code>, <code>using</code>, <code>guard … else { }</code>, <code>defer { }</code>, and items that end with <code>}</code>.</p>
+<h3 id="r0105-a-declaration-ends-with--also-after-a-block">R0105 A declaration ends with <code>;</code> also after a block</h3>
+<p>In <code>val y = if c { 1 } else { 2 };</code>, the <code>;</code> belongs to the declaration.</p>
+<ul>
+<li>Error: E0002</li>
+</ul>
+<h3 id="r0106-the-value-of-a-block-is-its-last-expression">R0106 The value of a block is its last expression</h3>
+<p>The last expression of a block, written without <code>;</code>, is the value of the block.</p>
+<h3 id="r0107-a-block-that-ends-with--has-the-value-">R0107 A block that ends with <code>;</code> has the value <code>()</code></h3>
+<ul>
+<li>Error: E0201, where another value is expected</li>
+</ul>
+<h3 id="r0108-where--is-expected-the-last--may-be-left-out">R0108 Where <code>()</code> is expected, the last <code>;</code> may be left out</h3>
+<p>When the expected type of a block is <code>()</code>, its last expression is treated as a statement, whatever its type is.</p>
+<h3 id="r0109-commas-separate-the-parts-of-a-list">R0109 Commas separate the parts of a list</h3>
+<p>They stand between the fields of a struct, the variants of an enum, the arms of <code>match</code>, <code>select</code> and <code>catch</code>, arguments, the items of a list, and the fields of a struct literal.</p>
+<ul>
+<li>Error: E0002</li>
+<li>Except: R0111</li>
+</ul>
+<h3 id="r0110-a-comma-may-follow-the-last-part">R0110 A comma may follow the last part</h3>
+<p>This holds for every list of R0109.</p>
+<h3 id="r0111-the-comma-after-an-arm-with-a-block-is-optional">R0111 The comma after an arm with a block is optional</h3>
+<p>An arm whose body is a block <code>{ … }</code> needs no comma after it.</p>
+<h2 id="identifiers">Identifiers</h2>
+<h3 id="r0112-an-identifier-has-letters-digits-and-_">R0112 An identifier has letters, digits and <code>_</code></h3>
+<p>It matches <code>[A-Za-z_][A-Za-z0-9_]*</code>.</p>
+<ul>
+<li>Error: E0002</li>
+</ul>
+<h3 id="r0113-the-style-of-a-name-says-what-it-names">R0113 The style of a name says what it names</h3>
+<div class="tw"><table><thead>
+<tr>
+<th>Kind</th>
+<th>Style</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>types, traits, enum variants</td>
+<td><code>UpperCamel</code></td>
+</tr>
+<tr>
+<td>functions, variables, parameters, fields, modules</td>
+<td><code>snake_case</code></td>
+</tr>
+<tr>
+<td>constants, which are declared with <code>val</code> outside functions</td>
+<td><code>SCREAMING_SNAKE</code></td>
+</tr>
+<tr>
+<td>type parameters</td>
+<td>a single capital letter or <code>UpperCamel</code></td>
+</tr>
+</tbody>
+</table></div><p>A <code>_</code> at the start doesn't count.</p>
+<ul>
+<li>Error: E0126</li>
+<li>Except: R0115</li>
+<li>Why: a reader sees what a name stands for without looking it up.</li>
+</ul>
+<h3 id="r0114-what-a-function-declares-is-a-variable">R0114 What a function declares is a variable</h3>
+<p>A <code>val</code> inside a function has the style of a variable, also when its value is known at compile time. So has a parameter that is <code>comptime</code> or has the type <code>Type</code>.</p>
+<ul>
+<li>Error: E0126</li>
+</ul>
+<h3 id="r0115-four-variants-and-the-tags-of-templates-are-in-lower-case">R0115 Four variants and the tags of templates are in lower case</h3>
+<p>The variants <code>some</code>, <code>none</code>, <code>ok</code> and <code>err</code> of the standard library are in lower case. A type that implements <code>TemplateFormat</code> is the tag of a <a href="../../std/template.html">template literal</a>, and its name is in <code>snake_case</code>.</p>
+<h3 id="r0116-a-name-that-starts-with-_-is-unused-on-purpose">R0116 A name that starts with <code>_</code> is unused on purpose</h3>
+<h3 id="r0117-_-alone-discards-a-value">R0117 <code>_</code> alone discards a value</h3>
+<p>It declares nothing, and it can't be read.</p>
+<ul>
+<li>Error: E0124</li>
+</ul>
+<h3 id="r0118-a-reserved-word-isnt-an-identifier">R0118 A reserved word isn't an identifier</h3>
+<ul>
+<li>Error: E0002</li>
+<li>Except: R0119</li>
+<li>See: R2735</li>
+</ul>
+<h3 id="r0119-a-reserved-word-can-name-a-function-a-method-or-a-field">R0119 A reserved word can name a function, a method or a field</h3>
+<p>Such a name is always written after <code>.</code>, or with a <code>:</code> after it in a struct literal, a pattern or an argument: <code>Token { type: 1 }</code>.</p>
+<ul>
+<li>Error: E0002</li>
+</ul>
+<h2 id="variables">Variables</h2>
+<h3 id="r0120-val-and-mut-declare-a-variable">R0120 <code>val</code> and <code>mut</code> declare a variable</h3>
+<p>A variable declared with <code>val</code> keeps its value. One declared with <code>mut</code> can change.</p>
+<h3 id="r0121-a-declaration-has-a-value-or-a-type">R0121 A declaration has a value or a type</h3>
+<p>A declaration without a value writes the type: <code>val x: Int;</code>.</p>
+<ul>
+<li>Error: E0218</li>
+<li>See: R0376</li>
+</ul>
+<h3 id="r0122-a-declaration-without-a-value-declares-one-name">R0122 A declaration without a value declares one name</h3>
+<p>It can't have a pattern.</p>
+<ul>
+<li>Error: E0208</li>
+</ul>
+<h3 id="r0123-only-what-is-declared-as-changing-is-assigned-again">R0123 Only what is declared as changing is assigned again</h3>
+<p>These can't be assigned: a <code>val</code> that has a value, an imported name, a constant, the name of a function, the variable of a <code>for</code> loop, and a parameter without <code>mut</code> or <code>own</code>.</p>
+<ul>
+<li>Error: E0120</li>
+<li>Except: R0247, R0377</li>
+</ul>
+<h3 id="r0124-a-parameter-with-mut-or-own-can-be-assigned">R0124 A parameter with <code>mut</code> or <code>own</code> can be assigned</h3>
+<ul>
+<li>See: R0337, R0342</li>
+</ul>
+<h3 id="r0125-nothing-inside-a-val-changes">R0125 Nothing inside a <code>val</code> changes</h3>
+<p>Nothing that is reachable from a <code>val</code> can be changed: no field, no element, and nothing inside them.</p>
+<ul>
+<li>Error: E0120</li>
+<li>Except: R0126</li>
+</ul>
+<h3 id="r0126-a-type-that-guards-its-value-changes-it-through-a-val">R0126 A type that guards its value changes it through a <code>val</code></h3>
+<p>The methods of <code>Mutex</code>, <code>RwLock</code>, <code>Atomic</code> and <code>Cell</code> that change the value take <code>self</code> read-only, so they work on a <code>val</code>.</p>
+<ul>
+<li>See: R2028</li>
+</ul>
+<h3 id="r0127-nothing-inside-a-constant-changes">R0127 Nothing inside a constant changes</h3>
+<ul>
+<li>Error: E0120</li>
+</ul>
+<h3 id="r0128-only-a-declared-variable-can-be-assigned">R0128 Only a declared variable can be assigned</h3>
+<p><code>x = e</code> never declares <code>x</code>.</p>
+<ul>
+<li>Error: E0122</li>
+<li>Why: a mistyped name can't become a new variable.</li>
+</ul>
+<h3 id="r0129-only-a-variable-or-a-part-of-one-can-be-assigned">R0129 Only a variable or a part of one can be assigned</h3>
+<p>On the left of <code>=</code> stands a variable, a field or an element of one. <code>f() = 3</code> is an error.</p>
+<ul>
+<li>Error: E0120</li>
+</ul>
+<h3 id="r0130-a-variable-has-the-type-of-its-value">R0130 A variable has the type of its value</h3>
+<p>The type of a variable is inferred from its value when it isn't written.</p>
+<h3 id="r0131-later-uses-complete-a-type">R0131 Later uses complete a type</h3>
+<p>Where the value leaves a part of the type open, later uses in the same function decide: after <code>mut xs = [];</code>, the call <code>xs.push(1)</code> makes <code>xs</code> a <code>List&lt;Int&gt;</code>.</p>
+<h3 id="r0132-a-type-that-nothing-decides-is-an-error">R0132 A type that nothing decides is an error</h3>
+<p>This holds for the type of a variable, of any other value, and for a type argument.</p>
+<ul>
+<li>Error: E0218</li>
+</ul>
+<h3 id="r0133-some-uses-need-the-type-at-once">R0133 Some uses need the type at once</h3>
+<p>The type of a value must be known where it stands before <code>.name</code>, <code>?.name</code>, <code>+</code> or <code>[…]</code>, where it is called, where a <code>for</code> goes through it, and where a pattern takes it apart. Later uses don't help there.</p>
+<ul>
+<li>Error: E0218</li>
+</ul>
+<h3 id="r0134-signatures-and-fields-write-their-types">R0134 Signatures and fields write their types</h3>
+<p>The types of parameters, results and struct fields are always written.</p>
+<ul>
+<li>Error: E0002</li>
+<li>See: R0401</li>
+</ul>
+<h2 id="scopes">Scopes</h2>
+<h3 id="r0135-a-variable-exists-until-the-end-of-its-block">R0135 A variable exists until the end of its block</h3>
+<p>It exists from the end of its declaration to the end of the enclosing block. So <code>val b = b + 1;</code> can't use the new <code>b</code>.</p>
+<ul>
+<li>Error: E0121</li>
+</ul>
+<h3 id="r0136-a-visible-name-of-the-function-cant-be-declared-again">R0136 A visible name of the function can't be declared again</h3>
+<p>A name that is visible from an enclosing block of the same function can't be declared a second time, by any declaration, parameter, loop or pattern.</p>
+<ul>
+<li>Error: E0123</li>
+<li>Why: a name means one thing in a place, and <code>val x = …</code> can't be mistaken for an assignment.</li>
+</ul>
+<h3 id="r0137-blocks-beside-each-other-can-use-the-same-name">R0137 Blocks beside each other can use the same name</h3>
+<h3 id="r0138-a-declaration-can-hide-a-name-of-the-prelude">R0138 A declaration can hide a name of the prelude</h3>
+<p>The item of the prelude isn't available in the scope of the declaration.</p>
+<ul>
+<li>Why: the prelude can grow without breaking programs that already use a name.</li>
+</ul>
+<h3 id="r0139-an-error-says-what-a-name-hides">R0139 An error says what a name hides</h3>
+<p>When a name that hides an item of the prelude is used in a way that doesn't fit its type, the error says what it hides.</p>
+<ul>
+<li>Error: E0201, E0204, E0205</li>
+</ul>
+<h3 id="r0140-outside-functions-there-is-only-val">R0140 Outside functions there is only <code>val</code></h3>
+<p>A <code>mut</code> outside a function is an error: there are no global variables that change.</p>
+<ul>
+<li>Error: E0002</li>
+<li>Why: what a function can change is in its signature.</li>
+</ul>
+<h3 id="r0141-the-value-of-a-constant-is-computed-at-compile-time">R0141 The value of a constant is computed at compile time</h3>
+<ul>
+<li>Error: E1302, when the computation fails</li>
+</ul>
+<h3 id="r0142-where-a-name-is-looked-up">R0142 Where a name is looked up</h3>
+<p>A name is looked up in this order, and the first place that has it decides:</p>
+<ol>
+<li>the enclosing blocks, from the innermost outwards;</li>
+<li>the items of the module and the imports of the file;</li>
+<li>the prelude.</li>
+</ol>
+<h3 id="r0143-a-name-that-isnt-found-is-an-error">R0143 A name that isn't found is an error</h3>
+<p>The message suggests a similar name in scope.</p>
+<ul>
+<li>Error: E0124</li>
+</ul>
+<h3 id="r0144-a-name-must-refer-to-the-right-kind-of-thing">R0144 A name must refer to the right kind of thing</h3>
+<p>A function can't stand where a type is expected, nor a type where a value is.</p>
+<ul>
+<li>Error: E0124</li>
+</ul>
+<h2 id="the-entry-point">The entry point</h2>
+<h3 id="r0145-a-program-starts-with-main">R0145 A program starts with <code>main</code></h3>
+<h3 id="r0146-main-returns-nothing">R0146 <code>main</code> returns nothing</h3>
+<p>Its return type is <code>()</code>, or <code>Never</code> when it doesn't end by itself.</p>
+<ul>
+<li>Error: E0125</li>
+</ul>
+<h3 id="r0147-main-may-fail">R0147 <code>main</code> may fail</h3>
+<p>It may have a <code>fails</code> clause. When it fails, the error is printed, and the process exits with status 1.</p>
+<h3 id="r0148-main-takes-nothing-or-the-arguments">R0148 <code>main</code> takes nothing or the arguments</h3>
+<p>It has no parameter, or one for the arguments of the command line: <code>fn main(args: List&lt;Str&gt;)</code>.</p>
+<ul>
+<li>Error: E0125</li>
+</ul>
+<h3 id="r0149-main-is-an-ordinary-function">R0149 <code>main</code> is an ordinary function</h3>
+<p>It has no type parameters, and isn't a <code>comptime fn</code>.</p>
+<ul>
+<li>Error: E0125</li>
+</ul>
+<h3 id="r0150-main-holds-the-capabilities-of-the-program">R0150 <code>main</code> holds the capabilities of the program</h3>
+<p>These are the ones that its <code>with</code> clause names, or every standard one when it has no such clause.</p>
+<ul>
+<li>See: <a href="10-capabilities.html#the-rights-of-a-program">the rights of a program</a></li>
+</ul>
+<h3 id="r0151-main-names-only-standard-capabilities">R0151 <code>main</code> names only standard capabilities</h3>
+<p>A capability that the program declares itself can't stand in the <code>with</code> clause of <code>main</code>, because no system provides it.</p>
+<ul>
+<li>Error: E0125</li>
+</ul>
+<p class="edit"><a href="https://github.com/tsootr/lang/blob/main/docs/rules/01-names.md">See this page on GitHub</a></p><nav class="step" aria-label="Previous and next"><a href="index.html"><span>Previous</span>Overview</a><a class="nx" href="02-expressions.html" style="background:#63bcda"><span>Next</span>Expressions and control flow</a></nav></main>
+<aside class="toc"><nav aria-label="On this page"><h2>On this page</h2><ul><li><a href="#source-files">Source files</a></li><li><a href="#statements">Statements</a></li><li><a href="#identifiers">Identifiers</a></li><li><a href="#variables">Variables</a></li><li><a href="#scopes">Scopes</a></li><li><a href="#the-entry-point">The entry point</a></li></ul></nav></aside></div>
+<footer class="g ink"><span>Tsootr is open source under MIT or Apache 2.0, as you choose.</span><a href="https://github.com/tsootr/" aria-label="Tsootr on GitHub" title="Tsootr on GitHub"><svg width="28" height="28" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/></svg></a><a class="pv" href="../../privacy.html">Privacy</a></footer>
+</body></html>

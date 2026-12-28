@@ -25,7 +25,7 @@
 <i class="c">// Output: total 71.96</i></code></pre></figure>
 <p>Guide: <a href="../book/02-basics.html#arithmetic-and-overflow">02 — Arithmetic and overflow</a>.</p>
 <h2 id="integers">Integers</h2>
-<p>The integer types are <code>Int</code> (64-bit, the default), <code>Int8</code> … <code>Int128</code>, <code>UInt</code> and <code>UInt8</code> (<code>Byte</code>) … <code>UInt128</code> (<a href="../reference/builtin-types.html#scalars">built-in types</a>). Every method below exists on each of them; <code>T</code> stands for the type itself.</p>
+<p>The integer types are <code>Int</code> (64-bit, the default), <code>Int8</code> … <code>Int128</code>, <code>UInt</code> and <code>UInt8</code> (<code>Byte</code>) … <code>UInt128</code> (<a href="../reference/built-in-types.html#overview">built-in types</a>). Every method below exists on each of them; <code>T</code> stands for the type itself.</p>
 <p><strong>Constants:</strong> <code>T.MIN</code>, <code>T.MAX</code>, <code>T.BITS</code> (<code>Int32.MAX</code> is 2147483647, <code>UInt8.BITS</code> is 8).</p>
 <h3 id="conversions">Conversions</h3>
 <p>These two exist on every number type, integer or float. <code>S</code> stands for any other number type.</p>
@@ -152,7 +152,7 @@
 </tr>
 </tbody>
 </table></div><h3 id="bits-and-bytes">Bits and bytes</h3>
-<p>A number is stored as a row of bits (binary digits). The operators <code>&amp;</code>, <code>|</code>, <code>^</code>, <code>~</code>, <code>&lt;&lt;</code> and <code>&gt;&gt;</code> work on that row directly (<a href="../reference/operators.html#bitwise-operators">operators</a>), and so do these methods. They are used by hashes, checksums, compression and binary formats (<a href="../book/18-writing-libraries.html">18</a>).</p>
+<p>A number is stored as a row of bits (binary digits). The operators <code>&amp;</code>, <code>|</code>, <code>^</code>, <code>~</code>, <code>&lt;&lt;</code> and <code>&gt;&gt;</code> work on that row directly (<a href="../reference/operators.html#logic-and-bits">operators</a>), and so do these methods. They are used by hashes, checksums, compression and binary formats (<a href="../book/18-writing-libraries.html">18</a>).</p>
 <div class="tw"><table><thead>
 <tr>
 <th>Signature</th>
@@ -318,7 +318,7 @@
 </tr>
 <tr>
 <td><code>fn clamp(self, lo: Float, hi: Float) -&gt; Float</code></td>
-<td><code>NAN</code> stays <code>NAN</code></td>
+<td><code>NAN</code> stays <code>NAN</code>; panics unless <code>lo &lt;= hi</code></td>
 </tr>
 <tr>
 <td><code>fn total_cmp(self, b: Float) -&gt; Ordering</code></td>
@@ -740,7 +740,7 @@
 }</code></pre></figure>
 <h2 id="see-also">See also</h2>
 <ul>
-<li><a href="../reference/builtin-types.html#scalars">built-in types</a> for the number types and their literals.</li>
+<li><a href="../reference/built-in-types.html#overview">built-in types</a> for the number types and their literals.</li>
 <li><a href="../reference/operators.html">operators</a> for arithmetic, wrapping and bitwise operators.</li>
 <li><a href="simd.html">simd</a> to compute on many numbers at once, and <a href="gpu-ops.html">gpu-ops</a> for tensors.</li>
 <li><a href="sql.html#mapping-rows-deriverow">sql</a> for <code>numeric</code> columns as <code>Decimal</code>.</li>

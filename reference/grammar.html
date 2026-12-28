@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Grammar (EBNF, version 0) · Tsootr</title>
-<meta name="description" content="Grammar (EBNF, version 0), in the Tsootr reference.">
+<title>Grammar · Tsootr</title>
+<meta name="description" content="Every form of the language, in EBNF. What a form means is in the rules. How its text is read, and what happens where it could mean two things, is in the rules of the grammar (R27xx).">
 <link rel="icon" href="../assets/favicon.ico">
 <link rel="preload" href="../assets/fonts/familjen-grotesk-v11-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/style.151df075.css">
@@ -12,42 +12,32 @@
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<header class="bar g" style="background:#63bcda"><a class="brand" href="../index.html"><svg class="word" viewBox="281 863 684 127" role="img" aria-label="Tsootr" fill="currentColor" fill-rule="evenodd"><path d="M281 865.3H421.1L403.5 886.9H359.5V988.7H331.9V886.9H281Z"/><path d="M508.4 891.4H437C421 891.4 404.9 900 404.9 921C404.9 937 415 946.3 434 948.6L470 953.2C478 954.2 482 956.5 482 961C482 966 478 968.8 470 968.8H405.2V988.7H474C492 988.7 512.1 979 512.1 961C512.1 946.5 497 937.6 484 935.9L443 930.4C436 929.4 432.9 926 432.9 921C432.9 915 437 911 446 911H498.1Z"/><path d="M558.6 889.9H608.3a36 36 0 0 1 36 36V952.9a36 36 0 0 1-36 36H558.6a36 36 0 0 1-36-36V925.9a36 36 0 0 1 36-36ZM565.9 910.7a16 16 0 0 0-16 16V952.9a16 16 0 0 0 16 16H601.5a16 16 0 0 0 16-16V926.7a16 16 0 0 0-16-16Z"/><path d="M695.4 889.9H745.1a36 36 0 0 1 36 36V952.9a36 36 0 0 1-36 36H695.4a36 36 0 0 1-36-36V925.9a36 36 0 0 1 36-36ZM702.7 910.7a16 16 0 0 0-16 16V952.9a16 16 0 0 0 16 16H738.3a16 16 0 0 0 16-16V926.7a16 16 0 0 0-16-16Z"/><path d="M803.1 863.7H830.8V890.4H876V911H830.8V952.5a16 16 0 0 0 16 16H876V988.7H837.1a34 34 0 0 1-34-34Z"/><path d="M964.2 889.9V910.7H937.5a16 16 0 0 0-16 16V988.7H893.9V925.9a36 36 0 0 1 36-36Z"/></svg></a><nav aria-label="Main"><a href="../book/index.html">Book</a><a href="index.html" class=in>Reference</a><a href="../std/index.html">Standard library</a><a href="../examples/index.html">Examples</a><a href="https://github.com/tsootr/">GitHub</a></nav></header><div class="title" style="background:#63bcda"><div class="g"><a class="up" href="index.html">Reference</a><h1>Grammar (EBNF, version 0)</h1></div><svg preserveAspectRatio="xMidYMid slice" viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" fill="#f3d559"/><path d="M12 18H88V82H12Z" fill="#171310"/><path d="M12 18H88V32H12Z" fill="#fff"/><path d="M25 44L39 56L25 68M47 69H69" stroke="#f3d559" stroke-width="8" fill="none"/></svg></div>
-<div class="doc"><div class="side"><button class="menu" aria-expanded="false" aria-controls="side">All of reference</button><nav id="side" aria-label="Reference"><h2>The language</h2><ul><li><a href="names-and-bindings.html">Names and bindings</a></li><li><a href="expressions.html">Expressions and control flow</a></li><li><a href="functions.html">Functions</a></li><li><a href="types.html">Types</a></li><li><a href="memory.html">Memory</a></li><li><a href="errors.html">Errors</a></li><li><a href="modules.html">Modules and packages</a></li><li><a href="capabilities.html">Capabilities</a></li><li><a href="concurrency.html">Concurrency</a></li><li><a href="attributes.html">Compile-time code and attributes</a></li><li><a href="interop.html">Calling C</a></li><li><a href="contracts.html">Contracts</a></li><li><a href="testing.html">Tests</a></li><li><a href="kernels.html">Kernels</a></li><li><a href="diagnostics.html">Diagnostics</a></li></ul><h2>Syntax, types and tools</h2><ul><li><a href="grammar.html" aria-current=page>Grammar</a></li><li><a href="keywords.html">Keywords</a></li><li><a href="operators.html">Operators</a></li><li><a href="builtin-types.html">Built-in types</a></li><li><a href="runtime.html">Runtime</a></li><li><a href="cli.html">The <code>tsootr</code> tool</a></li><li><a href="system-layer.html">The system layer</a></li><li><a href="glossary.html">Glossary</a></li></ul></nav></div>
-<main id="main" class="text"><blockquote>
-<p><strong>Frozen as version 0</strong> (December 2026). The parser in <code>bootstrap/crates/syntax</code> implements exactly this grammar, and every example of the documentation parses with it. From now on a change to the syntax is a deliberate language change: it is made here first, with the reason, and the parser, the formatter and the examples follow in the same change.</p>
-</blockquote>
-<p>Notation: <code>X?</code> optional, <code>X*</code> zero or more, <code>X+</code> one or more, <code>( )</code> grouping, <code>|</code> alternatives, <code>'tok'</code> terminal. Newlines are whitespace (see <a href="#statement-terminators">statement terminators</a>). <code>sep(X, S)</code> means <code>X (S X)* Option&lt;S&gt;</code>.</p>
-<h2 id="lexical">Lexical</h2>
+<header class="bar g" style="background:#63bcda"><a class="brand" href="../index.html"><svg class="word" viewBox="281 863 684 127" role="img" aria-label="Tsootr" fill="currentColor" fill-rule="evenodd"><path d="M281 865.3H421.1L403.5 886.9H359.5V988.7H331.9V886.9H281Z"/><path d="M508.4 891.4H437C421 891.4 404.9 900 404.9 921C404.9 937 415 946.3 434 948.6L470 953.2C478 954.2 482 956.5 482 961C482 966 478 968.8 470 968.8H405.2V988.7H474C492 988.7 512.1 979 512.1 961C512.1 946.5 497 937.6 484 935.9L443 930.4C436 929.4 432.9 926 432.9 921C432.9 915 437 911 446 911H498.1Z"/><path d="M558.6 889.9H608.3a36 36 0 0 1 36 36V952.9a36 36 0 0 1-36 36H558.6a36 36 0 0 1-36-36V925.9a36 36 0 0 1 36-36ZM565.9 910.7a16 16 0 0 0-16 16V952.9a16 16 0 0 0 16 16H601.5a16 16 0 0 0 16-16V926.7a16 16 0 0 0-16-16Z"/><path d="M695.4 889.9H745.1a36 36 0 0 1 36 36V952.9a36 36 0 0 1-36 36H695.4a36 36 0 0 1-36-36V925.9a36 36 0 0 1 36-36ZM702.7 910.7a16 16 0 0 0-16 16V952.9a16 16 0 0 0 16 16H738.3a16 16 0 0 0 16-16V926.7a16 16 0 0 0-16-16Z"/><path d="M803.1 863.7H830.8V890.4H876V911H830.8V952.5a16 16 0 0 0 16 16H876V988.7H837.1a34 34 0 0 1-34-34Z"/><path d="M964.2 889.9V910.7H937.5a16 16 0 0 0-16 16V988.7H893.9V925.9a36 36 0 0 1 36-36Z"/></svg></a><nav aria-label="Main"><a href="../book/index.html">Book</a><a href="index.html" class=in>Reference</a><a href="../std/index.html">Standard library</a><a href="../examples/index.html">Examples</a><a href="https://github.com/tsootr/">GitHub</a></nav></header><div class="title" style="background:#63bcda"><div class="g"><a class="up" href="index.html">Reference</a><h1>Grammar</h1></div><svg preserveAspectRatio="xMidYMid slice" viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" fill="#f3d559"/><path d="M12 18H88V82H12Z" fill="#171310"/><path d="M12 18H88V32H12Z" fill="#fff"/><path d="M25 44L39 56L25 68M47 69H69" stroke="#f3d559" stroke-width="8" fill="none"/></svg></div>
+<div class="doc"><div class="side"><button class="menu" aria-expanded="false" aria-controls="side">All of reference</button><nav id="side" aria-label="Reference"><h2>The language</h2><ul><li><a href="names.html">Names</a></li><li><a href="expressions.html">Expressions and control flow</a></li><li><a href="functions.html">Functions and closures</a></li><li><a href="types.html">Structs, enums and methods</a></li><li><a href="traits.html">Traits</a></li><li><a href="generics.html">Generics</a></li><li><a href="memory.html">Memory</a></li><li><a href="errors.html">Errors</a></li><li><a href="modules.html">Modules and packages</a></li><li><a href="capabilities.html">Capabilities</a></li><li><a href="tasks.html">Tasks</a></li><li><a href="compile-time.html">Compile-time code and attributes</a></li><li><a href="contracts.html">Contracts</a></li><li><a href="tests.html">Tests</a></li></ul><h2>Syntax, types and tools</h2><ul><li><a href="grammar.html" aria-current=page>Grammar</a></li><li><a href="operators.html">Literals, numbers and operators</a></li><li><a href="built-in-types.html">Built-in types</a></li><li><a href="runtime.html">The runtime</a></li><li><a href="tool.html">The tool <code>tsootr</code></a></li><li><a href="calling-c.html">Calling C</a></li><li><a href="system-layer.html">The system layer</a></li><li><a href="programs-without-a-system.html">Programs without an operating system</a></li><li><a href="glossary.html">Glossary</a></li></ul><h2>Rules</h2><ul><li><a href="rules/index.html">Overview</a></li><li><a href="rules/01-names.html">Names: files, statements, variables and scopes</a></li><li><a href="rules/02-expressions.html">Expressions and control flow</a></li><li><a href="rules/03-memory.html">Memory: owning and borrowing</a></li><li><a href="rules/04-functions.html">Functions and closures</a></li><li><a href="rules/05-types.html">Structs, enums and methods</a></li><li><a href="rules/06-traits.html">Traits</a></li><li><a href="rules/07-errors.html">Errors</a></li><li><a href="rules/09-tasks.html">Tasks</a></li><li><a href="rules/10-capabilities.html">Capabilities</a></li><li><a href="rules/12-modules.html">Modules and packages</a></li><li><a href="rules/13-compile-time.html">Compile-time code and attributes</a></li><li><a href="rules/17-contracts.html">Contracts</a></li><li><a href="rules/19-system-layer.html">The system layer</a></li><li><a href="rules/20-life-of-a-value.html">Memory: the life of a value</a></li><li><a href="rules/21-numbers-and-operators.html">Literals, numbers and operators</a></li><li><a href="rules/22-built-in-types.html">Built-in types</a></li><li><a href="rules/23-generics.html">Generics</a></li><li><a href="rules/24-tests.html">Tests</a></li><li><a href="rules/25-calling-c.html">Calling C</a></li><li><a href="rules/26-programs-without-a-system.html">Programs without an operating system</a></li><li><a href="rules/27-grammar.html">Grammar</a></li><li><a href="rules/28-runtime.html">Runtime</a></li><li><a href="rules/29-tool.html">The tool <code>tsootr</code></a></li><li><a href="rules/30-versions.html">Versions</a></li></ul><h2>Error codes</h2><ul><li><a href="errors/index.html">Overview</a></li><li><a href="errors/00-general.html">General errors</a></li><li><a href="errors/01-names.html">Errors about names</a></li><li><a href="errors/02-expressions.html">Errors about types, expressions and patterns</a></li><li><a href="errors/03-memory.html">Errors about memory</a></li><li><a href="errors/04-functions.html">Errors about functions</a></li><li><a href="errors/06-traits.html">Errors about traits and generics</a></li><li><a href="errors/07-errors.html">Errors about failing functions</a></li><li><a href="errors/09-tasks.html">Errors about tasks</a></li><li><a href="errors/10-capabilities.html">Errors about capabilities</a></li><li><a href="errors/12-modules.html">Errors about modules and packages</a></li><li><a href="errors/13-compile-time.html">Errors about compile-time code and attributes</a></li><li><a href="errors/14-formats.html">Errors about texts of a format</a></li><li><a href="errors/17-contracts.html">Errors about contracts</a></li><li><a href="errors/19-system-layer.html">Errors about system code and calls of C</a></li></ul></nav></div>
+<main id="main" class="text"><p class="intro">Every form of the language, in EBNF. What a form means is in the <a href="rules/index.html">rules</a>. How its text is read, and what happens where it could mean two things, is in <a href="rules/27-grammar.html">the rules of the grammar</a> (<code>R27xx</code>).</p><p><code>X?</code> is optional, <code>X*</code> stands for zero or more, <code>X+</code> for one or more, <code>( )</code> is a group, <code>|</code> separates alternatives, and <code>'tok'</code> is written as it stands. <code>sep(X, S)</code> means <code>X (S X)* S?</code>. A line break is a space (R2702).</p>
+<h2 id="tokens">Tokens</h2>
 <figure class="code"><pre tabindex="0"><code>ident        = (letter | &#x27;_&#x27;) (letter | digit | &#x27;_&#x27;)* ;      (* ASCII *)
-int_lit      = dec_lit | &#x27;0x&#x27; hex+ | &#x27;0o&#x27; oct+ | &#x27;0b&#x27; bin+ ; (* &#x27;_&#x27; allowed between digits *)
+int_lit      = dec_lit | &#x27;0x&#x27; hex+ | &#x27;0o&#x27; oct+ | &#x27;0b&#x27; bin+ ; (* &#x27;_&#x27; between two digits: R2707 *)
 float_lit    = dec_lit &#x27;.&#x27; dec_lit exponent? | dec_lit exponent ;
-duration_lit = (int_lit | float_lit) (&#x27;ns&#x27; | &#x27;us&#x27; | &#x27;ms&#x27; | &#x27;s&#x27; | &#x27;m&#x27; | &#x27;h&#x27; | &#x27;d&#x27;) ;   (* &#x27;d&#x27; is exactly 24 hours, not a calendar day *)
+duration_lit = (int_lit | float_lit) (&#x27;ns&#x27; | &#x27;us&#x27; | &#x27;ms&#x27; | &#x27;s&#x27; | &#x27;m&#x27; | &#x27;h&#x27; | &#x27;d&#x27;) ;   (* R2709 *)
 char_lit     = &quot;&#x27;&quot; (char | escape) &quot;&#x27;&quot; ;
-byte_lit     = &quot;b&#x27;&quot; (ascii_char | escape) &quot;&#x27;&quot; ;          (* a Byte *)
-bytes_lit    = &#x27;b&quot;&#x27; (ascii_char | escape)* &#x27;&quot;&#x27; ;         (* a Bytes value; &#x27;{&#x27; and &#x27;}&#x27; are ordinary characters *)
+byte_lit     = &quot;b&#x27;&quot; (ascii_char | escape | byte_escape) &quot;&#x27;&quot; ;    (* R2721 *)
+bytes_lit    = &#x27;b&quot;&#x27; (ascii_char | escape | byte_escape)* &#x27;&quot;&#x27; ;   (* R2720 *)
 str_lit      = &#x27;&quot;&#x27; (char | escape | interp)* &#x27;&quot;&#x27;
              | &#x27;&quot;&quot;&quot;&#x27; (char | escape | interp | newline)* &#x27;&quot;&quot;&quot;&#x27;
              | &#x27;r&quot;&#x27; char* &#x27;&quot;&#x27;
              | &#x27;r&quot;&quot;&quot;&#x27; (char | newline)* &#x27;&quot;&quot;&quot;&#x27; ;
-(* A &#x27;&quot;&quot;&quot;&#x27; or &#x27;r&quot;&quot;&quot;&#x27; literal ends at the first &#x27;&quot;&quot;&quot;&#x27;. When a newline follows the opening
-   quotes, the literal is multi-line: that newline is not part of the text, and the common
-   indentation of its lines (including the line of the closing quotes) is removed. Otherwise
-   it is a one-line literal. A raw literal (&#x27;r&quot;…&quot;&#x27;, &#x27;r&quot;&quot;&quot;…&quot;&quot;&quot;&#x27;) has no escapes and no
-   interpolation: &#x27;\&#x27; and &#x27;{&#x27; are ordinary characters. In the other literals, &#x27;{{&#x27; and &#x27;}}&#x27;
-   are a literal &#x27;{&#x27; and &#x27;}&#x27;, like the escapes &#x27;\{&#x27; and &#x27;\}&#x27;; a lone &#x27;}&#x27; is an error. *)
-tagged_str   = ident str_lit ;                 (* sql&quot;...&quot;, html&quot;...&quot; — the tag names a TemplateFormat (book chapter 15), which parses the contents *)
-(* No space between the tag and the quotes. The literal tagged &#x27;re&#x27; is lexed as a raw literal:
-   no escapes and no interpolation, so that &#x27;\d&#x27; and &#x27;{3}&#x27; keep their meaning in the pattern (std/regex). *)
-(* Inside html&quot;...&quot; and xml&quot;...&quot;, the format adds (std/html, std/xml; components and slots are HTML only):
+tagged_str   = ident str_lit ;                 (* sql&quot;…&quot;; the tag and the text touch: R2718 *)
+(* In html&quot;…&quot; and xml&quot;…&quot;, the format adds (std/html, std/xml; components and slots only in HTML):
    attribute   = name | name &#x27;=&#x27; (quoted_text | &#x27;{&#x27; expr &#x27;}&#x27;) | &#x27;:for={&#x27; pattern &#x27;in&#x27; expr &#x27;}&#x27; | &#x27;:if={&#x27; expr &#x27;}&#x27; | &#x27;:else&#x27; | &#x27;{..&#x27; expr &#x27;}&#x27;
    component   = &#x27;&lt;.&#x27; path attribute* (&#x27;/&gt;&#x27; | &#x27;&gt;&#x27; content &#x27;&lt;/.&#x27; path &#x27;&gt;&#x27;)
    slot        = &#x27;&lt;:&#x27; ident &#x27;&gt;&#x27; content &#x27;&lt;/:&#x27; ident &#x27;&gt;&#x27;                                        *)
 interp       = &#x27;{&#x27; expr (&#x27;:&#x27; fmt_spec)? &#x27;}&#x27; ;
 fmt_spec     = &#x27;?&#x27; | &#x27;#?&#x27; | (char? (&#x27;&lt;&#x27; | &#x27;&gt;&#x27; | &#x27;^&#x27;) digit+ | &#x27;0&#x27;? digit+)? (&#x27;.&#x27; digit+)? (&#x27;x&#x27; | &#x27;X&#x27; | &#x27;b&#x27; | &#x27;o&#x27; | &#x27;e&#x27;)? ;
-                                               (* not empty, without spaces; which types take which one: std/str *)
+                                               (* not empty: R2713 *)
 escape       = &#x27;\&#x27; (&#x27;n&#x27;|&#x27;t&#x27;|&#x27;r&#x27;|&#x27;0&#x27;|&#x27;\&#x27;|&#x27;&quot;&#x27;|&quot;&#x27;&quot;|&#x27;{&#x27;|&#x27;}&#x27;) | &#x27;\u{&#x27; hex+ &#x27;}&#x27; ;
-comment      = &#x27;//&#x27; ... newline | &#x27;/*&#x27; ... &#x27;*/&#x27; ;   (* block comments nest *)
+byte_escape  = &#x27;\x&#x27; hex hex ;                   (* R2721 *)
+comment      = &#x27;//&#x27; ... newline | &#x27;/*&#x27; ... &#x27;*/&#x27; ;   (* R2704 *)
 doc_comment  = &#x27;///&#x27; ... newline | &#x27;//!&#x27; ... newline ;</code></pre></figure>
 <h2 id="items">Items</h2>
 <figure class="code"><pre tabindex="0"><code>file         = import* item* ;
@@ -65,9 +55,9 @@ attr_entry   = ident (&#x27;:&#x27; ( &#x27;(&#x27; sep(attr_arg, &#x27;,&#x27;)
 attr_arg     = (ident &#x27;:&#x27;)? expr | ident ;                     (* `len: 1..100`, `&quot;use X&quot;`, `skip` *)
 
 fn_decl      = &#x27;comptime&#x27;? &#x27;fn&#x27; name generics? &#x27;(&#x27; sep(param, &#x27;,&#x27;)? &#x27;)&#x27; &#x27;-&gt;&#x27; type
-               fails_clause? effects? where_clause? contract* fn_body ;   (* clause order is fixed *)
+               fails_clause? effects? where_clause? contract* fn_body ;   (* R2733 *)
 fn_body      = block | &#x27;=&gt;&#x27; expr &#x27;;&#x27; ;               (* single-expression body, as in short closures *)
-param        = (&#x27;comptime&#x27; | convention)? ident &#x27;:&#x27; type (&#x27;=&#x27; expr)? ;   (* comptime: value known at compile time, see book chapter 4 *)
+param        = (&#x27;comptime&#x27; | convention)? ident &#x27;:&#x27; type (&#x27;=&#x27; expr)? ;   (* R0422 *)
 convention   = &#x27;mut&#x27; | &#x27;own&#x27; ;
 self_param   = convention? &#x27;self&#x27; ;            (* first parameter of a method *)
 fails_clause = &#x27;fails&#x27; sep(type, &#x27;,&#x27;) ;
@@ -76,7 +66,7 @@ contract     = (&#x27;requires&#x27; | &#x27;ensures&#x27;) sep(clause, &#x27;,&
 clause       = expr (&#x27;else&#x27; str_lit)? ;
 contract_decl = &#x27;contract&#x27; ident generics? &#x27;(&#x27; sep(self_param | param, &#x27;,&#x27;)? &#x27;)&#x27;
                ( &#x27;=&#x27; clause &#x27;;&#x27; | &#x27;{&#x27; (clause &#x27;;&#x27;)* &#x27;}&#x27; ) ;   (* params: default convention only *)
-generics     = &#x27;&lt;&#x27; sep(ident (&#x27;:&#x27; bounds)? (&#x27;=&#x27; type)? | &#x27;comptime&#x27; ident &#x27;:&#x27; &#x27;Int&#x27;, &#x27;,&#x27;) &#x27;&gt;&#x27; ;   (* length parameters: book chapter 9; a default only on a parameter of a trait or a function *)
+generics     = &#x27;&lt;&#x27; sep(ident (&#x27;:&#x27; bounds)? (&#x27;=&#x27; type)? | &#x27;comptime&#x27; ident &#x27;:&#x27; &#x27;Int&#x27;, &#x27;,&#x27;) &#x27;&gt;&#x27; ;   (* a default only for a trait or a function: R2312 *)
 bounds       = type (&#x27;+&#x27; type)* ;
 where_clause = &#x27;where&#x27; sep(type &#x27;:&#x27; bounds, &#x27;,&#x27;) ;
 
@@ -107,19 +97,20 @@ test_decl    = &#x27;test&#x27; ( &#x27;group&#x27; str_lit &#x27;{&#x27; (item)
 bench_decl   = &#x27;bench&#x27; str_lit block ;
 fuzz_decl    = &#x27;fuzz&#x27; str_lit &#x27;(&#x27; sep(param, &#x27;,&#x27;) &#x27;)&#x27; block ;</code></pre></figure>
 <h2 id="types">Types</h2>
-<figure class="code"><pre tabindex="0"><code>type         = base_type (&#x27;+&#x27; base_type)* ;         (* `A + B`: a value with both traits. In `bounds`, `+` separates the traits; no T? or T!E: Option&lt;T&gt; is spelled out, failure lives in `fails` *)
+<figure class="code"><pre tabindex="0"><code>type         = base_type (&#x27;+&#x27; base_type)* ;         (* `A + B`: a value with both traits. In `bounds`, `+` separates the traits *)
 base_type    = path type_args?                       (* List&lt;Int&gt;, http.Router *)
              | &#x27;(&#x27; sep(type, &#x27;,&#x27;)? &#x27;)&#x27;                (* tuple / unit *)
              | &#x27;[&#x27; type &#x27;;&#x27; expr &#x27;]&#x27;                  (* fixed array *)
-             | &#x27;fn&#x27; &#x27;(&#x27; sep(convention? type, &#x27;,&#x27;)? &#x27;)&#x27; &#x27;-&gt;&#x27; type fails_clause? effects?   (* see &quot;Error lists in function types&quot; *)
+             | &#x27;fn&#x27; &#x27;(&#x27; sep(convention? type, &#x27;,&#x27;)? &#x27;)&#x27; &#x27;-&gt;&#x27; type fails_clause? effects?   (* R2728 *)
              | &#x27;Self&#x27; | &#x27;Never&#x27; ;
-type_args    = &#x27;&lt;&#x27; sep(type | int_lit | ident | ident &#x27;=&#x27; type, &#x27;,&#x27;) &#x27;&gt;&#x27; ;   (* an int_lit or a constant name gives a length parameter; `Item = T` says what an associated type is, in the bounds of type parameters and `where` clauses, and in a trait used as a type; in expressions: see &quot;Type arguments in expressions&quot; *)</code></pre></figure>
+type_args    = &#x27;&lt;&#x27; sep(type | int_lit | ident | ident &#x27;=&#x27; type, &#x27;,&#x27;) &#x27;&gt;&#x27; ;   (* `Item = T` names an associated type; in expressions: R2722 *)</code></pre></figure>
 <h2 id="statements">Statements</h2>
-<figure class="code"><pre tabindex="0"><code>block        = &#x27;{&#x27; stmt* expr? &#x27;}&#x27; ;                  (* trailing expr = the tail value; planned: &#x27;@system&#x27; before it, see the system layer *)
+<figure class="code"><pre tabindex="0"><code>block        = &#x27;{&#x27; stmt* expr? &#x27;}&#x27; ;                  (* trailing expr = the tail value *)
 stmt         = (decl_stmt | assign | expr | defer_kw expr) &#x27;;&#x27;
              | block_like | defer_kw block | guard_stmt | item ;
 block_like   = if_expr | match_expr | loop_expr | for_stmt | while_stmt
-             | scope_expr | using_expr | select_expr | &#x27;spawn&#x27; block | measure | block ;   (* no &#x27;;&#x27; needed as a statement *)
+             | scope_expr | using_expr | select_expr | &#x27;spawn&#x27; block | measure
+             | system_block | block ;                    (* no &#x27;;&#x27; needed as a statement *)
 decl_stmt    = (&#x27;val&#x27; | &#x27;mut&#x27;) pattern (&#x27;:&#x27; type)? (&#x27;=&#x27; expr)? ;
 assign       = (place | &#x27;_&#x27;) assign_op expr ;           (* `_ = f();` discards a value; `_` takes only &#x27;=&#x27; *)
 assign_op    = &#x27;=&#x27; | &#x27;+=&#x27; | &#x27;-=&#x27; | &#x27;*=&#x27; | &#x27;/=&#x27; | &#x27;%=&#x27; | &#x27;+%=&#x27; | &#x27;-%=&#x27; | &#x27;*%=&#x27;
@@ -135,7 +126,7 @@ defer_kw     = &#x27;defer&#x27; | &#x27;errdefer&#x27; ;</code></pre></figure>
              | &#x27;comptime&#x27; expr                    (* includes `comptime assert(…)` and `comptime.embed_file(…)` *)
              | catch_expr ;
 catch_expr   = binary (&#x27;catch&#x27; ( ident block | &#x27;{&#x27; match_arms &#x27;}&#x27; postfix_op* | binary ))* ;   (* arms may use type patterns *)
-binary       = unary (binop unary)* (&#x27;is&#x27; pattern)? ; (* precedence: see operators.md *)
+binary       = unary (binop unary)* (&#x27;is&#x27; pattern)? ; (* precedence: R2136 *)
 unary        = (&#x27;-&#x27; | &#x27;!&#x27; | &#x27;~&#x27; | &#x27;&amp;&#x27;) unary | postfix ;
 postfix      = primary postfix_op* ( &#x27;.&#x27; &#x27;spawn&#x27; expr )?
              | primary postfix_op* &#x27;.&#x27; &#x27;spawn&#x27; block postfix_op* ;   (* `s.spawn work()` *)
@@ -149,7 +140,7 @@ primary      = literal | ident | &#x27;self&#x27; | &#x27;Self&#x27; | path
              | struct_lit | list_lit | map_lit | tuple | closure
              | if_expr | match_expr | loop_expr | for_stmt | while_stmt
              | scope_expr | timeout_expr | race_expr | select_expr | using_expr | quote_expr
-             | measure | block ;
+             | measure | system_block | block ;
 
 struct_lit   = path &#x27;{&#x27; sep(ident | name &#x27;:&#x27; expr | &#x27;..&#x27; expr, &#x27;,&#x27;)? &#x27;}&#x27; ;
 list_lit     = &#x27;[&#x27; sep(expr, &#x27;,&#x27;)? &#x27;]&#x27;
@@ -170,12 +161,13 @@ for_stmt     = label? &#x27;parallel&#x27;? (&#x27;(&#x27; args &#x27;)&#x27;)? 
                                                       (* `for i, x in …` means `for (i, x) in …` *)
 while_stmt   = label? &#x27;while&#x27; expr block ;
 scope_expr   = &#x27;scope&#x27; (&#x27;as&#x27; ident)? block ;
-timeout_expr = &#x27;timeout&#x27; &#x27;(&#x27; expr &#x27;)&#x27; block ;         (* contextual: std/task *)
-race_expr    = &#x27;race&#x27; block ;                         (* contextual: std/task *)
-measure      = &#x27;measure&#x27; block ;                      (* contextual: inside a `bench` *)
+timeout_expr = &#x27;timeout&#x27; &#x27;(&#x27; expr &#x27;)&#x27; block ;
+race_expr    = &#x27;race&#x27; block ;
+measure      = &#x27;measure&#x27; block ;                      (* in a `bench` *)
 select_expr  = &#x27;select&#x27; &#x27;{&#x27; sep(select_arm, &#x27;,&#x27;) &#x27;}&#x27; ;
 select_arm   = (pattern &#x27;=&#x27; expr | &#x27;after&#x27; &#x27;(&#x27; expr &#x27;)&#x27; | &#x27;default&#x27;) &#x27;=&gt;&#x27; (expr | block) ;
 using_expr   = &#x27;using&#x27; sep(ident &#x27;=&#x27; expr, &#x27;,&#x27;) block ;
+system_block = &#x27;@&#x27; &#x27;system&#x27; block ;                  (* R1907 *)
 quote_expr   = &#x27;quote&#x27; &#x27;{&#x27; quote_part* &#x27;}&#x27; ;
 quote_part   = &#x27;{&#x27; expr &#x27;}&#x27;                           (* an insertion: no space after the &#x27;{&#x27; *)
              | &#x27;(&#x27; quote_part* &#x27;)&#x27; | &#x27;[&#x27; quote_part* &#x27;]&#x27; | &#x27;{&#x27; quote_part* &#x27;}&#x27;
@@ -185,7 +177,7 @@ quote_part   = &#x27;{&#x27; expr &#x27;}&#x27;                           (* an 
 alt_pat      = sub_pat (&#x27;|&#x27; sub_pat)* ;
 sub_pat      = (ident &#x27;@&#x27;)? atom_pat ;
 atom_pat     = literal | range_pat | &#x27;_&#x27; | ident
-             | ident &#x27;(&#x27; sep(field_pat, &#x27;,&#x27;) &#x27;)&#x27;       (* Variant(a, b) / some(x) / ok(v) *)
+             | ident &#x27;(&#x27; sep(field_pat, &#x27;,&#x27;) &#x27;)&#x27;       (* Variant(a, b) / some(x) / ok(v) / Rgb(r, g, b) *)
              | &#x27;.&#x27; ident (&#x27;(&#x27; sep(field_pat, &#x27;,&#x27;) &#x27;)&#x27;)?
              | path &#x27;{&#x27; sep(ident (&#x27;:&#x27; pattern)?, &#x27;,&#x27;) (&#x27;,&#x27; &#x27;..&#x27;)? &#x27;}&#x27;
              | ident (&#x27;.&#x27; ident)+                       (* a struct without fields, through its module *)
@@ -195,76 +187,44 @@ atom_pat     = literal | range_pat | &#x27;_&#x27; | ident
              | &#x27;mut&#x27; ident ;                          (* in `match &amp;x`, `&amp;x is …` *)
 field_pat    = (name &#x27;:&#x27;)? pattern | &#x27;..&#x27; ;
 range_pat    = literal (&#x27;..=&#x27; | &#x27;..&#x27;) literal ;</code></pre></figure>
-<h2 id="statement-terminators">Statement terminators</h2>
-<p>Newlines are whitespace everywhere (except inside <code>//</code> comments and <code>&quot;&quot;&quot;</code> strings). Statements are terminated by <code>;</code>, following the rules in <a href="../book/02-basics.html#statements-and-semicolons">02 — Statements and semicolons</a>:</p>
-<ul>
-<li><code>stmt</code> ends with <code>';'</code>, except block-like expressions and items that end with <code>}</code> (they need no <code>;</code> when used as statements);</li>
-<li>the last expression of a block, written without <code>;</code>, is the block's value (the tail);</li>
-<li>in a block of type <code>()</code>, the final <code>;</code> may be omitted;</li>
-<li>lists (fields, variants, arms, arguments, literals) use <code>,</code> with an optional trailing comma.</li>
-</ul>
-<p>The grammar is therefore whitespace-insensitive. Code that loses or gains line breaks (through copy-paste, reflowing or streamed output from an AI tool) keeps its meaning.</p>
-<h2 id="ambiguity-notes">Ambiguity notes</h2>
-<ul>
-<li>
-<p><strong>Type arguments in expressions.</strong> In type positions (after <code>:</code>, <code>-&gt;</code>, in <code>type</code>, <code>impl</code>, generic parameter lists, etc.) <code>&lt;</code> always opens type arguments. In expression positions, after an identifier or a <code>.name</code>, the parser looks ahead for a balanced <code>&lt;</code> … <code>&gt;</code> that contains only type syntax and integer literals (for length parameters: <code>Simd&lt;UInt8, 32&gt;</code>). It treats that span as type arguments <strong>if and only if</strong> the token after the closing <code>&gt;</code> is one of <code>(</code> <code>.</code> <code>{</code> <code>?.</code> <code>)</code> <code>]</code> <code>,</code> <code>;</code> or <code>}</code>. Otherwise <code>&lt;</code> is the less-than operator. This is the rule C# uses. Two properties make it safe in Tsootr:</p>
-<ul>
-<li>comparisons do not chain (<code>a &lt; b &gt; c</code> is already an error, see <a href="operators.html">operators</a>), so <code>a &lt; b &gt; (c)</code> can never be a valid comparison expression;</li>
-<li>explicit type arguments in expressions are rare, because signatures are fully annotated and inference usually supplies them (<code>u: User = try json.decode(text)</code>).</li>
-</ul>
-<p>The only remaining case is something like <code>f(a &lt; b, c &gt; (d))</code>. It parses as a generic call, and the linter (<code>ambiguous-angle</code>) asks for parentheses around the comparisons when that's what was meant: <code>f((a &lt; b), c &gt; (d))</code>.</p>
-</li>
-<li>
-<p><strong><code>&gt;&gt;</code> in nested type arguments.</strong> Inside type arguments, the lexer splits <code>&gt;&gt;</code> and <code>&gt;&gt;=</code> into separate <code>&gt;</code> tokens (<code>Arc&lt;Mutex&lt;Store&gt;&gt;</code>). In an expression, two <code>&gt;</code> that touch are a shift, and followed directly by <code>=</code> they are the assignment <code>&gt;&gt;=</code>. In <code>a &lt; b &gt;&gt; (c)</code>, the token after the first <code>&gt;</code> is another <code>&gt;</code>, so <code>&lt;</code> doesn't open type arguments.</p>
-</li>
-<li>
-<p><strong><code>[</code> is never generic.</strong> Square brackets are used only for list/map literals, indexing, capture lists and <code>[T; N]</code> array types.</p>
-</li>
-<li>
-<p><code>{</code> after the head of <code>if</code>, <code>while</code>, <code>for</code>, <code>match</code>, <code>guard</code>, <code>using</code> and <code>select</code> arms, and after a contract clause, always starts the body, so struct literals in those positions need parentheses: <code>if p == (Point { x: 0, y: 0 }) { ... }</code>. The one exception: a <code>{ … }</code> group directly followed by another <code>{</code>, or in <code>using</code> by <code>, name =</code>, is a struct literal, as in <code>using Payments = Accepting {} { … }</code> and <code>using A = One {}, B = Two {} { … }</code>.</p>
-</li>
-<li>
-<p><strong>Where a block-like expression ends.</strong> At the start of a statement or a match arm, a block-like expression (see <code>block_like</code>) ends at its closing <code>}</code>. The next line is a new statement or arm, even when it starts with <code>.</code> (<code>.Variant(…) =&gt; …</code>) or <code>-</code>. Only a <code>.name</code> or <code>?.name</code> written directly after the <code>}</code> on the same expression continues it, as in <code>spawn { … }.join()</code> and <code>x catch { … }.len()</code>. To use an <code>if</code> or <code>match</code> as an operand, write it after <code>=</code> or inside parentheses.</p>
-</li>
-<li>
-<p><strong>Error lists in function types.</strong> In <code>fn(A) -&gt; B fails E1, E2</code>, the list after <code>fails</code> or <code>with</code> goes on at each <code>,</code> unless the <code>,</code> is followed by <code>name:</code>, which starts the next parameter, or by a closing bracket: <code>fn apply(f: fn(Int) -&gt; Int fails ParseError, n: Int)</code>.</p>
-</li>
-<li>
-<p><strong><code>break</code> with a label or a value.</strong> <code>break name</code> is parsed as a <code>break</code> with a value; names are resolved afterwards, and when <code>name</code> is the label of an enclosing loop it means the label. <code>continue</code> takes only a label.</p>
-</li>
-<li>
-<p><code>!</code> stands before an operand (logical NOT) or in <code>!=</code>. There is no unwrap operator after an operand, and <code>!</code> never appears in types.</p>
-</li>
-<li>
-<p><code>fn</code> followed by <code>(</code> or <code>[</code> in expression position starts a closure, and <code>fn</code> followed by an identifier starts a nested declaration. A short closure's <code>=&gt;</code> body extends as far as possible (it ends at <code>,</code>, <code>)</code>, <code>;</code> or <code>}</code>).</p>
-</li>
-<li>
-<p><strong><code>.spawn</code>.</strong> <code>s.spawn work()</code> and <code>s.spawn { … }</code> start a task: the expression or the block follows the word. With a <code>(</code> directly after it, <code>spawn</code> is the name of a method: <code>cmd.spawn()</code>.</p>
-</li>
-<li>
-<p><code>|</code> separates alternatives in a pattern, and is bitwise OR in an expression. After <code>is</code>, it belongs to the pattern (<a href="operators.html#-in-patterns">operators</a>).</p>
-</li>
-<li>
-<p><code>~</code> names the current package at the start of an import path, and is bitwise NOT in an expression.</p>
-</li>
-</ul>
-<h2 id="changes-since-version-0">Changes since version 0</h2>
-<ol>
-<li><strong>Package names in import paths</strong> (December 2026). A package is named by a URL-like path such as <code>github.com/tsootr/postgres</code> (<a href="modules.html#packages">modules</a>), but version 0 allowed only plain names between the <code>/</code> of an import path, so importing such a package didn't parse. A segment may now join names with <code>.</code> or <code>-</code>, written without spaces. <code>.{</code> still starts the list of imported items, so <code>import a.b.{C};</code> imports <code>C</code> from the segment <code>a.b</code>.</li>
-<li><strong>Defaults in traits</strong> (December 2026). The core traits give defaults to a type parameter and to an associated type, <code>trait Add&lt;R = Self&gt; { type Output = Self; … }</code> (<a href="builtin-types.html#core-traits">built-in types</a>), so that <code>impl Add for Money</code> needs neither. Version 0 had no syntax for either. A trait's type parameter may now have a default, <code>&lt;R = Self&gt;</code>, and so may an associated type in a trait, <code>type Output = Self;</code>.</li>
-<li><strong>Keywords as names of functions and fields</strong> (December 2026). <a href="keywords.html">Keywords</a> let a keyword name a function, a method or a field, always used after <code>.</code> (<code>cmd.spawn()</code>, <code>opt.or(other)</code>), but version 0 accepted only an identifier in those declarations. A function and a field are now declared with <code>name</code>, which allows a keyword, and a struct literal or a pattern can give such a field a value: <code>Token { type: 1 }</code>. The variant <code>none</code> of <code>Option</code> is the one keyword allowed as the name of a variant, so that the standard library can declare <code>Option</code> in Tsootr.</li>
-<li><strong>Capabilities on <code>impl</code> blocks</strong> (December 2026). A trait's method doesn't mention the capabilities that one type needs, so version 0 had no way to write a <code>drop</code> that prints or a log sink that writes a file. An <code>impl</code> block may now have a <code>with</code> clause: <code>impl Drop for TempFile with Stdio { … }</code> (<a href="capabilities.html#implementations-that-need-capabilities">capabilities</a>).</li>
-<li><strong>Associated types in bounds</strong> (December 2026). A function could ask for an iterator, but not for an iterator over <code>Int</code>, so <code>chain</code> couldn't say that both iterators give the same values. A bound may now say what an associated type is: <code>&lt;I: Iterator&lt;Item = Int&gt;&gt;</code> (<a href="types.html#generics">types</a>).</li>
-<li><strong><code>s.spawn</code></strong> (December 2026). A function that receives a <code>Spawner</code> starts tasks with it (<a href="concurrency.html#tasks-and-scopes">concurrency</a>), but version 0 had no syntax for that. <code>.spawn</code> followed by an expression or a block now starts a task.</li>
-<li><strong>Associated types of traits used as types</strong> (December 2026). The type <code>dyn Iterator</code>, now written <code>Iterator</code> (change 9), doesn't say what the iterator gives, so the result of <code>next</code> was unknown. <code>Iterator&lt;Item = Int&gt;</code> now says it (<a href="types.html#dynamic-dispatch">types</a>). The grammar already accepted the form, and a rule refused it.</li>
-<li><strong>Constants in traits</strong> (December 2026). A trait may declare associated constants (<a href="types.html#traits">types</a>), but version 0 required a value for each, so a trait couldn't leave it to the <code>impl</code>. <code>val LIMIT: Int;</code> is now allowed in a trait. In a trait and in an <code>impl</code>, the type of a constant is always written.</li>
-<li><strong>No <code>dyn</code></strong> (December 2026). In version 0, the type of any value that implements <code>Shape</code> was <code>dyn Shape</code>, and <code>Shape</code> alone was an error where a type is expected. The name of the trait is now that type: <code>List&lt;Shape&gt;</code>, <code>A + B</code>, <code>Iterator&lt;Item = Int&gt;</code> (<a href="types.html#dynamic-dispatch">types</a>). <code>dyn</code> is no longer a keyword.</li>
-<li><strong>Patterns as arguments</strong> (December 2026). The second argument of <code>expect_err</code> and <code>expect_match</code> is a pattern (<a href="testing.html#assertions">tests</a>), but version 0 had only expressions there, so <code>.Taken(..)</code> and <code>_</code> didn't parse. What follows the first argument of a call of these two names is now read as a pattern.</li>
-<li><strong>Symbols for logic and bits</strong> (December 2026). <code>!</code>, <code>&amp;&amp;</code> and <code>||</code> replace the keywords <code>not</code>, <code>and</code> and <code>or</code>, which are ordinary names now. <code>~</code>, <code>&amp;</code>, <code>|</code>, <code>^</code>, <code>&lt;&lt;</code> and <code>&gt;&gt;</code> replace the methods <code>bit_not</code>, <code>bit_and</code>, <code>bit_or</code>, <code>bit_xor</code>, <code>shl</code> and <code>shr</code> of the integer types (<a href="operators.html">operators</a>). System code uses them all the time.</li>
-<li><strong>Several struct literals in one <code>using</code></strong> (December 2026). A struct literal before the body of a <code>using</code> needed no parentheses, but one before a <code>,</code> did, so <code>using A = One {}, B = Two {} { … }</code> didn't parse. A <code>{ … }</code> group followed by <code>, name =</code> is now a struct literal too.</li>
-<li><strong>A <code>subscript</code> has a parameter</strong> (December 2026). Version 0 allowed <code>subscript(self)</code>, but <code>x[]</code> was never an expression, so nothing could use it. At least one parameter besides <code>self</code> is now required (<a href="memory.html#projections">memory</a>).</li>
-</ol>
-<p class="edit"><a href="https://github.com/tsootr/reference/blob/main/grammar.md">See this page on GitHub</a></p><nav class="step" aria-label="Previous and next"><a href="diagnostics.html"><span>Previous</span>Diagnostics</a><a class="nx" href="keywords.html" style="background:#63bcda"><span>Next</span>Keywords</a></nav></main>
-<aside class="toc"><nav aria-label="On this page"><h2>On this page</h2><ul><li><a href="#lexical">Lexical</a></li><li><a href="#items">Items</a></li><li><a href="#types">Types</a></li><li><a href="#statements">Statements</a></li><li><a href="#expressions">Expressions</a></li><li><a href="#patterns">Patterns</a></li><li><a href="#statement-terminators">Statement terminators</a></li><li><a href="#ambiguity-notes">Ambiguity notes</a></li><li><a href="#changes-since-version-0">Changes since version 0</a></li></ul></nav></aside></div>
+<h2 id="words">Words</h2>
+<p>The reserved words are in R2735. They can't name a variable, a type or a module, but they can name a function, a method or a field, which stands after a <code>.</code> (R0119):</p>
+<figure class="code"><pre tabindex="0"><code><i class="k">struct</i> <i class="t">Token</i> { <i class="k">type</i>: <i class="t">Int</i> }
+<i class="k">val</i> t = <i class="t">Token</i> { <i class="k">type</i>: <i class="n">1</i> };
+<i class="f">println</i>(t.<i class="k">type</i>);
+<i class="c">// Output: 1</i></code></pre></figure>
+<p>Other words are special in one place only (R2736), such as <code>context</code> after <code>try</code>. Words of other languages are ordinary names (R2737), but their forms are errors that say what to write instead (R2738):</p>
+<figure class="code"><figcaption class="bad">Does not compile: <a href="errors/00-general.html#e0001">E0001</a></figcaption><pre tabindex="0"><code>let x = <i class="n">1</i>;</code></pre></figure>
+<h2 id="texts">Texts</h2>
+<p>A text in <code>&quot;&quot;&quot;</code> can have several lines. Its indentation isn't part of it (R2715):</p>
+<figure class="code"><pre tabindex="0"><code><i class="k">val</i> s = <i class="s">&quot;&quot;&quot;
+    first
+      second
+    &quot;&quot;&quot;</i>;
+<i class="f">print</i>(s);
+<i class="c">// Output:</i>
+<i class="c">// first</i>
+<i class="c">//   second</i></code></pre></figure>
+<p>A raw text keeps <code>\</code> and <code>{</code> as they are (R2716), and bytes can have any value (R2721):</p>
+<figure class="code"><pre tabindex="0"><code><i class="f">println</i>(<i class="s">r&quot;\d{3}&quot;</i>);
+<i class="f">println</i>(<i class="s">b&quot;\xE0a&quot;</i>.<i class="f">len</i>());
+<i class="c">// Output:</i>
+<i class="c">// \d{3}</i>
+<i class="c">// 2</i></code></pre></figure>
+<h2 id="two-meanings">Two meanings</h2>
+<p><code>&lt;</code> opens type arguments only if a matching <code>&gt;</code> and one of a few symbols follow (R2722). Parentheses make a comparison of it:</p>
+<figure class="code"><pre tabindex="0"><code><i class="k">fn</i> <i class="f">both</i>(a: <i class="t">Bool</i>, b: <i class="t">Bool</i>) -&gt; <i class="t">Bool</i> =&gt; a &amp;&amp; b;
+<i class="k">val</i> (a, b, c, d) = (<i class="n">1</i>, <i class="n">2</i>, <i class="n">4</i>, <i class="n">3</i>);
+<i class="f">println</i>(<i class="f">both</i>((a &lt; b), c &gt; (d)));
+<i class="c">// Output: true</i></code></pre></figure>
+<p>After a condition, <code>{</code> opens the block, so a struct literal needs parentheses (R2724):</p>
+<figure class="code"><pre tabindex="0"><code><i class="k">@derive</i>(<i class="t">Eq</i>)
+<i class="k">struct</i> <i class="t">Point</i> { x: <i class="t">Int</i> }
+<i class="k">val</i> p = <i class="t">Point</i> { x: <i class="n">0</i> };
+<i class="k">if</i> p == (<i class="t">Point</i> { x: <i class="n">0</i> }) { <i class="f">println</i>(<i class="s">&quot;origin&quot;</i>); }
+<i class="c">// Output: origin</i></code></pre></figure>
+<p>An <code>if</code> or a <code>match</code> at the start of a statement ends at its <code>}</code> (R2726), and <code>.B</code> on the next line begins a new arm (R2727).</p>
+<p class="edit"><a href="https://github.com/tsootr/lang/blob/main/docs/reference/grammar.md">See this page on GitHub</a></p><nav class="step" aria-label="Previous and next"><a href="tests.html"><span>Previous</span>Tests</a><a class="nx" href="operators.html" style="background:#63bcda"><span>Next</span>Literals, numbers and operators</a></nav></main>
+<aside class="toc"><nav aria-label="On this page"><h2>On this page</h2><ul><li><a href="#tokens">Tokens</a></li><li><a href="#items">Items</a></li><li><a href="#types">Types</a></li><li><a href="#statements">Statements</a></li><li><a href="#expressions">Expressions</a></li><li><a href="#patterns">Patterns</a></li><li><a href="#words">Words</a></li><li><a href="#texts">Texts</a></li><li><a href="#two-meanings">Two meanings</a></li></ul></nav></aside></div>
 <footer class="g ink"><span>Tsootr is open source under MIT or Apache 2.0, as you choose.</span><a href="https://github.com/tsootr/" aria-label="Tsootr on GitHub" title="Tsootr on GitHub"><svg width="28" height="28" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/></svg></a><a class="pv" href="../privacy.html">Privacy</a></footer>
 </body></html>

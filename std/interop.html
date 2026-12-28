@@ -25,7 +25,7 @@
     <i class="k">guard</i> <i class="f">getenv</i>(name) <i class="k">is</i> <i class="f">some</i>(dir) <i class="k">else</i> { <i class="k">return</i> <i class="s">&quot;/tmp&quot;</i>; }
     dir.<i class="f">to_str</i>() <i class="k">catch</i> { _ =&gt; <i class="s">&quot;/tmp&quot;</i> }
 }</code></pre></figure>
-<p>Guide: <a href="../book/18-writing-libraries.html#when-c-is-still-needed">18 — Writing libraries</a>. The exact rules are in <a href="../reference/interop.html">calling C</a>.</p>
+<p>Guide: <a href="../book/18-writing-libraries.html#when-c-is-still-needed">18 — Writing libraries</a>. The exact rules are in <a href="../reference/calling-c.html">calling C</a>.</p>
 <h2 id="which-type-to-use">Which type to use</h2>
 <div class="tw"><table><thead>
 <tr>
@@ -129,9 +129,9 @@
 </tr>
 </tbody>
 </table></div><h2 id="testing">Testing</h2>
-<p>The interpreter can't call C, so <code>tsootr test</code> compiles the tests of code that does (<a href="../reference/interop.html#running-and-testing">calling C</a>).</p>
+<p>The interpreter can't call C, so <code>tsootr test</code> compiles the tests of code that does (<a href="../reference/rules/25-calling-c.html#running-and-testing">calling C</a>).</p>
 <h2 id="see-also">See also</h2>
-<p><a href="str.html">str</a> for <code>Bytes</code> and <code>BytesBuilder</code> · <a href="../reference/interop.html">calling C</a> for the rules · <a href="compress.html">compress</a> for compression without C.</p>
+<p><a href="str.html">str</a> for <code>Bytes</code> and <code>BytesBuilder</code> · <a href="../reference/calling-c.html">calling C</a> for the rules · <a href="compress.html">compress</a> for compression without C.</p>
 <h2 id="design-rationale">Design rationale</h2>
 <ul>
 <li><strong>A type for text with a zero at the end.</strong> <code>Str</code> keeps its length, may contain zeros and doesn't end with one. If it became an address without a length, C would read past its end. <code>CStr</code> makes the copy visible, and the one thing that can go wrong is an error at the place where it is made.</li>

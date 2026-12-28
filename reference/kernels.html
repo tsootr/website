@@ -1,70 +1,9 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Kernels · Tsootr</title>
-<meta name="description" content="The rules for GPU kernels: thread kernels (@kernel) and tile kernels (@tile_kernel). The book explains them in 19. Devices, buffers and launches are documented in std/gpu, tensors and model operations">
-<link rel="icon" href="../assets/favicon.ico">
-<link rel="preload" href="../assets/fonts/familjen-grotesk-v11-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/style.151df075.css">
-<script src="../assets/site.4d4ec9cb.js" defer></script>
-</head>
-<body>
-<a class="skip" href="#main">Skip to content</a>
-<header class="bar g" style="background:#63bcda"><a class="brand" href="../index.html"><svg class="word" viewBox="281 863 684 127" role="img" aria-label="Tsootr" fill="currentColor" fill-rule="evenodd"><path d="M281 865.3H421.1L403.5 886.9H359.5V988.7H331.9V886.9H281Z"/><path d="M508.4 891.4H437C421 891.4 404.9 900 404.9 921C404.9 937 415 946.3 434 948.6L470 953.2C478 954.2 482 956.5 482 961C482 966 478 968.8 470 968.8H405.2V988.7H474C492 988.7 512.1 979 512.1 961C512.1 946.5 497 937.6 484 935.9L443 930.4C436 929.4 432.9 926 432.9 921C432.9 915 437 911 446 911H498.1Z"/><path d="M558.6 889.9H608.3a36 36 0 0 1 36 36V952.9a36 36 0 0 1-36 36H558.6a36 36 0 0 1-36-36V925.9a36 36 0 0 1 36-36ZM565.9 910.7a16 16 0 0 0-16 16V952.9a16 16 0 0 0 16 16H601.5a16 16 0 0 0 16-16V926.7a16 16 0 0 0-16-16Z"/><path d="M695.4 889.9H745.1a36 36 0 0 1 36 36V952.9a36 36 0 0 1-36 36H695.4a36 36 0 0 1-36-36V925.9a36 36 0 0 1 36-36ZM702.7 910.7a16 16 0 0 0-16 16V952.9a16 16 0 0 0 16 16H738.3a16 16 0 0 0 16-16V926.7a16 16 0 0 0-16-16Z"/><path d="M803.1 863.7H830.8V890.4H876V911H830.8V952.5a16 16 0 0 0 16 16H876V988.7H837.1a34 34 0 0 1-34-34Z"/><path d="M964.2 889.9V910.7H937.5a16 16 0 0 0-16 16V988.7H893.9V925.9a36 36 0 0 1 36-36Z"/></svg></a><nav aria-label="Main"><a href="../book/index.html">Book</a><a href="index.html" class=in>Reference</a><a href="../std/index.html">Standard library</a><a href="../examples/index.html">Examples</a><a href="https://github.com/tsootr/">GitHub</a></nav></header><div class="title" style="background:#63bcda"><div class="g"><a class="up" href="index.html">Reference</a><h1>Kernels</h1></div><svg preserveAspectRatio="xMidYMid slice" viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" fill="#f3d559"/><path d="M12 18H88V82H12Z" fill="#171310"/><path d="M12 18H88V32H12Z" fill="#fff"/><path d="M25 44L39 56L25 68M47 69H69" stroke="#f3d559" stroke-width="8" fill="none"/></svg></div>
-<div class="doc"><div class="side"><button class="menu" aria-expanded="false" aria-controls="side">All of reference</button><nav id="side" aria-label="Reference"><h2>The language</h2><ul><li><a href="names-and-bindings.html">Names and bindings</a></li><li><a href="expressions.html">Expressions and control flow</a></li><li><a href="functions.html">Functions</a></li><li><a href="types.html">Types</a></li><li><a href="memory.html">Memory</a></li><li><a href="errors.html">Errors</a></li><li><a href="modules.html">Modules and packages</a></li><li><a href="capabilities.html">Capabilities</a></li><li><a href="concurrency.html">Concurrency</a></li><li><a href="attributes.html">Compile-time code and attributes</a></li><li><a href="interop.html">Calling C</a></li><li><a href="contracts.html">Contracts</a></li><li><a href="testing.html">Tests</a></li><li><a href="kernels.html" aria-current=page>Kernels</a></li><li><a href="diagnostics.html">Diagnostics</a></li></ul><h2>Syntax, types and tools</h2><ul><li><a href="grammar.html">Grammar</a></li><li><a href="keywords.html">Keywords</a></li><li><a href="operators.html">Operators</a></li><li><a href="builtin-types.html">Built-in types</a></li><li><a href="runtime.html">Runtime</a></li><li><a href="cli.html">The <code>tsootr</code> tool</a></li><li><a href="system-layer.html">The system layer</a></li><li><a href="glossary.html">Glossary</a></li></ul></nav></div>
-<main id="main" class="text"><p class="intro">The rules for GPU kernels: thread kernels (<code>@kernel</code>) and tile kernels (<code>@tile_kernel</code>). The book explains them in <a href="../book/19-gpu-programming.html">19</a>. Devices, buffers and launches are documented in <a href="../std/gpu.html">std/gpu</a>, tensors and model operations in <a href="../std/gpu-ops.html">std/gpu-ops</a>.</p><h2 id="thread-kernels">Thread kernels</h2>
-<ol>
-<li>A thread kernel is a function marked <code>@kernel</code>. It runs once per thread of the launch grid.</li>
-<li>Its parameters are <code>Buffer&lt;T&gt;</code> or <code>ReadBuffer&lt;T&gt;</code> (read), <code>mut Buffer&lt;T&gt;</code> (read and write), values of <code>Plain</code> types (numbers, <code>Bool</code>, fixed-size arrays, <code>@derive(Plain)</code> structs), and <code>comptime</code> parameters.</li>
-<li>It returns nothing; its results are written to <code>mut Buffer</code> parameters.</li>
-<li>Its body, and every function it calls, follows the <a href="#the-kernel-subset">kernel subset</a>.</li>
-<li>Calling a kernel from code outside kernels checks the arguments and returns a launch description; it doesn't run the kernel. <code>queue.launch(description, grid: …)</code> runs it.</li>
-<li>Thread kernels run only on devices with <code>Feature.Threads</code>. Launching one elsewhere fails with <code>GpuError.Unsupported</code>.</li>
-</ol>
-<h2 id="tile-kernels">Tile kernels</h2>
-<ol>
-<li>A tile kernel is a function marked <code>@tile_kernel</code>. It runs once per program of the launch grid, on whole tiles.</li>
-<li>Its parameters are <code>Tensor&lt;T&gt;</code> (read), <code>mut Tensor&lt;T&gt;</code> (written), values of <code>Plain</code> types, and <code>comptime</code> parameters.</li>
-<li>Positions and shapes are fixed-size arrays of <code>Int</code>. A tensor has a fixed rank inside a kernel; the kernel is compiled for the ranks it is launched with.</li>
-<li>The shape of a tile is known during compilation. An operation on tiles of incompatible shapes is an error that shows both shapes. A dimension of size 1 is repeated to match the other operand.</li>
-<li>Its body follows the <a href="#the-kernel-subset">kernel subset</a>, and may use the <code>tile.*</code> operations and <code>Tile&lt;T&gt;</code> values (<a href="../book/19-gpu-programming.html#rules-and-operations">19</a>).</li>
-<li>Tile kernels run on GPUs and on NPUs.</li>
-</ol>
-<h2 id="the-kernel-subset">The kernel subset</h2>
-<ol>
-<li>Allowed: local variables, <code>if</code>, <code>match</code>, loops, arithmetic, the methods of the number types, and calls to functions that follow these rules.</li>
-<li>Not allowed: heap allocation (<code>List</code>, <code>Str</code>, <code>Map</code>, <code>Box</code>, …), capabilities, values of trait types (such as <code>s: Shape</code>), recursion, closures that escape the call, <code>fails</code>, <code>try</code> and <code>fail</code>. A call that breaks a rule is an error that names the rule.</li>
-<li><code>if comptime gpu.target().has(feature)</code> selects code for the target being compiled. There is no inline assembly.</li>
-</ol>
-<h2 id="uniform-operations">Uniform operations</h2>
-<ol>
-<li><code>gpu.barrier()</code>, the <code>gpu.subgroup.*</code> and <code>gpu.group.*</code> operations and <code>Tile16</code> operations are reached by every thread of the group or subgroup together.</li>
-<li>They are allowed only where every enclosing condition has the same value for every thread of the group: a condition that depends only on parameters, constants and <code>gpu.group_id()</code>. Otherwise it is an error that names the condition.</li>
-</ol>
-<h2 id="memory-safety-and-failures">Memory safety and failures</h2>
-<ol>
-<li>Indexing a buffer or a tensor element is bounds-checked, and integer overflow is detected, as on the CPU.</li>
-<li>A thread that fails stops and records the failure; the other threads finish. The next operation that waits on the queue fails with <code>GpuError.KernelPanicked</code>, which names the kernel, the thread and the reason.</li>
-<li><code>tile.load</code> and <code>tile.store</code> are clipped to the tensor: elements outside it read as the <code>pad</code> value and are not written. They never fail.</li>
-<li>The runtime orders the operations of a queue that use the same buffer: a download waits for the kernels that write the buffer, and a kernel waits for the uploads it reads. A buffer still used by queued work is freed after that work.</li>
-</ol>
-<h2 id="races">Races</h2>
-<ol>
-<li>Two threads of one launch writing the same element, or one writing while another reads it, is a data race.</li>
-<li>The compiler proves the absence of races for these writes:
-<ol>
-<li>each thread writes only elements whose index is derived from its own <code>gpu.thread_id()</code> so that it differs between threads (<code>out[i]</code>, <code>out[i * stride + j]</code> with <code>j &lt; stride</code>);</li>
-<li>writes through atomic operations and <code>tile.atomic_add</code>;</li>
-<li>shared memory written and read in phases separated by <code>gpu.barrier()</code>, each thread writing the slot of its own <code>gpu.local_id()</code>;</li>
-<li>in a tile kernel, stores whose position is computed from <code>tile.program_id</code> and the tile shape.</li>
-</ol>
-</li>
-<li>Any other write compiles with the warning <code>gpu-unproven-write</code>. <code>CpuGpu</code> checks such writes while the program runs and fails on a race or a missing barrier.</li>
-<li>Unlike code on the CPU, where data races are impossible, races in GPU code the compiler can't analyse are found by tests rather than ruled out.</li>
-</ol>
-<p class="edit"><a href="https://github.com/tsootr/reference/blob/main/kernels.md">See this page on GitHub</a></p><nav class="step" aria-label="Previous and next"><a href="testing.html"><span>Previous</span>Tests</a><a class="nx" href="diagnostics.html" style="background:#63bcda"><span>Next</span>Diagnostics</a></nav></main>
-<aside class="toc"><nav aria-label="On this page"><h2>On this page</h2><ul><li><a href="#thread-kernels">Thread kernels</a></li><li><a href="#tile-kernels">Tile kernels</a></li><li><a href="#the-kernel-subset">The kernel subset</a></li><li><a href="#uniform-operations">Uniform operations</a></li><li><a href="#memory-safety-and-failures">Memory safety and failures</a></li><li><a href="#races">Races</a></li></ul></nav></aside></div>
-<footer class="g ink"><span>Tsootr is open source under MIT or Apache 2.0, as you choose.</span><a href="https://github.com/tsootr/" aria-label="Tsootr on GitHub" title="Tsootr on GitHub"><svg width="28" height="28" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/></svg></a><a class="pv" href="../privacy.html">Privacy</a></footer>
-</body></html>
+<title>Moved · Tsootr</title>
+<link rel="canonical" href="https://github.com/tsootr/reference/blob/main/kernels.md">
+<script>location.replace("https://github.com/tsootr/reference/blob/main/kernels.md")</script>
+<noscript><meta http-equiv="refresh" content="0; url=https://github.com/tsootr/reference/blob/main/kernels.md"></noscript>
+<p>This page is <a href="https://github.com/tsootr/reference/blob/main/kernels.md">here</a> now.</p>
+</html>

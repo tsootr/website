@@ -21,7 +21,7 @@
 <li><strong>Race-free.</strong> Values can't be aliased (<a href="06-memory.html">chapter 6</a>), and the compiler checks every capture, so data races are compile errors.</li>
 </ul>
 <blockquote>
-<p>The exact rules of this chapter are in the reference: <a href="../reference/concurrency.html">concurrency</a>. Error codes are explained in <a href="../reference/diagnostics.html">diagnostics</a>.</p>
+<p>The exact rules of this chapter are in the reference: <a href="../reference/tasks.html">concurrency</a>. Error codes are explained in <a href="../reference/errors/index.html">diagnostics</a>.</p>
 </blockquote>
 <h2 id="tasks-and-scopes">Tasks and scopes</h2>
 <figure class="code"><pre tabindex="0"><code><i class="k">fn</i> <i class="f">main</i>() -&gt; () {
@@ -60,7 +60,7 @@
 <ul>
 <li>
 <p><code>spawn</code> must be written inside a <code>scope</code> block, or inside a function that receives a <code>Spawner</code> (see <a href="#passing-a-scope-down">Passing a scope down</a>). There is no exception, not even in <code>main</code>: no function has an implicit scope. The body of a task has none either: a task that starts others names the scope, or opens a new one.</p>
-<figure class="code"><figcaption class="bad">Does not compile: <a href="../reference/diagnostics.html#e0903">E0903</a></figcaption><pre tabindex="0"><code><i class="k">fn</i> <i class="f">main</i>() -&gt; () {
+<figure class="code"><figcaption class="bad">Does not compile: <a href="../reference/errors/09-tasks.html#e0903">E0903</a></figcaption><pre tabindex="0"><code><i class="k">fn</i> <i class="f">main</i>() -&gt; () {
     <i class="k">spawn</i> <i class="f">report_forever</i>();
     <i class="c">// ^^^^^ error[E0903]: `spawn` outside a `scope`</i>
     <i class="c">//       = help: wrap the tasks in `scope { ... }`</i>
@@ -121,7 +121,7 @@
     a.<i class="f">merge</i>(b, <i class="k">fn</i>(x, y) =&gt; x + y);
     a
 }</code></pre></figure>
-<figure class="code"><figcaption class="bad">Does not compile: <a href="../reference/diagnostics.html#e0901">E0901</a></figcaption><pre tabindex="0"><code><i class="k">mut</i> total = <i class="n">0</i>;
+<figure class="code"><figcaption class="bad">Does not compile: <a href="../reference/errors/09-tasks.html#e0901">E0901</a></figcaption><pre tabindex="0"><code><i class="k">mut</i> total = <i class="n">0</i>;
 <i class="k">scope</i> {
     <i class="k">spawn</i> { total += <i class="n">1</i> }
     <i class="k">spawn</i> { total += <i class="n">1</i> }     <i class="c">// error[E0901]: `total` is mutated by two tasks in the same scope</i>
@@ -147,7 +147,7 @@
     <i class="k">spawn</i> <i class="f">audit</i>(config);                         <i class="c">// OK: `config` is shared between tasks</i>
 }</code></pre></figure>
 <p>The exceptions are the types built for sharing <strong>inside one task only</strong>: <code>Rc&lt;T&gt;</code>, its handle <code>Weak&lt;T&gt;</code>, and <code>Cell&lt;T&gt;</code>, plus any type that contains one of them. They keep their bookkeeping (a reference count, or a &quot;currently borrowed&quot; flag) without any protection against two tasks updating it at the same moment. That makes them fast, but only correct when a single task uses them. The compiler therefore refuses to let them cross:</p>
-<figure class="code"><figcaption class="bad">Does not compile: <a href="../reference/diagnostics.html#e0902">E0902</a></figcaption><pre tabindex="0"><code><i class="k">val</i> cache = <i class="t">Rc</i>.<i class="f">new</i>(<i class="t">Cache</i> {});                    <i class="c">// Rc: shared within this task only</i>
+<figure class="code"><figcaption class="bad">Does not compile: <a href="../reference/errors/09-tasks.html#e0902">E0902</a></figcaption><pre tabindex="0"><code><i class="k">val</i> cache = <i class="t">Rc</i>.<i class="f">new</i>(<i class="t">Cache</i> {});                    <i class="c">// Rc: shared within this task only</i>
 <i class="k">scope</i> {
     <i class="k">spawn</i> <i class="f">refresh</i>(cache);
     <i class="c">//            ^^^^^ error[E0902]: `Rc&lt;Cache&gt;` can&#x27;t be sent to another task</i>
@@ -188,7 +188,7 @@
 }
 <i class="f">println</i>(<i class="s">&quot;</i>{hits.<i class="f">load</i>()}<i class="s"> pages refreshed&quot;</i>);</code></pre></figure>
 <p>A struct that holds an <code>Rc</code> is not <code>Send</code> either, and the error names the field responsible:</p>
-<figure class="code"><figcaption class="bad">Does not compile: <a href="../reference/diagnostics.html#e0902">E0902</a></figcaption><pre tabindex="0"><code><i class="k">struct</i> <i class="t">Session</i> { user: <i class="t">Rc</i>&lt;<i class="t">User</i>&gt; }
+<figure class="code"><figcaption class="bad">Does not compile: <a href="../reference/errors/09-tasks.html#e0902">E0902</a></figcaption><pre tabindex="0"><code><i class="k">struct</i> <i class="t">Session</i> { user: <i class="t">Rc</i>&lt;<i class="t">User</i>&gt; }
 <i class="k">val</i> s = <i class="t">Session</i> { user: <i class="t">Rc</i>.<i class="f">new</i>(current_user) };
 <i class="k">scope</i> {
     <i class="k">spawn</i> <i class="f">handle</i>(s);
@@ -214,7 +214,7 @@
 }
 <i class="c">// Output: [Hello, Ada!, Hello, Grace!]</i></code></pre></figure>
 <p>A function type such as <code>fn(Str) -&gt; Str</code> doesn't show what a closure captured. So the compiler checks it earlier, where the closure becomes a value that is kept: everything it captured has to be <code>Send</code>.</p>
-<figure class="code"><figcaption class="bad">Does not compile: <a href="../reference/diagnostics.html#e0902">E0902</a></figcaption><pre tabindex="0"><code><i class="k">struct</i> <i class="t">Button</i> { on_click: <i class="k">fn</i>() -&gt; <i class="t">Int</i> }
+<figure class="code"><figcaption class="bad">Does not compile: <a href="../reference/errors/09-tasks.html#e0902">E0902</a></figcaption><pre tabindex="0"><code><i class="k">struct</i> <i class="t">Button</i> { on_click: <i class="k">fn</i>() -&gt; <i class="t">Int</i> }
 
 <i class="k">fn</i> <i class="f">main</i>() -&gt; () {
     <i class="k">val</i> clicks = <i class="t">Rc</i>.<i class="f">new</i>(<i class="t">Cell</i>.<i class="f">new</i>(<i class="n">0</i>));
@@ -385,7 +385,7 @@
 <ul>
 <li>All <code>std</code> I/O is non-blocking under the hood. A task waiting on I/O frees its OS thread.</li>
 <li>A long CPU-bound computation doesn't block other tasks forever: the runtime can pause it at the end of each loop iteration and at the start of each function call, to let other tasks run (this is called <em>preemption</em>). Request latency stays bounded.</li>
-<li>Calls into foreign code marked <code>@blocking</code> run on a separate blocking pool (see <a href="../reference/interop.html#calls">calling C</a>).</li>
+<li>Calls into foreign code marked <code>@blocking</code> run on a separate blocking pool (see <a href="../reference/rules/25-calling-c.html#calls">calling C</a>).</li>
 </ul>
 <h2 id="the-runtime-model">The runtime model</h2>
 <ul>

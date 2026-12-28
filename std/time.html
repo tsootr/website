@@ -446,14 +446,14 @@
 <tbody>
 <tr>
 <td><code>fn now(self) -&gt; Time</code></td>
-<td>what <code>Time.now()</code> gives; by default, the time of the system</td>
+<td>what <code>Time.now()</code> gives</td>
 </tr>
 <tr>
 <td><code>fn timeline(self) -&gt; Timeline</code></td>
-<td>the time that <code>Instant</code>, <code>sleep</code>, <code>timeout</code> and <code>after</code> follow; by default, that of the system</td>
+<td>the time that <code>Instant</code>, <code>sleep</code>, <code>timeout</code> and <code>after</code> follow</td>
 </tr>
 </tbody>
-</table></div><p>Both have a default, so <code>impl Clock for MyClock {}</code> is the clock of the system, as <code>SystemClock</code> of <code>std/prelude</code> is. An implementation that wraps another clock gives that one's <code>timeline()</code>. Only <code>FakeClock</code> makes a new <code>Timeline</code>.</p>
+</table></div><p><code>SystemClock</code> of <code>std/prelude</code> is the clock of the system, which <code>main</code> starts with. In a test it is virtual, so a test can use it with <code>using Clock = SystemClock</code>. An implementation that wraps another clock gives that one's <code>timeline()</code>. Only <code>FakeClock</code> makes a new <code>Timeline</code>.</p>
 <h2 id="testing">Testing</h2>
 <p><code>FakeClock</code> (<a href="testing.html#fake-time">testing</a>) implements <code>Clock</code>:</p>
 <figure class="code"><pre tabindex="0"><code><i class="k">import</i> std/testing.{<i class="t">FakeClock</i>};

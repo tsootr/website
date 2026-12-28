@@ -69,7 +69,7 @@
 </tr>
 </tbody>
 </table></div><h2 id="hasher-and-the-hash-trait"><code>Hasher</code> and the <code>Hash</code> trait</h2>
-<p>The <code>Hash</code> trait's one method feeds a value into a <code>Hasher</code> (<a href="../reference/builtin-types.html#core-traits">built-in types</a>). Values that are <code>==</code> must feed the same data. A derived <code>Hash</code> feeds each field in order; a hand-written one feeds exactly what <code>eq</code> compares (<a href="../examples/traits/hash.html">hash.tsr</a>):</p>
+<p>The <code>Hash</code> trait's one method feeds a value into a <code>Hasher</code> (<a href="../reference/built-in-types.html#core-traits">built-in types</a>). Values that are <code>==</code> must feed the same data. A derived <code>Hash</code> feeds each field in order; a hand-written one feeds exactly what <code>eq</code> compares (<a href="../examples/traits/hash.html">hash.tsr</a>):</p>
 <figure class="code"><pre tabindex="0"><code><i class="k">struct</i> <i class="t">Email</i> { text: <i class="t">Str</i> }
 
 <i class="k">impl</i> <i class="t">Eq</i> <i class="k">for</i> <i class="t">Email</i> {
@@ -179,7 +179,7 @@ _ = seen.<i class="f">insert</i>(<i class="t">Email</i> { text: <i class="s">&qu
 <ul>
 <li><a href="crypto.html">crypto</a> for hashes that resist forgery (<code>sha256</code>, <code>blake3</code>) and for MACs.</li>
 <li><a href="map.html">map</a> and <a href="set.html">set</a>, which use <code>Hash</code>.</li>
-<li><a href="../reference/builtin-types.html#core-traits">built-in types</a> for the <code>Hash</code> and <code>Eq</code> rules.</li>
+<li><a href="../reference/built-in-types.html#core-traits">built-in types</a> for the <code>Hash</code> and <code>Eq</code> rules.</li>
 </ul>
 <h2 id="design-rationale">Design rationale</h2>
 <ul>

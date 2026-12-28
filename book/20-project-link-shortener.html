@@ -64,7 +64,7 @@
 <h2 id="creating-the-project">Creating the project</h2>
 <figure class="code"><pre tabindex="0"><code><i class="c">$ </i>tsootr new shorty --service
 <i class="c">$ </i>cd shorty</code></pre></figure>
-<p><code>--service</code> creates a web service skeleton: a <code>main</code> that starts an HTTP server, a <code>Dockerfile</code>, and an <code>AGENTS.md</code> file with instructions for AI assistants (<a href="17-tooling-and-ai.html">17</a>). After this chapter, the project looks like this:</p>
+<p><code>--service</code> (<em>planned</em>) creates a web service skeleton: a <code>main</code> that starts an HTTP server, a <code>Dockerfile</code>, and an <code>AGENTS.md</code> file with instructions for AI assistants (<a href="17-tooling-and-ai.html">17</a>). After this chapter, the project looks like this:</p>
 <figure class="code"><pre tabindex="0"><code>shorty/
 ├── tsootr.toml
 ├── shorty.toml                 settings for running it on your machine
@@ -418,6 +418,7 @@ public_url = &quot;http://localhost:8080&quot;
 <figure class="code"><pre tabindex="0"><code>{&quot;time&quot;:&quot;2026-03-01T09:31:12.408Z&quot;,&quot;level&quot;:&quot;info&quot;,&quot;msg&quot;:&quot;request&quot;,&quot;method&quot;:&quot;GET&quot;,&quot;path&quot;:&quot;/docs&quot;,&quot;status&quot;:302,&quot;duration_ms&quot;:0.4,&quot;request_id&quot;:&quot;01JNM8Q4&quot;}</code></pre></figure>
 <p><a href="21-project-log-analyzer.html">Chapter 21</a> builds a command-line tool that reads these lines.</p>
 <h2 id="building-and-deploying">Building and deploying</h2>
+<p>A release build is in <code>target/release/shorty</code>. <code>--target</code> with other systems than Linux on x86-64 is <em>planned</em>.</p>
 <figure class="code"><pre tabindex="0"><code><i class="c">$ </i>tsootr build --release --target linux-x64
 <i class="c">$ </i>ls -lh target/release/shorty
 -rwxr-xr-x 1 you you 2.1M Mar  1 09:40 target/release/shorty</code></pre></figure>

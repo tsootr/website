@@ -99,7 +99,7 @@
 </tr>
 </tbody>
 </table></div><p>The <code>term&quot;…&quot;</code> template literal builds a <code>Styled</code> from text and values. Each <code>{…}</code> can be a <code>Styled</code> value, which keeps its styles, or any <code>Show</code> value, inserted as plain text.</p>
-<p><strong>Text inserted into a <code>term&quot;…&quot;</code> literal can't control the terminal.</strong> Control characters in inserted values (the escape character, carriage returns, backspaces) are replaced with <a href="../reference/builtin-types.html#visible-escapes">visible escapes</a>, so a user name or a log message containing escape sequences can't move the cursor, change the window title or hide earlier output. Interpolating a <code>Styled</code> into an ordinary string (<code>&quot;{x}&quot;</code>) gives its plain text.</p>
+<p><strong>Text inserted into a <code>term&quot;…&quot;</code> literal can't control the terminal.</strong> Control characters in inserted values (the escape character, carriage returns, backspaces) are replaced with <a href="../reference/rules/22-built-in-types.html#how-values-are-shown">visible escapes</a>, so a user name or a log message containing escape sequences can't move the cursor, change the window title or hide earlier output. Interpolating a <code>Styled</code> into an ordinary string (<code>&quot;{x}&quot;</code>) gives its plain text.</p>
 <p>The same characters are made visible in a <code>Str</code> that gets a style or is printed with the functions below, except for line feeds and tabs, which stay. The text of the literal itself can't contain them at all: <code>term&quot;\u{1B}[2J&quot;</code> is a compile error (<code>E1308</code>).</p>
 <div class="tw"><table><thead>
 <tr>

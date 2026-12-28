@@ -96,7 +96,7 @@ scores.<i class="f">sort</i>();
 </tr>
 <tr>
 <td><code>xs[a..b]</code>, <code>xs[a..]</code>, <code>xs[..b]</code>, <code>xs[..]</code></td>
-<td>a new list with copies of the items in the range; nothing can be changed through it (<a href="../reference/expressions.html#indexing-and-bounds-checks">indexing</a>)</td>
+<td>a new list with copies of the items in the range; nothing can be changed through it (<a href="../reference/expressions.html#indexing">indexing</a>)</td>
 </tr>
 <tr>
 <td><code>fn slice(self, r: Range&lt;Int&gt;) -&gt; List&lt;T&gt;</code></td>
@@ -351,7 +351,7 @@ words.<i class="f">sort_by</i>(<i class="k">fn</i>(a, b) =&gt; b.<i class="f">le
 <h2 id="traits">Traits</h2>
 <p><code>List&lt;T&gt;</code> implements <code>Eq</code>, <code>Ord</code> (item by item), <code>Hash</code>, <code>Debug</code>, <code>Copy</code> and <code>Data</code> when <code>T</code> does, plus <code>Default</code> (<code>[]</code>), <code>Iterable</code>, <code>Index&lt;Int&gt;</code> and <code>Contains&lt;T&gt;</code>.</p>
 <h2 id="fixed-size-arrays">Fixed-size arrays</h2>
-<p><code>[T; N]</code> holds exactly <code>N</code> items inline, without a heap allocation: <code>val rgb: [Byte; 3] = [255, 128, 0];</code>. <code>[value; N]</code> holds <code>N</code> copies of <code>value</code>, which it borrows; the type of the value must implement <code>Copy</code> (<code>E0604</code>). It has the methods of a list that only read it, such as <code>len</code>, <code>map</code>, <code>sum</code> and <code>join</code>, and also <code>x in xs</code> and <code>xs[a..b]</code>. They read the items where they are, without copying the array. The methods that change a list, such as <code>push</code> and <code>sort</code>, need a <code>List</code>. <code>SmallList&lt;T, N&gt;</code> (<a href="collections.html">collections</a>) is a growable list that stores up to <code>N</code> items inline.</p>
+<p><code>[T; N]</code> holds exactly <code>N</code> items inline, without a heap allocation: <code>val rgb: [Byte; 3] = [255, 128, 0];</code>. <code>[value; N]</code> holds <code>N</code> copies of <code>value</code>, which it borrows; the type of the value must implement <code>Copy</code> (<code>E0604</code>). <code>[none; N]</code> works for every type. The array has the methods of a list that only read it, such as <code>len</code>, <code>map</code>, <code>sum</code> and <code>join</code>, and also <code>x in xs</code> and <code>xs[a..b]</code>. They read the items where they are, without copying the array. The methods that change a list, such as <code>push</code> and <code>sort</code>, need a <code>List</code>. <code>SmallList&lt;T, N&gt;</code> (<a href="collections.html">collections</a>) is a growable list that stores up to <code>N</code> items inline.</p>
 <h2 id="see-also">See also</h2>
 <ul>
 <li><a href="map.html">map</a>, <a href="set.html">set</a> and <a href="collections.html">collections</a> for other ways to store values.</li>

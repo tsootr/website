@@ -83,11 +83,11 @@
 }</code></pre></figure>
 <ul>
 <li><code>tsootr explain E0302</code> prints a longer explanation with examples of wrong and corrected code, offline.</li>
-<li><code>tsootr fix</code> applies every machine-applicable fix.</li>
+<li><code>tsootr fix</code> (<em>planned</em>) applies every machine-applicable fix.</li>
 <li>The compiler <strong>stops guessing early</strong>: after an error it does not cascade into dozens of follow-up errors. Each reported error is meant to be a real problem.</li>
 </ul>
 <h2 id="language-server">Language server</h2>
-<p><code>tsootr lsp</code> implements the Language Server Protocol (LSP), the standard way editors talk to language tools, with completion, hover (which shows conventions and capabilities), go-to-definition, find references, rename, inlay hints (inferred types, <code>move</code>/<code>copy</code> points), code actions (fix-its), semantic tokens, and test and benchmark code lenses.</p>
+<p><em>Planned.</em> <code>tsootr lsp</code> implements the Language Server Protocol (LSP), the standard way editors talk to language tools, with completion, hover (which shows conventions and capabilities), go-to-definition, find references, rename, inlay hints (inferred types, <code>move</code>/<code>copy</code> points), code actions (fix-its), semantic tokens, and test and benchmark code lenses.</p>
 <p>Agent-oriented extensions over the same server:</p>
 <ul>
 <li><code>tsootr query</code> answers structured questions about the codebase, e.g. <code>tsootr query 'callers(myapp/users.find)'</code> (queries use full package names: <code>~</code> exists only inside source files), <code>tsootr query 'implementors(Notes)'</code>, <code>tsootr query 'uses-capability(Net)'</code>.</li>
@@ -107,17 +107,17 @@
     <i class="k">ensures</i>  from.balance + to.balance == <i class="f">old</i>(from.balance + to.balance)
 { ... }</code></pre></figure>
 <ul>
-<li><strong>Specification for generated code.</strong> A model asked to implement <code>transfer</code> gets a precise, machine-checked target. <code>tsootr context transfer</code> includes the contracts.</li>
+<li><strong>Specification for generated code.</strong> A model asked to implement <code>transfer</code> gets a precise, machine-checked target. <code>tsootr context transfer</code> (<em>planned</em>) includes the contracts.</li>
 <li><strong>Free test oracles.</strong> Property tests and fuzzers use <code>requires</code> to filter inputs and <code>ensures</code> to judge outputs (<a href="16-contracts.html#contracts-and-testing">16</a>), so an AI-written change that breaks a contract fails right away, with clause-level blame.</li>
 <li><strong>Checked in debug builds, tests and fuzzing.</strong> Release builds check nothing, and <code>--contracts=all|pub|none</code> chooses the checks of the others. Because contracts are pure, removing them never changes behaviour.</li>
 <li><strong>Shared specs for fakes.</strong> Contracts on capability trait methods bind both the production implementation and the test fakes (<a href="16-contracts.html#contracts-on-trait-methods">16</a>).</li>
 </ul>
 <h2 id="reviewing-a-rewrite">Reviewing a rewrite</h2>
-<p>AI assistants often rewrite code that already works, to simplify it or make it faster. The result usually looks right, and the tests usually pass, but neither shows that the behaviour is the same. <code>tsootr equiv</code> compares each changed function with its earlier version on generated inputs and prints an input for which they differ (<a href="11-testing.html#checking-that-behaviour-did-not-change">11</a>).</p>
+<p>AI assistants often rewrite code that already works, to simplify it or make it faster. The result usually looks right, and the tests usually pass, but neither shows that the behaviour is the same. <code>tsootr equiv</code> (<em>planned</em>) compares each changed function with its earlier version on generated inputs and prints an input for which they differ (<a href="11-testing.html#checking-that-behaviour-did-not-change">11</a>).</p>
 <p>This changes what the reviewer has to do. Instead of reading every line for a subtle change, they read a short list of differences and decide which were intended, then look at the functions reported as not checked. An agent can do the first pass itself: run <code>tsootr equiv --json</code>, fix the differences it didn't intend, and explain the others.</p>
 <p>It works without extra annotations because of rules the language already has: a signature names every side effect (<code>with</code>), parameters are the only values a function can change (<code>mut</code>), and there is no global state. So the compiler knows what to supply to a function and what to compare afterwards.</p>
 <h2 id="lints">Lints</h2>
-<p><code>tsootr lint</code> is part of <code>tsootr check</code>. Lints have stable names and three levels (<code>allow</code>, <code>warn</code>, <code>deny</code>), set in <code>tsootr.toml</code> under <code>[lints]</code>. The exact rules are in the <a href="../reference/cli.html#lints">reference</a>. Setting the level of a lint marked <em>planned</em> is an error until it is built.</p>
+<p>Lints are part of <code>tsootr check</code>. Lints have stable names and three levels (<code>allow</code>, <code>warn</code>, <code>deny</code>), set in <code>tsootr.toml</code> under <code>[lints]</code>. The exact rules are in the <a href="../reference/tool.html#lints">reference</a>. Setting the level of a lint marked <em>planned</em> is an error until it is built.</p>
 <div class="tw"><table><thead>
 <tr>
 <th>Lint</th>
@@ -160,6 +160,11 @@
 <td><code>committed-only</code></td>
 <td>deny (CI)</td>
 <td><code>@only</code> on tests</td>
+</tr>
+<tr>
+<td><code>unchecked-block</code></td>
+<td>warn</td>
+<td>a <code>bench</code> or <code>fuzz</code> block, whose content isn't checked or run yet</td>
 </tr>
 <tr>
 <td><code>dead-store</code></td>
@@ -233,7 +238,7 @@
 </tr>
 </tbody>
 </table></div><h2 id="conventions-for-ai-agents-agentsmd">Conventions for AI agents (<code>AGENTS.md</code>)</h2>
-<p><code>tsootr new</code> creates an <code>AGENTS.md</code> that tells AI coding agents how to work on the project:</p>
+<p><em>Planned.</em> <code>tsootr new --service</code> creates an <code>AGENTS.md</code> that tells AI coding agents how to work on the project:</p>
 <figure class="code"><pre tabindex="0"><code>- Build/check: `tsootr check --format json`
 - Test: `tsootr test --json` (use `--seed` from failures to reproduce)
 - Format: `tsootr fmt` (never hand-format)
@@ -242,6 +247,7 @@
 - After a refactor: `tsootr equiv --json`; explain every difference and every function not checked
 - Side effects must go through capabilities; never add global state</code></pre></figure>
 <h2 id="editor-and-ci-integration">Editor and CI integration</h2>
+<p><em>Planned.</em></p>
 <ul>
 <li><code>tsootr ci</code> runs <code>fmt --check</code>, <code>check</code>, <code>lint</code>, <code>test --deterministic</code>, <code>audit</code> and <code>build --release</code>, with output tuned for CI logs (GitHub Actions annotations, JUnit XML).</li>
 <li><code>tsootr watch</code> re-runs <code>check</code>/<code>test</code> on save.</li>

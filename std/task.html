@@ -27,7 +27,7 @@
 };                                                  <i class="c">// the scope waits for both tasks</i>
 <i class="f">println</i>(<i class="s">&quot;</i>{page}<i class="s"> in </i>{<i class="t">Time</i>.<i class="f">now</i>() - started}<i class="s">&quot;</i>);
 <i class="c">// Output: user + orders in 100ms</i></code></pre></figure>
-<p>Guide: <a href="../book/13-concurrency.html">13 — Concurrency</a>. The exact rules are in <a href="../reference/concurrency.html">concurrency</a>.</p>
+<p>Guide: <a href="../book/13-concurrency.html">13 — Concurrency</a>. The exact rules are in <a href="../reference/tasks.html">concurrency</a>.</p>
 <p>The rules in brief: <code>spawn</code> is only allowed inside a <code>scope</code> (or with a <code>Spawner</code>), the scope doesn't end until all its tasks have finished, and a failure or panic in one task cancels the others.</p>
 <h2 id="taskt-e"><code>Task&lt;T, E&gt;</code></h2>
 <p>What <code>spawn expr</code> returns: a handle to a running task whose result is a <code>T</code> or a failure <code>E</code> (<code>Never</code> if it can't fail). It is second-class: it can't be stored or returned, so it can't outlive its scope.</p>
@@ -51,7 +51,7 @@
 <td>whether the task has finished, without waiting</td>
 </tr>
 </tbody>
-</table></div><p>A task that is never joined still runs to the end of the scope. If it fails and nobody joins it, the scope cancels the others and re-raises the failure. The exact rule for the types of these errors is in <a href="../reference/concurrency.html#failure-and-cancellation">concurrency</a>.</p>
+</table></div><p>A task that is never joined still runs to the end of the scope. If it fails and nobody joins it, the scope cancels the others and re-raises the failure. The exact rule for the types of these errors is in <a href="../reference/tasks.html#when-a-task-fails">concurrency</a>.</p>
 <h2 id="spawner"><code>Spawner</code></h2>
 <p>The scope itself, named with <code>scope as s</code>, so that a helper function can start tasks in it: <code>s.spawn work()</code>. Second-class, like <code>Task</code>.</p>
 <h2 id="functions">Functions</h2>
@@ -233,8 +233,8 @@
 <h2 id="see-also">See also</h2>
 <ul>
 <li><a href="sync.html">sync</a> for shared state: <code>Arc</code>, <code>Mutex</code>, <code>Atomic</code>, <code>WorkQueue</code>.</li>
-<li><a href="../book/13-concurrency.html">13</a> for the guide, and <a href="../reference/concurrency.html">concurrency</a> for the exact rules.</li>
-<li><a href="../reference/runtime.html#scheduler">runtime</a> for how tasks are scheduled.</li>
+<li><a href="../book/13-concurrency.html">13</a> for the guide, and <a href="../reference/tasks.html">concurrency</a> for the exact rules.</li>
+<li><a href="../reference/runtime.html#tasks">runtime</a> for how tasks are scheduled.</li>
 </ul>
 <h2 id="design-rationale">Design rationale</h2>
 <ul>

@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Errors about memory · Tsootr</title>
+<meta name="description" content="The rules are in owning and borrowing and the life of a value.">
+<link rel="icon" href="../../assets/favicon.ico">
+<link rel="preload" href="../../assets/fonts/familjen-grotesk-v11-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/style.151df075.css">
+<script src="../../assets/site.4d4ec9cb.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar g" style="background:#63bcda"><a class="brand" href="../../index.html"><svg class="word" viewBox="281 863 684 127" role="img" aria-label="Tsootr" fill="currentColor" fill-rule="evenodd"><path d="M281 865.3H421.1L403.5 886.9H359.5V988.7H331.9V886.9H281Z"/><path d="M508.4 891.4H437C421 891.4 404.9 900 404.9 921C404.9 937 415 946.3 434 948.6L470 953.2C478 954.2 482 956.5 482 961C482 966 478 968.8 470 968.8H405.2V988.7H474C492 988.7 512.1 979 512.1 961C512.1 946.5 497 937.6 484 935.9L443 930.4C436 929.4 432.9 926 432.9 921C432.9 915 437 911 446 911H498.1Z"/><path d="M558.6 889.9H608.3a36 36 0 0 1 36 36V952.9a36 36 0 0 1-36 36H558.6a36 36 0 0 1-36-36V925.9a36 36 0 0 1 36-36ZM565.9 910.7a16 16 0 0 0-16 16V952.9a16 16 0 0 0 16 16H601.5a16 16 0 0 0 16-16V926.7a16 16 0 0 0-16-16Z"/><path d="M695.4 889.9H745.1a36 36 0 0 1 36 36V952.9a36 36 0 0 1-36 36H695.4a36 36 0 0 1-36-36V925.9a36 36 0 0 1 36-36ZM702.7 910.7a16 16 0 0 0-16 16V952.9a16 16 0 0 0 16 16H738.3a16 16 0 0 0 16-16V926.7a16 16 0 0 0-16-16Z"/><path d="M803.1 863.7H830.8V890.4H876V911H830.8V952.5a16 16 0 0 0 16 16H876V988.7H837.1a34 34 0 0 1-34-34Z"/><path d="M964.2 889.9V910.7H937.5a16 16 0 0 0-16 16V988.7H893.9V925.9a36 36 0 0 1 36-36Z"/></svg></a><nav aria-label="Main"><a href="../../book/index.html">Book</a><a href="../index.html" class=in>Reference</a><a href="../../std/index.html">Standard library</a><a href="../../examples/index.html">Examples</a><a href="https://github.com/tsootr/">GitHub</a></nav></header><div class="title" style="background:#63bcda"><div class="g"><a class="up" href="../index.html">Reference</a><h1>Errors about memory</h1></div><svg preserveAspectRatio="xMidYMid slice" viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" fill="#f3d559"/><path d="M12 18H88V82H12Z" fill="#171310"/><path d="M12 18H88V32H12Z" fill="#fff"/><path d="M25 44L39 56L25 68M47 69H69" stroke="#f3d559" stroke-width="8" fill="none"/></svg></div>
+<div class="doc"><div class="side"><button class="menu" aria-expanded="false" aria-controls="side">All of reference</button><nav id="side" aria-label="Reference"><h2>The language</h2><ul><li><a href="../names.html">Names</a></li><li><a href="../expressions.html">Expressions and control flow</a></li><li><a href="../functions.html">Functions and closures</a></li><li><a href="../types.html">Structs, enums and methods</a></li><li><a href="../traits.html">Traits</a></li><li><a href="../generics.html">Generics</a></li><li><a href="../memory.html">Memory</a></li><li><a href="../errors.html">Errors</a></li><li><a href="../modules.html">Modules and packages</a></li><li><a href="../capabilities.html">Capabilities</a></li><li><a href="../tasks.html">Tasks</a></li><li><a href="../compile-time.html">Compile-time code and attributes</a></li><li><a href="../contracts.html">Contracts</a></li><li><a href="../tests.html">Tests</a></li></ul><h2>Syntax, types and tools</h2><ul><li><a href="../grammar.html">Grammar</a></li><li><a href="../operators.html">Literals, numbers and operators</a></li><li><a href="../built-in-types.html">Built-in types</a></li><li><a href="../runtime.html">The runtime</a></li><li><a href="../tool.html">The tool <code>tsootr</code></a></li><li><a href="../calling-c.html">Calling C</a></li><li><a href="../system-layer.html">The system layer</a></li><li><a href="../programs-without-a-system.html">Programs without an operating system</a></li><li><a href="../glossary.html">Glossary</a></li></ul><h2>Rules</h2><ul><li><a href="../rules/index.html">Overview</a></li><li><a href="../rules/01-names.html">Names: files, statements, variables and scopes</a></li><li><a href="../rules/02-expressions.html">Expressions and control flow</a></li><li><a href="../rules/03-memory.html">Memory: owning and borrowing</a></li><li><a href="../rules/04-functions.html">Functions and closures</a></li><li><a href="../rules/05-types.html">Structs, enums and methods</a></li><li><a href="../rules/06-traits.html">Traits</a></li><li><a href="../rules/07-errors.html">Errors</a></li><li><a href="../rules/09-tasks.html">Tasks</a></li><li><a href="../rules/10-capabilities.html">Capabilities</a></li><li><a href="../rules/12-modules.html">Modules and packages</a></li><li><a href="../rules/13-compile-time.html">Compile-time code and attributes</a></li><li><a href="../rules/17-contracts.html">Contracts</a></li><li><a href="../rules/19-system-layer.html">The system layer</a></li><li><a href="../rules/20-life-of-a-value.html">Memory: the life of a value</a></li><li><a href="../rules/21-numbers-and-operators.html">Literals, numbers and operators</a></li><li><a href="../rules/22-built-in-types.html">Built-in types</a></li><li><a href="../rules/23-generics.html">Generics</a></li><li><a href="../rules/24-tests.html">Tests</a></li><li><a href="../rules/25-calling-c.html">Calling C</a></li><li><a href="../rules/26-programs-without-a-system.html">Programs without an operating system</a></li><li><a href="../rules/27-grammar.html">Grammar</a></li><li><a href="../rules/28-runtime.html">Runtime</a></li><li><a href="../rules/29-tool.html">The tool <code>tsootr</code></a></li><li><a href="../rules/30-versions.html">Versions</a></li></ul><h2>Error codes</h2><ul><li><a href="index.html">Overview</a></li><li><a href="00-general.html">General errors</a></li><li><a href="01-names.html">Errors about names</a></li><li><a href="02-expressions.html">Errors about types, expressions and patterns</a></li><li><a href="03-memory.html" aria-current=page>Errors about memory</a></li><li><a href="04-functions.html">Errors about functions</a></li><li><a href="06-traits.html">Errors about traits and generics</a></li><li><a href="07-errors.html">Errors about failing functions</a></li><li><a href="09-tasks.html">Errors about tasks</a></li><li><a href="10-capabilities.html">Errors about capabilities</a></li><li><a href="12-modules.html">Errors about modules and packages</a></li><li><a href="13-compile-time.html">Errors about compile-time code and attributes</a></li><li><a href="14-formats.html">Errors about texts of a format</a></li><li><a href="17-contracts.html">Errors about contracts</a></li><li><a href="19-system-layer.html">Errors about system code and calls of C</a></li></ul></nav></div>
+<main id="main" class="text"><p class="intro">The rules are in <a href="../rules/03-memory.html">owning and borrowing</a> and <a href="../rules/20-life-of-a-value.html">the life of a value</a>.</p><h3 id="e0301">E0301</h3>
+<p>A variable is used after its value was moved, and its type doesn't implement <code>Copy</code>. For a type that does, the error is <code>E0302</code>, at the earlier use.</p>
+<figure class="code"><pre tabindex="0"><code><b class="e">error[E0301]</b>: `file` was moved on line 3</code></pre></figure>
+<p>Move the value at its last use, or let both uses borrow it.</p>
+<ul>
+<li>Rules: R0323, R0324, R0325, R0330, R0333, R0942, R1725</li>
+<li>Example: <a href="../../book/06-memory.html#moves-implicit-on-last-use">chapter 6</a></li>
+</ul>
+<h3 id="e0302">E0302</h3>
+<p>A use that needs ownership isn't the last use of the variable, so the value can't be moved there.</p>
+<figure class="code"><pre tabindex="0"><code><b class="e">error[E0302]</b>: `names` is used later (line 4)
+  help: write `names.copy()` to keep an independent copy</code></pre></figure>
+<p>The other use can be in the same call. The message is then <code>`names` is also lent to this call</code>.</p>
+<ul>
+<li>Rules: R0313, R0319, R0322, R0324, R0379, R0440, R0453, R0507, R0918, R2205</li>
+<li>Example: <a href="../../book/06-memory.html#moves-implicit-on-last-use">chapter 6</a></li>
+</ul>
+<h3 id="e0303">E0303</h3>
+<p>A value is moved out of something that is only borrowed, or a field is moved out of a type that implements <code>Drop</code>.</p>
+<figure class="code"><pre tabindex="0"><code><b class="e">error[E0303]</b>: cannot move out of `user`: it is borrowed
+  help: write `user.copy()`, or declare the parameter as `own user`</code></pre></figure>
+<ul>
+<li>Rules: R0303, R0326, R0327, R0328, R0331, R0335, R0349, R0453, R0920, R1713, R1723, R2037, R2421</li>
+<li>Example: <a href="../../book/06-memory.html#only-an-owner-can-give-a-value-away">chapter 6</a></li>
+</ul>
+<h3 id="e0304">E0304</h3>
+<p>A variable is used on a path that hasn't assigned it, or a <code>val</code> is assigned a second time.</p>
+<figure class="code"><pre tabindex="0"><code><b class="e">error[E0304]</b>: `status` isn&#x27;t assigned on every path to here</code></pre></figure>
+<ul>
+<li>Rules: R0376, R0377, R0378</li>
+<li>Example: <a href="../../book/06-memory.html#zero-initialisation-no-definite-initialisation">chapter 6</a></li>
+</ul>
+<h3 id="e0305">E0305</h3>
+<p>A closure that escapes, or one in a chain of iterators, changes a variable of the enclosing function, or a task changes its own copy of a variable.</p>
+<figure class="code"><pre tabindex="0"><code><b class="e">error[E0305]</b>: this closure outlives the call, so it can&#x27;t change `total`</code></pre></figure>
+<p>Return the value from the closure, or share it with <code>Rc&lt;Cell&lt;T&gt;&gt;</code>. In a chain of iterators, write a <code>for</code> loop or use <code>fold</code>. A task returns the value to its <code>join()</code>.</p>
+<ul>
+<li>Rules: R0441, R0452, R0921</li>
+<li>Example: <a href="../../book/04-functions.html#capture">chapter 4</a></li>
+</ul>
+<h3 id="e0310">E0310</h3>
+<p>A value is mutated while it is borrowed, for example a list changed inside a <code>for</code> loop over it.</p>
+<figure class="code"><pre tabindex="0"><code><b class="e">error[E0310]</b>: cannot mutate `xs` while it is borrowed by the `for` loop (line 2)</code></pre></figure>
+<ul>
+<li>Rules: R0219, R0243, R0310, R0321, R0354, R0370, R0371, R0374, R0438, R0451, R0924</li>
+<li>Example: <a href="../../book/06-memory.html#the-law-of-exclusivity">chapter 6</a></li>
+</ul>
+<h3 id="e0311">E0311</h3>
+<p>The same variable is passed to two <code>mut</code> parameters of one call.</p>
+<figure class="code"><pre tabindex="0"><code><b class="e">error[E0311]</b>: `xs` passed as `mut` twice in the same call</code></pre></figure>
+<ul>
+<li>Rules: R0372, R0374, R1944</li>
+<li>Example: <a href="../../book/06-memory.html#the-law-of-exclusivity">chapter 6</a></li>
+</ul>
+<h3 id="e0312">E0312</h3>
+<p>A function with <a href="../memory.html#functions-that-dont-allocate"><code>@no_alloc</code></a> can reach an allocation, or a call that the compiler can't follow: of a C function, or of a method without the mark on a value of a trait type or a capability. The error shows the calls that lead there. Also the attribute on a C function, a <code>comptime fn</code> or <code>main</code>.</p>
+<figure class="code"><pre tabindex="0"><code><b class="e">error[E0312]</b>: `next_slot` can&#x27;t allocate, and this does
+  --&gt; src/ring.tsr:31:14
+   = note: the calls: `next_slot`, `describe`</code></pre></figure>
+<ul>
+<li>Rules: R2041, R2044, R2048, R2049, R2051, R2052, R2053, R2054</li>
+</ul>
+<p class="edit"><a href="https://github.com/tsootr/lang/blob/main/docs/errors/03-memory.md">See this page on GitHub</a></p><nav class="step" aria-label="Previous and next"><a href="02-expressions.html"><span>Previous</span>Errors about types, expressions and patterns</a><a class="nx" href="04-functions.html" style="background:#63bcda"><span>Next</span>Errors about functions</a></nav></main>
+<aside class="toc"></aside></div>
+<footer class="g ink"><span>Tsootr is open source under MIT or Apache 2.0, as you choose.</span><a href="https://github.com/tsootr/" aria-label="Tsootr on GitHub" title="Tsootr on GitHub"><svg width="28" height="28" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/></svg></a><a class="pv" href="../../privacy.html">Privacy</a></footer>
+</body></html>

@@ -225,7 +225,7 @@ Options:
 <p>A flattened <code>@derive(Config)</code> struct keeps all its sources: its fields can still come from the file and environment variables, and the command-line value, if given, wins.</p>
 <p>For prompts, tables and progress bars in admin commands, see <a href="term.html">term</a>. For full-screen interfaces, see <a href="tui.html">tui</a>.</p>
 <h2 id="exit-codes">Exit codes</h2>
-<p><code>cli.parse_or_exit</code> exits with code 2 for a usage error, distinct from code 1 (<code>main</code> failed) (<a href="../reference/runtime.html#exit-codes">runtime</a>). Scripts that call an admin command can tell &quot;wrong arguments&quot; from &quot;the operation failed&quot;.</p>
+<p><code>cli.parse_or_exit</code> exits with code 2 for a usage error, distinct from code 1 (<code>main</code> failed) (<a href="../reference/rules/28-runtime.html#the-end-of-a-program">runtime</a>). Scripts that call an admin command can tell &quot;wrong arguments&quot; from &quot;the operation failed&quot;.</p>
 <h2 id="errors">Errors</h2>
 <figure class="code"><pre tabindex="0"><code><i class="c">// declared in std/cli</i>
 <i class="k">@derive</i>(<i class="t">Error</i>, <i class="t">Eq</i>, <i class="t">Debug</i>)

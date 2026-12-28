@@ -16,7 +16,7 @@
 <div class="doc"><div class="side"><button class="menu" aria-expanded="false" aria-controls="side">All of the book</button><nav id="side" aria-label="Book"><h2>Learning the language</h2><ul><li><a href="01-getting-started.html"><b>1</b>Getting started</a></li><li><a href="02-basics.html" aria-current=page><b>2</b>Basics</a></li><li><a href="03-control-flow.html"><b>3</b>Control flow</a></li><li><a href="04-functions.html"><b>4</b>Functions</a></li><li><a href="05-structs-and-enums.html"><b>5</b>Structs, enums and tuples</a></li><li><a href="06-memory.html"><b>6</b>Memory</a></li><li><a href="07-strings-and-collections.html"><b>7</b>Strings and collections</a></li><li><a href="08-errors.html"><b>8</b>Errors and optional values</a></li><li><a href="09-traits-and-generics.html"><b>9</b>Traits and generics</a></li></ul><h2>Building programs</h2><ul><li><a href="10-modules-and-packages.html"><b>10</b>Modules and packages</a></li><li><a href="11-testing.html"><b>11</b>Testing</a></li><li><a href="12-capabilities.html"><b>12</b>Capabilities</a></li><li><a href="13-concurrency.html"><b>13</b>Concurrency and parallelism</a></li><li><a href="14-building-a-web-service.html"><b>14</b>Building a web service</a></li></ul><h2>Advanced topics</h2><ul><li><a href="15-metaprogramming.html"><b>15</b>Metaprogramming</a></li><li><a href="16-contracts.html"><b>16</b>Contracts</a></li><li><a href="17-tooling-and-ai.html"><b>17</b>Tooling and AI-assisted development</a></li><li><a href="18-writing-libraries.html"><b>18</b>Writing libraries</a></li><li><a href="19-gpu-programming.html"><b>19</b>GPU programming</a></li></ul><h2>Projects</h2><ul><li><a href="20-project-link-shortener.html"><b>20</b>A link shortener</a></li><li><a href="21-project-log-analyzer.html"><b>21</b>A command-line log analyzer</a></li><li><a href="22-project-text-generation.html"><b>22</b>A text generation service</a></li></ul></nav></div>
 <main id="main" class="text"><p>Every program is made of the same small pieces: values such as numbers and text, names given to them, and statements that do something with them. This chapter covers those pieces: how a source file is laid out, how statements end, how to name values with <code>val</code> and <code>mut</code>, the built-in number, text and truth types, and how to convert between them. After it, you can read and write the simple statements that every later chapter builds on.</p>
 <blockquote>
-<p>The exact rules of this chapter are in the reference: <a href="../reference/names-and-bindings.html">names and bindings</a>. Error codes are explained in <a href="../reference/diagnostics.html">diagnostics</a>.</p>
+<p>The exact rules of this chapter are in the reference: <a href="../reference/names.html">names and bindings</a>. Error codes are explained in <a href="../reference/errors/index.html">diagnostics</a>.</p>
 </blockquote>
 <h2 id="source-files">Source files</h2>
 <ul>
@@ -126,14 +126,14 @@ label = <i class="s">&quot;ready&quot;</i>;
 <i class="f">println</i>(<i class="s">&quot;</i>{label}<i class="s"> </i>{limit}<i class="s"> </i>{z}<i class="s">&quot;</i>)
 <i class="c">// Output: ready 10 3.0</i></code></pre></figure>
 <p>Each of the following is rejected. Changing a <code>val</code>:</p>
-<figure class="code"><figcaption class="bad">Does not compile: <a href="../reference/diagnostics.html#e0120">E0120</a></figcaption><pre tabindex="0"><code><i class="k">val</i> xs = [<i class="n">1</i>, <i class="n">2</i>, <i class="n">3</i>];
+<figure class="code"><figcaption class="bad">Does not compile: <a href="../reference/errors/01-names.html#e0120">E0120</a></figcaption><pre tabindex="0"><code><i class="k">val</i> xs = [<i class="n">1</i>, <i class="n">2</i>, <i class="n">3</i>];
 xs.<i class="f">push</i>(<i class="n">4</i>);                <i class="c">// error[E0120]: `xs` is a `val`</i>
                            <i class="c">//   help: declare it with `mut xs = ...` (line 1)</i></code></pre></figure>
 <p>Assigning to a name that was never declared:</p>
-<figure class="code"><figcaption class="bad">Does not compile: <a href="../reference/diagnostics.html#e0122">E0122</a></figcaption><pre tabindex="0"><code>total = <i class="n">0</i>;                 <i class="c">// error[E0122]: `total` is not declared</i>
+<figure class="code"><figcaption class="bad">Does not compile: <a href="../reference/errors/01-names.html#e0122">E0122</a></figcaption><pre tabindex="0"><code>total = <i class="n">0</i>;                 <i class="c">// error[E0122]: `total` is not declared</i>
                            <i class="c">//   help: `mut total = 0`</i></code></pre></figure>
 <p>Giving an integer where a <code>Float</code> is expected, since numbers are never converted silently:</p>
-<figure class="code"><figcaption class="bad">Does not compile: <a href="../reference/diagnostics.html#e0201">E0201</a></figcaption><pre tabindex="0"><code><i class="k">val</i> y: <i class="t">Float</i> = <i class="n">3</i>;          <i class="c">// error[E0201]: expected `Float`, found an integer literal</i>
+<figure class="code"><figcaption class="bad">Does not compile: <a href="../reference/errors/02-expressions.html#e0201">E0201</a></figcaption><pre tabindex="0"><code><i class="k">val</i> y: <i class="t">Float</i> = <i class="n">3</i>;          <i class="c">// error[E0201]: expected `Float`, found an integer literal</i>
                            <i class="c">//   help: write `3.0`, or convert with `Float(3)`</i></code></pre></figure>
 <p><code>val</code> immutability is <strong>deep</strong>: because values are never aliased (<a href="06-memory.html">06</a>), nothing reachable from a <code>val</code> binding can change. The only exceptions are types built for synchronised mutation (<code>Mutex</code>, <code>Atomic</code>, <code>Cell</code>), whose methods take <code>self</code> read-only.</p>
 <p>Prefer <code>val</code>. The lint <code>prefer-val</code> (warn) offers a fix-it for a <code>mut</code> variable that is never reassigned or mutated.</p>
@@ -151,7 +151,7 @@ xs.<i class="f">push</i>(<i class="n">4</i>);                <i class="c">// err
 </li>
 <li>
 <p><strong>Block scope.</strong> A variable exists from its declaration to the end of its block:</p>
-<figure class="code"><figcaption class="bad">Does not compile: <a href="../reference/diagnostics.html#e0121">E0121</a></figcaption><pre tabindex="0"><code><i class="k">if</i> healthy { <i class="k">val</i> msg = <i class="s">&quot;up&quot;</i> } <i class="k">else</i> { <i class="k">val</i> msg = <i class="s">&quot;down&quot;</i> }
+<figure class="code"><figcaption class="bad">Does not compile: <a href="../reference/errors/01-names.html#e0121">E0121</a></figcaption><pre tabindex="0"><code><i class="k">if</i> healthy { <i class="k">val</i> msg = <i class="s">&quot;up&quot;</i> } <i class="k">else</i> { <i class="k">val</i> msg = <i class="s">&quot;down&quot;</i> }
 <i class="f">println</i>(msg);      <i class="c">// error[E0121]: `msg` is not in scope here</i>
                    <i class="c">//   help: declare it before the `if`: `val msg: Str`</i></code></pre></figure>
 </li>
@@ -169,7 +169,7 @@ xs.<i class="f">push</i>(<i class="n">4</i>);                <i class="c">// err
 <i class="k">val</i> <i class="t">GREETING</i> = <i class="s">&quot;hello&quot;</i>;</code></pre></figure>
 <p>Types are inferred <strong>locally</strong>, from the initialiser. Function signatures and struct fields always carry explicit types.</p>
 <p>An empty list doesn't say what it holds. A later use in the same function can, such as <code>words.push(&quot;hi&quot;)</code>. When nothing does, write the type:</p>
-<figure class="code"><figcaption class="bad">Does not compile: <a href="../reference/diagnostics.html#e0218">E0218</a></figcaption><pre tabindex="0"><code><i class="k">val</i> words = [];            <i class="c">// error[E0218]: nothing says what the type of `words` is: only `List&lt;_&gt;` is known</i>
+<figure class="code"><figcaption class="bad">Does not compile: <a href="../reference/errors/02-expressions.html#e0218">E0218</a></figcaption><pre tabindex="0"><code><i class="k">val</i> words = [];            <i class="c">// error[E0218]: nothing says what the type of `words` is: only `List&lt;_&gt;` is known</i>
                            <i class="c">//   help: write its type: `words: List&lt;Int&gt;`, for example</i></code></pre></figure>
 <h2 id="primitive-types">Primitive types</h2>
 <div class="tw"><table><thead>

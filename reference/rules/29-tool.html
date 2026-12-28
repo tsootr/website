@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The tool tsootr · Tsootr</title>
+<meta name="description" content="What tsootr.toml says and what the commands do. The reference lists the commands. They aren&#x27;t frozen, and can change with every version; the format of tsootr.toml is.">
+<link rel="icon" href="../../assets/favicon.ico">
+<link rel="preload" href="../../assets/fonts/familjen-grotesk-v11-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/style.151df075.css">
+<script src="../../assets/site.4d4ec9cb.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar g" style="background:#63bcda"><a class="brand" href="../../index.html"><svg class="word" viewBox="281 863 684 127" role="img" aria-label="Tsootr" fill="currentColor" fill-rule="evenodd"><path d="M281 865.3H421.1L403.5 886.9H359.5V988.7H331.9V886.9H281Z"/><path d="M508.4 891.4H437C421 891.4 404.9 900 404.9 921C404.9 937 415 946.3 434 948.6L470 953.2C478 954.2 482 956.5 482 961C482 966 478 968.8 470 968.8H405.2V988.7H474C492 988.7 512.1 979 512.1 961C512.1 946.5 497 937.6 484 935.9L443 930.4C436 929.4 432.9 926 432.9 921C432.9 915 437 911 446 911H498.1Z"/><path d="M558.6 889.9H608.3a36 36 0 0 1 36 36V952.9a36 36 0 0 1-36 36H558.6a36 36 0 0 1-36-36V925.9a36 36 0 0 1 36-36ZM565.9 910.7a16 16 0 0 0-16 16V952.9a16 16 0 0 0 16 16H601.5a16 16 0 0 0 16-16V926.7a16 16 0 0 0-16-16Z"/><path d="M695.4 889.9H745.1a36 36 0 0 1 36 36V952.9a36 36 0 0 1-36 36H695.4a36 36 0 0 1-36-36V925.9a36 36 0 0 1 36-36ZM702.7 910.7a16 16 0 0 0-16 16V952.9a16 16 0 0 0 16 16H738.3a16 16 0 0 0 16-16V926.7a16 16 0 0 0-16-16Z"/><path d="M803.1 863.7H830.8V890.4H876V911H830.8V952.5a16 16 0 0 0 16 16H876V988.7H837.1a34 34 0 0 1-34-34Z"/><path d="M964.2 889.9V910.7H937.5a16 16 0 0 0-16 16V988.7H893.9V925.9a36 36 0 0 1 36-36Z"/></svg></a><nav aria-label="Main"><a href="../../book/index.html">Book</a><a href="../index.html" class=in>Reference</a><a href="../../std/index.html">Standard library</a><a href="../../examples/index.html">Examples</a><a href="https://github.com/tsootr/">GitHub</a></nav></header><div class="title" style="background:#63bcda"><div class="g"><a class="up" href="../index.html">Reference</a><h1>The tool <code>tsootr</code></h1></div><svg preserveAspectRatio="xMidYMid slice" viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" fill="#f3d559"/><path d="M12 18H88V82H12Z" fill="#171310"/><path d="M12 18H88V32H12Z" fill="#fff"/><path d="M25 44L39 56L25 68M47 69H69" stroke="#f3d559" stroke-width="8" fill="none"/></svg></div>
+<div class="doc"><div class="side"><button class="menu" aria-expanded="false" aria-controls="side">All of reference</button><nav id="side" aria-label="Reference"><h2>The language</h2><ul><li><a href="../names.html">Names</a></li><li><a href="../expressions.html">Expressions and control flow</a></li><li><a href="../functions.html">Functions and closures</a></li><li><a href="../types.html">Structs, enums and methods</a></li><li><a href="../traits.html">Traits</a></li><li><a href="../generics.html">Generics</a></li><li><a href="../memory.html">Memory</a></li><li><a href="../errors.html">Errors</a></li><li><a href="../modules.html">Modules and packages</a></li><li><a href="../capabilities.html">Capabilities</a></li><li><a href="../tasks.html">Tasks</a></li><li><a href="../compile-time.html">Compile-time code and attributes</a></li><li><a href="../contracts.html">Contracts</a></li><li><a href="../tests.html">Tests</a></li></ul><h2>Syntax, types and tools</h2><ul><li><a href="../grammar.html">Grammar</a></li><li><a href="../operators.html">Literals, numbers and operators</a></li><li><a href="../built-in-types.html">Built-in types</a></li><li><a href="../runtime.html">The runtime</a></li><li><a href="../tool.html">The tool <code>tsootr</code></a></li><li><a href="../calling-c.html">Calling C</a></li><li><a href="../system-layer.html">The system layer</a></li><li><a href="../programs-without-a-system.html">Programs without an operating system</a></li><li><a href="../glossary.html">Glossary</a></li></ul><h2>Rules</h2><ul><li><a href="index.html">Overview</a></li><li><a href="01-names.html">Names: files, statements, variables and scopes</a></li><li><a href="02-expressions.html">Expressions and control flow</a></li><li><a href="03-memory.html">Memory: owning and borrowing</a></li><li><a href="04-functions.html">Functions and closures</a></li><li><a href="05-types.html">Structs, enums and methods</a></li><li><a href="06-traits.html">Traits</a></li><li><a href="07-errors.html">Errors</a></li><li><a href="09-tasks.html">Tasks</a></li><li><a href="10-capabilities.html">Capabilities</a></li><li><a href="12-modules.html">Modules and packages</a></li><li><a href="13-compile-time.html">Compile-time code and attributes</a></li><li><a href="17-contracts.html">Contracts</a></li><li><a href="19-system-layer.html">The system layer</a></li><li><a href="20-life-of-a-value.html">Memory: the life of a value</a></li><li><a href="21-numbers-and-operators.html">Literals, numbers and operators</a></li><li><a href="22-built-in-types.html">Built-in types</a></li><li><a href="23-generics.html">Generics</a></li><li><a href="24-tests.html">Tests</a></li><li><a href="25-calling-c.html">Calling C</a></li><li><a href="26-programs-without-a-system.html">Programs without an operating system</a></li><li><a href="27-grammar.html">Grammar</a></li><li><a href="28-runtime.html">Runtime</a></li><li><a href="29-tool.html" aria-current=page>The tool <code>tsootr</code></a></li><li><a href="30-versions.html">Versions</a></li></ul><h2>Error codes</h2><ul><li><a href="../errors/index.html">Overview</a></li><li><a href="../errors/00-general.html">General errors</a></li><li><a href="../errors/01-names.html">Errors about names</a></li><li><a href="../errors/02-expressions.html">Errors about types, expressions and patterns</a></li><li><a href="../errors/03-memory.html">Errors about memory</a></li><li><a href="../errors/04-functions.html">Errors about functions</a></li><li><a href="../errors/06-traits.html">Errors about traits and generics</a></li><li><a href="../errors/07-errors.html">Errors about failing functions</a></li><li><a href="../errors/09-tasks.html">Errors about tasks</a></li><li><a href="../errors/10-capabilities.html">Errors about capabilities</a></li><li><a href="../errors/12-modules.html">Errors about modules and packages</a></li><li><a href="../errors/13-compile-time.html">Errors about compile-time code and attributes</a></li><li><a href="../errors/14-formats.html">Errors about texts of a format</a></li><li><a href="../errors/17-contracts.html">Errors about contracts</a></li><li><a href="../errors/19-system-layer.html">Errors about system code and calls of C</a></li></ul></nav></div>
+<main id="main" class="text"><p class="intro">What <code>tsootr.toml</code> says and what the commands do. The <a href="../tool.html">reference</a> lists the commands. They aren't frozen, and can change with every version; the format of <code>tsootr.toml</code> is.</p><h2 id="tsootrtoml"><code>tsootr.toml</code></h2>
+<h3 id="r2901-the-sections-of-tsootrtoml">R2901 The sections of <code>tsootr.toml</code></h3>
+<p>It is written in TOML.</p>
+<div class="tw"><table><thead>
+<tr>
+<th>Section</th>
+<th>Field</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>[package]</code></td>
+<td><code>name</code></td>
+<td>required: the path of the package (R1233). Segments of lowercase letters, digits, <code>_</code>, <code>-</code> and <code>.</code>, each beginning with a letter or digit, with <code>/</code> between them</td>
+</tr>
+<tr>
+<td></td>
+<td><code>version</code></td>
+<td>required: three numbers, <code>1.2.0</code></td>
+</tr>
+<tr>
+<td></td>
+<td><code>edition</code></td>
+<td>required: <code>&quot;2026&quot;</code></td>
+</tr>
+<tr>
+<td></td>
+<td><code>license</code>, <code>description</code></td>
+<td>texts</td>
+</tr>
+<tr>
+<td><code>[dependencies]</code>, <code>[dev-dependencies]</code></td>
+<td>the path of a package</td>
+<td>a version (R2903), <code>{ version = &quot;2.1&quot;, features = [&quot;tls&quot;] }</code>, or <code>{ path = &quot;../shapes&quot; }</code></td>
+</tr>
+<tr>
+<td><code>[[bin]]</code>, for each program</td>
+<td><code>name</code></td>
+<td>required: letters, digits, <code>_</code>, <code>-</code> and <code>.</code>, not beginning with <code>.</code></td>
+</tr>
+<tr>
+<td></td>
+<td><code>main</code></td>
+<td>required: the file with <code>main</code>, seen from the package</td>
+</tr>
+<tr>
+<td><code>[build]</code></td>
+<td><code>targets</code></td>
+<td>names of targets</td>
+</tr>
+<tr>
+<td></td>
+<td><code>std_features</code></td>
+<td>optional parts of the standard library</td>
+</tr>
+<tr>
+<td></td>
+<td><code>release.lto</code></td>
+<td><code>true</code> or <code>false</code></td>
+</tr>
+<tr>
+<td></td>
+<td><code>comptime_steps</code></td>
+<td>R1305; 10000000 without it</td>
+</tr>
+<tr>
+<td><code>[image]</code></td>
+<td><code>address</code>, <code>load_address</code>, <code>stack</code></td>
+<td>R2603</td>
+</tr>
+<tr>
+<td><code>[gpu]</code></td>
+<td><code>targets</code></td>
+<td>the code for GPUs</td>
+</tr>
+<tr>
+<td><code>[system]</code></td>
+<td><code>code</code>, <code>allow</code></td>
+<td>R1901, R1902</td>
+</tr>
+<tr>
+<td><code>[interop]</code></td>
+<td><code>c</code>, <code>libs</code></td>
+<td>R2502, R2514</td>
+</tr>
+<tr>
+<td><code>[lints]</code></td>
+<td>the name of a lint</td>
+<td><code>&quot;allow&quot;</code>, <code>&quot;warn&quot;</code> or <code>&quot;deny&quot;</code></td>
+</tr>
+<tr>
+<td><code>[workspace]</code></td>
+<td><code>members</code></td>
+<td>directories of packages; <code>*</code> at the end means every one there</td>
+</tr>
+</tbody>
+</table></div><ul>
+<li>Error: E1204</li>
+</ul>
+<h3 id="r2902-package-is-required">R2902 <code>[package]</code> is required</h3>
+<ul>
+<li>Error: E1204</li>
+<li>Except: a file with <code>[workspace]</code> that describes no package.</li>
+</ul>
+<h3 id="r2903-a-version-of-a-dependency-has-one-to-three-numbers">R2903 A version of a dependency has one to three numbers</h3>
+<p><code>&quot;1.4&quot;</code> accepts every <code>1.x.y</code> from <code>1.4.0</code> on.</p>
+<ul>
+<li>Error: E1204</li>
+</ul>
+<h3 id="r2904-the-programs-of-a-package">R2904 The programs of a package</h3>
+<p>Each <code>[[bin]]</code> is one, and their names differ. Without any, the package has one program with its own name, if a module declares <code>main</code>.</p>
+<ul>
+<li>Error: E1204</li>
+</ul>
+<h3 id="r2905-the-modules-of-a-package-are-under-src">R2905 The modules of a package are under <code>src/</code></h3>
+<p><code>src/</code> itself is the module <code>~</code>. When the <code>main</code> of a program is elsewhere, the files beside it are a module that nobody can import. A directory whose name begins with <code>.</code> isn't a module.</p>
+<h3 id="r2906-_testtsr-files-are-only-for-tests">R2906 <code>*_test.tsr</code> files are only for tests</h3>
+<p>They belong to their module when tests are compiled.</p>
+<h2 id="building">Building</h2>
+<h3 id="r2907-tsootr-build-checks-then-writes-the-programs">R2907 <code>tsootr build</code> checks, then writes the programs</h3>
+<p>They are in <code>target/debug/</code>. It takes a package or a file, and <code>--bin &lt;name&gt;</code> chooses one program.</p>
+<h3 id="r2908---emitobj-writes-an-object-file">R2908 <code>--emit=obj</code> writes an object file</h3>
+<p>It contains the standard library, begins at <code>_start</code>, and can't be moved when the program starts: a linker needs <code>-no-pie</code>.</p>
+<h3 id="r2909---strip-leaves-out-what-a-debugger-needs">R2909 <code>--strip</code> leaves out what a debugger needs</h3>
+<p>The program does the same, and a panic still shows its lines.</p>
+<h3 id="r2910---target-chooses-the-system-of-the-program">R2910 <code>--target</code> chooses the system of the program</h3>
+<p><code>linux-x64</code> is the default, and <code>none-x64</code> has <a href="26-programs-without-a-system.html">no system</a>.</p>
+<ul>
+<li>Planned: <code>linux-arm64</code>, <code>macos-arm64</code>, <code>macos-x64</code>, <code>windows-x64</code> and <code>wasm32-wasi</code>.</li>
+</ul>
+<h3 id="r2911-the-same-source-gives-the-same-program">R2911 The same source gives the same program</h3>
+<p>It is equal byte for byte, with the same version of <code>tsootr</code> and the same flags, in whatever directory it is.</p>
+<ul>
+<li>Why: everybody can build a published program again and compare.</li>
+</ul>
+<h3 id="r2912---release-builds-a-faster-program">R2912 <code>--release</code> builds a faster program</h3>
+<p>It is in <code>target/release/</code>, or <code>target/none-x64/release/</code>.</p>
+<h3 id="r2913-a-release-build-checks-no-contract">R2913 A release build checks no contract</h3>
+<p>So <code>--contracts</code> can't be used with it.</p>
+<h3 id="r2914-a-release-build-does-the-same-otherwise">R2914 A release build does the same otherwise</h3>
+<p>It has the same output, the same panics with the same reports, and the same order of destruction as with <code>--contracts=none</code>. Only what depends on time or memory can differ.</p>
+<h3 id="r2915-a-release-build-reports-the-same-errors">R2915 A release build reports the same errors</h3>
+<p>It also warns about each <code>todo()</code> that the program can reach.</p>
+<h3 id="r2916-gdb-shows-a-program-by-its-source">R2916 <code>gdb</code> shows a program by its source</h3>
+<p>It shows lines, variables and calls. A variable without a value, for example after it was moved, is <code>&lt;optimized out&gt;</code>. Each worker is a thread.</p>
+<h3 id="r2917-a-program-has-a-script-that-shows-its-values">R2917 A program has a script that shows its values</h3>
+<p>With it, <code>gdb</code> writes them as Tsootr does, once the directory is allowed in the settings of <code>gdb</code>.</p>
+<h2 id="checking-and-running">Checking and running</h2>
+<h3 id="r2918-tsootr-check-reports-every-error">R2918 <code>tsootr check</code> reports every error</h3>
+<p>It takes the package of the current directory or of one above it, or that of a path. In a workspace, it checks every member. A file outside a package is checked alone, and one inside that belongs to no module is refused.</p>
+<h3 id="r2919-a-check-includes-the-tests">R2919 A check includes the tests</h3>
+<p>These are the <code>*_test.tsr</code> files of the modules.</p>
+<h3 id="r2920-errors-of-the-grammar-are-reported-alone">R2920 Errors of the grammar are reported alone</h3>
+<p>Names and types are checked once every file can be read.</p>
+<h3 id="r2921---format-json-writes-one-object-for-each-error">R2921 <code>--format json</code> writes one object for each error</h3>
+<p>It goes to standard output, and nothing else does. Without it, the errors are a text on standard error.</p>
+<h3 id="r2922-the-exit-status-of-a-command">R2922 The exit status of a command</h3>
+<p>It is 0 without errors, 1 with errors, and 2 when the command couldn't run. Warnings don't change it.</p>
+<h3 id="r2923-tsootr-run-checks-and-runs-a-program">R2923 <code>tsootr run</code> checks and runs a program</h3>
+<p>What stands after <code>--</code> is for the program, whose exit status it gives.</p>
+<h3 id="r2924-tsootr-run-and-a-built-program-do-the-same">R2924 <code>tsootr run</code> and a built program do the same</h3>
+<p><code>run</code> uses the interpreter, which is slower, except for system code and calls of C.</p>
+<h3 id="r2925---contracts-chooses-the-contracts-that-are-checked">R2925 <code>--contracts</code> chooses the contracts that are checked</h3>
+<p><code>all</code> is the default for <code>build</code>, <code>run</code> and <code>test</code>; <code>pub</code> and <code>none</code> check fewer.</p>
+<ul>
+<li>See: R1737</li>
+</ul>
+<h3 id="r2926-tsootr-test---docs-tests-the-examples-of-documentation">R2926 <code>tsootr test --docs</code> tests the examples of documentation</h3>
+<p>It compiles each <code>tsootr</code> block, runs it and compares the output. A <code>no_run</code> block isn't run, and a <code>compile_fail</code> block has to give its error.</p>
+<h3 id="r2927-tsootr-test---json-writes-one-object-for-each-test">R2927 <code>tsootr test --json</code> writes one object for each test</h3>
+<div class="tw"><table><thead>
+<tr>
+<th>Field</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>name</code>, <code>file</code>, <code>line</code></td>
+<td>the full name and the place</td>
+</tr>
+<tr>
+<td><code>status</code></td>
+<td><code>&quot;passed&quot;</code>, <code>&quot;failed&quot;</code>, <code>&quot;flaky&quot;</code> or <code>&quot;skipped&quot;</code></td>
+</tr>
+<tr>
+<td><code>time_ms</code></td>
+<td>how long it ran</td>
+</tr>
+<tr>
+<td><code>failures</code></td>
+<td>the assertions that didn't hold, each with <code>assertion</code>, <code>file</code>, <code>line</code> and <code>values</code></td>
+</tr>
+<tr>
+<td><code>ended_by</code></td>
+<td>the error or panic that ended it, or <code>null</code></td>
+</tr>
+<tr>
+<td><code>input</code></td>
+<td>the smallest input of a property test that fails, with <code>values</code>, <code>number</code>, <code>steps</code> and <code>seed</code>, or <code>null</code></td>
+</tr>
+<tr>
+<td><code>reason</code></td>
+<td>why it was skipped, or <code>null</code></td>
+</tr>
+<tr>
+<td><code>output</code></td>
+<td>what it wrote</td>
+</tr>
+</tbody>
+</table></div><p>With <code>--docs</code>, an object is for a block, and has <code>file</code>, <code>line</code>, <code>status</code>, <code>time_ms</code> and <code>failures</code>.</p>
+<h3 id="r2928-tsootr-fmt-writes-the-one-layout">R2928 <code>tsootr fmt</code> writes the one layout</h3>
+<p><code>--check</code> changes nothing, and lists the files that differ.</p>
+<ul>
+<li>See: R0102</li>
+</ul>
+<h3 id="r2929-tsootr_std-names-another-standard-library">R2929 <code>TSOOTR_STD</code> names another standard library</h3>
+<p>It is a directory with its sources, for working on them.</p>
+<h3 id="r2930-a-command-that-isnt-built-is-refused">R2930 A command that isn't built is refused</h3>
+<h2 id="tsootr-audit---system"><code>tsootr audit --system</code></h2>
+<h3 id="r2931-the-list-has-each-mark-of-system-code">R2931 The list has each mark of system code</h3>
+<p>A <code>@system</code> function, block or <code>impl</code>, also inside each other, in the order of files and lines. It has the place, the name, and the <code>Safety:</code> text up to the first empty line, or that there is none.</p>
+<ul>
+<li>See: R1915</li>
+</ul>
+<h3 id="r2932-the-list-has-every-package-with-system-code">R2932 The list has every package with system code</h3>
+<p>It has the package or the members of the workspace, and what they depend on, but not what only tests need. A package that isn't in <code>allow</code> is marked as &quot;not allowed&quot;. A file outside a package is refused.</p>
+<h3 id="r2933-the-list-counts-the-lines-of-system-code">R2933 The list counts the lines of system code</h3>
+<p>A line counts if a part of a <code>@system</code> block is on it. Lines with only spaces and comments don't count.</p>
+<h3 id="r2934-tests-and-the-standard-library-are-left-out">R2934 Tests and the standard library are left out</h3>
+<p><code>--std</code> lists the standard library instead.</p>
+<h3 id="r2935-the-list-needs-files-that-can-be-read">R2935 The list needs files that can be read</h3>
+<p>Other errors don't matter.</p>
+<ul>
+<li>Error: E0002, E1204</li>
+</ul>
+<h3 id="r2936-the-list-as-json">R2936 The list as JSON</h3>
+<p>Each mark is an object, and each package after its marks:</p>
+<div class="tw"><table><thead>
+<tr>
+<th>Object</th>
+<th>Field</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>mark</td>
+<td><code>kind</code></td>
+<td><code>&quot;function&quot;</code>, <code>&quot;block&quot;</code> or <code>&quot;impl&quot;</code></td>
+</tr>
+<tr>
+<td></td>
+<td><code>package</code>, <code>file</code>, <code>line</code></td>
+<td>the place</td>
+</tr>
+<tr>
+<td></td>
+<td><code>name</code></td>
+<td>the function, the one around a block, or the text of the <code>impl</code>; or <code>null</code></td>
+</tr>
+<tr>
+<td></td>
+<td><code>safety</code></td>
+<td>the text, or <code>null</code></td>
+</tr>
+<tr>
+<td>package</td>
+<td><code>kind</code></td>
+<td><code>&quot;package&quot;</code></td>
+</tr>
+<tr>
+<td></td>
+<td><code>package</code>, <code>version</code></td>
+<td>its path and version</td>
+</tr>
+<tr>
+<td></td>
+<td><code>allowed</code></td>
+<td>whether everything that needs it allows it</td>
+</tr>
+<tr>
+<td></td>
+<td><code>functions</code>, <code>blocks</code>, <code>impls</code></td>
+<td>how many it has</td>
+</tr>
+<tr>
+<td></td>
+<td><code>lines</code>, <code>system_lines</code></td>
+<td>how many lines</td>
+</tr>
+</tbody>
+</table></div><h2 id="tsootr-audit---caps"><code>tsootr audit --caps</code></h2>
+<h3 id="r2937-the-list-has-the-capabilities-of-a-program">R2937 The list has the capabilities of a program</h3>
+<p>It has each capability that <code>main</code> requires, with the first place that does, and the package through which. <code>--bin</code> and <code>--target</code> are those of <code>build</code>.</p>
+<ul>
+<li>See: R1038</li>
+</ul>
+<h3 id="r2938-the-list-compares-them-with-the-with-of-main">R2938 The list compares them with the <code>with</code> of <code>main</code></h3>
+<p>What is declared and not used is marked. Without a <code>with</code>, it shows one that is enough.</p>
+<h3 id="r2939-the-list-has-the-packages-that-need-no-capability">R2939 The list has the packages that need no capability</h3>
+<p>These are the ones with system code or functions of C, except those that only tests need and the standard library.</p>
+<ul>
+<li>See: R1044</li>
+</ul>
+<h3 id="r2940-the-program-has-no-errors">R2940 The program has no errors</h3>
+<p>Otherwise, they are reported instead of the list.</p>
+<h3 id="r2941-the-list-as-json">R2941 The list as JSON</h3>
+<div class="tw"><table><thead>
+<tr>
+<th>Object</th>
+<th>Field</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>capability</td>
+<td><code>kind</code></td>
+<td><code>&quot;capability&quot;</code></td>
+</tr>
+<tr>
+<td></td>
+<td><code>program</code>, <code>target</code></td>
+<td>the program</td>
+</tr>
+<tr>
+<td></td>
+<td><code>name</code></td>
+<td>such as <code>&quot;Fs&quot;</code></td>
+</tr>
+<tr>
+<td></td>
+<td><code>declared</code>, <code>used</code></td>
+<td>whether <code>main</code> names it and uses it</td>
+</tr>
+<tr>
+<td></td>
+<td><code>file</code>, <code>line</code>, <code>through</code></td>
+<td>the place and the package, or <code>null</code></td>
+</tr>
+<tr>
+<td>package</td>
+<td><code>kind</code></td>
+<td><code>&quot;package&quot;</code></td>
+</tr>
+<tr>
+<td></td>
+<td><code>package</code>, <code>version</code></td>
+<td>its path and version</td>
+</tr>
+<tr>
+<td></td>
+<td><code>system_code</code>, <code>c</code></td>
+<td>what it has</td>
+</tr>
+</tbody>
+</table></div><h2 id="lints">Lints</h2>
+<h3 id="r2942-a-lint-reports-what-is-probably-a-mistake">R2942 A lint reports what is probably a mistake</h3>
+<p>Every command that checks a program runs them.</p>
+<h3 id="r2943-a-lint-has-a-level">R2943 A lint has a level</h3>
+<p><code>allow</code> says nothing, <code>warn</code> warns, and <code>deny</code> is an error. <code>[lints]</code> sets it for the package.</p>
+<h3 id="r2944-the-lints-and-their-levels">R2944 The lints and their levels</h3>
+<div class="tw"><table><thead>
+<tr>
+<th>Lint</th>
+<th>Level</th>
+<th>Reports</th>
+<th>Rule</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>unread-variable</code></td>
+<td>warn</td>
+<td>a variable that nothing reads</td>
+<td>R2946</td>
+</tr>
+<tr>
+<td><code>prefer-val</code></td>
+<td>warn</td>
+<td>a <code>mut</code> that never changes</td>
+<td>R2947</td>
+</tr>
+<tr>
+<td><code>unused-label</code></td>
+<td>warn</td>
+<td>a label that nothing names</td>
+<td>R0258</td>
+</tr>
+<tr>
+<td><code>deprecated</code></td>
+<td>warn</td>
+<td>a use of something with <code>@deprecated</code></td>
+<td>R1350</td>
+</tr>
+<tr>
+<td><code>needless-catch</code></td>
+<td>warn</td>
+<td>a <code>catch</code> that nothing needs</td>
+<td>R0731</td>
+</tr>
+<tr>
+<td><code>unnamed-literal-arg</code></td>
+<td>warn</td>
+<td>a <code>true</code> or a number without a name in a call</td>
+<td>R0420</td>
+</tr>
+<tr>
+<td><code>pub-error-type</code></td>
+<td>warn</td>
+<td><code>fails Error</code> in a library</td>
+<td>R0753</td>
+</tr>
+<tr>
+<td><code>large-plain</code></td>
+<td>deny</td>
+<td><code>@derive(Plain)</code> on more than 64 bytes</td>
+<td>R0312</td>
+</tr>
+<tr>
+<td><code>committed-only</code></td>
+<td>deny with <code>CI</code>, otherwise allow</td>
+<td><code>@only</code> on a test</td>
+<td>R2438</td>
+</tr>
+<tr>
+<td><code>unchecked-block</code></td>
+<td>warn</td>
+<td>a <code>bench</code> or <code>fuzz</code></td>
+<td>R2739</td>
+</tr>
+</tbody>
+</table></div><ul>
+<li>Planned: <code>dead-store</code>, <code>panic-on-absence</code>, <code>lock-across-io</code>, <code>float-money</code>, <code>gpu-unproven-write</code>, <code>secret-branch</code>, <code>raw-archive</code>, <code>raw-html</code>, <code>raw-xml</code>, <code>shadowed-trait-method</code>, <code>missing-docs</code> and <code>ambiguous-angle</code>.</li>
+</ul>
+<h3 id="r2945-lints-names-only-lints-that-exist">R2945 <code>[lints]</code> names only lints that exist</h3>
+<p>One that isn't built yet is an error, too.</p>
+<ul>
+<li>Error: E1204, E0003</li>
+</ul>
+<h3 id="r2946-what-unread-variable-reports">R2946 What <code>unread-variable</code> reports</h3>
+<p>It is about variables of <code>val</code> and <code>mut</code>. Assigning isn't reading. A name with <code>_</code> at the start isn't reported, nor a variable whose type has <code>Drop</code>.</p>
+<ul>
+<li>Lint: <code>unread-variable</code></li>
+</ul>
+<h3 id="r2947-what-prefer-val-reports">R2947 What <code>prefer-val</code> reports</h3>
+<p>It is about a <code>mut</code> that nothing assigns again, changes in part, or lends to a <code>mut</code> parameter.</p>
+<ul>
+<li>Lint: <code>prefer-val</code></li>
+</ul>
+<h3 id="r2948-lints-leave-out-the-code-of-derives">R2948 Lints leave out the code of derives</h3>
+<ul>
+<li>See: R1243</li>
+</ul>
+<p class="edit"><a href="https://github.com/tsootr/lang/blob/main/docs/rules/29-tool.md">See this page on GitHub</a></p><nav class="step" aria-label="Previous and next"><a href="28-runtime.html"><span>Previous</span>Runtime</a><a class="nx" href="30-versions.html" style="background:#63bcda"><span>Next</span>Versions</a></nav></main>
+<aside class="toc"><nav aria-label="On this page"><h2>On this page</h2><ul><li><a href="#tsootrtoml">tsootr.toml</a></li><li><a href="#building">Building</a></li><li><a href="#checking-and-running">Checking and running</a></li><li><a href="#tsootr-audit---system">tsootr audit --system</a></li><li><a href="#tsootr-audit---caps">tsootr audit --caps</a></li><li><a href="#lints">Lints</a></li></ul></nav></aside></div>
+<footer class="g ink"><span>Tsootr is open source under MIT or Apache 2.0, as you choose.</span><a href="https://github.com/tsootr/" aria-label="Tsootr on GitHub" title="Tsootr on GitHub"><svg width="28" height="28" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/></svg></a><a class="pv" href="../../privacy.html">Privacy</a></footer>
+</body></html>

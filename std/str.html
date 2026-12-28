@@ -265,15 +265,15 @@
 </thead>
 <tbody>
 <tr>
-<td><code>fn chars(self) -&gt; Iter&lt;Char&gt;</code></td>
+<td><code>fn chars(self) -&gt; Chars</code></td>
 <td>Unicode scalar values</td>
 </tr>
 <tr>
-<td><code>fn char_indices(self) -&gt; Iter&lt;(Int, Char)&gt;</code></td>
+<td><code>fn char_indices(self) -&gt; CharIndices</code></td>
 <td>with their byte offsets</td>
 </tr>
 <tr>
-<td><code>fn bytes(self) -&gt; Iter&lt;Byte&gt;</code></td>
+<td><code>fn bytes(self) -&gt; ByteIter</code></td>
 <td>the UTF-8 bytes</td>
 </tr>
 <tr>
@@ -281,7 +281,8 @@
 <td>user-perceived characters (<a href="unicode.html">unicode</a>)</td>
 </tr>
 </tbody>
-</table></div><figure class="code"><pre tabindex="0"><code><i class="k">for</i> (at, c) <i class="k">in</i> <i class="s">&quot;aé!&quot;</i>.<i class="f">char_indices</i>() { <i class="f">print</i>(<i class="s">&quot;</i>{at}<i class="s">:</i>{c}<i class="s"> &quot;</i>); }
+</table></div><p><code>Chars</code>, <code>CharIndices</code> and <code>ByteIter</code> are iterators that share the text and allocate nothing. The text can change while one of them goes through it: the iterator still sees the old one.</p>
+<figure class="code"><pre tabindex="0"><code><i class="k">for</i> (at, c) <i class="k">in</i> <i class="s">&quot;aé!&quot;</i>.<i class="f">char_indices</i>() { <i class="f">print</i>(<i class="s">&quot;</i>{at}<i class="s">:</i>{c}<i class="s"> &quot;</i>); }
 <i class="f">println</i>(<i class="s">&quot;&quot;</i>);
 <i class="c">// Output: 0:a 1:é 3:!</i></code></pre></figure>
 <h3 id="modifying-a-mut-string">Modifying a <code>mut</code> string</h3>
@@ -507,8 +508,8 @@
 <td>a list of the bytes (a copy)</td>
 </tr>
 <tr>
-<td><code>fn iter(self) -&gt; Iter&lt;Byte&gt;</code></td>
-<td>the bytes, in order</td>
+<td><code>fn iter(self) -&gt; ByteIter</code></td>
+<td>the bytes, in order; allocates nothing</td>
 </tr>
 <tr>
 <td><code>fn starts_with(self, prefix: Bytes) -&gt; Bool</code></td>
@@ -539,8 +540,8 @@
 <td>iterates over slices of exactly <code>n</code> bytes; <code>fn remainder(self) -&gt; Bytes</code> on the iterator gives the last, shorter part. Reads inside a chunk need no bounds check (<a href="../book/18-writing-libraries.html#bounds-checks">18</a>)</td>
 </tr>
 <tr>
-<td><code>fn windows(self, n: Int) -&gt; Iter&lt;Bytes&gt;</code></td>
-<td>overlapping slices of <code>n</code> bytes</td>
+<td><code>fn windows(self, n: Int) -&gt; Windows</code></td>
+<td>an iterator over the overlapping slices of <code>n</code> bytes</td>
 </tr>
 <tr>
 <td><code>BytesBuilder.new() -&gt; BytesBuilder</code>, <code>BytesBuilder.with_capacity(n: Int) -&gt; BytesBuilder</code></td>
@@ -556,7 +557,7 @@
 </tr>
 <tr>
 <td><code>BytesBuilder.zeros(n: Int) -&gt; BytesBuilder</code></td>
-<td>a builder that holds <code>n</code> zero bytes, for something else to fill, such as a <a href="../reference/interop.html#types">C function</a></td>
+<td>a builder that holds <code>n</code> zero bytes, for something else to fill, such as a <a href="../reference/rules/25-calling-c.html#types">C function</a></td>
 </tr>
 <tr>
 <td><code>fn truncate(mut self, len: Int) -&gt; ()</code></td>

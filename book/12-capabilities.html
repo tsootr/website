@@ -29,7 +29,7 @@
 }</code></pre></figure>
 <p>No mocks, no interfaces threaded by hand through ten layers, no global state. (<code>test &quot;…&quot; { … }</code> declares a test, and <code>expect</code> checks a condition inside it: see <a href="11-testing.html">11</a>.)</p>
 <blockquote>
-<p>The exact rules of this chapter are in the reference: <a href="../reference/capabilities.html">capabilities</a>. Error codes are explained in <a href="../reference/diagnostics.html">diagnostics</a>.</p>
+<p>The exact rules of this chapter are in the reference: <a href="../reference/capabilities.html">capabilities</a>. Error codes are explained in <a href="../reference/errors/index.html">diagnostics</a>.</p>
 </blockquote>
 <h2 id="what-a-capability-is">What a capability is</h2>
 <p>A capability is a <strong>trait</strong> marked <code>capability</code>:</p>
@@ -121,7 +121,7 @@
     log.<i class="f">info</i>(<i class="s">&quot;request&quot;</i>, [<i class="s">&quot;path&quot;</i>: path]);    <i class="c">// same call as Log.info(…)</i>
 }</code></pre></figure>
 <p><code>with Log</code> doesn't create the name <code>log</code>, which exists in every file. (A variable of your own named <code>log</code> would hide it in its scope, <a href="02-basics.html#scoping-rules">02</a>.) It gives the function the right to call it. Without <code>with Log</code>, the call is an error like any other call that needs the capability:</p>
-<figure class="code"><figcaption class="bad">Does not compile: <a href="../reference/diagnostics.html#e1001">E1001</a></figcaption><pre tabindex="0"><code><i class="k">fn</i> <i class="f">handle</i>(path: <i class="t">Str</i>) -&gt; () {
+<figure class="code"><figcaption class="bad">Does not compile: <a href="../reference/errors/10-capabilities.html#e1001">E1001</a></figcaption><pre tabindex="0"><code><i class="k">fn</i> <i class="f">handle</i>(path: <i class="t">Str</i>) -&gt; () {
     log.<i class="f">info</i>(<i class="s">&quot;request&quot;</i>, [<i class="s">&quot;path&quot;</i>: path]);    <i class="c">// error[E1001]: `handle` requires capability `Log`</i>
                                             <i class="c">//   help: add `with Log` to the signature of `handle`</i>
 }</code></pre></figure>
@@ -139,7 +139,7 @@
 <b class="h">   = help:</b> add `with Net` to the signature of `fetch_rates`</code></pre></figure>
 </li>
 <li>
-<p><strong><code>main</code> holds <code>Std</code>.</strong> It is the root of the program, where real implementations are wired in.</p>
+<p><strong><code>main</code> holds <code>Std</code>, or what its clause names.</strong> It is the root of the program, where real implementations are wired in. With a clause, <code>fn main() -&gt; () with Net, Stdio</code>, the program can use these capabilities and no others (<a href="#the-rights-of-a-program">below</a>).</p>
 </li>
 <li>
 <p><strong>Tests hold nothing by default.</strong> A test that calls code needing <code>Net</code> without a <code>using Net = ...</code> fails at compile time, which makes accidental network calls in unit tests impossible. <code>@integration</code> tests may opt in to real capabilities with <code>test &quot;x&quot; with Net { ... }</code>.</p>
@@ -251,7 +251,19 @@
 <figure class="code"><pre tabindex="0"><code><i class="k">fn</i> <i class="f">render_invoice</i>(inv: <i class="t">Invoice</i>) -&gt; <i class="t">Html</i>;                    <i class="c">// pure: no I/O possible</i>
 <i class="k">fn</i> <i class="f">send_invoice</i>(inv: <i class="t">Invoice</i>) -&gt; () <i class="k">fails</i> <i class="t">MailError</i> <i class="k">with</i> <i class="t">Mailer</i>;  <i class="c">// can only mail</i>
 <i class="k">fn</i> <i class="f">sync</i>(inv: <i class="t">Invoice</i>) -&gt; () <i class="k">fails</i> <i class="t">Error</i> <i class="k">with</i> <i class="t">Net</i>, <i class="t">Fs</i>, <i class="t">Clock</i>;      <i class="c">// broad: review carefully</i></code></pre></figure>
-<p><code>tsootr audit caps</code> lists the capabilities each package and dependency uses. A dependency that suddenly needs <code>Process</code> or <code>Fs</code> stands out in review. This is supply-chain defence for free.</p>
+<h3 id="the-rights-of-a-program">The rights of a program</h3>
+<p>The clause of <code>main</code> says the same about a whole program. This one can read files and print, and nothing in it can open a connection, however deep in a dependency the code is:</p>
+<figure class="code"><pre tabindex="0"><code><i class="k">fn</i> <i class="f">main</i>() -&gt; () <i class="k">with</i> <i class="t">Fs</i>, <i class="t">Stdio</i> {
+    <i class="f">println</i>(fs.<i class="f">exists</i>(<i class="s">&quot;no/such/file&quot;</i>));
+}
+<i class="c">// Output: false</i></code></pre></figure>
+<p>When a new version of a dependency suddenly needs <code>Net</code>, the program doesn't compile any more:</p>
+<figure class="code"><figcaption class="bad">Does not compile: <a href="../reference/errors/10-capabilities.html#e1001">E1001</a></figcaption><pre tabindex="0"><code><i class="k">fn</i> <i class="f">main</i>() -&gt; () <i class="k">with</i> <i class="t">Fs</i>, <i class="t">Stdio</i> {
+    <i class="c">// error[E1001]: `main` requires capability `Env`</i>
+    <i class="f">println</i>(env.<i class="f">args</i>().<i class="f">len</i>());
+}</code></pre></figure>
+<p>A <code>main</code> without a clause holds every capability. <code>tsootr audit --caps</code> shows which ones a program uses, and the clause that would be enough. It also lists the packages with system code or functions of C, because the compiler can't check what those do (<a href="../reference/tool.html#what-a-package-may-do">reference</a>).</p>
+<p>The implementations of the system, such as <code>SystemFs</code>, can be named only in <code>main</code> and in <code>@integration</code> tests. A function that could name them would get round the capabilities that its caller provides.</p>
 <h2 id="design-rationale">Design rationale</h2>
 <ul>
 <li>This is a pragmatic version of <strong>algebraic effects</strong> (Koka, Effekt, OCaml 5) and <strong>context parameters</strong> (Scala 3, Kotlin context receivers): you get explicit effects and swappable handlers, without resumable continuations, which are hard to compile efficiently and hard to teach.</li>

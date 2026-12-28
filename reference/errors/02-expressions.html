@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Errors about types, expressions and patterns · Tsootr</title>
+<meta name="description" content="Most of the rules are in expressions, functions, structs, enums and methods, literals, numbers and operators and generics.">
+<link rel="icon" href="../../assets/favicon.ico">
+<link rel="preload" href="../../assets/fonts/familjen-grotesk-v11-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/style.151df075.css">
+<script src="../../assets/site.4d4ec9cb.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar g" style="background:#63bcda"><a class="brand" href="../../index.html"><svg class="word" viewBox="281 863 684 127" role="img" aria-label="Tsootr" fill="currentColor" fill-rule="evenodd"><path d="M281 865.3H421.1L403.5 886.9H359.5V988.7H331.9V886.9H281Z"/><path d="M508.4 891.4H437C421 891.4 404.9 900 404.9 921C404.9 937 415 946.3 434 948.6L470 953.2C478 954.2 482 956.5 482 961C482 966 478 968.8 470 968.8H405.2V988.7H474C492 988.7 512.1 979 512.1 961C512.1 946.5 497 937.6 484 935.9L443 930.4C436 929.4 432.9 926 432.9 921C432.9 915 437 911 446 911H498.1Z"/><path d="M558.6 889.9H608.3a36 36 0 0 1 36 36V952.9a36 36 0 0 1-36 36H558.6a36 36 0 0 1-36-36V925.9a36 36 0 0 1 36-36ZM565.9 910.7a16 16 0 0 0-16 16V952.9a16 16 0 0 0 16 16H601.5a16 16 0 0 0 16-16V926.7a16 16 0 0 0-16-16Z"/><path d="M695.4 889.9H745.1a36 36 0 0 1 36 36V952.9a36 36 0 0 1-36 36H695.4a36 36 0 0 1-36-36V925.9a36 36 0 0 1 36-36ZM702.7 910.7a16 16 0 0 0-16 16V952.9a16 16 0 0 0 16 16H738.3a16 16 0 0 0 16-16V926.7a16 16 0 0 0-16-16Z"/><path d="M803.1 863.7H830.8V890.4H876V911H830.8V952.5a16 16 0 0 0 16 16H876V988.7H837.1a34 34 0 0 1-34-34Z"/><path d="M964.2 889.9V910.7H937.5a16 16 0 0 0-16 16V988.7H893.9V925.9a36 36 0 0 1 36-36Z"/></svg></a><nav aria-label="Main"><a href="../../book/index.html">Book</a><a href="../index.html" class=in>Reference</a><a href="../../std/index.html">Standard library</a><a href="../../examples/index.html">Examples</a><a href="https://github.com/tsootr/">GitHub</a></nav></header><div class="title" style="background:#63bcda"><div class="g"><a class="up" href="../index.html">Reference</a><h1>Errors about types, expressions and patterns</h1></div><svg preserveAspectRatio="xMidYMid slice" viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" fill="#f3d559"/><path d="M12 18H88V82H12Z" fill="#171310"/><path d="M12 18H88V32H12Z" fill="#fff"/><path d="M25 44L39 56L25 68M47 69H69" stroke="#f3d559" stroke-width="8" fill="none"/></svg></div>
+<div class="doc"><div class="side"><button class="menu" aria-expanded="false" aria-controls="side">All of reference</button><nav id="side" aria-label="Reference"><h2>The language</h2><ul><li><a href="../names.html">Names</a></li><li><a href="../expressions.html">Expressions and control flow</a></li><li><a href="../functions.html">Functions and closures</a></li><li><a href="../types.html">Structs, enums and methods</a></li><li><a href="../traits.html">Traits</a></li><li><a href="../generics.html">Generics</a></li><li><a href="../memory.html">Memory</a></li><li><a href="../errors.html">Errors</a></li><li><a href="../modules.html">Modules and packages</a></li><li><a href="../capabilities.html">Capabilities</a></li><li><a href="../tasks.html">Tasks</a></li><li><a href="../compile-time.html">Compile-time code and attributes</a></li><li><a href="../contracts.html">Contracts</a></li><li><a href="../tests.html">Tests</a></li></ul><h2>Syntax, types and tools</h2><ul><li><a href="../grammar.html">Grammar</a></li><li><a href="../operators.html">Literals, numbers and operators</a></li><li><a href="../built-in-types.html">Built-in types</a></li><li><a href="../runtime.html">The runtime</a></li><li><a href="../tool.html">The tool <code>tsootr</code></a></li><li><a href="../calling-c.html">Calling C</a></li><li><a href="../system-layer.html">The system layer</a></li><li><a href="../programs-without-a-system.html">Programs without an operating system</a></li><li><a href="../glossary.html">Glossary</a></li></ul><h2>Rules</h2><ul><li><a href="../rules/index.html">Overview</a></li><li><a href="../rules/01-names.html">Names: files, statements, variables and scopes</a></li><li><a href="../rules/02-expressions.html">Expressions and control flow</a></li><li><a href="../rules/03-memory.html">Memory: owning and borrowing</a></li><li><a href="../rules/04-functions.html">Functions and closures</a></li><li><a href="../rules/05-types.html">Structs, enums and methods</a></li><li><a href="../rules/06-traits.html">Traits</a></li><li><a href="../rules/07-errors.html">Errors</a></li><li><a href="../rules/09-tasks.html">Tasks</a></li><li><a href="../rules/10-capabilities.html">Capabilities</a></li><li><a href="../rules/12-modules.html">Modules and packages</a></li><li><a href="../rules/13-compile-time.html">Compile-time code and attributes</a></li><li><a href="../rules/17-contracts.html">Contracts</a></li><li><a href="../rules/19-system-layer.html">The system layer</a></li><li><a href="../rules/20-life-of-a-value.html">Memory: the life of a value</a></li><li><a href="../rules/21-numbers-and-operators.html">Literals, numbers and operators</a></li><li><a href="../rules/22-built-in-types.html">Built-in types</a></li><li><a href="../rules/23-generics.html">Generics</a></li><li><a href="../rules/24-tests.html">Tests</a></li><li><a href="../rules/25-calling-c.html">Calling C</a></li><li><a href="../rules/26-programs-without-a-system.html">Programs without an operating system</a></li><li><a href="../rules/27-grammar.html">Grammar</a></li><li><a href="../rules/28-runtime.html">Runtime</a></li><li><a href="../rules/29-tool.html">The tool <code>tsootr</code></a></li><li><a href="../rules/30-versions.html">Versions</a></li></ul><h2>Error codes</h2><ul><li><a href="index.html">Overview</a></li><li><a href="00-general.html">General errors</a></li><li><a href="01-names.html">Errors about names</a></li><li><a href="02-expressions.html" aria-current=page>Errors about types, expressions and patterns</a></li><li><a href="03-memory.html">Errors about memory</a></li><li><a href="04-functions.html">Errors about functions</a></li><li><a href="06-traits.html">Errors about traits and generics</a></li><li><a href="07-errors.html">Errors about failing functions</a></li><li><a href="09-tasks.html">Errors about tasks</a></li><li><a href="10-capabilities.html">Errors about capabilities</a></li><li><a href="12-modules.html">Errors about modules and packages</a></li><li><a href="13-compile-time.html">Errors about compile-time code and attributes</a></li><li><a href="14-formats.html">Errors about texts of a format</a></li><li><a href="17-contracts.html">Errors about contracts</a></li><li><a href="19-system-layer.html">Errors about system code and calls of C</a></li></ul></nav></div>
+<main id="main" class="text"><p class="intro">Most of the rules are in <a href="../rules/02-expressions.html">expressions</a>, <a href="../rules/04-functions.html">functions</a>, <a href="../rules/05-types.html">structs, enums and methods</a>, <a href="../rules/21-numbers-and-operators.html">literals, numbers and operators</a> and <a href="../rules/23-generics.html">generics</a>.</p><h3 id="e0201">E0201</h3>
+<p>A value of one type where another is expected, with no implicit conversion between them: an integer literal where a <code>Float</code> is expected, an <code>Int</code> where a newtype such as <code>UserId</code> is expected, or arguments that don't match explicit type arguments. Also a type argument of the wrong kind: a type where a <a href="../rules/23-generics.html#lengths">length</a> is expected, or a length where a type is.</p>
+<figure class="code"><pre tabindex="0"><code><b class="e">error[E0201]</b>: expected `Float`, found an integer literal</code></pre></figure>
+<p>Write the value in the expected type (<code>3.0</code>) or convert it (<code>Float(n)</code>, <code>Path.from(name)</code>). Only a literal takes its type from context.</p>
+<ul>
+<li>Rules: R0107, R0139, R0209, R0211, R0213, R0229, R0235, R0254, R0255, R0265, R0276, R0341, R0368, R0429, R0431, R0458, R0459, R0461, R0512, R0640, R0643, R0644, R0702, R0703, R0706, R0721, R0722, R0724, R0725, R0752, R0956, R0978, R1308, R1330, R1363, R1701, R1948, R2038, R2103, R2113, R2114, R2115, R2128, R2144, R2147, R2148, R2149, R2160, R2306, R2310, R2317, R2318, R2319, R2331, R2333, R2335, R2416, R2422</li>
+<li>Example: <a href="../../book/02-basics.html#bindings">chapter 2</a>, <a href="../../book/05-structs-and-enums.html#newtypes">chapter 5</a></li>
+</ul>
+<h3 id="e0202">E0202</h3>
+<p>A <code>match</code> doesn't cover every value of the scrutinee's type. The message shows a value that no arm matches.</p>
+<figure class="code"><pre tabindex="0"><code><b class="e">error[E0202]</b>: this `match` doesn&#x27;t cover `.Square(_)`
+  help: add an arm for it, or `_ =&gt; …` for every remaining case</code></pre></figure>
+<ul>
+<li>Rules: R0223, R0224, R0726, R0730</li>
+</ul>
+<h3 id="e0203">E0203</h3>
+<p>The arguments of a call don't fit the parameters: one is missing, there is one too many, a name isn't a parameter, a parameter is given twice, or an argument that is neither named nor the name of a variable comes after one with a name.</p>
+<figure class="code"><pre tabindex="0"><code><b class="e">error[E0203]</b>: missing argument `name` in the call of `User.new`</code></pre></figure>
+<ul>
+<li>Rules: R0414, R0416, R0463, R0973</li>
+</ul>
+<h3 id="e0204">E0204</h3>
+<p>A field, a variant or a method that the type doesn't have: <code>user.nmae</code>, <code>User { nmae: … }</code>, <code>Shape.Triangle</code>, <code>xs.lenght()</code>. A method without its <code>(…)</code>, <code>xs.len</code>, is no field either. A method of a trait counts when the trait is in scope. Also a method with <code>self</code> that is called on the name of a type, <code>User.rename()</code>, and a function without <code>self</code> that is called through its trait, <code>Default.default()</code>, where nothing says for which type.</p>
+<figure class="code"><pre tabindex="0"><code><b class="e">error[E0204]</b>: no field `nmae` on `User`
+  help: did you mean `name`?</code></pre></figure>
+<ul>
+<li>Rules: R0139, R0446, R0515, R0518, R0531, R0532, R0630, R0631, R0636, R0648, R0657, R1332, R1948, R2320</li>
+</ul>
+<h3 id="e0205">E0205</h3>
+<p>Something that isn't a function is called: a number, a struct with named fields, a variant without fields, an enum, a trait or a module.</p>
+<figure class="code"><pre tabindex="0"><code><b class="e">error[E0205]</b>: `count` is an `Int`, not a function</code></pre></figure>
+<ul>
+<li>Rules: R0139, R0421</li>
+</ul>
+<h3 id="e0206">E0206</h3>
+<p>The <code>else</code> block of a <code>guard</code> can reach its end. It must leave the enclosing block, with <code>return</code>, <code>fail</code>, <code>break</code>, <code>continue</code> or an expression of type <code>Never</code>.</p>
+<figure class="code"><pre tabindex="0"><code><b class="e">error[E0206]</b>: the `else` block of `guard` must leave the enclosing block
+  help: end it with `return`, `fail`, `break` or `continue`</code></pre></figure>
+<ul>
+<li>Rules: R0221</li>
+</ul>
+<h3 id="e0207">E0207</h3>
+<p><code>break</code> or <code>continue</code> outside a loop, or in a <code>defer</code> that it would leave, or <code>break</code> with a value in a <code>for</code> or <code>while</code> loop, whose value is always <code>()</code>. Or <code>return</code> in an expression that isn't in the body of a function, such as a <code>comptime</code> expression or a clause. Or a <code>return</code> or an error that would leave a <code>defer</code>.</p>
+<figure class="code"><pre tabindex="0"><code><b class="e">error[E0207]</b>: `break` outside a loop
+<b class="e">error[E0207]</b>: `return` can&#x27;t leave a `comptime` expression
+<b class="e">error[E0207]</b>: an error can&#x27;t leave a `defer`</code></pre></figure>
+<ul>
+<li>Rules: R0257, R0262, R0266, R0911, R0969, R1715, R2022</li>
+</ul>
+<h3 id="e0208">E0208</h3>
+<p>A refutable pattern, one that some values don't match, in <code>val</code>, in <code>for</code> or as a parameter of a closure. Or a pattern in a declaration without a value, which can only declare a name: <code>mut x: Int;</code>.</p>
+<figure class="code"><pre tabindex="0"><code><b class="e">error[E0208]</b>: `val` needs a pattern that matches every value; `some(x)` doesn&#x27;t match `none`
+  help: use `guard … is some(x) else { … }` or `match`</code></pre></figure>
+<ul>
+<li>Rules: R0122, R0238, R0977</li>
+</ul>
+<h3 id="e0209">E0209</h3>
+<p>The alternatives of a pattern <code>p1 | p2</code> don't bind the same names with the same types.</p>
+<figure class="code"><pre tabindex="0"><code><b class="e">error[E0209]</b>: `r` is bound in one alternative of the pattern but not in the other</code></pre></figure>
+<ul>
+<li>Rules: R0239, R0241</li>
+</ul>
+<h3 id="e0210">E0210</h3>
+<p>A struct literal leaves out a field that has no default, or gives a field twice. Or a struct or variant pattern without <code>..</code> leaves out a field, or has a different number of positional fields than the variant. Or a value of a struct whose fields <a href="../rules/19-system-layer.html#layout">share their place</a> isn't written with exactly one field.</p>
+<figure class="code"><pre tabindex="0"><code><b class="e">error[E0210]</b>: missing field `email` in the literal of `User`
+<b class="e">error[E0210]</b>: missing field `y` in the pattern of `Point`
+  help: add `..` to skip the other fields</code></pre></figure>
+<ul>
+<li>Rules: R0231, R0378, R0505, R1942</li>
+</ul>
+<h3 id="e0211">E0211</h3>
+<p>An argument and its parameter disagree about <code>&amp;</code>. An argument for a <code>mut</code> parameter is written <code>&amp;place</code>, where the place is a variable, a field or an element; an argument for any other parameter has no <code>&amp;</code>.</p>
+<figure class="code"><pre tabindex="0"><code><b class="e">error[E0211]</b>: parameter `n` is `mut`: its argument is written with `&amp;`
+  help: write `&amp;count`</code></pre></figure>
+<p>A <code>&amp;</code> anywhere else, except in <code>match &amp;place</code> and <code>&amp;place is pattern</code>, has the same code: a borrow can't be kept in a variable or returned. In these two, the place is a variable or a part of one.</p>
+<ul>
+<li>Rules: R0218, R0302, R0339, R0340, R0343</li>
+</ul>
+<h3 id="e0212">E0212</h3>
+<p><code>yield</code> is outside the body of a <code>subscript</code>, or what it yields isn't a part of <code>self</code> or of another parameter. The names of a pattern that looks into such a part can be yielded too. A <code>subscript</code> without a parameter besides <code>self</code> has the same code. A <code>subscript</code> that can end without a <code>yield</code>, or run two of them, has the same code.</p>
+<figure class="code"><pre tabindex="0"><code><b class="e">error[E0212]</b>: `yield` needs a part of a value, such as `self.items[i]`
+  help: a computed value has no place to lend: use a method instead</code></pre></figure>
+<ul>
+<li>Rules: R0358, R0360, R0361, R0364, R0369</li>
+</ul>
+<h3 id="e0215">E0215</h3>
+<p><code>break</code> or <code>continue</code> with a label, inside a closure or nested function, refers to a loop outside it.</p>
+<figure class="code"><pre tabindex="0"><code><b class="e">error[E0215]</b>: `break search` is inside a closure; it can&#x27;t leave the loop `search`</code></pre></figure>
+<p>Use a <code>for</code> loop instead of the closure.</p>
+<ul>
+<li>Rules: R0261</li>
+<li>Example: <a href="../../book/03-control-flow.html#rules">chapter 3</a></li>
+</ul>
+<h3 id="e0216">E0216</h3>
+<p>A type alias refers to itself, directly or through other aliases, so it names no type. Or a struct or an enum contains itself, directly or through other types, so its size has no end. Or the size of a struct is needed to find it, as the length of an array in it. Or an associated type is written with itself.</p>
+<figure class="code"><pre tabindex="0"><code><b class="e">error[E0216]</b>: type alias `Tree` refers to itself
+<b class="e">error[E0216]</b>: the associated type `Out` needs itself</code></pre></figure>
+<p>Use a struct or an enum for a recursive type: <code>enum Tree { Leaf, Node(Box&lt;Tree&gt;, Box&lt;Tree&gt;) }</code>. In a recursive type, <code>Box</code> or a collection holds the inner values.</p>
+<ul>
+<li>Rules: R0525, R0527, R0549, R0615</li>
+</ul>
+<h3 id="e0217">E0217</h3>
+<p>A value in a string has a format specifier that doesn't exist, or that its type can't be shown with.</p>
+<figure class="code"><pre tabindex="0"><code><b class="e">error[E0217]</b>: `zz` isn&#x27;t a format specifier
+<b class="e">error[E0217]</b>: the format specifier `.2` doesn&#x27;t work on `Int`
+  note: decimals are for floats; of a `Str`, they are the number of characters</code></pre></figure>
+<p>The specifiers and their types: <a href="../../std/str.html#interpolation-and-formatting">str</a>.</p>
+<ul>
+<li>Rules: R2713</li>
+</ul>
+<h3 id="e0218">E0218</h3>
+<p>Nothing in the function says what a type is: that of a variable or a value, or a type argument of a call. In <code>Page.count()</code>, it can be the one of <code>Page</code>: <code>Page&lt;Int&gt;.count()</code> says it. The type of a value before <code>.name</code>, <code>?.name</code>, <code>+</code> or <code>[…]</code>, of one that is called, that a <code>for</code> goes through or that a pattern takes apart, must be known at that place: in <code>val f = fn(x) =&gt; x.name;</code> the closure has to say it, <code>fn(x: User) =&gt; …</code>. A declaration without a value needs a type: <code>val x: Int;</code>. Or <code>.Red</code> stands where no type is expected, so nothing says which enum it belongs to.</p>
+<figure class="code"><pre tabindex="0"><code><b class="e">error[E0218]</b>: nothing says what the type of `xs` is: only `List&lt;_&gt;` is known
+  help: write its type: `xs: List&lt;Int&gt;`, for example
+<b class="e">error[E0218]</b>: nothing says which enum `.Red` belongs to</code></pre></figure>
+<p>Each <code>_</code> is a part that isn't known. Later uses count too: after <code>mut xs = [];</code>, the call <code>xs.push(1)</code> says that <code>xs</code> is a <code>List&lt;Int&gt;</code>.</p>
+<ul>
+<li>Rules: R0121, R0132, R0133, R0429, R0430, R0517, R2316</li>
+</ul>
+<h3 id="e0219">E0219</h3>
+<p>A number or a duration is too large or too small for its type. A number takes its type from the context; without one, it is an <code>Int</code> or a <code>Float</code>.</p>
+<figure class="code"><pre tabindex="0"><code><b class="e">error[E0219]</b>: 300 doesn&#x27;t fit `Int8`
+  help: `Int8` holds -128 to 127</code></pre></figure>
+<p>Choose a type that holds the number. The argument of a conversion has no context, so a number above the largest <code>Int</code> needs <code>val n: UInt = 18446744073709551615;</code> instead of <code>UInt(18446744073709551615)</code>.</p>
+<ul>
+<li>Rules: R2105, R2107</li>
+</ul>
+<h3 id="e0220">E0220</h3>
+<p>An arm of a <code>match</code> or a <code>catch</code> can never run, because the arms before it match all of its values. For a literal or a range, those are the ranges of the earlier arms.</p>
+<figure class="code"><pre tabindex="0"><code><b class="e">error[E0220]</b>: this arm can never run
+  help: the arms before it match all of its values: remove it or move it up</code></pre></figure>
+<ul>
+<li>Rules: R0225, R0727</li>
+</ul>
+<h3 id="e0221">E0221</h3>
+<p>A pattern that tests a value has the name of a constant. A name in a pattern is a new variable and matches every value, so the pattern wouldn't compare with the constant.</p>
+<figure class="code"><pre tabindex="0"><code><b class="e">error[E0221]</b>: `LOW` is a constant, and a name in a pattern is a new variable
+  help: write `n if n == LOW` to compare with it, or choose another name</code></pre></figure>
+<ul>
+<li>Rules: R0237</li>
+</ul>
+<h3 id="e0222">E0222</h3>
+<p>The result of a function with <code>@must_use</code> is ignored: the call is a statement, also with <code>try</code> or <code>catch</code> around it.</p>
+<figure class="code"><pre tabindex="0"><code><b class="e">error[E0222]</b>: the result of `begin` must be used
+<b class="h">  = help:</b> write `_ = …;` if you really don&#x27;t need it</code></pre></figure>
+<ul>
+<li>Rules: R1349</li>
+</ul>
+<p class="edit"><a href="https://github.com/tsootr/lang/blob/main/docs/errors/02-expressions.md">See this page on GitHub</a></p><nav class="step" aria-label="Previous and next"><a href="01-names.html"><span>Previous</span>Errors about names</a><a class="nx" href="03-memory.html" style="background:#63bcda"><span>Next</span>Errors about memory</a></nav></main>
+<aside class="toc"></aside></div>
+<footer class="g ink"><span>Tsootr is open source under MIT or Apache 2.0, as you choose.</span><a href="https://github.com/tsootr/" aria-label="Tsootr on GitHub" title="Tsootr on GitHub"><svg width="28" height="28" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/></svg></a><a class="pv" href="../../privacy.html">Privacy</a></footer>
+</body></html>

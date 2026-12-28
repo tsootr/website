@@ -81,7 +81,7 @@
 <td>HTTPS</td>
 </tr>
 <tr>
-<td><code>fn serve(own self, own r: Router) -&gt; () fails NetError with Clock, Process, Stdio</code></td>
+<td><code>fn serve(own self, own r: Router) -&gt; () fails NetError with Clock, Process, Rand, Stdio</code></td>
 <td>runs until shutdown, and fails when the system gives no more connections; writes the errors of the server to the standard error stream</td>
 </tr>
 <tr>
@@ -380,7 +380,7 @@
 <p>An error that a handler fails with becomes an <code>application/problem+json</code> body (RFC 9457), when it has <code>@derive(Problem)</code> (<a href="../book/08-errors.html#http-responses-deriveproblem">08</a>). The router adds two members that the error doesn't know:</p>
 <ol>
 <li><code>type</code> is the text given to <code>problem_base</code>, followed by the error's code. Nothing is put between them, so the text ends with <code>/</code> or <code>#</code>. Without <code>problem_base</code>, and for a problem without a code such as that of <code>Response.problem</code>, <code>type</code> is <code>&quot;about:blank&quot;</code>.</li>
-<li><code>request_id</code> is in the answer to an error with a status of <code>500</code> or above, and to a panic. The server writes the same id to its log, next to the error. It is the header <code>X-Request-Id</code> of the request, if that has at most 128 letters, digits, <code>-</code>, <code>_</code> and <code>.</code> of ASCII. Otherwise it is new and random.</li>
+<li><code>request_id</code> is in the answer to an error with a status of <code>500</code> or above, and to a panic. The server writes the same id to its log, next to the error. It is the header <code>X-Request-Id</code> of the request, if that has at most 128 letters, digits, <code>-</code>, <code>_</code> and <code>.</code> of ASCII. Otherwise it is new: 32 random hexadecimal digits from <code>Rand</code> in a server. A <code>TestClient</code> counts instead, so that a test gets the same ids each time: the first one is <code>00000000000000000000000000000001</code>.</li>
 </ol>
 <figure class="code"><pre tabindex="0"><code><i class="k">import</i> std/http.{<i class="t">Problem</i>, <i class="t">Request</i>, <i class="t">Response</i>, <i class="t">Router</i>, <i class="t">TestClient</i>};
 

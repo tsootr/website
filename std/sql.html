@@ -73,7 +73,7 @@
 <td><code>sql.raw(text)</code> is flagged by the lint <code>raw-sql</code></td>
 </tr>
 </tbody>
-</table></div><p>With <code>tsootr build --check-sql</code>, the compiler checks every query against the database schema (from a dev database or a schema file): table and column names, parameter types and result types (<a href="../reference/cli.html">CLI</a>).</p>
+</table></div><p>With <code>tsootr build --check-sql</code>, the compiler checks every query against the database schema (from a dev database or a schema file): table and column names, parameter types and result types (<a href="../reference/tool.html">CLI</a>).</p>
 <h2 id="connecting">Connecting</h2>
 <div class="tw"><table><thead>
 <tr>
@@ -387,7 +387,7 @@
 <td>the files of <code>migrations/</code>, embedded in the binary at compile time; pass instead of <code>dir</code></td>
 </tr>
 </tbody>
-</table></div><p>From the command line: <code>tsootr db migrate</code>, <code>tsootr db new &lt;name&gt;</code>, <code>tsootr db status</code> (<a href="../reference/cli.html">CLI</a>).</p>
+</table></div><p>From the command line (<em>planned</em>): <code>tsootr db migrate</code>, <code>tsootr db new &lt;name&gt;</code>, <code>tsootr db status</code> (<a href="../reference/tool.html">CLI</a>).</p>
 <p><strong>On MySQL and MariaDB, a failed migration can leave part of its changes behind.</strong> Statements such as <code>CREATE TABLE</code> and <code>ALTER TABLE</code> commit at once on these servers and can't be rolled back. Put one schema change in each file, so there is no &quot;half done&quot;. For these two databases, <code>_migrations</code> records each file before it runs and marks it complete afterwards. If a file stops partway, the next <code>sql.migrate</code> fails and names it instead of running it a second time: repair the schema by hand, then mark the file with <code>tsootr db migrate --resolved &lt;name&gt;</code>.</p>
 <h2 id="errors">Errors</h2>
 <figure class="code"><pre tabindex="0"><code><i class="c">// declared in std/sql</i>

@@ -391,9 +391,9 @@
 <ul>
 <li><code>sql&quot;...&quot;</code> is a <strong>SQL template literal</strong>: each interpolation becomes a bound parameter, never string concatenation, so SQL injection is impossible by construction. Passing a plain <code>Str</code> where a <code>SqlTemplate</code> is expected is a compile error.</li>
 <li><code>@derive(Row)</code> maps columns to fields, and mismatches produce clear errors.</li>
-<li>With <code>tsootr build --check-sql</code> (backed by a configured dev database or a schema file), the compiler checks queries against the schema: column names, parameter types and result types.</li>
+<li><em>Planned:</em> with <code>tsootr build --check-sql</code> (backed by a configured dev database or a schema file), the compiler checks queries against the schema: column names, parameter types and result types.</li>
 <li>Transactions are RAII values: <code>tx = try db.begin()</code>. If <code>tx</code> is dropped without <code>commit()</code>, it rolls back.</li>
-<li><code>tsootr db migrate</code> runs versioned migrations from <code>migrations/</code>.</li>
+<li><code>tsootr db migrate</code> (<em>planned</em>) runs versioned migrations from <code>migrations/</code>.</li>
 </ul>
 <p>The same template-literal mechanism protects other injection-prone formats: <code>html&quot;...&quot;</code> (HTML-aware escaping, see <a href="#html-pages">HTML pages</a>), <code>shell&quot;...&quot;</code> (argv building, no shell), <code>url&quot;...&quot;</code> (percent-encoding). Libraries can add their own formats (<a href="15-metaprogramming.html#template-literals">15</a>).</p>
 <h2 id="caching-with-redis">Caching with Redis</h2>

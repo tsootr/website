@@ -105,7 +105,7 @@
 <ul>
 <li><code>test group</code> nests and namespaces tests (&quot;cart / total sums item prices&quot;). Ordinary functions declared inside act as fixtures.</li>
 <li>Setup and teardown use normal RAII and <code>defer</code>: a fixture returns a value whose <code>Drop</code> cleans up.</li>
-<li>Attributes: <code>@skip(&quot;reason&quot;)</code>, <code>@only</code> (a run on CI fails while one is left in), <code>@slow</code>, <code>@integration</code>, <code>@timeout(5s)</code>, <code>@flaky(retries: 2)</code> (reported separately so it can't hide). The <a href="../reference/testing.html#attributes-of-tests">reference</a> describes each one.</li>
+<li>Attributes: <code>@skip(&quot;reason&quot;)</code>, <code>@only</code> (a run on CI fails while one is left in), <code>@slow</code>, <code>@integration</code>, <code>@timeout(5s)</code>, <code>@flaky(retries: 2)</code> (reported separately so it can't hide). The <a href="../reference/rules/24-tests.html#attributes-of-tests">reference</a> describes each one.</li>
 </ul>
 <h2 id="table-tests">Table tests</h2>
 <figure class="code"><pre tabindex="0"><code><i class="k">test</i> <i class="s">&quot;parse_port&quot;</i> <i class="k">for</i> (input, want) <i class="k">in</i> [
@@ -198,7 +198,7 @@
 <li>A <strong><code>where</code> clause</strong> leaves out inputs. Use it when most inputs fit: a test that has to leave out more than ten for each one it needs fails, because it tests too little.</li>
 </ul>
 <p>A call in the test that breaks a <code>requires</code> clause leaves the input out as well (<a href="16-contracts.html#contracts-and-testing">16</a>).</p>
-<p>The inputs are the same on every run, so a test that passes keeps passing until the code changes. To look further, run <code>tsootr test --seed random --cases 10000</code>; a failure prints the <code>--seed</code> that repeats it. <code>@cases(1000)</code> gives one test more inputs. The rules are in the <a href="../reference/testing.html#property-tests">reference</a>.</p>
+<p>The inputs are the same on every run, so a test that passes keeps passing until the code changes. To look further, run <code>tsootr test --seed random --cases 10000</code>; a failure prints the <code>--seed</code> that repeats it. <code>@cases(1000)</code> gives one test more inputs. The rules are in the <a href="../reference/rules/24-tests.html#property-tests">reference</a>.</p>
 <h2 id="checking-that-behaviour-did-not-change">Checking that behaviour did not change</h2>
 <p>A rewrite that is supposed to change nothing (a simplification, an optimisation, a refactor by an AI assistant) is hard to review by reading, and the existing tests only cover the cases somebody thought of. Two tools compare behaviour directly, by running both sides on the same generated inputs:</p>
 <div class="tw"><table><thead>
@@ -210,7 +210,7 @@
 <tbody>
 <tr>
 <td>does this function still do what it did before my change?</td>
-<td><code>tsootr equiv</code>, a command: nothing to write</td>
+<td><code>tsootr equiv</code>, a command: nothing to write (<em>planned</em>)</td>
 </tr>
 <tr>
 <td>do these two implementations of a trait behave the same?</td>
@@ -219,7 +219,7 @@
 </tbody>
 </table></div><p>Both look for a <strong>difference</strong>. Finding one is certain: they print an input that shows it. Finding none is evidence, not proof, because only the generated inputs were tried.</p>
 <h3 id="old-and-new-version-of-a-function-tsootr-equiv">Old and new version of a function: <code>tsootr equiv</code></h3>
-<p><code>tsootr equiv</code> finds the functions whose body changed since a git revision, builds both versions, and runs them on the same inputs:</p>
+<p><em>Planned.</em> <code>tsootr equiv</code> finds the functions whose body changed since a git revision, builds both versions, and runs them on the same inputs:</p>
 <figure class="code"><pre tabindex="0"><code><i class="c">$ </i>tsootr equiv --base main
 different      shop/pricing.discount
   input:   total = 0.00, percent = 10
@@ -234,7 +234,7 @@ not checked    shop/orders.place          needs capability `Payments`</code></pr
 <li><strong>Capabilities</strong>: <code>Clock</code>, <code>Rand</code>, <code>Env</code> and <code>Fs</code> are replaced by their fakes, in the same starting state for both versions, and the files left in <code>Fs</code> are compared too.</li>
 <li><strong>Not checked</strong>, with the reason: a function whose signature, or a type in it, changed; a generic function; a parameter type without <code>Arbitrary</code>; a result type without <code>Eq</code>; any other capability. Read these changes by hand, or cover them with a test.</li>
 </ul>
-<p>A reported difference isn't always a bug: a bug fix changes behaviour on purpose. The command tells you what changed, and you decide whether you meant it. That is why <code>tsootr ci</code> doesn't run it. The flags are in <a href="../reference/cli.html#tsootr-equiv-flags">CLI reference</a>.</p>
+<p>A reported difference isn't always a bug: a bug fix changes behaviour on purpose. The command tells you what changed, and you decide whether you meant it. That is why <code>tsootr ci</code> doesn't run it. The flags are in <a href="https://github.com/tsootr/reference/blob/main/cli.md#tsootr-equiv-flags">CLI reference</a>.</p>
 <h3 id="two-implementations-of-a-trait-expect_equivalent">Two implementations of a trait: <code>expect_equivalent</code></h3>
 <p>Tests that use a fake are only as good as the fake. If the in-memory repository accepts a duplicate email and the real database refuses it, the tests pass and production fails. <code>expect_equivalent</code> runs the same random sequences of method calls on two implementations and fails on the first call that answers differently:</p>
 <figure class="code"><pre tabindex="0"><code><i class="k">@integration</i>
@@ -253,14 +253,14 @@ not checked    shop/orders.place          needs capability `Payments`</code></pr
 <figure class="code"><figcaption>Not run</figcaption><pre tabindex="0"><code><i class="k">fuzz</i> <i class="s">&quot;request parser never panics&quot;</i> (data: <i class="t">Bytes</i>) {
     _ = <i class="t">Result</i>.<i class="f">of</i>(<i class="k">fn</i>() =&gt; http.<i class="f">parse_request</i>(data));   <i class="c">// errors are fine, panics are findings</i>
 }</code></pre></figure>
-<p><code>tsootr fuzz &lt;name&gt;</code> runs coverage-guided fuzzing (libFuzzer-compatible) and saves the corpus in <code>fuzz/&lt;name&gt;/</code>. <code>tsootr test</code> re-runs every corpus entry as an ordinary regression test. Contracts (<a href="17-tooling-and-ai.html#contracts">17</a>) act as additional oracles during fuzzing.</p>
+<p><em>Planned.</em> <code>tsootr fuzz &lt;name&gt;</code> runs coverage-guided fuzzing (libFuzzer-compatible) and saves the corpus in <code>fuzz/&lt;name&gt;/</code>. <code>tsootr test</code> re-runs every corpus entry as an ordinary regression test. Contracts (<a href="17-tooling-and-ai.html#contracts">17</a>) act as additional oracles during fuzzing.</p>
 <h2 id="testing-concurrent-code">Testing concurrent code</h2>
 <p><code>tsootr test</code> runs each test's tasks under the <strong>deterministic scheduler</strong> when the test is marked <code>@deterministic</code>, or when you pass <code>--deterministic</code> (CI default):</p>
 <ul>
 <li>Execution is single-threaded and the interleaving is chosen by a seeded PRNG.</li>
 <li>Fake time: <code>sleep(10m)</code> completes instantly once every task is blocked (with <code>FakeClock</code>).</li>
 <li>Tasks, <code>spawn</code> and shared state with <code>Mutex</code> are taught in <a href="13-concurrency.html">chapter 13</a>; this section is for when you get there.</li>
-<li><code>--explore=1000</code> runs the test under 1000 different interleavings. Each failure prints its seed, and <code>tsootr test --seed 0x5eed...</code> replays it exactly.</li>
+<li><code>--explore=1000</code> (<em>planned</em>) runs the test under 1000 different interleavings. Each failure prints its seed, and <code>tsootr test --seed 0x5eed...</code> replays it exactly.</li>
 </ul>
 <figure class="code"><pre tabindex="0"><code><i class="k">@deterministic</i>
 <i class="k">test</i> <i class="s">&quot;two concurrent withdrawals never overdraw&quot;</i> {
@@ -303,8 +303,9 @@ not checked    shop/orders.place          needs capability `Payments`</code></pr
         _ = json.<i class="f">encode</i>(users)
     }
 }</code></pre></figure>
-<p><code>tsootr bench</code> reports time per iteration, allocations and bytes allocated per iteration. <code>--save base</code> and <code>--compare base</code> detect regressions.</p>
+<p><em>Planned.</em> <code>tsootr bench</code> reports time per iteration, allocations and bytes allocated per iteration. <code>--save base</code> and <code>--compare base</code> detect regressions.</p>
 <h2 id="coverage-mutation-testing-and-leak-checks">Coverage, mutation testing, and leak checks</h2>
+<p><em>Planned.</em></p>
 <ul>
 <li><code>tsootr test --coverage</code> gives line and branch coverage (lcov/HTML).</li>
 <li><code>tsootr test --mutate</code> mutates operators and constants and reports mutants that survive, i.e. code your tests don't really check.</li>

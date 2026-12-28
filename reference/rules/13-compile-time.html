@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Compile-time code and attributes · Tsootr</title>
+<meta name="description" content="What runs while a program is compiled: comptime, reflection, derives, attributes and template literals. The reference explains these rules with examples.">
+<link rel="icon" href="../../assets/favicon.ico">
+<link rel="preload" href="../../assets/fonts/familjen-grotesk-v11-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/style.151df075.css">
+<script src="../../assets/site.4d4ec9cb.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar g" style="background:#63bcda"><a class="brand" href="../../index.html"><svg class="word" viewBox="281 863 684 127" role="img" aria-label="Tsootr" fill="currentColor" fill-rule="evenodd"><path d="M281 865.3H421.1L403.5 886.9H359.5V988.7H331.9V886.9H281Z"/><path d="M508.4 891.4H437C421 891.4 404.9 900 404.9 921C404.9 937 415 946.3 434 948.6L470 953.2C478 954.2 482 956.5 482 961C482 966 478 968.8 470 968.8H405.2V988.7H474C492 988.7 512.1 979 512.1 961C512.1 946.5 497 937.6 484 935.9L443 930.4C436 929.4 432.9 926 432.9 921C432.9 915 437 911 446 911H498.1Z"/><path d="M558.6 889.9H608.3a36 36 0 0 1 36 36V952.9a36 36 0 0 1-36 36H558.6a36 36 0 0 1-36-36V925.9a36 36 0 0 1 36-36ZM565.9 910.7a16 16 0 0 0-16 16V952.9a16 16 0 0 0 16 16H601.5a16 16 0 0 0 16-16V926.7a16 16 0 0 0-16-16Z"/><path d="M695.4 889.9H745.1a36 36 0 0 1 36 36V952.9a36 36 0 0 1-36 36H695.4a36 36 0 0 1-36-36V925.9a36 36 0 0 1 36-36ZM702.7 910.7a16 16 0 0 0-16 16V952.9a16 16 0 0 0 16 16H738.3a16 16 0 0 0 16-16V926.7a16 16 0 0 0-16-16Z"/><path d="M803.1 863.7H830.8V890.4H876V911H830.8V952.5a16 16 0 0 0 16 16H876V988.7H837.1a34 34 0 0 1-34-34Z"/><path d="M964.2 889.9V910.7H937.5a16 16 0 0 0-16 16V988.7H893.9V925.9a36 36 0 0 1 36-36Z"/></svg></a><nav aria-label="Main"><a href="../../book/index.html">Book</a><a href="../index.html" class=in>Reference</a><a href="../../std/index.html">Standard library</a><a href="../../examples/index.html">Examples</a><a href="https://github.com/tsootr/">GitHub</a></nav></header><div class="title" style="background:#63bcda"><div class="g"><a class="up" href="../index.html">Reference</a><h1>Compile-time code and attributes</h1></div><svg preserveAspectRatio="xMidYMid slice" viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" fill="#f3d559"/><path d="M12 18H88V82H12Z" fill="#171310"/><path d="M12 18H88V32H12Z" fill="#fff"/><path d="M25 44L39 56L25 68M47 69H69" stroke="#f3d559" stroke-width="8" fill="none"/></svg></div>
+<div class="doc"><div class="side"><button class="menu" aria-expanded="false" aria-controls="side">All of reference</button><nav id="side" aria-label="Reference"><h2>The language</h2><ul><li><a href="../names.html">Names</a></li><li><a href="../expressions.html">Expressions and control flow</a></li><li><a href="../functions.html">Functions and closures</a></li><li><a href="../types.html">Structs, enums and methods</a></li><li><a href="../traits.html">Traits</a></li><li><a href="../generics.html">Generics</a></li><li><a href="../memory.html">Memory</a></li><li><a href="../errors.html">Errors</a></li><li><a href="../modules.html">Modules and packages</a></li><li><a href="../capabilities.html">Capabilities</a></li><li><a href="../tasks.html">Tasks</a></li><li><a href="../compile-time.html">Compile-time code and attributes</a></li><li><a href="../contracts.html">Contracts</a></li><li><a href="../tests.html">Tests</a></li></ul><h2>Syntax, types and tools</h2><ul><li><a href="../grammar.html">Grammar</a></li><li><a href="../operators.html">Literals, numbers and operators</a></li><li><a href="../built-in-types.html">Built-in types</a></li><li><a href="../runtime.html">The runtime</a></li><li><a href="../tool.html">The tool <code>tsootr</code></a></li><li><a href="../calling-c.html">Calling C</a></li><li><a href="../system-layer.html">The system layer</a></li><li><a href="../programs-without-a-system.html">Programs without an operating system</a></li><li><a href="../glossary.html">Glossary</a></li></ul><h2>Rules</h2><ul><li><a href="index.html">Overview</a></li><li><a href="01-names.html">Names: files, statements, variables and scopes</a></li><li><a href="02-expressions.html">Expressions and control flow</a></li><li><a href="03-memory.html">Memory: owning and borrowing</a></li><li><a href="04-functions.html">Functions and closures</a></li><li><a href="05-types.html">Structs, enums and methods</a></li><li><a href="06-traits.html">Traits</a></li><li><a href="07-errors.html">Errors</a></li><li><a href="09-tasks.html">Tasks</a></li><li><a href="10-capabilities.html">Capabilities</a></li><li><a href="12-modules.html">Modules and packages</a></li><li><a href="13-compile-time.html" aria-current=page>Compile-time code and attributes</a></li><li><a href="17-contracts.html">Contracts</a></li><li><a href="19-system-layer.html">The system layer</a></li><li><a href="20-life-of-a-value.html">Memory: the life of a value</a></li><li><a href="21-numbers-and-operators.html">Literals, numbers and operators</a></li><li><a href="22-built-in-types.html">Built-in types</a></li><li><a href="23-generics.html">Generics</a></li><li><a href="24-tests.html">Tests</a></li><li><a href="25-calling-c.html">Calling C</a></li><li><a href="26-programs-without-a-system.html">Programs without an operating system</a></li><li><a href="27-grammar.html">Grammar</a></li><li><a href="28-runtime.html">Runtime</a></li><li><a href="29-tool.html">The tool <code>tsootr</code></a></li><li><a href="30-versions.html">Versions</a></li></ul><h2>Error codes</h2><ul><li><a href="../errors/index.html">Overview</a></li><li><a href="../errors/00-general.html">General errors</a></li><li><a href="../errors/01-names.html">Errors about names</a></li><li><a href="../errors/02-expressions.html">Errors about types, expressions and patterns</a></li><li><a href="../errors/03-memory.html">Errors about memory</a></li><li><a href="../errors/04-functions.html">Errors about functions</a></li><li><a href="../errors/06-traits.html">Errors about traits and generics</a></li><li><a href="../errors/07-errors.html">Errors about failing functions</a></li><li><a href="../errors/09-tasks.html">Errors about tasks</a></li><li><a href="../errors/10-capabilities.html">Errors about capabilities</a></li><li><a href="../errors/12-modules.html">Errors about modules and packages</a></li><li><a href="../errors/13-compile-time.html">Errors about compile-time code and attributes</a></li><li><a href="../errors/14-formats.html">Errors about texts of a format</a></li><li><a href="../errors/17-contracts.html">Errors about contracts</a></li><li><a href="../errors/19-system-layer.html">Errors about system code and calls of C</a></li></ul></nav></div>
+<main id="main" class="text"><p class="intro">What runs while a program is compiled: <code>comptime</code>, reflection, derives, attributes and template literals. The <a href="../compile-time.html">reference</a> explains these rules with examples.</p><h2 id="comptime"><code>comptime</code></h2>
+<h3 id="r1301-comptime-e-is-evaluated-during-compilation">R1301 <code>comptime e</code> is evaluated during compilation</h3>
+<p>The value of a <code>val</code> of a module is, too.</p>
+<h3 id="r1302-what-compile-time-code-can-name">R1302 What compile-time code can name</h3>
+<p>It uses the names of the module, <code>comptime</code> parameters, lengths, and names that it declares itself.</p>
+<ul>
+<li>Error: E0410</li>
+</ul>
+<h3 id="r1303-any-function-without-capabilities-can-run-during-compilation">R1303 Any function without capabilities can run during compilation</h3>
+<ul>
+<li>Error: E1001</li>
+<li>Why: a build gives the same result everywhere.</li>
+</ul>
+<h3 id="r1304-comptimeembed_file-puts-a-file-into-the-program">R1304 <code>comptime.embed_file</code> puts a file into the program</h3>
+<p>It gives the text as a <code>Str</code>, and <code>comptime.embed_bytes</code> gives any file as <code>Bytes</code>. The path is written as a text without values, and starts at the directory of <code>tsootr.toml</code>. The file is in the package, and for <code>embed_file</code> it is UTF-8.</p>
+<ul>
+<li>Error: E1309</li>
+</ul>
+<h3 id="r1305-compile-time-code-has-a-budget-of-steps">R1305 Compile-time code has a budget of steps</h3>
+<p>Each evaluation starts with the whole budget, <code>comptime_steps</code> in <code>tsootr.toml</code>. A large text, list or array counts as many steps.</p>
+<ul>
+<li>Error: E1303</li>
+<li>Why: a compilation ends, and doesn't use up the memory.</li>
+</ul>
+<h3 id="r1306-comptime-assert-is-checked-during-compilation">R1306 <code>comptime assert</code> is checked during compilation</h3>
+<p>In a function with <code>comptime</code> parameters, it is checked for each copy, and the error is at the call.</p>
+<ul>
+<li>Error: E1302</li>
+</ul>
+<h3 id="r1307-if-comptime-compiles-one-branch">R1307 <code>if comptime</code> compiles one branch</h3>
+<ul>
+<li>See: R1308</li>
+</ul>
+<h3 id="r1308-both-branches-of-if-comptime-are-checked">R1308 Both branches of <code>if comptime</code> are checked</h3>
+<ul>
+<li>Error: E0201</li>
+<li>Why: whether a program is correct doesn't depend on the target.</li>
+</ul>
+<h3 id="r1309-a-panic-during-compilation-is-an-error">R1309 A panic during compilation is an error</h3>
+<p>So is an error that <code>try</code> passes out of a constant or a <code>comptime</code> expression. The message shows the functions that were running.</p>
+<ul>
+<li>Error: E1302</li>
+</ul>
+<h3 id="r1310-a-constant-cant-change">R1310 A constant can't change</h3>
+<ul>
+<li>Error: E0120</li>
+</ul>
+<h3 id="r1311-what-a-constant-cant-contain">R1311 What a constant can't contain</h3>
+<p>Its type has no <code>Cell</code>, <code>Rc</code>, <code>Arc</code>, <code>Weak</code>, closure, trait type or <code>Type</code>, nothing with <code>Drop</code>, and nothing that keeps a capability. The same holds for the value of a <code>comptime</code> expression.</p>
+<ul>
+<li>Error: E1304</li>
+<li>Why: a constant is never destroyed, and every use sees the same value.</li>
+</ul>
+<h3 id="r1312-a-constant-isnt-too-deep">R1312 A constant isn't too deep</h3>
+<p>It has at most 1000 values inside each other.</p>
+<ul>
+<li>Error: E1304</li>
+</ul>
+<h3 id="r1313-a-comptime-fn-runs-only-during-compilation">R1313 A <code>comptime fn</code> runs only during compilation</h3>
+<p>It is called by a <code>comptime</code> expression, a constant, a derive or another <code>comptime fn</code>.</p>
+<ul>
+<li>Error: E1307</li>
+</ul>
+<h3 id="r1314-a-constant-doesnt-need-itself">R1314 A constant doesn't need itself</h3>
+<p>Not through other constants or functions either. The same holds for a <code>comptime</code> expression.</p>
+<ul>
+<li>Error: E1305</li>
+</ul>
+<h3 id="r1315-comptime-expressions-arent-too-deep">R1315 <code>comptime</code> expressions aren't too deep</h3>
+<p>At most 100 need each other in a row.</p>
+<ul>
+<li>Error: E1305</li>
+</ul>
+<h2 id="reflection">Reflection</h2>
+<h3 id="r1316-the-name-of-a-type-is-a-value-of-type">R1316 The name of a type is a value of <code>Type</code></h3>
+<p>This is so in compile-time code, where a <code>Type</code> is expected. The name of a trait is one, too. In a generic function, <code>T</code> is the type of this copy.</p>
+<h3 id="r1317-types-are-values-only-during-compilation">R1317 Types are values only during compilation</h3>
+<p>A program can't use a <code>Type</code>, nor a function that takes one.</p>
+<ul>
+<li>Error: E1307</li>
+</ul>
+<h3 id="r1318-what-a-type-can-tell">R1318 What a <code>Type</code> can tell</h3>
+<div class="tw"><table><thead>
+<tr>
+<th>Member</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>name()</code></td>
+<td>the name without type arguments</td>
+</tr>
+<tr>
+<td><code>kind()</code></td>
+<td><code>.Struct</code>, <code>.Enum</code>, <code>.Trait</code>, <code>.Primitive</code>, <code>.Tuple</code>, <code>.Array</code> or <code>.Function</code></td>
+</tr>
+<tr>
+<td><code>fields()</code></td>
+<td>the fields of a struct, in order; empty for others</td>
+</tr>
+<tr>
+<td><code>variants()</code></td>
+<td>the variants of an enum, in order; empty for others</td>
+</tr>
+<tr>
+<td><code>args()</code></td>
+<td>the type arguments</td>
+</tr>
+<tr>
+<td><code>package()</code></td>
+<td>the name of the package that declares it</td>
+</tr>
+<tr>
+<td><code>implements(Trait)</code></td>
+<td>whether it has the trait</td>
+</tr>
+<tr>
+<td><code>attributes()</code></td>
+<td>the names of its attributes, in order</td>
+</tr>
+</tbody>
+</table></div><h3 id="r1319-what-is-a-primitive-type">R1319 What is a primitive type</h3>
+<p>The numbers, <code>Bool</code>, <code>Char</code>, <code>Duration</code>, <code>()</code> and <code>Never</code>.</p>
+<h3 id="r1320-a-type-can-be-compared-and-shown">R1320 A <code>Type</code> can be compared and shown</h3>
+<p>Two are equal when they are the same type with the same arguments. <code>Type</code> has <code>Eq</code>, <code>Copy</code>, <code>Show</code> and <code>Debug</code>, and is shown with its arguments: <code>List&lt;Int&gt;</code>.</p>
+<h3 id="r1321-what-a-field-can-tell">R1321 What a <code>Field</code> can tell</h3>
+<p><code>name</code>, <code>ty</code>, <code>is_pub</code> and <code>has_default</code>. A positional field is named <code>0</code>, <code>1</code> and so on.</p>
+<h3 id="r1322-fdefault-gives-the-code-of-a-default-value">R1322 <code>f.default()</code> gives the code of a default value</h3>
+<p>It panics when the field has none.</p>
+<ul>
+<li>Error: E1302</li>
+</ul>
+<h3 id="r1323-what-a-variant-can-tell">R1323 What a <code>Variant</code> can tell</h3>
+<p><code>name</code> and <code>fields</code>. <code>v.pattern()</code> gives the code of a pattern that binds each field to its name, and positional ones to <code>_0</code>, <code>_1</code> and so on.</p>
+<h3 id="r1324-doc-gives-the-text-of-the-documentation">R1324 <code>doc()</code> gives the text of the documentation</h3>
+<p>A type, a field and a variant have it. It is the text of the <code>///</code> lines without the <code>///</code> and one space, and <code>&quot;&quot;</code> without any.</p>
+<h2 id="derives">Derives</h2>
+<h3 id="r1325-derive-declares-a-derive">R1325 <code>derive</code> declares a derive</h3>
+<p><code>derive Name(ty: Type) -&gt; Impl { … }</code>. Its body runs during compilation and gives the code of <code>impl</code> blocks.</p>
+<ul>
+<li>Error: E1306, E0002</li>
+</ul>
+<h3 id="r1326-the-names-of-derives-are-only-in-derive">R1326 The names of derives are only in <code>@derive</code></h3>
+<p>A name there means a derive, and a name elsewhere never does.</p>
+<ul>
+<li>Error: E0124</li>
+<li>See: R1204</li>
+</ul>
+<h3 id="r1327-the-derives-of-the-standard-library-need-no-import">R1327 The derives of the standard library need no import</h3>
+<p>A derive of the module with the same name hides them.</p>
+<h3 id="r1328-derivea-b-runs-each-derive-for-a-type">R1328 <code>@derive(A, B)</code> runs each derive for a type</h3>
+<p>It stands on a struct, an enum or a trait. The derive gets the type or trait as <code>ty</code>. Each is listed once.</p>
+<ul>
+<li>Error: E1301</li>
+</ul>
+<h3 id="r1329-a-derive-gives-only-impl-blocks">R1329 A derive gives only <code>impl</code> blocks</h3>
+<p>It can't change the declaration, nor add others.</p>
+<ul>
+<li>Error: E1306</li>
+</ul>
+<h3 id="r1330-the-code-of-a-derive-is-checked-like-written-code">R1330 The code of a derive is checked like written code</h3>
+<p>An error shows the derive and the type.</p>
+<ul>
+<li>Error: E0201</li>
+</ul>
+<h3 id="r1331-names-in-the-code-of-a-derive">R1331 Names in the code of a derive</h3>
+<p>They are looked up in the module of the derive, and then in that of the type.</p>
+<h3 id="r1332-a-derive-doesnt-see-the-code-of-other-derives">R1332 A derive doesn't see the code of other derives</h3>
+<p>It sees written <code>impl</code> blocks, and those of the derives in the compiler: <code>Eq</code>, <code>Ord</code>, <code>Hash</code>, <code>Show</code>, <code>Debug</code>, <code>Copy</code>, <code>Plain</code>, <code>Default</code> and <code>Error</code>.</p>
+<ul>
+<li>Error: E0204</li>
+<li>Why: no derive can wait for another.</li>
+</ul>
+<h3 id="r1333-a-derive-for-a-generic-type-gets-its-parameters">R1333 A derive for a generic type gets its parameters</h3>
+<p>They are added, with their bounds, to an <code>impl</code> that has none of its own. When it is for a trait without type arguments, each parameter needs this trait as well.</p>
+<ul>
+<li>Error: E0604</li>
+</ul>
+<h3 id="r1334-tsootr-expand-shows-the-code-of-the-derives">R1334 <code>tsootr expand</code> shows the code of the derives</h3>
+<h2 id="code-in-a-quote">Code in a <code>quote</code></h2>
+<h3 id="r1335-quote----is-code-as-a-value">R1335 <code>quote { … }</code> is code as a value</h3>
+<p>Its type is <code>Code</code>. <code>Impl</code> is another name for <code>Code</code>, for the result of a derive.</p>
+<h3 id="r1336-the-code-in-a-quote-isnt-checked-there">R1336 The code in a <code>quote</code> isn't checked there</h3>
+<p>Only its brackets are balanced. It is checked when a derive gives it back.</p>
+<ul>
+<li>Error: E0002, E1306</li>
+</ul>
+<h3 id="r1337--without-a-space-inserts-a-value">R1337 <code>{</code> without a space inserts a value</h3>
+<p><code>{ty}</code> stands for the value of <code>ty</code>. A <code>{</code> before a space, a line break or <code>}</code> is a brace of the code. In a text, <code>{ty}</code> stays as it is, and belongs to the text. <code>tsootr fmt</code> doesn't change what is in a <code>quote</code>.</p>
+<h3 id="r1338-what-an-inserted-value-becomes">R1338 What an inserted value becomes</h3>
+<div class="tw"><table><thead>
+<tr>
+<th>Value</th>
+<th>Code</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Code</code></td>
+<td>the code</td>
+</tr>
+<tr>
+<td><code>List&lt;Code&gt;</code></td>
+<td>the items, one after the other</td>
+</tr>
+<tr>
+<td><code>Type</code></td>
+<td>this type, whatever its name means there</td>
+</tr>
+<tr>
+<td>number, <code>Bool</code>, <code>Char</code>, <code>Str</code>, <code>Duration</code>, <code>()</code></td>
+<td>a literal; a negative number is in parentheses</td>
+</tr>
+<tr>
+<td>tuple, array, <code>List</code>, <code>Option</code>, struct, enum</td>
+<td>an expression that makes the value</td>
+</tr>
+</tbody>
+</table></div><p>Another value, such as a closure or a <code>Map</code>, makes the derive panic.</p>
+<ul>
+<li>Error: E1302</li>
+</ul>
+<h3 id="r1339-identtext-makes-a-name">R1339 <code>ident(text)</code> makes a name</h3>
+<p>It panics when the text isn't an identifier.</p>
+<ul>
+<li>Error: E1302</li>
+</ul>
+<h3 id="r1340-quote-runs-only-during-compilation">R1340 <code>quote</code> runs only during compilation</h3>
+<ul>
+<li>Error: E1307</li>
+</ul>
+<h2 id="attributes">Attributes</h2>
+<h3 id="r1341-an-attribute-stands-before-what-it-describes">R1341 An attribute stands before what it describes</h3>
+<p>That is an item, a variant, a field, a block or an <code>impl</code>, but not a parameter.</p>
+<ul>
+<li>Error: E1301</li>
+</ul>
+<h3 id="r1342-the-forms-of-an-attribute">R1342 The forms of an attribute</h3>
+<p><code>@name</code>, <code>@name(value)</code> and <code>@name(a, b: c)</code>. A block holds several and means the same: <code>@{ name, name: value }</code>.</p>
+<h3 id="r1343-an-attribute-is-written-once-on-a-declaration">R1343 An attribute is written once on a declaration</h3>
+<ul>
+<li>Error: E1301</li>
+</ul>
+<h3 id="r1344-the-value-of-an-attribute-is-a-constant">R1344 The value of an attribute is a constant</h3>
+<h3 id="r1345-an-attribute-that-nothing-reads-is-an-error">R1345 An attribute that nothing reads is an error</h3>
+<p>Either the compiler reads it, or a derive on the type.</p>
+<ul>
+<li>Error: E1301</li>
+</ul>
+<h3 id="r1346-a-wrong-or-missing-value-of-an-attribute-is-an-error">R1346 A wrong or missing value of an attribute is an error</h3>
+<ul>
+<li>Error: E1301</li>
+</ul>
+<h3 id="r1347-the-attributes-that-the-compiler-reads">R1347 The attributes that the compiler reads</h3>
+<div class="tw"><table><thead>
+<tr>
+<th>Attribute</th>
+<th>On</th>
+<th>Rules</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>@derive</code></td>
+<td>struct, enum, trait</td>
+<td>R1328</td>
+</tr>
+<tr>
+<td><code>@repr</code></td>
+<td>enum, struct</td>
+<td>R0520, R0541, R1939</td>
+</tr>
+<tr>
+<td><code>@open</code></td>
+<td>struct</td>
+<td>R0513</td>
+</tr>
+<tr>
+<td><code>@tailrec</code></td>
+<td>function</td>
+<td>R0409</td>
+</tr>
+<tr>
+<td><code>@no_alloc</code></td>
+<td>function</td>
+<td>R2041</td>
+</tr>
+<tr>
+<td><code>@must_use</code></td>
+<td>function</td>
+<td>R1349</td>
+</tr>
+<tr>
+<td><code>@deprecated</code></td>
+<td>item</td>
+<td>R1350</td>
+</tr>
+<tr>
+<td><code>@inline</code>, <code>@inline(never)</code>, <code>@cold</code></td>
+<td>function</td>
+<td>R1348</td>
+</tr>
+<tr>
+<td><code>@internal</code></td>
+<td><code>pub</code> item</td>
+<td>R1228, R1351</td>
+</tr>
+<tr>
+<td><code>@skip</code>, <code>@only</code>, <code>@slow</code>, <code>@integration</code>, <code>@timeout</code>, <code>@flaky</code>, <code>@cases</code>, <code>@deterministic</code></td>
+<td>test</td>
+<td>R2437</td>
+</tr>
+<tr>
+<td><code>@extern</code>, <code>@blocking</code></td>
+<td>function without a body</td>
+<td>R2501, R2522</td>
+</tr>
+<tr>
+<td><code>@system</code>, <code>@supplies</code>, <code>@interrupt</code>, <code>@extern_callback</code></td>
+<td>system code</td>
+<td>R1907, R2617, R2641, R1968</td>
+</tr>
+<tr>
+<td><code>@builtin</code></td>
+<td>items of the standard library</td>
+<td>R2207</td>
+</tr>
+</tbody>
+</table></div><p>On anything else, each of them is an error.</p>
+<ul>
+<li>Error: E1301</li>
+</ul>
+<h3 id="r1348-inline-and-cold-are-advice">R1348 <code>@inline</code> and <code>@cold</code> are advice</h3>
+<p>They never change what a program does.</p>
+<h3 id="r1349-the-result-of-a-must_use-function-is-used">R1349 The result of a <code>@must_use</code> function is used</h3>
+<p>A call as a statement is an error, also with <code>try</code> or <code>catch</code>. <code>_ = f();</code> says that the result isn't needed.</p>
+<ul>
+<li>Error: E0222</li>
+</ul>
+<h3 id="r1350-a-use-of-something-deprecated-is-reported">R1350 A use of something deprecated is reported</h3>
+<p><code>@deprecated(&quot;text&quot;)</code> gives the text. A pattern and a struct literal aren't reported, because they have to name everything. Code that is deprecated itself isn't either.</p>
+<ul>
+<li>Lint: <code>deprecated</code></li>
+</ul>
+<h3 id="r1351-internal-stands-only-on-something-pub">R1351 <code>@internal</code> stands only on something <code>pub</code></h3>
+<ul>
+<li>Error: E1301</li>
+</ul>
+<h3 id="r1352-an-attribute-that-isnt-built-yet-is-an-error">R1352 An attribute that isn't built yet is an error</h3>
+<ul>
+<li>Error: E0003</li>
+<li>Planned: <code>@kernel</code>, <code>@tile_kernel</code>, <code>@tune</code>, <code>@multiversion</code> and <code>@secret</code>.</li>
+<li>Why: a program never does something else than it says.</li>
+</ul>
+<h3 id="r1364-a-function-for-a-gpu-has-a-mark">R1364 A function for a GPU has a mark</h3>
+<p><code>@kernel</code> marks one that runs once for each thread of a launch, and <code>@tile_kernel</code> one that works on parts of a tensor.</p>
+<ul>
+<li>Planned: both, with the rules about what such a function can do.</li>
+</ul>
+<h2 id="attributes-of-derives">Attributes of derives</h2>
+<h3 id="r1353-a-derive-names-its-attributes-in-attrs">R1353 A derive names its attributes in <code>attrs</code></h3>
+<p><code>attrs { name: Type = default }</code>. One without a default is required on the struct, or on each variant.</p>
+<ul>
+<li>Error: E1301</li>
+</ul>
+<h3 id="r1354-the-attributes-of-a-derive-are-for-its-types">R1354 The attributes of a derive are for its types</h3>
+<p>They stand on a type that lists the derive, and on its variants and fields.</p>
+<ul>
+<li>Error: E1301</li>
+</ul>
+<h3 id="r1355-how-the-value-of-an-attribute-is-written">R1355 How the value of an attribute is written</h3>
+<div class="tw"><table><thead>
+<tr>
+<th>Type</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Bool</code></td>
+<td>a <code>Bool</code>; <code>@skip</code> alone means <code>true</code></td>
+</tr>
+<tr>
+<td><code>Option&lt;T&gt;</code></td>
+<td>a <code>T</code></td>
+</tr>
+<tr>
+<td><code>Field</code>, <code>Option&lt;Field&gt;</code></td>
+<td>the name of a field</td>
+</tr>
+<tr>
+<td><code>List&lt;Field&gt;</code></td>
+<td>names of fields: <code>[id, email]</code></td>
+</tr>
+<tr>
+<td>a struct with named fields</td>
+<td>its fields by name: <code>(short: 'p', env: &quot;PORT&quot;)</code></td>
+</tr>
+<tr>
+<td>any other type</td>
+<td>a constant</td>
+</tr>
+</tbody>
+</table></div><p>In the form for a struct, <code>positional</code> alone means <code>positional: true</code>, and a field with a default can be left out.</p>
+<ul>
+<li>Error: E1301</li>
+</ul>
+<h3 id="r1356-attr-reads-an-attribute">R1356 <code>attr</code> reads an attribute</h3>
+<p><code>ty.attr(name)</code>, <code>f.attr(name)</code> and <code>v.attr(name)</code> give the value, or the default. <code>has_attr(name)</code> says whether it is written.</p>
+<h3 id="r1357-only-the-body-of-the-derive-reads-its-attributes">R1357 Only the body of the derive reads its attributes</h3>
+<p><code>attr</code> and <code>has_attr</code> can't be called in another function, and their argument is a text that <code>attrs</code> declares.</p>
+<ul>
+<li>Error: E1301</li>
+</ul>
+<h2 id="template-literals">Template literals</h2>
+<h3 id="r1358-a-tag-before-a-text-makes-a-template-literal">R1358 A tag before a text makes a template literal</h3>
+<p><code>html&quot;…&quot;</code>. The tag names a type that implements <code>TemplateFormat</code>, or a module with such a type of the same name: after <code>import std/term;</code>, <code>term&quot;…&quot;</code> is one.</p>
+<ul>
+<li>Error: E0124</li>
+<li>See: <a href="../../std/template.html">std/template</a></li>
+</ul>
+<h3 id="r1359-the-text-of-a-template-is-checked-during-compilation">R1359 The text of a template is checked during compilation</h3>
+<p>The <code>parse</code> of the format gets the text, and for each <code>{value}</code> its place, its type and its format. Its error is at that place in the literal. Its result, the plan, is a constant.</p>
+<ul>
+<li>Error: E1308</li>
+</ul>
+<h3 id="r1360-the-values-of-a-template-have-the-type-of-its-format">R1360 The values of a template have the type of its format</h3>
+<p>A value of the type <code>Value</code> of the format stays as it is. One with <code>Value: From&lt;T&gt;</code> is converted. Any other becomes text if <code>Value</code> has <code>From&lt;Str&gt;</code>, and is an error otherwise.</p>
+<ul>
+<li>Error: E0604</li>
+</ul>
+<h3 id="r1361-a-value-with-a-format-becomes-text">R1361 A value with a format becomes text</h3>
+<p><code>{x:.1}</code> does, whatever the type of <code>x</code>.</p>
+<h3 id="r1362-build-makes-the-value-of-the-literal">R1362 <code>build</code> makes the value of the literal</h3>
+<p>It runs in the program, with the plan and the values, which are evaluated from left to right.</p>
+<h3 id="r1363-a-template-literal-isnt-a-str">R1363 A template literal isn't a <code>Str</code></h3>
+<p>A <code>Str</code> isn't accepted for one either.</p>
+<ul>
+<li>Error: E0201</li>
+<li>Except: a text that is written there, if the type has <code>From&lt;Str&gt;</code>.</li>
+<li>Why: a text from elsewhere could contain code.</li>
+</ul>
+<p class="edit"><a href="https://github.com/tsootr/lang/blob/main/docs/rules/13-compile-time.md">See this page on GitHub</a></p><nav class="step" aria-label="Previous and next"><a href="12-modules.html"><span>Previous</span>Modules and packages</a><a class="nx" href="17-contracts.html" style="background:#63bcda"><span>Next</span>Contracts</a></nav></main>
+<aside class="toc"><nav aria-label="On this page"><h2>On this page</h2><ul><li><a href="#comptime">comptime</a></li><li><a href="#reflection">Reflection</a></li><li><a href="#derives">Derives</a></li><li><a href="#code-in-a-quote">Code in a quote</a></li><li><a href="#attributes">Attributes</a></li><li><a href="#attributes-of-derives">Attributes of derives</a></li><li><a href="#template-literals">Template literals</a></li></ul></nav></aside></div>
+<footer class="g ink"><span>Tsootr is open source under MIT or Apache 2.0, as you choose.</span><a href="https://github.com/tsootr/" aria-label="Tsootr on GitHub" title="Tsootr on GitHub"><svg width="28" height="28" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/></svg></a><a class="pv" href="../../privacy.html">Privacy</a></footer>
+</body></html>

@@ -1,0 +1,1685 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>kernel · Tsootr</title>
+<meta name="description" content="Building blocks for a kernel: a table whose entries are named by checked numbers, and a queue of such entries; a value that exists once, with its lock; flows of code that take turns on one processor; ">
+<link rel="icon" href="../../assets/favicon.ico">
+<link rel="preload" href="../../assets/fonts/familjen-grotesk-v11-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/style.151df075.css">
+<script src="../../assets/site.4d4ec9cb.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar g" style="background:#f4813e"><a class="brand" href="../../index.html"><svg class="word" viewBox="281 863 684 127" role="img" aria-label="Tsootr" fill="currentColor" fill-rule="evenodd"><path d="M281 865.3H421.1L403.5 886.9H359.5V988.7H331.9V886.9H281Z"/><path d="M508.4 891.4H437C421 891.4 404.9 900 404.9 921C404.9 937 415 946.3 434 948.6L470 953.2C478 954.2 482 956.5 482 961C482 966 478 968.8 470 968.8H405.2V988.7H474C492 988.7 512.1 979 512.1 961C512.1 946.5 497 937.6 484 935.9L443 930.4C436 929.4 432.9 926 432.9 921C432.9 915 437 911 446 911H498.1Z"/><path d="M558.6 889.9H608.3a36 36 0 0 1 36 36V952.9a36 36 0 0 1-36 36H558.6a36 36 0 0 1-36-36V925.9a36 36 0 0 1 36-36ZM565.9 910.7a16 16 0 0 0-16 16V952.9a16 16 0 0 0 16 16H601.5a16 16 0 0 0 16-16V926.7a16 16 0 0 0-16-16Z"/><path d="M695.4 889.9H745.1a36 36 0 0 1 36 36V952.9a36 36 0 0 1-36 36H695.4a36 36 0 0 1-36-36V925.9a36 36 0 0 1 36-36ZM702.7 910.7a16 16 0 0 0-16 16V952.9a16 16 0 0 0 16 16H738.3a16 16 0 0 0 16-16V926.7a16 16 0 0 0-16-16Z"/><path d="M803.1 863.7H830.8V890.4H876V911H830.8V952.5a16 16 0 0 0 16 16H876V988.7H837.1a34 34 0 0 1-34-34Z"/><path d="M964.2 889.9V910.7H937.5a16 16 0 0 0-16 16V988.7H893.9V925.9a36 36 0 0 1 36-36Z"/></svg></a><nav aria-label="Main"><a href="../../book/index.html">Book</a><a href="../../reference/index.html">Reference</a><a href="../../std/index.html">Standard library</a><a href="../index.html" class=in>Examples</a><a href="https://github.com/tsootr/">GitHub</a></nav></header><div class="title" style="background:#f4813e"><div class="g"><a class="up" href="../index.html">Examples</a><h1>kernel</h1></div><svg preserveAspectRatio="xMidYMid slice" viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" fill="#171310"/><path d="M20 22L50 50L82 24M50 50L22 80M50 50L80 78" stroke="#fff" stroke-width="7" fill="none"/><circle cx="50" cy="50" r="19" fill="#f3d559"/><g fill="#63bcda"><circle cx="20" cy="22" r="12"/><circle cx="82" cy="24" r="12"/><circle cx="22" cy="80" r="12"/><circle cx="80" cy="78" r="12"/></g></svg></div>
+<div class="doc"><div class="side"><button class="menu" aria-expanded="false" aria-controls="side">All of examples</button><nav id="side" aria-label="Examples"><h2>Projects</h2><ul><li><a href="shorty.html">shorty</a></li><li><a href="logstat.html">logstat</a></li><li><a href="tinygen.html">tinygen</a></li><li><a href="ledger.html">ledger</a></li><li><a href="tasks.html">tasks</a></li><li><a href="crawler.html">crawler</a></li><li><a href="chip8.html">chip8</a></li><li><a href="notes.html">notes</a></li><li><a href="gzip.html">gzip</a></li><li><a href="kernel.html" aria-current=page>kernel</a></li></ul><h2>Standard traits</h2><ul><li><a href="../traits/eq.html">eq.tsr</a></li><li><a href="../traits/ord.html">ord.tsr</a></li><li><a href="../traits/hash.html">hash.tsr</a></li><li><a href="../traits/show.html">show.tsr</a></li><li><a href="../traits/debug.html">debug.tsr</a></li><li><a href="../traits/copy.html">copy.tsr</a></li><li><a href="../traits/plain.html">plain.tsr</a></li><li><a href="../traits/default.html">default.tsr</a></li><li><a href="../traits/drop.html">drop.tsr</a></li><li><a href="../traits/send.html">send.tsr</a></li><li><a href="../traits/error.html">error.tsr</a></li><li><a href="../traits/iterator.html">iterator.tsr</a></li><li><a href="../traits/from.html">from.tsr</a></li><li><a href="../traits/operators.html">operators.tsr</a></li><li><a href="../traits/index.html">index.tsr</a></li><li><a href="../traits/contains.html">contains.tsr</a></li><li><a href="../traits/data.html">data.tsr</a></li></ul><h2>Templates</h2><ul><li><a href="../templates/page.html">page.tsr</a></li></ul><h2>Real-time</h2><ul><li><a href="../realtime/chat.html">chat.tsr</a></li></ul><h2>Images</h2><ul><li><a href="../image/uploads.html">uploads.tsr</a></li></ul><h2>Redis</h2><ul><li><a href="../redis/cache.html">cache.tsr</a></li></ul><h2>Archives</h2><ul><li><a href="../archive/export.html">export.tsr</a></li></ul><h2>Binary data</h2><ul><li><a href="../wire/events.html">events.tsr</a></li></ul><h2>Command-line tools</h2><ul><li><a href="../cli/admin.html">admin.tsr</a></li></ul><h2>Logging</h2><ul><li><a href="../log/pipeline.html">pipeline.tsr</a></li></ul><h2>Math</h2><ul><li><a href="../math/invoice.html">invoice.tsr</a></li></ul><h2>Writing libraries</h2><ul><li><a href="../libs/crc32c.html">crc32c.tsr</a></li></ul><h2>GPU</h2><ul><li><a href="../gpu/rmsnorm.html">rmsnorm.tsr</a></li><li><a href="../gpu/tiles.html">tiles.tsr</a></li></ul></nav></div>
+<main id="main" class="text"><p class="intro">Building blocks for a kernel: a table whose entries are named by checked numbers, and a queue of such entries; a value that exists once, with its lock; flows of code that take turns on one processor; registers of devices; pages with an owner, with the tables that map them; and pages that a device has until it confirms the end</p><h2 id="tsootr-toml">tsootr.toml</h2><figure class="code"><pre tabindex="0"><code>[package]
+name = &quot;kernel&quot;
+version = &quot;0.1.0&quot;
+edition = &quot;2026&quot;
+license = &quot;MIT&quot;
+
+[system]
+code = true</code></pre></figure><h2 id="src-device-device-tsr">src/device/device.tsr</h2><figure class="code"><pre tabindex="0"><code><i class="c">//! Registers of devices as ordinary values. One line of system code says where a</i>
+<i class="c">//! device is, and everything after it is ordinary code.</i>
+<i class="c">//!</i>
+<i class="c">//! A device is a struct with `@repr(C)` whose fields are the types below, in the</i>
+<i class="c">//! order of its registers. The types say what is allowed: a `ReadOnly32` has no</i>
+<i class="c">//! `set`. Every call is exactly one access.</i>
+
+<i class="k">import</i> std/sys;
+
+<i class="c">/// Reading can change a device, so it needs a `mut` register too.</i>
+<i class="k">fn</i> read&lt;<i class="t">T</i>: <i class="t">Plain</i>&gt;(<i class="k">mut</i> raw: <i class="t">T</i>) -&gt; <i class="t">T</i> {
+    <i class="c">// Safety: the address is that of `raw`.</i>
+    <i class="k">@system</i> { sys.<i class="t">PtrMut</i>&lt;<i class="t">T</i>&gt;.<i class="f">at</i>(sys.<i class="f">address_of</i>(&amp;raw)).<i class="f">volatile_read</i>() }
+}
+
+<i class="k">fn</i> write&lt;<i class="t">T</i>: <i class="t">Plain</i>&gt;(<i class="k">mut</i> raw: <i class="t">T</i>, x: <i class="t">T</i>) -&gt; () {
+    <i class="c">// Safety: the address is that of `raw`.</i>
+    <i class="k">@system</i> { sys.<i class="t">PtrMut</i>&lt;<i class="t">T</i>&gt;.<i class="f">at</i>(sys.<i class="f">address_of</i>(&amp;raw)).<i class="f">volatile_write</i>(x); }
+}
+
+<i class="k">@repr</i>(<i class="t">C</i>)
+<i class="k">pub</i> <i class="k">struct</i> <i class="t">Register8</i> { raw: <i class="t">UInt8</i> }
+
+<i class="k">impl</i> <i class="t">Register8</i> {
+    <i class="k">pub</i> <i class="k">fn</i> <i class="f">get</i>(<i class="k">mut</i> <i class="k">self</i>) -&gt; <i class="t">UInt8</i> =&gt; <i class="f">read</i>(&amp;<i class="k">self</i>.raw);
+
+    <i class="k">pub</i> <i class="k">fn</i> <i class="f">set</i>(<i class="k">mut</i> <i class="k">self</i>, x: <i class="t">UInt8</i>) -&gt; () {
+        <i class="f">write</i>(&amp;<i class="k">self</i>.raw, x);
+    }
+}
+
+<i class="k">@repr</i>(<i class="t">C</i>)
+<i class="k">pub</i> <i class="k">struct</i> <i class="t">ReadOnly8</i> { raw: <i class="t">UInt8</i> }
+
+<i class="k">impl</i> <i class="t">ReadOnly8</i> {
+    <i class="k">pub</i> <i class="k">fn</i> <i class="f">get</i>(<i class="k">mut</i> <i class="k">self</i>) -&gt; <i class="t">UInt8</i> =&gt; <i class="f">read</i>(&amp;<i class="k">self</i>.raw);
+}
+
+<i class="k">@repr</i>(<i class="t">C</i>)
+<i class="k">pub</i> <i class="k">struct</i> <i class="t">WriteOnly8</i> { raw: <i class="t">UInt8</i> }
+
+<i class="k">impl</i> <i class="t">WriteOnly8</i> {
+    <i class="k">pub</i> <i class="k">fn</i> <i class="f">set</i>(<i class="k">mut</i> <i class="k">self</i>, x: <i class="t">UInt8</i>) -&gt; () {
+        <i class="f">write</i>(&amp;<i class="k">self</i>.raw, x);
+    }
+}
+
+<i class="k">@repr</i>(<i class="t">C</i>)
+<i class="k">pub</i> <i class="k">struct</i> <i class="t">Register16</i> { raw: <i class="t">UInt16</i> }
+
+<i class="k">impl</i> <i class="t">Register16</i> {
+    <i class="k">pub</i> <i class="k">fn</i> <i class="f">get</i>(<i class="k">mut</i> <i class="k">self</i>) -&gt; <i class="t">UInt16</i> =&gt; <i class="f">read</i>(&amp;<i class="k">self</i>.raw);
+
+    <i class="k">pub</i> <i class="k">fn</i> <i class="f">set</i>(<i class="k">mut</i> <i class="k">self</i>, x: <i class="t">UInt16</i>) -&gt; () {
+        <i class="f">write</i>(&amp;<i class="k">self</i>.raw, x);
+    }
+}
+
+<i class="k">@repr</i>(<i class="t">C</i>)
+<i class="k">pub</i> <i class="k">struct</i> <i class="t">ReadOnly16</i> { raw: <i class="t">UInt16</i> }
+
+<i class="k">impl</i> <i class="t">ReadOnly16</i> {
+    <i class="k">pub</i> <i class="k">fn</i> <i class="f">get</i>(<i class="k">mut</i> <i class="k">self</i>) -&gt; <i class="t">UInt16</i> =&gt; <i class="f">read</i>(&amp;<i class="k">self</i>.raw);
+}
+
+<i class="k">@repr</i>(<i class="t">C</i>)
+<i class="k">pub</i> <i class="k">struct</i> <i class="t">WriteOnly16</i> { raw: <i class="t">UInt16</i> }
+
+<i class="k">impl</i> <i class="t">WriteOnly16</i> {
+    <i class="k">pub</i> <i class="k">fn</i> <i class="f">set</i>(<i class="k">mut</i> <i class="k">self</i>, x: <i class="t">UInt16</i>) -&gt; () {
+        <i class="f">write</i>(&amp;<i class="k">self</i>.raw, x);
+    }
+}
+
+<i class="k">@repr</i>(<i class="t">C</i>)
+<i class="k">pub</i> <i class="k">struct</i> <i class="t">Register32</i> { raw: <i class="t">UInt32</i> }
+
+<i class="k">impl</i> <i class="t">Register32</i> {
+    <i class="k">pub</i> <i class="k">fn</i> <i class="f">get</i>(<i class="k">mut</i> <i class="k">self</i>) -&gt; <i class="t">UInt32</i> =&gt; <i class="f">read</i>(&amp;<i class="k">self</i>.raw);
+
+    <i class="k">pub</i> <i class="k">fn</i> <i class="f">set</i>(<i class="k">mut</i> <i class="k">self</i>, x: <i class="t">UInt32</i>) -&gt; () {
+        <i class="f">write</i>(&amp;<i class="k">self</i>.raw, x);
+    }
+}
+
+<i class="k">@repr</i>(<i class="t">C</i>)
+<i class="k">pub</i> <i class="k">struct</i> <i class="t">ReadOnly32</i> { raw: <i class="t">UInt32</i> }
+
+<i class="k">impl</i> <i class="t">ReadOnly32</i> {
+    <i class="k">pub</i> <i class="k">fn</i> <i class="f">get</i>(<i class="k">mut</i> <i class="k">self</i>) -&gt; <i class="t">UInt32</i> =&gt; <i class="f">read</i>(&amp;<i class="k">self</i>.raw);
+}
+
+<i class="k">@repr</i>(<i class="t">C</i>)
+<i class="k">pub</i> <i class="k">struct</i> <i class="t">WriteOnly32</i> { raw: <i class="t">UInt32</i> }
+
+<i class="k">impl</i> <i class="t">WriteOnly32</i> {
+    <i class="k">pub</i> <i class="k">fn</i> <i class="f">set</i>(<i class="k">mut</i> <i class="k">self</i>, x: <i class="t">UInt32</i>) -&gt; () {
+        <i class="f">write</i>(&amp;<i class="k">self</i>.raw, x);
+    }
+}
+
+<i class="k">@repr</i>(<i class="t">C</i>)
+<i class="k">pub</i> <i class="k">struct</i> <i class="t">Register64</i> { raw: <i class="t">UInt</i> }
+
+<i class="k">impl</i> <i class="t">Register64</i> {
+    <i class="k">pub</i> <i class="k">fn</i> <i class="f">get</i>(<i class="k">mut</i> <i class="k">self</i>) -&gt; <i class="t">UInt</i> =&gt; <i class="f">read</i>(&amp;<i class="k">self</i>.raw);
+
+    <i class="k">pub</i> <i class="k">fn</i> <i class="f">set</i>(<i class="k">mut</i> <i class="k">self</i>, x: <i class="t">UInt</i>) -&gt; () {
+        <i class="f">write</i>(&amp;<i class="k">self</i>.raw, x);
+    }
+}
+
+<i class="k">@repr</i>(<i class="t">C</i>)
+<i class="k">pub</i> <i class="k">struct</i> <i class="t">ReadOnly64</i> { raw: <i class="t">UInt</i> }
+
+<i class="k">impl</i> <i class="t">ReadOnly64</i> {
+    <i class="k">pub</i> <i class="k">fn</i> <i class="f">get</i>(<i class="k">mut</i> <i class="k">self</i>) -&gt; <i class="t">UInt</i> =&gt; <i class="f">read</i>(&amp;<i class="k">self</i>.raw);
+}
+
+<i class="k">@repr</i>(<i class="t">C</i>)
+<i class="k">pub</i> <i class="k">struct</i> <i class="t">WriteOnly64</i> { raw: <i class="t">UInt</i> }
+
+<i class="k">impl</i> <i class="t">WriteOnly64</i> {
+    <i class="k">pub</i> <i class="k">fn</i> <i class="f">set</i>(<i class="k">mut</i> <i class="k">self</i>, x: <i class="t">UInt</i>) -&gt; () {
+        <i class="f">write</i>(&amp;<i class="k">self</i>.raw, x);
+    }
+}
+
+<i class="c">/// Where a device is. The registers of a `D` are lent from here.</i>
+<i class="k">pub</i> <i class="k">struct</i> <i class="t">Device</i>&lt;<i class="t">D</i>&gt; { at: <i class="t">UInt</i> }
+
+<i class="k">impl</i>&lt;<i class="t">D</i>&gt; <i class="t">Device</i>&lt;<i class="t">D</i>&gt; {
+    <i class="c">/// Safety: a device with the registers of `D` is at this address as long as</i>
+    <i class="c">/// the program runs, without a cache, and no other `Device` is there. What it</i>
+    <i class="c">/// can be told to do changes no memory that belongs to something else.</i>
+    <i class="k">@system</i>
+    <i class="k">pub</i> <i class="k">fn</i> <i class="f">at</i>(address: <i class="t">UInt</i>) -&gt; <i class="t">Device</i>&lt;<i class="t">D</i>&gt; =&gt; <i class="t">Device</i> { at: address };
+
+    <i class="k">@no_alloc</i>
+    <i class="k">pub</i> <i class="k">fn</i> lend&lt;<i class="t">R</i>, <i class="t">E</i>: <i class="t">Error</i>&gt;(<i class="k">mut</i> <i class="k">self</i>, f: <i class="k">fn</i>(<i class="k">mut</i> <i class="t">D</i>) -&gt; <i class="t">R</i> <i class="k">fails</i> <i class="t">E</i>) -&gt; <i class="t">R</i> <i class="k">fails</i> <i class="t">E</i> {
+        <i class="c">// Safety: whoever made this value answers for the address, and `self` is</i>
+        <i class="c">// lent as long as the registers are.</i>
+        <i class="k">@system</i> { <i class="k">try</i> sys.<i class="f">lend_at</i>(sys.<i class="t">PtrMut</i>&lt;<i class="t">D</i>&gt;.<i class="f">at</i>(<i class="k">self</i>.at), f) }
+    }
+}
+
+<i class="c">/// A port of the processor with 8 bits.</i>
+<i class="k">pub</i> <i class="k">struct</i> <i class="t">Port8</i> { number: <i class="t">UInt16</i> }
+
+<i class="k">impl</i> <i class="t">Port8</i> {
+    <i class="c">/// Safety: a device has this port, and allows every read and write. None of</i>
+    <i class="c">/// them changes memory that belongs to something else.</i>
+    <i class="k">@system</i>
+    <i class="k">pub</i> <i class="k">fn</i> <i class="f">at</i>(number: <i class="t">UInt16</i>) -&gt; <i class="t">Port8</i> =&gt; <i class="t">Port8</i> { number };
+
+    <i class="c">// Safety: whoever made this value answers for the port.</i>
+    <i class="k">pub</i> <i class="k">fn</i> <i class="f">get</i>(<i class="k">mut</i> <i class="k">self</i>) -&gt; <i class="t">UInt8</i> =&gt; <i class="k">@system</i> { sys.port_read&lt;<i class="t">UInt8</i>&gt;(<i class="k">self</i>.number) };
+
+    <i class="k">pub</i> <i class="k">fn</i> <i class="f">set</i>(<i class="k">mut</i> <i class="k">self</i>, x: <i class="t">UInt8</i>) -&gt; () {
+        <i class="c">// Safety: as for `get`.</i>
+        <i class="k">@system</i> { sys.port_write&lt;<i class="t">UInt8</i>&gt;(<i class="k">self</i>.number, x); }
+    }
+}
+
+<i class="c">/// A port of the processor with 16 bits.</i>
+<i class="k">pub</i> <i class="k">struct</i> <i class="t">Port16</i> { number: <i class="t">UInt16</i> }
+
+<i class="k">impl</i> <i class="t">Port16</i> {
+    <i class="c">/// Safety: a device has this port, and allows every read and write. None of</i>
+    <i class="c">/// them changes memory that belongs to something else.</i>
+    <i class="k">@system</i>
+    <i class="k">pub</i> <i class="k">fn</i> <i class="f">at</i>(number: <i class="t">UInt16</i>) -&gt; <i class="t">Port16</i> =&gt; <i class="t">Port16</i> { number };
+
+    <i class="c">// Safety: whoever made this value answers for the port.</i>
+    <i class="k">pub</i> <i class="k">fn</i> <i class="f">get</i>(<i class="k">mut</i> <i class="k">self</i>) -&gt; <i class="t">UInt16</i> =&gt; <i class="k">@system</i> { sys.port_read&lt;<i class="t">UInt16</i>&gt;(<i class="k">self</i>.number) };
+
+    <i class="k">pub</i> <i class="k">fn</i> <i class="f">set</i>(<i class="k">mut</i> <i class="k">self</i>, x: <i class="t">UInt16</i>) -&gt; () {
+        <i class="c">// Safety: as for `get`.</i>
+        <i class="k">@system</i> { sys.port_write&lt;<i class="t">UInt16</i>&gt;(<i class="k">self</i>.number, x); }
+    }
+}
+
+<i class="c">/// A port of the processor with 32 bits.</i>
+<i class="k">pub</i> <i class="k">struct</i> <i class="t">Port32</i> { number: <i class="t">UInt16</i> }
+
+<i class="k">impl</i> <i class="t">Port32</i> {
+    <i class="c">/// Safety: a device has this port, and allows every read and write. None of</i>
+    <i class="c">/// them changes memory that belongs to something else.</i>
+    <i class="k">@system</i>
+    <i class="k">pub</i> <i class="k">fn</i> <i class="f">at</i>(number: <i class="t">UInt16</i>) -&gt; <i class="t">Port32</i> =&gt; <i class="t">Port32</i> { number };
+
+    <i class="c">// Safety: whoever made this value answers for the port.</i>
+    <i class="k">pub</i> <i class="k">fn</i> <i class="f">get</i>(<i class="k">mut</i> <i class="k">self</i>) -&gt; <i class="t">UInt32</i> =&gt; <i class="k">@system</i> { sys.port_read&lt;<i class="t">UInt32</i>&gt;(<i class="k">self</i>.number) };
+
+    <i class="k">pub</i> <i class="k">fn</i> <i class="f">set</i>(<i class="k">mut</i> <i class="k">self</i>, x: <i class="t">UInt32</i>) -&gt; () {
+        <i class="c">// Safety: as for `get`.</i>
+        <i class="k">@system</i> { sys.port_write&lt;<i class="t">UInt32</i>&gt;(<i class="k">self</i>.number, x); }
+    }
+}</code></pre></figure><h2 id="src-device-device_test-tsr">src/device/device_test.tsr</h2><figure class="code"><pre tabindex="0"><code><i class="k">import</i> std/sys;
+
+<i class="k">@repr</i>(<i class="t">C</i>)
+<i class="k">struct</i> <i class="t">Uart</i> {
+    data: <i class="t">Register8</i>,
+    gap: [<i class="t">UInt8</i>; <i class="n">3</i>],
+    state: <i class="t">ReadOnly32</i>,
+    control: <i class="t">WriteOnly32</i>,
+    count: <i class="t">Register64</i>,
+}
+
+<i class="k">struct</i> <i class="t">Memory</i> { all: [<i class="t">UInt</i>; <i class="n">3</i>] }
+
+<i class="k">test</i> <i class="s">&quot;registers are at their places&quot;</i> {
+    <i class="c">// Safety: the memory is only for this test, and any numbers are right.</i>
+    <i class="k">@system</i> {
+        <i class="k">val</i> at = sys.static_of&lt;<i class="t">Memory</i>&gt;(align: <i class="n">8</i>);
+        sys.write_at&lt;[<i class="t">UInt32</i>; <i class="n">6</i>]&gt;(at, [<i class="n">0xFFFFFF41</i>, <i class="n">7</i>, <i class="n">0</i>, <i class="n">0</i>, <i class="n">5</i>, <i class="n">0</i>]);
+        <i class="k">mut</i> uart = <i class="t">Device</i>&lt;<i class="t">Uart</i>&gt;.<i class="f">at</i>(at);
+        <i class="k">val</i> (data, state, count) = uart.<i class="f">lend</i>(<i class="k">fn</i>(<i class="k">mut</i> u) {
+            <i class="k">val</i> before = (u.data.<i class="f">get</i>(), u.state.<i class="f">get</i>(), u.count.<i class="f">get</i>());
+            u.data.<i class="f">set</i>(<i class="n">0x42</i>);
+            u.control.<i class="f">set</i>(<i class="n">9</i>);
+            u.count.<i class="f">set</i>(u.count.<i class="f">get</i>() &lt;&lt; <i class="n">32</i>);
+            before
+        });
+        <i class="f">expect_eq</i>((data, state, count), (<i class="n">0x41</i>, <i class="n">7</i>, <i class="n">5</i>));
+        <i class="f">expect_eq</i>(sys.read_at&lt;[<i class="t">UInt32</i>; <i class="n">6</i>]&gt;(at), [<i class="n">0xFFFFFF42</i>, <i class="n">7</i>, <i class="n">9</i>, <i class="n">0</i>, <i class="n">0</i>, <i class="n">5</i>]);
+    }
+}</code></pre></figure><h2 id="src-flow-flow-tsr">src/flow/flow.tsr</h2><figure class="code"><pre tabindex="0"><code><i class="c">//! Several flows of code that take turns on one processor, such as the tasks of</i>
+<i class="c">//! a kernel. Each has a stack of its own.</i>
+<i class="c">//!</i>
+<i class="c">//! A switch needs the lock of the value that says who runs next, and the flow</i>
+<i class="c">//! that goes on has this lock then. So nothing can change that value while</i>
+<i class="c">//! nobody runs, and a flow never goes on in two places.</i>
+
+<i class="k">import</i> std/sys;
+
+<i class="k">import</i> ~/once.{<i class="t">Held</i>, <i class="t">Locks</i>, locks, <i class="t">Single</i>};
+
+<i class="c">/// How many flows a program can have besides the first one, for each `T`.</i>
+<i class="k">pub</i> <i class="k">val</i> <i class="t">MOST</i>: <i class="t">Int</i> = <i class="n">16</i>;
+
+<i class="c">/// With the first one.</i>
+<i class="k">val</i> <i class="t">PLACES</i>: <i class="t">Int</i> = <i class="t">MOST</i> + <i class="n">1</i>;
+
+<i class="c">/// The size of each stack.</i>
+<i class="k">pub</i> <i class="k">val</i> <i class="t">STACK</i>: <i class="t">Int</i> = <i class="n">32768</i>;
+
+<i class="c">/// The part of a stack below its limit, which the runtime uses.</i>
+<i class="k">val</i> <i class="t">REST</i>: <i class="t">Int</i> = <i class="n">8192</i>;
+
+<i class="c">/// The number of a flow whose lock is that of `T`. 0 is the one that started</i>
+<i class="c">/// the program.</i>
+<i class="k">@derive</i>(<i class="t">Plain</i>)
+<i class="k">pub</i> <i class="k">struct</i> <i class="t">Flow</i>&lt;<i class="t">T</i>&gt; { at: <i class="t">Int</i>, age: <i class="t">Int</i> }
+
+<i class="k">impl</i>&lt;<i class="t">T</i>&gt; <i class="t">Eq</i> <i class="k">for</i> <i class="t">Flow</i>&lt;<i class="t">T</i>&gt; {
+    <i class="k">fn</i> <i class="f">eq</i>(<i class="k">self</i>, other: <i class="t">Flow</i>&lt;<i class="t">T</i>&gt;) -&gt; <i class="t">Bool</i> =&gt; <i class="k">self</i>.at == other.at &amp;&amp; <i class="k">self</i>.age == other.age;
+}
+<i class="k">impl</i>&lt;<i class="t">T</i>&gt; <i class="t">Debug</i> <i class="k">for</i> <i class="t">Flow</i>&lt;<i class="t">T</i>&gt; {
+    <i class="k">fn</i> <i class="f">debug</i>(<i class="k">self</i>) -&gt; <i class="t">Str</i> =&gt; <i class="s">&quot;</i>{<i class="k">self</i>.at}<i class="s">.</i>{<i class="k">self</i>.age}<i class="s">&quot;</i>;
+}
+
+<i class="c">/// All flows of a `T`: zeros at the start, when only the first one runs.</i>
+<i class="k">@repr</i>(<i class="t">C</i>)
+<i class="k">struct</i> <i class="t">Flows</i> {
+    running: <i class="t">Int</i>,
+    <i class="c">/// For each flow: the address of the frame where it goes on, or 0.</i>
+    paused: [<i class="t">UInt</i>; <i class="t">PLACES</i>],
+    <i class="c">/// How often its place was given back.</i>
+    age: [<i class="t">Int</i>; <i class="t">PLACES</i>],
+    <i class="c">/// Whether its place is in use. The first flow has none.</i>
+    used: [<i class="t">Bool</i>; <i class="t">PLACES</i>],
+    <i class="c">/// Whether interrupts were on for the one who added it.</i>
+    were_on: [<i class="t">Bool</i>; <i class="t">PLACES</i>],
+}
+
+<i class="k">struct</i> <i class="t">FlowsOf</i>&lt;<i class="t">T</i>&gt; { all: <i class="t">Flows</i> }
+
+<i class="c">/// Whose flows the program has: the address of their `Flows`, or 0.</i>
+<i class="k">struct</i> <i class="t">Whose</i> { at: <i class="t">UInt</i> }
+
+<i class="k">struct</i> <i class="t">Stacks</i>&lt;<i class="t">T</i>&gt; { all: [[<i class="t">Byte</i>; <i class="t">STACK</i>]; <i class="t">MOST</i>] }
+
+<i class="c">/// What a new flow runs.</i>
+<i class="k">struct</i> <i class="t">Bodies</i>&lt;<i class="t">T</i>: <i class="t">Single</i>&gt; { all: [<i class="t">Option</i>&lt;<i class="k">fn</i>(<i class="k">own</i> <i class="t">Held</i>&lt;<i class="t">T</i>&gt;) -&gt; <i class="t">Never</i>&gt;; <i class="t">PLACES</i>] }
+
+<i class="c">/// Safety: the caller has the lock of `T`.</i>
+<i class="k">@system</i>
+<i class="k">fn</i> flows&lt;<i class="t">T</i>&gt;() -&gt; sys.<i class="t">PtrMut</i>&lt;<i class="t">Flows</i>&gt; {
+    <i class="c">// Safety: zeros are right at the start.</i>
+    <i class="k">@system</i> { sys.<i class="t">PtrMut</i>.<i class="f">at</i>(sys.static_of&lt;<i class="t">FlowsOf</i>&lt;<i class="t">T</i>&gt;&gt;()) }
+}
+
+<i class="c">/// The address of what a flow runs. Only `add` and `first` use it.</i>
+<i class="c">///</i>
+<i class="c">/// Safety: the caller has the lock of `T`, and `at` is a flow.</i>
+<i class="k">@system</i>
+<i class="k">fn</i> body&lt;<i class="t">T</i>: <i class="t">Single</i>&gt;(at: <i class="t">Int</i>) -&gt; sys.<i class="t">PtrMut</i>&lt;<i class="k">fn</i>(<i class="k">own</i> <i class="t">Held</i>&lt;<i class="t">T</i>&gt;) -&gt; <i class="t">Never</i>&gt; {
+    <i class="c">// Safety: the caller answers for `at`.</i>
+    <i class="k">@system</i> { sys.<i class="t">PtrMut</i>&lt;<i class="k">fn</i>(<i class="k">own</i> <i class="t">Held</i>&lt;<i class="t">T</i>&gt;) -&gt; <i class="t">Never</i>&gt;.<i class="f">at</i>(sys.static_of&lt;<i class="t">Bodies</i>&lt;<i class="t">T</i>&gt;&gt;()).<i class="f">offset</i>(at) }
+}
+
+<i class="c">/// The lowest address of the stack of a flow.</i>
+<i class="c">///</i>
+<i class="c">/// Safety: `at` is a flow, but not the first one.</i>
+<i class="k">@system</i>
+<i class="k">fn</i> stack&lt;<i class="t">T</i>&gt;(at: <i class="t">Int</i>) -&gt; <i class="t">UInt</i> {
+    <i class="c">// Safety: the caller answers for `at`.</i>
+    <i class="k">@system</i> { sys.static_of&lt;<i class="t">Stacks</i>&lt;<i class="t">T</i>&gt;&gt;(align: <i class="n">4096</i>) + <i class="t">UInt</i>((at - <i class="n">1</i>) * <i class="t">STACK</i>) }
+}
+
+<i class="k">impl</i>&lt;<i class="t">T</i>: <i class="t">Single</i>&gt; <i class="t">Flow</i>&lt;<i class="t">T</i>&gt; {
+    <i class="c">/// The one that runs. Its lock shows that no switch happens meanwhile.</i>
+    <i class="k">@no_alloc</i>
+    <i class="k">pub</i> <i class="k">fn</i> <i class="f">running</i>(lock: <i class="t">Held</i>&lt;<i class="t">T</i>&gt;) -&gt; <i class="t">Flow</i>&lt;<i class="t">T</i>&gt; {
+        _ = lock;
+        <i class="c">// Safety: the caller has the lock.</i>
+        <i class="k">@system</i> {
+            sys.<i class="f">lend_at</i>(
+                flows&lt;<i class="t">T</i>&gt;(),
+                <i class="k">fn</i>(<i class="k">mut</i> all) =&gt; <i class="t">Flow</i>&lt;<i class="t">T</i>&gt; { at: all.running, age: all.age[all.running] },
+            )
+        }
+    }
+
+    <i class="c">/// A new flow, which starts with `f` when something switches to it, and has</i>
+    <i class="c">/// the lock then. When it gives the lock back, interrupts are on if they were</i>
+    <i class="c">/// on for the caller: only a kernel knows when its table of interrupts is</i>
+    <i class="c">/// ready. Panics when there are `MOST` already, or when the program</i>
+    <i class="c">/// has flows of another value: neither would know which stack runs.</i>
+    <i class="k">@no_alloc</i>
+    <i class="k">pub</i> <i class="k">fn</i> <i class="f">add</i>(lock: <i class="t">Held</i>&lt;<i class="t">T</i>&gt;, <i class="k">own</i> f: <i class="k">fn</i>(<i class="k">own</i> <i class="t">Held</i>&lt;<i class="t">T</i>&gt;) -&gt; <i class="t">Never</i>) -&gt; <i class="t">Flow</i>&lt;<i class="t">T</i>&gt; {
+        _ = lock;
+        <i class="c">// Safety: the caller has the lock, and nobody uses the stack of a free</i>
+        <i class="c">// place. `first` never returns, so nobody has to be its caller.</i>
+        <i class="k">@system</i> {
+            <i class="k">val</i> whose = sys.static_of&lt;<i class="t">Whose</i>&gt;();
+            <i class="k">val</i> before = sys.read_at&lt;<i class="t">UInt</i>&gt;(whose);
+            <i class="f">assert</i>(before == <i class="n">0</i> || before == flows&lt;<i class="t">T</i>&gt;().<i class="f">addr</i>(), <i class="s">&quot;there are flows of another value&quot;</i>);
+            sys.write_at&lt;<i class="t">UInt</i>&gt;(whose, flows&lt;<i class="t">T</i>&gt;().<i class="f">addr</i>());
+            <i class="k">val</i> new = sys.<i class="f">lend_at</i>(flows&lt;<i class="t">T</i>&gt;(), <i class="k">fn</i>(<i class="k">mut</i> all) {
+                <i class="k">mut</i> at = <i class="n">1</i>;
+                <i class="k">while</i> at &lt;= <i class="t">MOST</i> &amp;&amp; all.used[at] { at += <i class="n">1</i>; }
+                <i class="f">assert</i>(at &lt;= <i class="t">MOST</i>, <i class="s">&quot;there are too many flows&quot;</i>);
+                all.used[at] = <i class="k">true</i>;
+                all.were_on[at] = locks&lt;<i class="t">T</i>.<i class="t">On</i>&gt;().<i class="f">read</i>().were_on;
+                <i class="k">val</i> top = stack&lt;<i class="t">T</i>&gt;(at) + <i class="t">UInt</i>(<i class="t">STACK</i>);
+                <i class="k">val</i> code: <i class="k">fn</i>() -&gt; () = first&lt;<i class="t">T</i>&gt;;
+                sys.write_at&lt;<i class="t">UInt</i>&gt;(top - <i class="n">24</i>, <i class="n">0</i>);
+                sys.write_at&lt;<i class="t">UInt</i>&gt;(top - <i class="n">16</i>, sys.bits_of&lt;<i class="k">fn</i>() -&gt; (), [<i class="t">UInt</i>; <i class="n">2</i>]&gt;(code)[<i class="n">0</i>]);
+                sys.write_at&lt;<i class="t">UInt</i>&gt;(top - <i class="n">8</i>, <i class="n">0</i>);
+                all.paused[at] = top - <i class="n">24</i>;
+                <i class="t">Flow</i>&lt;<i class="t">T</i>&gt; { at, age: all.age[at] }
+            });
+            body&lt;<i class="t">T</i>&gt;(new.at).<i class="f">write</i>(f);
+            new
+        }
+    }
+
+    <i class="c">/// Goes on with this flow, which gets the lock. Returns when something</i>
+    <i class="c">/// switches back, and has the lock again.</i>
+    <i class="c">///</i>
+    <i class="c">/// Panics when the flow has ended, runs already, or another lock is held:</i>
+    <i class="c">/// nobody could give that one back. A `drop` or `defer` that runs because of</i>
+    <i class="c">/// a panic must not switch.</i>
+    <i class="k">@no_alloc</i>
+    <i class="k">pub</i> <i class="k">fn</i> <i class="f">switch</i>(<i class="k">self</i>, <i class="k">own</i> lock: <i class="t">Held</i>&lt;<i class="t">T</i>&gt;) -&gt; <i class="t">Held</i>&lt;<i class="t">T</i>&gt; {
+        <i class="c">// Safety: the caller has the lock.</i>
+        <i class="k">@system</i> {
+            <i class="k">val</i> from = sys.<i class="f">lend_at</i>(flows&lt;<i class="t">T</i>&gt;(), <i class="k">fn</i>(<i class="k">mut</i> all) =&gt; all.running);
+            go&lt;<i class="t">T</i>&gt;(from, <i class="k">self</i>);
+        }
+        lock
+    }
+
+    <i class="c">/// Ends the running flow, and goes on with this one, which gets the lock.</i>
+    <i class="c">/// What the ended flow still owns isn&#x27;t destroyed.</i>
+    <i class="k">@no_alloc</i>
+    <i class="k">pub</i> <i class="k">fn</i> <i class="f">finish</i>(<i class="k">self</i>, <i class="k">own</i> lock: <i class="t">Held</i>&lt;<i class="t">T</i>&gt;) -&gt; <i class="t">Never</i> {
+        <i class="c">// The next flow gives it back.</i>
+        <i class="c">// Safety: the caller has the lock. The stack is in use until the switch,</i>
+        <i class="c">// but nothing else runs before.</i>
+        <i class="k">@system</i> {
+            <i class="k">val</i> from = sys.<i class="f">lend_at</i>(flows&lt;<i class="t">T</i>&gt;(), <i class="k">fn</i>(<i class="k">mut</i> all) {
+                <i class="k">val</i> from = all.running;
+                <i class="f">assert</i>(from != <i class="n">0</i>, <i class="s">&quot;the first flow can&#x27;t end&quot;</i>);
+                <i class="f">assert</i>(can_go_on&lt;<i class="t">T</i>&gt;(all, <i class="k">self</i>), <i class="s">&quot;the flow can&#x27;t go on&quot;</i>);
+                all.used[from] = <i class="k">false</i>;
+                all.age[from] += <i class="n">1</i>;
+                from
+            });
+            sys.<i class="f">forget</i>(lock);
+            go&lt;<i class="t">T</i>&gt;(from, <i class="k">self</i>);
+        }
+        <i class="f">panic</i>(<i class="s">&quot;a flow that ended goes on&quot;</i>)
+    }
+}
+
+<i class="c">/// Whether the flow is paused, and the lock of `T` is the only one.</i>
+<i class="c">///</i>
+<i class="c">/// Safety: the caller has the lock of `T`.</i>
+<i class="k">@system</i>
+<i class="k">fn</i> can_go_on&lt;<i class="t">T</i>: <i class="t">Single</i>&gt;(all: <i class="t">Flows</i>, to: <i class="t">Flow</i>&lt;<i class="t">T</i>&gt;) -&gt; <i class="t">Bool</i> {
+    <i class="c">// Safety: interrupts are off as long as the caller has the lock.</i>
+    <i class="k">@system</i> { all.age[to.at] == to.age &amp;&amp; all.paused[to.at] != <i class="n">0</i> &amp;&amp; locks&lt;<i class="t">T</i>.<i class="t">On</i>&gt;().<i class="f">read</i>().held == <i class="n">1</i> }
+}
+
+<i class="c">/// Switches from the running flow to another one, and comes back later.</i>
+<i class="c">///</i>
+<i class="c">/// Safety: the caller has the lock, and `from` is the running flow.</i>
+<i class="k">@system</i>
+<i class="k">fn</i> go&lt;<i class="t">T</i>: <i class="t">Single</i>&gt;(from: <i class="t">Int</i>, to: <i class="t">Flow</i>&lt;<i class="t">T</i>&gt;) -&gt; () {
+    <i class="c">// Safety: `to` is paused, so its frame is that of a `switch_stack` or of a</i>
+    <i class="c">// new flow. The limits belong to the running stack: 0 is below every stack,</i>
+    <i class="c">// so nothing looks at them during the switch. The third number counts the</i>
+    <i class="c">// `drop`s that run, and belongs to the stack as well.</i>
+    <i class="k">@system</i> {
+        <i class="k">val</i> next = sys.<i class="f">lend_at</i>(flows&lt;<i class="t">T</i>&gt;(), <i class="k">fn</i>(<i class="k">mut</i> all) {
+            <i class="f">assert</i>(can_go_on&lt;<i class="t">T</i>&gt;(all, to), <i class="s">&quot;the flow can&#x27;t go on&quot;</i>);
+            all.running = to.at;
+            <i class="k">val</i> next = all.paused[to.at];
+            all.paused[to.at] = <i class="n">0</i>;
+            next
+        });
+        <i class="k">val</i> held = locks&lt;<i class="t">T</i>.<i class="t">On</i>&gt;().<i class="f">read</i>();
+        <i class="k">val</i> limit = sys.read_at&lt;[<i class="t">UInt</i>; <i class="n">3</i>]&gt;(sys.<i class="f">stack_limit</i>());
+        sys.write_at&lt;[<i class="t">UInt</i>; <i class="n">2</i>]&gt;(sys.<i class="f">stack_limit</i>(), [<i class="n">0</i>, <i class="n">0</i>]);
+        <i class="k">val</i> paused = flows&lt;<i class="t">T</i>&gt;().<i class="f">addr</i>() + <i class="t">UInt</i>(sys.offset_of&lt;<i class="t">Flows</i>&gt;(<i class="s">&quot;paused&quot;</i>) + from * <i class="n">8</i>);
+        sys.<i class="f">switch_stack</i>(paused, next);
+        sys.write_at&lt;[<i class="t">UInt</i>; <i class="n">3</i>]&gt;(sys.<i class="f">stack_limit</i>(), limit);
+        <i class="c">// Whether interrupts were on belongs to the flow, not to the processor.</i>
+        locks&lt;<i class="t">T</i>.<i class="t">On</i>&gt;().<i class="f">write</i>(held);
+    }
+}
+
+<i class="c">/// The first function on the stack of a new flow.</i>
+<i class="k">fn</i> first&lt;<i class="t">T</i>: <i class="t">Single</i>&gt;() -&gt; () {
+    <i class="c">// Safety: whoever switched here had the lock, which belongs to this flow</i>
+    <i class="c">// now. Its body is there, and is taken out once.</i>
+    <i class="k">@system</i> {
+        <i class="k">val</i> (at, were_on) = sys.<i class="f">lend_at</i>(
+            flows&lt;<i class="t">T</i>&gt;(),
+            <i class="k">fn</i>(<i class="k">mut</i> all) =&gt; (all.running, all.were_on[all.running]),
+        );
+        <i class="k">val</i> limit = stack&lt;<i class="t">T</i>&gt;(at) + <i class="t">UInt</i>(<i class="t">REST</i>);
+        sys.write_at&lt;[<i class="t">UInt</i>; <i class="n">3</i>]&gt;(sys.<i class="f">stack_limit</i>(), [limit, <i class="t">UInt</i>((<i class="t">STACK</i> - <i class="t">REST</i>) / <i class="n">2</i>), <i class="n">0</i>]);
+        locks&lt;<i class="t">T</i>.<i class="t">On</i>&gt;().<i class="f">write</i>(<i class="t">Locks</i> { held: <i class="n">1</i>, were_on });
+        <i class="k">val</i> f = body&lt;<i class="t">T</i>&gt;(at).<i class="f">read</i>();
+        <i class="f">f</i>(sys.bits_of&lt;(), <i class="t">Held</i>&lt;<i class="t">T</i>&gt;&gt;(()))
+    }
+}</code></pre></figure><h2 id="src-once-once-tsr">src/once/once.tsr</h2><figure class="code"><pre tabindex="0"><code><i class="c">//! A value that exists once in the program, such as the queue of the tasks that</i>
+<i class="c">//! are ready, and the lock that belongs to it. Its type is its name.</i>
+
+<i class="k">import</i> std/sys;
+
+<i class="c">/// How a processor keeps interrupts away. A test has one of its own, because</i>
+<i class="c">/// only a kernel can use the real one.</i>
+<i class="k">pub</i> <i class="k">trait</i> <i class="t">Cpu</i> {
+    <i class="c">/// Says whether they were on.</i>
+    <i class="k">@no_alloc</i>
+    <i class="k">fn</i> <i class="f">interrupts_off</i>() -&gt; <i class="t">Bool</i>;
+
+    <i class="k">@no_alloc</i>
+    <i class="k">fn</i> <i class="f">interrupts_on</i>() -&gt; ();
+}
+
+<i class="c">/// The processor that runs the program.</i>
+<i class="k">pub</i> <i class="k">struct</i> <i class="t">Processor</i> {}
+
+<i class="k">impl</i> <i class="t">Cpu</i> <i class="k">for</i> <i class="t">Processor</i> {
+    <i class="k">fn</i> <i class="f">interrupts_off</i>() -&gt; <i class="t">Bool</i> =&gt; sys.<i class="f">interrupts_off</i>();
+
+    <i class="k">fn</i> <i class="f">interrupts_on</i>() -&gt; () {
+        <i class="c">// Safety: only `leave` calls this, when they were on before.</i>
+        <i class="k">@system</i> { sys.<i class="f">interrupts_on</i>(); }
+    }
+}
+
+<i class="c">/// A type with one value: `impl Single for ReadyQueue {}`. It is `Send`, because</i>
+<i class="c">/// interrupts and every flow use the value: an `Rc` that is copied out of it</i>
+<i class="c">/// could be counted wrongly.</i>
+<i class="k">pub</i> <i class="k">trait</i> <i class="t">Single</i>: <i class="t">Send</i> {
+    <i class="k">type</i> <i class="t">On</i>: <i class="t">Cpu</i> = <i class="t">Processor</i>;
+}
+
+<i class="k">val</i> <i class="t">EMPTY</i>: <i class="t">UInt</i> = <i class="n">0</i>;
+<i class="k">val</i> <i class="t">FREE</i>: <i class="t">UInt</i> = <i class="n">1</i>;
+<i class="k">val</i> <i class="t">IN_USE</i>: <i class="t">UInt</i> = <i class="n">2</i>;
+
+<i class="c">/// Whether there is a `T`, and whether its lock is held.</i>
+<i class="k">struct</i> <i class="t">State</i>&lt;<i class="t">T</i>&gt; { <i class="k">is</i>: <i class="t">UInt</i> }
+
+<i class="c">/// How many locks of the processor are held, and whether interrupts were on</i>
+<i class="c">/// before the first.</i>
+<i class="k">pub</i>(<i class="k">pkg</i>) <i class="k">struct</i> <i class="t">Locks</i>&lt;<i class="t">C</i>&gt; { <i class="k">pub</i> held: <i class="t">Int</i>, <i class="k">pub</i> were_on: <i class="t">Bool</i> }
+
+<i class="c">/// Where the value is. Nothing may look at it before `start` wrote it, and then</i>
+<i class="c">/// only who has the lock.</i>
+<i class="k">fn</i> place&lt;<i class="t">T</i>&gt;() -&gt; sys.<i class="t">PtrMut</i>&lt;<i class="t">T</i>&gt; {
+    <i class="c">// Safety: only the address is computed.</i>
+    <i class="k">@system</i> { sys.<i class="t">PtrMut</i>.<i class="f">at</i>(sys.static_of&lt;<i class="t">T</i>&gt;()) }
+}
+
+<i class="c">/// Safety: interrupts are off.</i>
+<i class="k">@system</i>
+<i class="k">pub</i>(<i class="k">pkg</i>) <i class="k">fn</i> locks&lt;<i class="t">C</i>&gt;() -&gt; sys.<i class="t">PtrMut</i>&lt;<i class="t">Locks</i>&lt;<i class="t">C</i>&gt;&gt; {
+    <i class="c">// Safety: zeros mean that no lock is held.</i>
+    <i class="k">@system</i> { sys.<i class="t">PtrMut</i>.<i class="f">at</i>(sys.static_of&lt;<i class="t">Locks</i>&lt;<i class="t">C</i>&gt;&gt;()) }
+}
+
+<i class="k">fn</i> enter&lt;<i class="t">C</i>: <i class="t">Cpu</i>&gt;() -&gt; () {
+    <i class="k">val</i> on = <i class="t">C</i>.<i class="f">interrupts_off</i>();
+    <i class="c">// Safety: they are off now.</i>
+    <i class="k">@system</i> {
+        <i class="k">val</i> l = locks&lt;<i class="t">C</i>&gt;().<i class="f">read</i>();
+        locks&lt;<i class="t">C</i>&gt;().<i class="f">write</i>(<i class="t">Locks</i> {
+            held: l.held + <i class="n">1</i>,
+            were_on: <i class="k">if</i> l.held == <i class="n">0</i> { on } <i class="k">else</i> { l.were_on },
+        });
+    }
+}
+
+<i class="c">/// Safety: it belongs to an `enter`.</i>
+<i class="k">@system</i>
+<i class="k">fn</i> leave&lt;<i class="t">C</i>: <i class="t">Cpu</i>&gt;() -&gt; () {
+    <i class="c">// Safety: they are off until the last lock is given back.</i>
+    <i class="k">@system</i> {
+        <i class="k">val</i> l = locks&lt;<i class="t">C</i>&gt;().<i class="f">read</i>();
+        locks&lt;<i class="t">C</i>&gt;().<i class="f">write</i>(<i class="t">Locks</i> { held: l.held - <i class="n">1</i>, were_on: l.were_on });
+        <i class="k">if</i> l.held == <i class="n">1</i> &amp;&amp; l.were_on { <i class="t">C</i>.<i class="f">interrupts_on</i>(); }
+    }
+}
+
+<i class="c">/// The one value of the type `T`.</i>
+<i class="k">pub</i> <i class="k">struct</i> <i class="t">Once</i>&lt;<i class="t">T</i>&gt; {}
+
+<i class="k">impl</i>&lt;<i class="t">T</i>: <i class="t">Single</i>&gt; <i class="t">Once</i>&lt;<i class="t">T</i>&gt; {
+    <i class="c">/// Puts the value in. Panics when there is one already.</i>
+    <i class="k">@no_alloc</i>
+    <i class="k">pub</i> <i class="k">fn</i> <i class="f">start</i>(<i class="k">own</i> x: <i class="t">T</i>) -&gt; () {
+        <i class="c">// Safety: nothing else uses the place while its state is `IN_USE`.</i>
+        <i class="k">@system</i> {
+            <i class="k">val</i> before = sys.atomic_compare_swap&lt;<i class="t">UInt</i>&gt;(state_of&lt;<i class="t">T</i>&gt;(), expected: <i class="t">EMPTY</i>, new: <i class="t">IN_USE</i>);
+            <i class="f">assert</i>(before == <i class="t">EMPTY</i>, <i class="s">&quot;the value was started already&quot;</i>);
+            place&lt;<i class="t">T</i>&gt;().<i class="f">write</i>(x);
+            sys.atomic_store&lt;<i class="t">UInt</i>&gt;(state_of&lt;<i class="t">T</i>&gt;(), <i class="t">FREE</i>);
+        }
+    }
+
+    <i class="c">/// Lends the value to `f`. No interrupt comes until `f` ends.</i>
+    <i class="k">@no_alloc</i>
+    <i class="k">pub</i> <i class="k">fn</i> lend&lt;<i class="t">R</i>, <i class="t">E</i>: <i class="t">Error</i>&gt;(f: <i class="k">fn</i>(<i class="k">mut</i> <i class="t">T</i>) -&gt; <i class="t">R</i> <i class="k">fails</i> <i class="t">E</i>) -&gt; <i class="t">R</i> <i class="k">fails</i> <i class="t">E</i> {
+        <i class="k">mut</i> held = <i class="t">Once</i>&lt;<i class="t">T</i>&gt;.<i class="f">hold</i>();
+        <i class="k">try</i> held.<i class="f">lend</i>(f)
+    }
+
+    <i class="c">/// Takes the lock until the result is destroyed. Panics when it is held</i>
+    <i class="c">/// already: on one processor, waiting for it would never end.</i>
+    <i class="k">@no_alloc</i>
+    <i class="k">pub</i> <i class="k">fn</i> <i class="f">hold</i>() -&gt; <i class="t">Held</i>&lt;<i class="t">T</i>&gt; {
+        enter&lt;<i class="t">T</i>.<i class="t">On</i>&gt;();
+        <i class="c">// Safety: the state is only used in one step.</i>
+        <i class="k">val</i> before = <i class="k">@system</i> {
+            sys.atomic_compare_swap&lt;<i class="t">UInt</i>&gt;(state_of&lt;<i class="t">T</i>&gt;(), expected: <i class="t">FREE</i>, new: <i class="t">IN_USE</i>)
+        };
+        <i class="k">if</i> before != <i class="t">FREE</i> {
+            <i class="c">// Safety: it belongs to the `enter` above.</i>
+            <i class="k">@system</i> { leave&lt;<i class="t">T</i>.<i class="t">On</i>&gt;(); }
+            <i class="f">panic</i>(<i class="k">if</i> before == <i class="t">EMPTY</i> { <i class="s">&quot;the value wasn&#x27;t started&quot;</i> } <i class="k">else</i> { <i class="s">&quot;the value is in use&quot;</i> });
+        }
+        <i class="t">Held</i> { taken: () }
+    }
+}
+
+<i class="k">fn</i> state_of&lt;<i class="t">T</i>&gt;() -&gt; <i class="t">UInt</i> {
+    <i class="c">// Safety: only the address is computed.</i>
+    <i class="k">@system</i> { sys.static_of&lt;<i class="t">State</i>&lt;<i class="t">T</i>&gt;&gt;(align: <i class="n">8</i>) }
+}
+
+<i class="c">/// The lock of the one `T`. It can be moved to another function, or kept while</i>
+<i class="c">/// the processor goes to another task.</i>
+<i class="k">pub</i> <i class="k">struct</i> <i class="t">Held</i>&lt;<i class="t">T</i>: <i class="t">Single</i>&gt; {
+    <i class="c">/// Only this module can make one.</i>
+    taken: (),
+}
+
+<i class="k">impl</i>&lt;<i class="t">T</i>: <i class="t">Single</i>&gt; <i class="t">Held</i>&lt;<i class="t">T</i>&gt; {
+    <i class="k">@no_alloc</i>
+    <i class="k">pub</i> <i class="k">fn</i> lend&lt;<i class="t">R</i>, <i class="t">E</i>: <i class="t">Error</i>&gt;(<i class="k">mut</i> <i class="k">self</i>, f: <i class="k">fn</i>(<i class="k">mut</i> <i class="t">T</i>) -&gt; <i class="t">R</i> <i class="k">fails</i> <i class="t">E</i>) -&gt; <i class="t">R</i> <i class="k">fails</i> <i class="t">E</i> {
+        <i class="c">// Safety: who has the lock is the only one that uses the value, and</i>
+        <i class="c">// `self` is lent as long as the value is.</i>
+        <i class="k">@system</i> { <i class="k">try</i> sys.<i class="f">lend_at</i>(place&lt;<i class="t">T</i>&gt;(), f) }
+    }
+}
+
+<i class="k">impl</i>&lt;<i class="t">T</i>: <i class="t">Single</i>&gt; <i class="t">Drop</i> <i class="k">for</i> <i class="t">Held</i>&lt;<i class="t">T</i>&gt; {
+    <i class="k">fn</i> <i class="f">drop</i>(<i class="k">mut</i> <i class="k">self</i>) -&gt; () {
+        <i class="c">// Safety: the lock was held, and its `enter` came with it.</i>
+        <i class="k">@system</i> {
+            sys.atomic_store&lt;<i class="t">UInt</i>&gt;(state_of&lt;<i class="t">T</i>&gt;(), <i class="t">FREE</i>);
+            leave&lt;<i class="t">T</i>.<i class="t">On</i>&gt;();
+        }
+    }
+}</code></pre></figure><h2 id="src-once-once_test-tsr">src/once/once_test.tsr</h2><figure class="code"><pre tabindex="0"><code><i class="k">import</i> std/sys;
+
+<i class="c">/// Whether interrupts are on for `C`, starting with &quot;no&quot;.</i>
+<i class="k">struct</i> <i class="t">On</i>&lt;<i class="t">C</i>&gt; { <i class="k">is</i>: <i class="t">Bool</i> }
+
+<i class="k">fn</i> on&lt;<i class="t">C</i>&gt;() -&gt; sys.<i class="t">PtrMut</i>&lt;<i class="t">Bool</i>&gt; {
+    <i class="c">// Safety: zero is `false`, and each test has a `C` of its own.</i>
+    <i class="k">@system</i> { sys.<i class="t">PtrMut</i>.<i class="f">at</i>(sys.static_of&lt;<i class="t">On</i>&lt;<i class="t">C</i>&gt;&gt;()) }
+}
+
+<i class="c">// Safety: as for `on`.</i>
+<i class="k">fn</i> is_on&lt;<i class="t">C</i>&gt;() -&gt; <i class="t">Bool</i> =&gt; <i class="k">@system</i> { on&lt;<i class="t">C</i>&gt;().<i class="f">read</i>() };
+
+<i class="k">fn</i> turn&lt;<i class="t">C</i>&gt;(to: <i class="t">Bool</i>) -&gt; <i class="t">Bool</i> {
+    <i class="k">val</i> before = is_on&lt;<i class="t">C</i>&gt;();
+    <i class="c">// Safety: as for `on`.</i>
+    <i class="k">@system</i> { on&lt;<i class="t">C</i>&gt;().<i class="f">write</i>(to); }
+    before
+}
+
+<i class="k">struct</i> <i class="t">First</i> {}
+<i class="k">impl</i> <i class="t">Cpu</i> <i class="k">for</i> <i class="t">First</i> {
+    <i class="k">fn</i> <i class="f">interrupts_off</i>() -&gt; <i class="t">Bool</i> =&gt; turn&lt;<i class="t">First</i>&gt;(<i class="k">false</i>);
+    <i class="k">fn</i> <i class="f">interrupts_on</i>() -&gt; () {
+        _ = turn&lt;<i class="t">First</i>&gt;(<i class="k">true</i>);
+    }
+}
+<i class="k">struct</i> <i class="t">Queue</i> { tasks: <i class="t">List</i>&lt;<i class="t">Int</i>&gt; }
+<i class="k">impl</i> <i class="t">Single</i> <i class="k">for</i> <i class="t">Queue</i> {
+    <i class="k">type</i> <i class="t">On</i> = <i class="t">First</i>;
+}
+<i class="k">struct</i> <i class="t">Clock</i> { ticks: <i class="t">Int</i> }
+<i class="k">impl</i> <i class="t">Single</i> <i class="k">for</i> <i class="t">Clock</i> {
+    <i class="k">type</i> <i class="t">On</i> = <i class="t">First</i>;
+}
+
+<i class="k">fn</i> <i class="f">pass_on</i>(<i class="k">own</i> h: <i class="t">Held</i>&lt;<i class="t">Queue</i>&gt;) -&gt; <i class="t">Int</i> {
+    <i class="k">mut</i> mine = h;
+    mine.<i class="f">lend</i>(<i class="k">fn</i>(<i class="k">mut</i> q) {
+        q.tasks.<i class="f">push</i>(<i class="n">9</i>);
+        q.tasks.<i class="f">len</i>()
+    })
+}
+
+<i class="k">test</i> <i class="s">&quot;a value is lent, one at a time, without interrupts&quot;</i> {
+    <i class="f">expect</i>(<i class="f">isolate</i>(<i class="k">fn</i>() { <i class="t">Once</i>&lt;<i class="t">Queue</i>&gt;.<i class="f">lend</i>(<i class="k">fn</i>(<i class="k">mut</i> q) { q.tasks.<i class="f">clear</i>(); }); }) <i class="k">is</i> <i class="f">err</i>(_));
+    _ = turn&lt;<i class="t">First</i>&gt;(<i class="k">true</i>);
+    <i class="t">Once</i>&lt;<i class="t">Queue</i>&gt;.<i class="f">start</i>(<i class="t">Queue</i> { tasks: [<i class="n">1</i>] });
+    <i class="t">Once</i>&lt;<i class="t">Clock</i>&gt;.<i class="f">start</i>(<i class="t">Clock</i> { ticks: <i class="n">5</i> });
+    <i class="f">expect</i>(<i class="f">isolate</i>(<i class="k">fn</i>() =&gt; <i class="t">Once</i>&lt;<i class="t">Clock</i>&gt;.<i class="f">start</i>(<i class="t">Clock</i> { ticks: <i class="n">6</i> })) <i class="k">is</i> <i class="f">err</i>(_));
+    <i class="c">// Two different ones at the same time, given back in any order.</i>
+    <i class="t">Once</i>&lt;<i class="t">Clock</i>&gt;.<i class="f">lend</i>(<i class="k">fn</i>(<i class="k">mut</i> c) {
+        c.ticks += <i class="n">1</i>;
+        <i class="t">Once</i>&lt;<i class="t">Queue</i>&gt;.<i class="f">lend</i>(<i class="k">fn</i>(<i class="k">mut</i> q) {
+            q.tasks.<i class="f">push</i>(c.ticks);
+            <i class="f">expect</i>(!is_on&lt;<i class="t">First</i>&gt;());
+        });
+        <i class="f">expect</i>(!is_on&lt;<i class="t">First</i>&gt;());
+    });
+    <i class="f">expect</i>(is_on&lt;<i class="t">First</i>&gt;());
+    <i class="k">val</i> a = <i class="t">Once</i>&lt;<i class="t">Queue</i>&gt;.<i class="f">hold</i>();
+    <i class="k">val</i> b = <i class="t">Once</i>&lt;<i class="t">Clock</i>&gt;.<i class="f">hold</i>();
+    { <i class="k">val</i> gone = a; }
+    <i class="f">expect</i>(!is_on&lt;<i class="t">First</i>&gt;());
+    { <i class="k">val</i> gone = b; }
+    <i class="f">expect</i>(is_on&lt;<i class="t">First</i>&gt;());
+    <i class="c">// The lock moves to another function, which gives it back.</i>
+    <i class="f">expect_eq</i>(<i class="f">pass_on</i>(<i class="t">Once</i>&lt;<i class="t">Queue</i>&gt;.<i class="f">hold</i>()), <i class="n">3</i>);
+    <i class="f">expect</i>(is_on&lt;<i class="t">First</i>&gt;());
+    <i class="c">// The same value inside itself, and a panic: both give the locks back.</i>
+    <i class="f">expect</i>(
+        <i class="f">isolate</i>(<i class="k">fn</i>() {
+            <i class="t">Once</i>&lt;<i class="t">Queue</i>&gt;.<i class="f">lend</i>(<i class="k">fn</i>(<i class="k">mut</i> q) {
+                <i class="t">Once</i>&lt;<i class="t">Queue</i>&gt;.<i class="f">lend</i>(<i class="k">fn</i>(<i class="k">mut</i> r) { r.tasks.<i class="f">push</i>(q.tasks.<i class="f">len</i>()); });
+            });
+        }) <i class="k">is</i> <i class="f">err</i>(_),
+    );
+    <i class="f">expect</i>(is_on&lt;<i class="t">First</i>&gt;());
+    <i class="f">expect</i>(
+        <i class="f">isolate</i>(<i class="k">fn</i>() {
+            <i class="t">Once</i>&lt;<i class="t">Queue</i>&gt;.<i class="f">lend</i>(<i class="k">fn</i>(<i class="k">mut</i> q) {
+                q.tasks.<i class="f">push</i>(<i class="n">1</i>);
+                _ = q.tasks[<i class="n">99</i>];
+            });
+        }) <i class="k">is</i> <i class="f">err</i>(_),
+    );
+    <i class="f">expect</i>(is_on&lt;<i class="t">First</i>&gt;());
+    <i class="f">expect_eq</i>(<i class="t">Once</i>&lt;<i class="t">Queue</i>&gt;.<i class="f">lend</i>(<i class="k">fn</i>(<i class="k">mut</i> q) =&gt; q.tasks.<i class="f">copy</i>()), [<i class="n">1</i>, <i class="n">6</i>, <i class="n">9</i>, <i class="n">1</i>]);
+    <i class="c">// What was off before stays off.</i>
+    _ = turn&lt;<i class="t">First</i>&gt;(<i class="k">false</i>);
+    <i class="t">Once</i>&lt;<i class="t">Queue</i>&gt;.<i class="f">lend</i>(<i class="k">fn</i>(<i class="k">mut</i> q) { q.tasks.<i class="f">clear</i>(); });
+    <i class="f">expect</i>(!is_on&lt;<i class="t">First</i>&gt;());
+}
+
+<i class="k">@derive</i>(<i class="t">Error</i>, <i class="t">Debug</i>)
+@{ msg: <i class="s">&quot;no&quot;</i> }
+<i class="k">struct</i> <i class="t">No</i> {}
+
+<i class="k">struct</i> <i class="t">Second</i> {}
+<i class="k">impl</i> <i class="t">Cpu</i> <i class="k">for</i> <i class="t">Second</i> {
+    <i class="k">fn</i> <i class="f">interrupts_off</i>() -&gt; <i class="t">Bool</i> =&gt; turn&lt;<i class="t">Second</i>&gt;(<i class="k">false</i>);
+    <i class="k">fn</i> <i class="f">interrupts_on</i>() -&gt; () {
+        _ = turn&lt;<i class="t">Second</i>&gt;(<i class="k">true</i>);
+    }
+}
+<i class="k">struct</i> <i class="t">Money</i> { all: <i class="t">Int</i> }
+<i class="k">impl</i> <i class="t">Single</i> <i class="k">for</i> <i class="t">Money</i> {
+    <i class="k">type</i> <i class="t">On</i> = <i class="t">Second</i>;
+}
+
+<i class="k">test</i> <i class="s">&quot;a failure gives the lock back&quot;</i> {
+    _ = turn&lt;<i class="t">Second</i>&gt;(<i class="k">true</i>);
+    <i class="t">Once</i>&lt;<i class="t">Money</i>&gt;.<i class="f">start</i>(<i class="t">Money</i> { all: <i class="n">3</i> });
+    <i class="k">val</i> pay = <i class="k">fn</i>(n: <i class="t">Int</i>) -&gt; <i class="t">Int</i> <i class="k">fails</i> <i class="t">No</i> {
+        <i class="k">try</i> <i class="t">Once</i>&lt;<i class="t">Money</i>&gt;.<i class="f">lend</i>(<i class="k">fn</i>(<i class="k">mut</i> m) -&gt; <i class="t">Int</i> <i class="k">fails</i> <i class="t">No</i> {
+            <i class="k">if</i> m.all &lt; n { <i class="k">fail</i> <i class="t">No</i> {} }
+            m.all -= n;
+            m.all
+        })
+    };
+    <i class="f">expect_eq</i>((<i class="f">pay</i>(<i class="n">5</i>) <i class="k">catch</i> -<i class="n">1</i>, <i class="f">pay</i>(<i class="n">2</i>) <i class="k">catch</i> -<i class="n">1</i>, is_on&lt;<i class="t">Second</i>&gt;()), (-<i class="n">1</i>, <i class="n">1</i>, <i class="k">true</i>));
+}</code></pre></figure><h2 id="src-pages-pages-tsr">src/pages/pages.tsr</h2><figure class="code"><pre tabindex="0"><code><i class="c">//! Pages of memory that have an owner, and the tables that say at which address a</i>
+<i class="c">//! program sees them.</i>
+<i class="c">//!</i>
+<i class="c">//! A `Frame` is a page of the physical memory. Mapping it moves it into a</i>
+<i class="c">//! `Space`, and unmapping it gives it back. So a page is never free and mapped at</i>
+<i class="c">//! the same time.</i>
+
+<i class="k">import</i> std/sys;
+
+<i class="k">import</i> ~/once.{<i class="t">Cpu</i>, <i class="t">Once</i>, <i class="t">Processor</i>, <i class="t">Single</i>};
+
+<i class="k">pub</i> <i class="k">val</i> <i class="t">PAGE</i>: <i class="t">UInt</i> = <i class="n">4096</i>;
+
+<i class="c">/// What the processor does with tables of pages. A test has one of its own.</i>
+<i class="k">pub</i> <i class="k">trait</i> <i class="t">Machine</i>: <i class="t">Cpu</i> {
+    <i class="c">/// Looks up this page again.</i>
+    <i class="k">@no_alloc</i>
+    <i class="k">fn</i> <i class="f">forget_page</i>(at: <i class="t">UInt</i>) -&gt; ();
+
+    <i class="c">/// The first table in use.</i>
+    <i class="k">@no_alloc</i>
+    <i class="k">fn</i> <i class="f">root</i>() -&gt; <i class="t">UInt</i>;
+
+    <i class="c">/// Uses another one.</i>
+    <i class="c">///</i>
+    <i class="c">/// Safety: it is right, and has the kernel where it is now.</i>
+    <i class="k">@no_alloc</i>
+    <i class="k">@system</i>
+    <i class="k">fn</i> <i class="f">use_root</i>(at: <i class="t">UInt</i>) -&gt; ();
+}
+
+<i class="k">impl</i> <i class="t">Machine</i> <i class="k">for</i> <i class="t">Processor</i> {
+    <i class="k">fn</i> <i class="f">forget_page</i>(at: <i class="t">UInt</i>) -&gt; () {
+        sys.<i class="f">forget_page</i>(at);
+    }
+
+    <i class="c">// Safety: reading it changes nothing.</i>
+    <i class="k">fn</i> <i class="f">root</i>() -&gt; <i class="t">UInt</i> =&gt; <i class="k">@system</i> { sys.<i class="f">read_control</i>(<i class="n">3</i>) / <i class="t">PAGE</i> * <i class="t">PAGE</i> };
+
+    <i class="c">/// Safety: as in the trait.</i>
+    <i class="k">@system</i>
+    <i class="k">fn</i> <i class="f">use_root</i>(at: <i class="t">UInt</i>) -&gt; () {
+        <i class="c">// Safety: the caller answers for the table.</i>
+        <i class="k">@system</i> { sys.<i class="f">write_control</i>(<i class="n">3</i>, at); }
+    }
+}
+
+<i class="c">// ---- Frames ------------------------------------------------------------------------</i>
+
+<i class="c">/// The free pages. The first number of each is the physical address of the next</i>
+<i class="c">/// one, or 0.</i>
+<i class="k">pub</i> <i class="k">struct</i> <i class="t">Frames</i>&lt;<i class="t">M</i>&gt; { first: <i class="t">UInt</i>, free: <i class="t">Int</i>, window: <i class="t">UInt</i>, root: <i class="t">UInt</i> }
+
+<i class="k">impl</i>&lt;<i class="t">M</i>: <i class="t">Machine</i>&gt; <i class="t">Single</i> <i class="k">for</i> <i class="t">Frames</i>&lt;<i class="t">M</i>&gt; {
+    <i class="k">type</i> <i class="t">On</i> = <i class="t">M</i>;
+}
+
+<i class="c">/// A page of the physical memory, which belongs to whoever has this value. When</i>
+<i class="c">/// it is destroyed, the page is free.</i>
+<i class="k">pub</i> <i class="k">struct</i> <i class="t">Frame</i>&lt;<i class="t">M</i>: <i class="t">Machine</i>&gt; { at: <i class="t">UInt</i> }
+
+<i class="c">/// Starts the memory of a kernel, without pages.</i>
+<i class="c">///</i>
+<i class="c">/// Safety: all physical memory that the program uses for pages can be read and</i>
+<i class="c">/// written at its address plus `window`. The table in use has this window, the</i>
+<i class="c">/// program and its stacks in the upper half of the addresses, and stays as it is.</i>
+<i class="c">/// The processor knows pages that can&#x27;t be run.</i>
+<i class="k">@system</i>
+<i class="k">pub</i> <i class="k">fn</i> start_frames&lt;<i class="t">M</i>: <i class="t">Machine</i>&gt;(window: <i class="t">UInt</i>) -&gt; () {
+    <i class="t">Once</i>&lt;<i class="t">Frames</i>&lt;<i class="t">M</i>&gt;&gt;.<i class="f">start</i>(<i class="t">Frames</i> { first: <i class="n">0</i>, free: <i class="n">0</i>, window, root: <i class="t">M</i>.<i class="f">root</i>() });
+}
+
+<i class="c">/// Adds `count` pages of physical memory.</i>
+<i class="c">///</i>
+<i class="c">/// Safety: nothing else uses them, and `at` is a multiple of 4096 above 0.</i>
+<i class="k">@system</i>
+<i class="k">pub</i> <i class="k">fn</i> add_frames&lt;<i class="t">M</i>: <i class="t">Machine</i>&gt;(at: <i class="t">UInt</i>, count: <i class="t">Int</i>) -&gt; () {
+    <i class="k">for</i> i <i class="k">in</i> <i class="n">0..count</i> { _ = <i class="t">Frame</i>&lt;<i class="t">M</i>&gt; { at: at + <i class="t">UInt</i>(i) * <i class="t">PAGE</i> }; }
+}
+
+<i class="c">/// How many pages are free.</i>
+<i class="k">@no_alloc</i>
+<i class="k">pub</i> <i class="k">fn</i> free_frames&lt;<i class="t">M</i>: <i class="t">Machine</i>&gt;() -&gt; <i class="t">Int</i> =&gt; <i class="t">Once</i>&lt;<i class="t">Frames</i>&lt;<i class="t">M</i>&gt;&gt;.<i class="f">lend</i>(<i class="k">fn</i>(<i class="k">mut</i> f) =&gt; f.free);
+
+<i class="k">fn</i> window&lt;<i class="t">M</i>: <i class="t">Machine</i>&gt;() -&gt; <i class="t">UInt</i> =&gt; <i class="t">Once</i>&lt;<i class="t">Frames</i>&lt;<i class="t">M</i>&gt;&gt;.<i class="f">lend</i>(<i class="k">fn</i>(<i class="k">mut</i> f) =&gt; f.window);
+
+<i class="k">impl</i>&lt;<i class="t">M</i>: <i class="t">Machine</i>&gt; <i class="t">Frame</i>&lt;<i class="t">M</i>&gt; {
+    <i class="c">/// A free page, filled with zeros.</i>
+    <i class="k">@no_alloc</i>
+    <i class="k">pub</i> <i class="k">fn</i> <i class="f">new</i>() -&gt; <i class="t">Option</i>&lt;<i class="t">Frame</i>&lt;<i class="t">M</i>&gt;&gt; {
+        <i class="k">val</i> at = <i class="t">Once</i>&lt;<i class="t">Frames</i>&lt;<i class="t">M</i>&gt;&gt;.<i class="f">lend</i>(<i class="k">fn</i>(<i class="k">mut</i> f) {
+            <i class="k">val</i> at = f.first;
+            <i class="k">if</i> at != <i class="n">0</i> {
+                <i class="c">// Safety: the page is free, so only this list uses it.</i>
+                f.first = <i class="k">@system</i> { sys.read_at&lt;<i class="t">UInt</i>&gt;(at + f.window) };
+                f.free -= <i class="n">1</i>;
+            }
+            at
+        });
+        <i class="k">if</i> at == <i class="n">0</i> { <i class="k">return</i> <i class="k">none</i>; }
+        <i class="k">mut</i> frame = <i class="t">Frame</i>&lt;<i class="t">M</i>&gt; { at };
+        frame.<i class="f">lend</i>(<i class="k">fn</i>(<i class="k">mut</i> all) { all = [<i class="n">0</i>; <i class="n">512</i>]; });
+        <i class="f">some</i>(frame)
+    }
+
+    <i class="c">/// Its physical address, such as for a device.</i>
+    <i class="k">pub</i> <i class="k">fn</i> <i class="f">address</i>(<i class="k">self</i>) -&gt; <i class="t">UInt</i> =&gt; <i class="k">self</i>.at;
+
+    <i class="c">/// Lends the content.</i>
+    <i class="k">@no_alloc</i>
+    <i class="k">pub</i> <i class="k">fn</i> lend&lt;<i class="t">R</i>, <i class="t">E</i>: <i class="t">Error</i>&gt;(<i class="k">mut</i> <i class="k">self</i>, f: <i class="k">fn</i>(<i class="k">mut</i> [<i class="t">UInt</i>; <i class="n">512</i>]) -&gt; <i class="t">R</i> <i class="k">fails</i> <i class="t">E</i>) -&gt; <i class="t">R</i> <i class="k">fails</i> <i class="t">E</i> {
+        <i class="c">// Safety: the page belongs to `self`, and every number is right.</i>
+        <i class="k">@system</i> { <i class="k">try</i> sys.<i class="f">lend_at</i>(sys.<i class="t">PtrMut</i>&lt;[<i class="t">UInt</i>; <i class="n">512</i>]&gt;.<i class="f">at</i>(<i class="k">self</i>.at + window&lt;<i class="t">M</i>&gt;()), f) }
+    }
+}
+
+<i class="k">impl</i>&lt;<i class="t">M</i>: <i class="t">Machine</i>&gt; <i class="t">Drop</i> <i class="k">for</i> <i class="t">Frame</i>&lt;<i class="t">M</i>&gt; {
+    <i class="k">fn</i> <i class="f">drop</i>(<i class="k">mut</i> <i class="k">self</i>) -&gt; () {
+        <i class="k">val</i> at = <i class="k">self</i>.at;
+        <i class="t">Once</i>&lt;<i class="t">Frames</i>&lt;<i class="t">M</i>&gt;&gt;.<i class="f">lend</i>(<i class="k">fn</i>(<i class="k">mut</i> f) {
+            <i class="c">// Safety: nobody has the page any more.</i>
+            <i class="k">@system</i> { sys.write_at&lt;<i class="t">UInt</i>&gt;(at + f.window, f.first); }
+            f.first = at;
+            f.free += <i class="n">1</i>;
+        });
+    }
+}
+
+<i class="c">// ---- Spaces ------------------------------------------------------------------------</i>
+
+<i class="c">/// What a program can do with a page. It can always read it.</i>
+<i class="k">@derive</i>(<i class="t">Plain</i>, <i class="t">Eq</i>, <i class="t">Debug</i>)
+<i class="k">pub</i> <i class="k">struct</i> <i class="t">Rights</i> { <i class="k">pub</i> write: <i class="t">Bool</i>, <i class="k">pub</i> run: <i class="t">Bool</i> }
+
+<i class="k">@derive</i>(<i class="t">Error</i>, <i class="t">Eq</i>, <i class="t">Debug</i>)
+<i class="k">pub</i> <i class="k">enum</i> <i class="t">MapError</i> {
+    <i class="c">/// The address isn&#x27;t that of a page in the lower half.</i>
+    @{ msg: <i class="s">&quot;no page of a program has this address&quot;</i> }
+    <i class="t">NoPage</i>,
+    @{ msg: <i class="s">&quot;the address is in use&quot;</i> }
+    <i class="t">InUse</i>,
+    @{ msg: <i class="s">&quot;no page is free&quot;</i> }
+    <i class="t">NoMemory</i>,
+}
+
+<i class="c">/// The addresses of one program: which page is at which address in the lower</i>
+<i class="c">/// half. The upper half is that of the kernel, the same in every space.</i>
+<i class="k">pub</i> <i class="k">struct</i> <i class="t">Space</i>&lt;<i class="t">M</i>: <i class="t">Machine</i>&gt; { root: <i class="t">Frame</i>&lt;<i class="t">M</i>&gt; }
+
+<i class="k">val</i> <i class="t">PRESENT</i>: <i class="t">UInt</i> = <i class="n">1</i>;
+<i class="k">val</i> <i class="t">WRITE</i>: <i class="t">UInt</i> = <i class="n">2</i>;
+<i class="k">val</i> <i class="t">USER</i>: <i class="t">UInt</i> = <i class="n">4</i>;
+<i class="k">val</i> <i class="t">NO_RUN</i>: <i class="t">UInt</i> = <i class="n">1</i> &lt;&lt; <i class="n">63</i>;
+<i class="k">val</i> <i class="t">ADDRESS</i>: <i class="t">UInt</i> = <i class="n">0x000F_FFFF_FFFF_F000</i>;
+
+<i class="c">/// Which entry an address has in a table. Level 0 has the pages.</i>
+<i class="k">fn</i> <i class="f">index</i>(at: <i class="t">UInt</i>, level: <i class="t">Int</i>) -&gt; <i class="t">Int</i> =&gt; <i class="t">Int</i>((at &gt;&gt; (<i class="n">12</i> + level * <i class="n">9</i>)) % <i class="n">512</i>);
+
+<i class="c">/// The entry of a table. `window` is asked for once and then passed, because</i>
+<i class="c">/// that takes a lock.</i>
+<i class="c">///</i>
+<i class="c">/// Safety: `table` is the address of a table of a space that the caller has.</i>
+<i class="k">@system</i>
+<i class="k">fn</i> <i class="f">entry</i>(window: <i class="t">UInt</i>, table: <i class="t">UInt</i>, i: <i class="t">Int</i>) -&gt; sys.<i class="t">PtrMut</i>&lt;<i class="t">UInt</i>&gt; {
+    <i class="c">// Safety: a table has 512 entries.</i>
+    <i class="k">@system</i> { sys.<i class="t">PtrMut</i>&lt;<i class="t">UInt</i>&gt;.<i class="f">at</i>(table + window).<i class="f">offset</i>(i) }
+}
+
+<i class="k">impl</i>&lt;<i class="t">M</i>: <i class="t">Machine</i>&gt; <i class="t">Space</i>&lt;<i class="t">M</i>&gt; {
+    <i class="c">/// An empty one, or `none` when no page is free.</i>
+    <i class="k">@no_alloc</i>
+    <i class="k">pub</i> <i class="k">fn</i> <i class="f">new</i>() -&gt; <i class="t">Option</i>&lt;<i class="t">Space</i>&lt;<i class="t">M</i>&gt;&gt; {
+        <i class="k">mut</i> root = <i class="k">try</i> <i class="t">Frame</i>&lt;<i class="t">M</i>&gt;.<i class="f">new</i>();
+        <i class="k">val</i> kernel = <i class="t">Once</i>&lt;<i class="t">Frames</i>&lt;<i class="t">M</i>&gt;&gt;.<i class="f">lend</i>(<i class="k">fn</i>(<i class="k">mut</i> f) =&gt; f.root + f.window);
+        root.<i class="f">lend</i>(<i class="k">fn</i>(<i class="k">mut</i> all) {
+            <i class="c">// Safety: the kernel&#x27;s first table stays where it is.</i>
+            <i class="k">for</i> i <i class="k">in</i> <i class="n">256..512</i> { all[i] = <i class="k">@system</i> { sys.read_at&lt;<i class="t">UInt</i>&gt;(kernel + <i class="t">UInt</i>(i * <i class="n">8</i>)) }; }
+        });
+        <i class="f">some</i>(<i class="t">Space</i> { root })
+    }
+
+    <i class="c">/// Lets a program see `frame` at the address `at`. When that fails, the page</i>
+    <i class="c">/// is free again.</i>
+    <i class="k">@no_alloc</i>
+    <i class="k">pub</i> <i class="k">fn</i> <i class="f">map</i>(<i class="k">mut</i> <i class="k">self</i>, at: <i class="t">UInt</i>, <i class="k">own</i> frame: <i class="t">Frame</i>&lt;<i class="t">M</i>&gt;, rights: <i class="t">Rights</i>) -&gt; () <i class="k">fails</i> <i class="t">MapError</i> {
+        <i class="k">if</i> at % <i class="t">PAGE</i> != <i class="n">0</i> || at &gt;= <i class="n">1</i> &lt;&lt; <i class="n">47</i> { <i class="k">fail</i> .<i class="t">NoPage</i>; }
+        <i class="c">// Safety: every table belongs to this space, and the new page moves into</i>
+        <i class="c">// it. The processor keeps nothing about an address without a page.</i>
+        <i class="k">@system</i> {
+            <i class="k">val</i> w = window&lt;<i class="t">M</i>&gt;();
+            <i class="k">mut</i> table = <i class="k">self</i>.root.at;
+            <i class="k">for</i> up <i class="k">in</i> <i class="n">0..3</i> {
+                <i class="k">val</i> e = <i class="f">entry</i>(w, table, <i class="f">index</i>(at, <i class="n">3</i> - up));
+                <i class="k">if</i> e.<i class="f">read</i>() == <i class="n">0</i> {
+                    <i class="k">val</i> new = <i class="t">Frame</i>&lt;<i class="t">M</i>&gt;.<i class="f">new</i>() ?? { <i class="k">fail</i> .<i class="t">NoMemory</i>; };
+                    e.<i class="f">write</i>(new.at + <i class="t">PRESENT</i> + <i class="t">WRITE</i> + <i class="t">USER</i>);
+                    sys.<i class="f">forget</i>(new);
+                }
+                table = e.<i class="f">read</i>() &amp; <i class="t">ADDRESS</i>;
+            }
+            <i class="k">val</i> e = <i class="f">entry</i>(w, table, <i class="f">index</i>(at, <i class="n">0</i>));
+            <i class="k">if</i> e.<i class="f">read</i>() != <i class="n">0</i> { <i class="k">fail</i> .<i class="t">InUse</i>; }
+            <i class="k">val</i> can = (<i class="k">if</i> rights.write { <i class="t">WRITE</i> } <i class="k">else</i> { <i class="n">0</i> })
+                + (<i class="k">if</i> rights.run { <i class="n">0</i> } <i class="k">else</i> { <i class="t">NO_RUN</i> });
+            e.<i class="f">write</i>(frame.at + <i class="t">PRESENT</i> + <i class="t">USER</i> + can);
+            sys.<i class="f">forget</i>(frame);
+        }
+    }
+
+    <i class="c">/// Takes the page at `at` away and gives it back, or `none` when there is</i>
+    <i class="c">/// none.</i>
+    <i class="k">@no_alloc</i>
+    <i class="k">pub</i> <i class="k">fn</i> <i class="f">unmap</i>(<i class="k">mut</i> <i class="k">self</i>, at: <i class="t">UInt</i>) -&gt; <i class="t">Option</i>&lt;<i class="t">Frame</i>&lt;<i class="t">M</i>&gt;&gt; {
+        <i class="k">if</i> at % <i class="t">PAGE</i> != <i class="n">0</i> || at &gt;= <i class="n">1</i> &lt;&lt; <i class="n">47</i> { <i class="k">return</i> <i class="k">none</i>; }
+        <i class="c">// Safety: every table belongs to this space. The page leaves it, and the</i>
+        <i class="c">// processor forgets it before anybody else gets it.</i>
+        <i class="k">@system</i> {
+            <i class="k">val</i> w = window&lt;<i class="t">M</i>&gt;();
+            <i class="k">mut</i> table = <i class="k">self</i>.root.at;
+            <i class="k">for</i> up <i class="k">in</i> <i class="n">0..3</i> {
+                <i class="k">val</i> next = <i class="f">entry</i>(w, table, <i class="f">index</i>(at, <i class="n">3</i> - up)).<i class="f">read</i>();
+                <i class="k">if</i> next == <i class="n">0</i> { <i class="k">return</i> <i class="k">none</i>; }
+                table = next &amp; <i class="t">ADDRESS</i>;
+            }
+            <i class="k">val</i> e = <i class="f">entry</i>(w, table, <i class="f">index</i>(at, <i class="n">0</i>));
+            <i class="k">val</i> old = e.<i class="f">read</i>();
+            <i class="k">if</i> old == <i class="n">0</i> { <i class="k">return</i> <i class="k">none</i>; }
+            e.<i class="f">write</i>(<i class="n">0</i>);
+            <i class="t">M</i>.<i class="f">forget_page</i>(at);
+            <i class="f">some</i>(<i class="t">Frame</i> { at: old &amp; <i class="t">ADDRESS</i> })
+        }
+    }
+
+    <i class="c">/// The processor uses these addresses from now on, until another space is</i>
+    <i class="c">/// used or this one is destroyed.</i>
+    <i class="k">@no_alloc</i>
+    <i class="k">pub</i> <i class="k">fn</i> <i class="f">start</i>(<i class="k">mut</i> <i class="k">self</i>) -&gt; () {
+        <i class="c">// Safety: the upper half has the kernel, as in every space.</i>
+        <i class="k">@system</i> { <i class="t">M</i>.<i class="f">use_root</i>(<i class="k">self</i>.root.at); }
+    }
+}
+
+<i class="c">/// Destroys what is in a table, and what is in the tables below it.</i>
+<i class="c">///</i>
+<i class="c">/// Safety: the table belonged to a space, and nothing uses it any more.</i>
+<i class="k">@system</i>
+<i class="k">fn</i> empty&lt;<i class="t">M</i>: <i class="t">Machine</i>&gt;(table: <i class="t">UInt</i>, level: <i class="t">Int</i>, count: <i class="t">Int</i>) -&gt; () {
+    <i class="c">// Safety: each page and each table is in one entry.</i>
+    <i class="k">@system</i> {
+        <i class="k">val</i> w = window&lt;<i class="t">M</i>&gt;();
+        <i class="k">for</i> i <i class="k">in</i> <i class="n">0..count</i> {
+            <i class="k">val</i> e = <i class="f">entry</i>(w, table, i).<i class="f">read</i>();
+            <i class="k">if</i> e != <i class="n">0</i> {
+                <i class="k">if</i> level &gt; <i class="n">0</i> { empty&lt;<i class="t">M</i>&gt;(e &amp; <i class="t">ADDRESS</i>, level - <i class="n">1</i>, count: <i class="n">512</i>); }
+                _ = <i class="t">Frame</i>&lt;<i class="t">M</i>&gt; { at: e &amp; <i class="t">ADDRESS</i> };
+            }
+        }
+    }
+}
+
+<i class="k">impl</i>&lt;<i class="t">M</i>: <i class="t">Machine</i>&gt; <i class="t">Drop</i> <i class="k">for</i> <i class="t">Space</i>&lt;<i class="t">M</i>&gt; {
+    <i class="k">fn</i> <i class="f">drop</i>(<i class="k">mut</i> <i class="k">self</i>) -&gt; () {
+        <i class="k">val</i> kernel = <i class="t">Once</i>&lt;<i class="t">Frames</i>&lt;<i class="t">M</i>&gt;&gt;.<i class="f">lend</i>(<i class="k">fn</i>(<i class="k">mut</i> f) =&gt; f.root);
+        <i class="c">// Safety: the processor goes back to the kernel&#x27;s own table first. The</i>
+        <i class="c">// upper half belongs to the kernel, so only the lower one is emptied.</i>
+        <i class="k">@system</i> {
+            <i class="k">if</i> <i class="t">M</i>.<i class="f">root</i>() == <i class="k">self</i>.root.at { <i class="t">M</i>.<i class="f">use_root</i>(kernel); }
+            empty&lt;<i class="t">M</i>&gt;(<i class="k">self</i>.root.at, level: <i class="n">3</i>, count: <i class="n">256</i>);
+        }
+    }
+}</code></pre></figure><h2 id="src-pages-pages_test-tsr">src/pages/pages_test.tsr</h2><figure class="code"><pre tabindex="0"><code><i class="k">import</i> std/sys;
+
+<i class="k">import</i> ~/once.{<i class="t">Cpu</i>};
+
+<i class="c">/// How many pages the test has. Their physical addresses start at 4096.</i>
+<i class="k">val</i> <i class="t">COUNT</i>: <i class="t">Int</i> = <i class="n">64</i>;
+
+<i class="k">struct</i> <i class="t">Room</i> { all: [[<i class="t">Byte</i>; <i class="n">4096</i>]; <i class="n">65</i>] }
+
+<i class="c">/// The kernel&#x27;s own table is the first page of the room.</i>
+<i class="k">fn</i> <i class="f">room</i>() -&gt; <i class="t">UInt</i> {
+    <i class="c">// Safety: only the address is computed.</i>
+    <i class="k">@system</i> { sys.static_of&lt;<i class="t">Room</i>&gt;(align: <i class="n">4096</i>) }
+}
+
+<i class="k">struct</i> <i class="t">Seen</i> { root: <i class="t">UInt</i>, forgotten: <i class="t">UInt</i> }
+
+<i class="k">fn</i> <i class="f">seen</i>() -&gt; sys.<i class="t">PtrMut</i>&lt;<i class="t">Seen</i>&gt; {
+    <i class="c">// Safety: only one test uses it, and zeros are right.</i>
+    <i class="k">@system</i> { sys.<i class="t">PtrMut</i>.<i class="f">at</i>(sys.static_of&lt;<i class="t">Seen</i>&gt;()) }
+}
+
+<i class="k">struct</i> <i class="t">Pretended</i> {}
+
+<i class="k">impl</i> <i class="t">Cpu</i> <i class="k">for</i> <i class="t">Pretended</i> {
+    <i class="k">fn</i> <i class="f">interrupts_off</i>() -&gt; <i class="t">Bool</i> =&gt; <i class="k">false</i>;
+    <i class="k">fn</i> <i class="f">interrupts_on</i>() -&gt; () {}
+}
+
+<i class="k">impl</i> <i class="t">Machine</i> <i class="k">for</i> <i class="t">Pretended</i> {
+    <i class="k">fn</i> <i class="f">forget_page</i>(at: <i class="t">UInt</i>) -&gt; () {
+        <i class="c">// Safety: as for `seen`.</i>
+        <i class="k">@system</i> { <i class="f">seen</i>().<i class="f">write</i>(<i class="t">Seen</i> { forgotten: at, ..<i class="f">seen</i>().<i class="f">read</i>() }); }
+    }
+
+    <i class="c">// Safety: as for `seen`.</i>
+    <i class="k">fn</i> <i class="f">root</i>() -&gt; <i class="t">UInt</i> =&gt; <i class="k">@system</i> { <i class="f">seen</i>().<i class="f">read</i>().root };
+
+    <i class="c">/// Safety: as in the trait.</i>
+    <i class="k">@system</i>
+    <i class="k">fn</i> <i class="f">use_root</i>(at: <i class="t">UInt</i>) -&gt; () {
+        <i class="c">// Safety: as for `seen`.</i>
+        <i class="k">@system</i> { <i class="f">seen</i>().<i class="f">write</i>(<i class="t">Seen</i> { root: at, ..<i class="f">seen</i>().<i class="f">read</i>() }); }
+    }
+}
+
+<i class="c">/// What a processor finds at an address: the entry of its page, or 0.</i>
+<i class="k">fn</i> <i class="f">look_up</i>(at: <i class="t">UInt</i>) -&gt; <i class="t">UInt</i> {
+    <i class="k">mut</i> table = <i class="t">Pretended</i>.<i class="f">root</i>();
+    <i class="k">mut</i> e: <i class="t">UInt</i> = <i class="n">0</i>;
+    <i class="k">for</i> shift <i class="k">in</i> [<i class="n">39</i>, <i class="n">30</i>, <i class="n">21</i>, <i class="n">12</i>] {
+        <i class="c">// Safety: the tables are in the room.</i>
+        e = <i class="k">@system</i> { sys.read_at&lt;<i class="t">UInt</i>&gt;(<i class="f">room</i>() + table + (at &gt;&gt; shift) % <i class="n">512</i> * <i class="n">8</i>) };
+        <i class="k">if</i> e % <i class="n">2</i> == <i class="n">0</i> { <i class="k">return</i> <i class="n">0</i>; }
+        table = e % (<i class="n">1</i> &lt;&lt; <i class="n">52</i>) / <i class="n">4096</i> * <i class="n">4096</i>;
+    }
+    e
+}
+
+<i class="k">fn</i> <i class="f">next</i>(<i class="k">mut</i> state: <i class="t">Int</i>) -&gt; <i class="t">Int</i> {
+    state = (state * <i class="n">1103515245</i> + <i class="n">12345</i>) % <i class="n">2147483648</i>;
+    state / <i class="n">65536</i>
+}
+
+<i class="c">/// Pages are mapped, unmapped and dropped in a random order. The processor</i>
+<i class="c">/// finds what a simple list says, and no page is lost or used twice.</i>
+<i class="k">test</i> <i class="s">&quot;a space agrees with a simple model&quot;</i> {
+    <i class="c">// Safety: the room is only for this test. Its first page is the kernel&#x27;s</i>
+    <i class="c">// table, whose entries are 0 but for one in the upper half.</i>
+    <i class="k">@system</i> {
+        sys.write_at&lt;<i class="t">UInt</i>&gt;(<i class="f">room</i>() + <i class="n">300</i> * <i class="n">8</i>, <i class="n">0x5003</i>);
+        start_frames&lt;<i class="t">Pretended</i>&gt;(<i class="f">room</i>());
+        add_frames&lt;<i class="t">Pretended</i>&gt;(<i class="t">PAGE</i>, <i class="t">COUNT</i>);
+    }
+    <i class="f">expect_eq</i>(free_frames&lt;<i class="t">Pretended</i>&gt;(), <i class="t">COUNT</i>);
+    <i class="k">mut</i> state = <i class="n">7</i>;
+    <i class="k">for</i> _ <i class="k">in</i> <i class="n">0..20</i> {
+        <i class="k">mut</i> space = <i class="t">Space</i>&lt;<i class="t">Pretended</i>&gt;.<i class="f">new</i>() ?? <i class="f">panic</i>(<i class="s">&quot;no memory&quot;</i>);
+        space.<i class="f">start</i>();
+        <i class="f">expect_eq</i>(<i class="f">look_up</i>(<i class="n">300</i> &lt;&lt; <i class="n">39</i>), <i class="n">0</i>);
+        <i class="k">mut</i> model: <i class="t">List</i>&lt;(<i class="t">UInt</i>, <i class="t">UInt</i>, <i class="t">Rights</i>)&gt; = [];
+        <i class="k">for</i> step <i class="k">in</i> <i class="n">0..300</i> {
+            <i class="k">val</i> n = <i class="f">next</i>(&amp;state);
+            <i class="c">// Few enough addresses to meet again, in several tables. The last</i>
+            <i class="c">// entry of a table is one of them.</i>
+            <i class="k">val</i> at = (<i class="k">if</i> n % <i class="n">5</i> == <i class="n">4</i> { <i class="n">511</i> } <i class="k">else</i> { <i class="t">UInt</i>(n % <i class="n">5</i>) }) * <i class="t">PAGE</i>
+                + <i class="t">UInt</i>(<i class="f">next</i>(&amp;state) % <i class="n">3</i>) * (<i class="n">1</i> &lt;&lt; <i class="n">21</i>)
+                + <i class="t">UInt</i>(<i class="f">next</i>(&amp;state) % <i class="n">2</i>) * (<i class="n">1</i> &lt;&lt; <i class="n">46</i>);
+            <i class="k">val</i> known = model.<i class="f">iter</i>().<i class="f">position</i>(<i class="k">fn</i>(m) =&gt; m.<i class="n">0</i> == at);
+            <i class="k">if</i> <i class="f">next</i>(&amp;state) % <i class="n">5</i> &lt; <i class="n">3</i> {
+                <i class="k">val</i> rights = <i class="t">Rights</i> { write: n % <i class="n">2</i> == <i class="n">0</i>, run: n % <i class="n">3</i> == <i class="n">0</i> };
+                <i class="k">if</i> <i class="t">Frame</i>&lt;<i class="t">Pretended</i>&gt;.<i class="f">new</i>() <i class="k">is</i> <i class="f">some</i>(<i class="k">mut</i> frame) {
+                    frame.<i class="f">lend</i>(<i class="k">fn</i>(<i class="k">mut</i> all) {
+                        <i class="f">expect</i>(all[<i class="n">0</i>] == <i class="n">0</i> &amp;&amp; all[<i class="n">511</i>] == <i class="n">0</i>);
+                        all[<i class="n">0</i>] = <i class="t">UInt</i>(step);
+                        all[<i class="n">511</i>] = <i class="n">1</i>;
+                    });
+                    <i class="k">val</i> address = frame.<i class="f">address</i>();
+                    <i class="k">val</i> free = free_frames&lt;<i class="t">Pretended</i>&gt;();
+                    <i class="k">mut</i> failed: <i class="t">Option</i>&lt;<i class="t">MapError</i>&gt; = <i class="k">none</i>;
+                    space.<i class="f">map</i>(at, frame, rights) <i class="k">catch</i> e { failed = <i class="f">some</i>(e); };
+                    <i class="k">match</i> failed {
+                        <i class="k">none</i> =&gt; {
+                            <i class="f">expect</i>(known.<i class="f">is_none</i>());
+                            model.<i class="f">push</i>((at, address, rights));
+                        }
+                        <i class="f">some</i>(.<i class="t">InUse</i>) =&gt; <i class="f">expect</i>(
+                            known.<i class="f">is_some</i>() &amp;&amp; free_frames&lt;<i class="t">Pretended</i>&gt;() == free + <i class="n">1</i>,
+                        ),
+                        <i class="f">some</i>(e) =&gt; <i class="f">expect_eq</i>(
+                            (e, free_frames&lt;<i class="t">Pretended</i>&gt;() &lt; <i class="n">4</i>),
+                            (<i class="t">MapError</i>.<i class="t">NoMemory</i>, <i class="k">true</i>),
+                        ),
+                    }
+                }
+            } <i class="k">else</i> {
+                <i class="k">val</i> gone = space.<i class="f">unmap</i>(at);
+                <i class="f">expect_eq</i>(gone.<i class="f">is_some</i>(), known.<i class="f">is_some</i>());
+                <i class="k">if</i> known <i class="k">is</i> <i class="f">some</i>(i) {
+                    <i class="f">expect_eq</i>(gone.<i class="f">map</i>(<i class="k">fn</i>(f) =&gt; f.<i class="f">address</i>()), <i class="f">some</i>(model.<i class="f">remove</i>(i).<i class="n">1</i>));
+                    <i class="c">// Safety: as for `seen`.</i>
+                    <i class="f">expect_eq</i>(<i class="k">@system</i> { <i class="f">seen</i>().<i class="f">read</i>().forgotten }, at);
+                }
+            }
+            <i class="k">for</i> (page, address, rights) <i class="k">in</i> model {
+                <i class="k">val</i> e = <i class="f">look_up</i>(page);
+                <i class="f">expect_eq</i>(e % (<i class="n">1</i> &lt;&lt; <i class="n">52</i>) / <i class="t">PAGE</i> * <i class="t">PAGE</i>, address);
+                <i class="f">expect_eq</i>((e / <i class="n">2</i> % <i class="n">2</i> == <i class="n">1</i>, e &gt;&gt; <i class="n">63</i> == <i class="n">0</i>, e / <i class="n">4</i> % <i class="n">2</i>), (rights.write, rights.run, <i class="n">1</i>));
+            }
+            <i class="k">if</i> step % <i class="n">50</i> == <i class="n">0</i> {
+                <i class="f">expect_eq</i>(<i class="f">look_up</i>(<i class="n">7</i> * <i class="t">PAGE</i>), <i class="n">0</i>);
+                <i class="f">expect</i>(
+                    <i class="t">Result</i>.<i class="f">of</i>(
+                        <i class="k">fn</i>() =&gt; space.<i class="f">map</i>(
+                            <i class="n">1</i> &lt;&lt; <i class="n">47</i>,
+                            <i class="t">Frame</i>&lt;<i class="t">Pretended</i>&gt;.<i class="f">new</i>() ?? <i class="f">panic</i>(<i class="s">&quot;none&quot;</i>),
+                            <i class="t">Rights</i> { write: <i class="k">true</i>, run: <i class="k">true</i> },
+                        ),
+                    ) <i class="k">is</i> <i class="f">err</i>(.<i class="t">NoPage</i>),
+                );
+                <i class="f">expect</i>(space.<i class="f">unmap</i>(<i class="n">1</i>).<i class="f">is_none</i>());
+            }
+        }
+        <i class="c">// The space goes with its pages and its tables, and the kernel&#x27;s own</i>
+        <i class="c">// table is in use again.</i>
+        { <i class="k">val</i> gone = space; }
+        <i class="f">expect_eq</i>((free_frames&lt;<i class="t">Pretended</i>&gt;(), <i class="t">Pretended</i>.<i class="f">root</i>()), (<i class="t">COUNT</i>, <i class="n">0</i>));
+    }
+}</code></pre></figure><h2 id="src-table-table-tsr">src/table/table.tsr</h2><figure class="code"><pre tabindex="0"><code><i class="c">//! A table with a fixed number of places, whose entries are named by numbers</i>
+<i class="c">//! that are checked. It needs no memory of its own and no system code.</i>
+<i class="c">//!</i>
+<i class="c">//! A kernel in C links its tasks and pages with addresses. Here it stores an</i>
+<i class="c">//! `Id` instead, which can be copied and kept anywhere. An `Id` of an entry that</i>
+<i class="c">//! was removed is noticed, also when its place has a new entry.</i>
+
+<i class="c">/// The number of an entry of a `Table&lt;T, N&gt;`. An `Id&lt;Task&gt;` can&#x27;t be used for a</i>
+<i class="c">/// table of pages.</i>
+<i class="k">@derive</i>(<i class="t">Plain</i>)
+<i class="k">pub</i> <i class="k">struct</i> <i class="t">Id</i>&lt;<i class="t">T</i>&gt; { at: <i class="t">Int</i>, age: <i class="t">Int</i> }
+
+<i class="c">// A derive would ask for a `T` that can be compared and shown.</i>
+<i class="k">impl</i>&lt;<i class="t">T</i>&gt; <i class="t">Eq</i> <i class="k">for</i> <i class="t">Id</i>&lt;<i class="t">T</i>&gt; {
+    <i class="k">fn</i> <i class="f">eq</i>(<i class="k">self</i>, other: <i class="t">Id</i>&lt;<i class="t">T</i>&gt;) -&gt; <i class="t">Bool</i> =&gt; <i class="k">self</i>.at == other.at &amp;&amp; <i class="k">self</i>.age == other.age;
+}
+<i class="k">impl</i>&lt;<i class="t">T</i>&gt; <i class="t">Debug</i> <i class="k">for</i> <i class="t">Id</i>&lt;<i class="t">T</i>&gt; {
+    <i class="k">fn</i> <i class="f">debug</i>(<i class="k">self</i>) -&gt; <i class="t">Str</i> =&gt; <i class="s">&quot;</i>{<i class="k">self</i>.at}<i class="s">.</i>{<i class="k">self</i>.age}<i class="s">&quot;</i>;
+}
+
+<i class="c">/// Up to `N` values.</i>
+<i class="k">pub</i> <i class="k">struct</i> <i class="t">Table</i>&lt;<i class="t">T</i>, <i class="k">comptime</i> <i class="t">N</i>: <i class="t">Int</i>&gt; {
+    places: [<i class="t">Option</i>&lt;<i class="t">T</i>&gt;; <i class="t">N</i>],
+    <i class="c">/// How many entries each place had before. No other entry gets the same `Id`.</i>
+    ages: [<i class="t">Int</i>; <i class="t">N</i>],
+    <i class="c">/// For a free place: the next free one, or -1.</i>
+    next: [<i class="t">Int</i>; <i class="t">N</i>],
+    <i class="c">/// The first free place, or -1. The last one that became free is used first.</i>
+    free: <i class="t">Int</i>,
+    len: <i class="t">Int</i>,
+}
+
+<i class="k">impl</i>&lt;<i class="t">T</i>, <i class="k">comptime</i> <i class="t">N</i>: <i class="t">Int</i>&gt; <i class="t">Table</i>&lt;<i class="t">T</i>, <i class="t">N</i>&gt; {
+    <i class="c">/// A table without entries.</i>
+    <i class="k">@no_alloc</i>
+    <i class="k">pub</i> <i class="k">fn</i> <i class="f">new</i>() -&gt; <i class="t">Table</i>&lt;<i class="t">T</i>, <i class="t">N</i>&gt; {
+        <i class="k">mut</i> next = [-<i class="n">1</i>; <i class="t">N</i>];
+        <i class="k">for</i> i <i class="k">in</i> <i class="n">1..N</i> { next[i - <i class="n">1</i>] = i; }
+        <i class="t">Table</i> { places: [<i class="k">none</i>; <i class="t">N</i>], ages: [<i class="n">0</i>; <i class="t">N</i>], next, free: <i class="k">if</i> <i class="t">N</i> &gt; <i class="n">0</i> { <i class="n">0</i> } <i class="k">else</i> { -<i class="n">1</i> }, len: <i class="n">0</i> }
+    }
+
+    <i class="k">pub</i> <i class="k">fn</i> <i class="f">len</i>(<i class="k">self</i>) -&gt; <i class="t">Int</i> =&gt; <i class="k">self</i>.len;
+
+    <i class="k">pub</i> <i class="k">fn</i> <i class="f">is_empty</i>(<i class="k">self</i>) -&gt; <i class="t">Bool</i> =&gt; <i class="k">self</i>.len == <i class="n">0</i>;
+
+    <i class="k">pub</i> <i class="k">fn</i> <i class="f">is_full</i>(<i class="k">self</i>) -&gt; <i class="t">Bool</i> =&gt; <i class="k">self</i>.free &lt; <i class="n">0</i>;
+
+    <i class="c">/// Puts `x` into a free place. Panics when there is none: look at `is_full`</i>
+    <i class="c">/// first when that can happen.</i>
+    <i class="k">@no_alloc</i>
+    <i class="k">pub</i> <i class="k">fn</i> <i class="f">add</i>(<i class="k">mut</i> <i class="k">self</i>, <i class="k">own</i> x: <i class="t">T</i>) -&gt; <i class="t">Id</i>&lt;<i class="t">T</i>&gt; {
+        <i class="k">val</i> at = <i class="k">self</i>.free;
+        <i class="f">assert</i>(at &gt;= <i class="n">0</i>, <i class="s">&quot;the table is full&quot;</i>);
+        <i class="k">self</i>.free = <i class="k">self</i>.next[at];
+        <i class="k">self</i>.places[at] = <i class="f">some</i>(x);
+        <i class="k">self</i>.len += <i class="n">1</i>;
+        <i class="t">Id</i> { at, age: <i class="k">self</i>.ages[at] }
+    }
+
+    <i class="c">/// Takes the entry out, or gives `none` when it isn&#x27;t there any more.</i>
+    <i class="k">@no_alloc</i>
+    <i class="k">pub</i> <i class="k">fn</i> <i class="f">remove</i>(<i class="k">mut</i> <i class="k">self</i>, id: <i class="t">Id</i>&lt;<i class="t">T</i>&gt;) -&gt; <i class="t">Option</i>&lt;<i class="t">T</i>&gt; {
+        <i class="k">if</i> !<i class="k">self</i>.<i class="f">has</i>(id) { <i class="k">return</i> <i class="k">none</i>; }
+        <i class="k">self</i>.ages[id.at] += <i class="n">1</i>;
+        <i class="k">self</i>.next[id.at] = <i class="k">self</i>.free;
+        <i class="k">self</i>.free = id.at;
+        <i class="k">self</i>.len -= <i class="n">1</i>;
+        <i class="k">self</i>.places[id.at].<i class="f">take</i>()
+    }
+
+    <i class="c">/// Whether the entry is still there.</i>
+    <i class="k">@no_alloc</i>
+    <i class="k">pub</i> <i class="k">fn</i> <i class="f">has</i>(<i class="k">self</i>, id: <i class="t">Id</i>&lt;<i class="t">T</i>&gt;) -&gt; <i class="t">Bool</i> {
+        id.at &lt; <i class="t">N</i> &amp;&amp; <i class="k">self</i>.ages[id.at] == id.age &amp;&amp; <i class="k">self</i>.places[id.at].<i class="f">is_some</i>()
+    }
+
+    <i class="c">/// Lends the entry. Panics when it isn&#x27;t there any more.</i>
+    <i class="k">pub</i> <i class="k">subscript</i> (<i class="k">self</i>, id: <i class="t">Id</i>&lt;<i class="t">T</i>&gt;) -&gt; <i class="t">T</i> {
+        <i class="f">assert</i>(id.at &lt; <i class="t">N</i> &amp;&amp; <i class="k">self</i>.ages[id.at] == id.age, <i class="s">&quot;the entry was removed&quot;</i>);
+        <i class="k">match</i> <i class="k">self</i>.places[id.at] {
+            <i class="f">some</i>(x) =&gt; { <i class="k">yield</i> x; }
+            <i class="k">none</i> =&gt; <i class="f">panic</i>(<i class="s">&quot;the entry was removed&quot;</i>),
+        }
+    }
+
+    <i class="c">/// The entry in the first place that is in use.</i>
+    <i class="k">@no_alloc</i>
+    <i class="k">pub</i> <i class="k">fn</i> <i class="f">first</i>(<i class="k">self</i>) -&gt; <i class="t">Option</i>&lt;<i class="t">Id</i>&lt;<i class="t">T</i>&gt;&gt; =&gt; <i class="k">self</i>.<i class="f">used_from</i>(<i class="n">0</i>);
+
+    <i class="c">/// The one in the next place that is in use. It works while entries are</i>
+    <i class="c">/// added and removed, also for an `id` that was removed.</i>
+    <i class="k">@no_alloc</i>
+    <i class="k">pub</i> <i class="k">fn</i> <i class="f">after</i>(<i class="k">self</i>, id: <i class="t">Id</i>&lt;<i class="t">T</i>&gt;) -&gt; <i class="t">Option</i>&lt;<i class="t">Id</i>&lt;<i class="t">T</i>&gt;&gt; =&gt; <i class="k">self</i>.<i class="f">used_from</i>(id.at + <i class="n">1</i>);
+
+    <i class="k">fn</i> <i class="f">used_from</i>(<i class="k">self</i>, start: <i class="t">Int</i>) -&gt; <i class="t">Option</i>&lt;<i class="t">Id</i>&lt;<i class="t">T</i>&gt;&gt; {
+        <i class="k">for</i> at <i class="k">in</i> start..<i class="t">N</i> {
+            <i class="k">if</i> <i class="k">self</i>.places[at].<i class="f">is_some</i>() { <i class="k">return</i> <i class="f">some</i>(<i class="t">Id</i> { at, age: <i class="k">self</i>.ages[at] }); }
+        }
+        <i class="k">none</i>
+    }
+}
+
+<i class="c">/// Entries of a `Table&lt;T, N&gt;` in the order in which they were added, such as</i>
+<i class="c">/// the tasks that are ready. Every operation takes the same time, also taking</i>
+<i class="c">/// one out of the middle.</i>
+<i class="c">///</i>
+<i class="c">/// An entry is in a queue at most once. An entry that leaves the table has to</i>
+<i class="c">/// leave its queue first: `has` and `take` still name it.</i>
+<i class="k">pub</i> <i class="k">struct</i> <i class="t">Queue</i>&lt;<i class="t">T</i>, <i class="k">comptime</i> <i class="t">N</i>: <i class="t">Int</i>&gt; {
+    ids: [<i class="t">Option</i>&lt;<i class="t">Id</i>&lt;<i class="t">T</i>&gt;&gt;; <i class="t">N</i>],
+    <i class="c">/// The places before and behind each one, or -1.</i>
+    before: [<i class="t">Int</i>; <i class="t">N</i>],
+    behind: [<i class="t">Int</i>; <i class="t">N</i>],
+    first: <i class="t">Int</i>,
+    last: <i class="t">Int</i>,
+}
+
+<i class="k">impl</i>&lt;<i class="t">T</i>, <i class="k">comptime</i> <i class="t">N</i>: <i class="t">Int</i>&gt; <i class="t">Queue</i>&lt;<i class="t">T</i>, <i class="t">N</i>&gt; {
+    <i class="k">@no_alloc</i>
+    <i class="k">pub</i> <i class="k">fn</i> <i class="f">new</i>() -&gt; <i class="t">Queue</i>&lt;<i class="t">T</i>, <i class="t">N</i>&gt; =&gt; <i class="t">Queue</i> {
+        ids: [<i class="k">none</i>; <i class="t">N</i>],
+        before: [-<i class="n">1</i>; <i class="t">N</i>],
+        behind: [-<i class="n">1</i>; <i class="t">N</i>],
+        first: -<i class="n">1</i>,
+        last: -<i class="n">1</i>,
+    };
+
+    <i class="k">pub</i> <i class="k">fn</i> <i class="f">is_empty</i>(<i class="k">self</i>) -&gt; <i class="t">Bool</i> =&gt; <i class="k">self</i>.first &lt; <i class="n">0</i>;
+
+    <i class="c">/// The entry that `take` gives next.</i>
+    <i class="k">@no_alloc</i>
+    <i class="k">pub</i> <i class="k">fn</i> <i class="f">first</i>(<i class="k">self</i>) -&gt; <i class="t">Option</i>&lt;<i class="t">Id</i>&lt;<i class="t">T</i>&gt;&gt; =&gt; <i class="k">if</i> <i class="k">self</i>.first &lt; <i class="n">0</i> { <i class="k">none</i> } <i class="k">else</i> { <i class="k">self</i>.ids[<i class="k">self</i>.first] };
+
+    <i class="k">@no_alloc</i>
+    <i class="k">pub</i> <i class="k">fn</i> <i class="f">has</i>(<i class="k">self</i>, id: <i class="t">Id</i>&lt;<i class="t">T</i>&gt;) -&gt; <i class="t">Bool</i> =&gt; <i class="k">self</i>.ids[id.at] == <i class="f">some</i>(id);
+
+    <i class="c">/// Adds an entry at the end. Panics when it is in the queue already.</i>
+    <i class="k">@no_alloc</i>
+    <i class="k">pub</i> <i class="k">fn</i> <i class="f">add</i>(<i class="k">mut</i> <i class="k">self</i>, id: <i class="t">Id</i>&lt;<i class="t">T</i>&gt;) -&gt; () {
+        <i class="f">assert</i>(<i class="k">self</i>.ids[id.at].<i class="f">is_none</i>(), <i class="s">&quot;the entry is in the queue already&quot;</i>);
+        <i class="k">self</i>.ids[id.at] = <i class="f">some</i>(id);
+        <i class="k">self</i>.before[id.at] = <i class="k">self</i>.last;
+        <i class="k">self</i>.behind[id.at] = -<i class="n">1</i>;
+        <i class="k">if</i> <i class="k">self</i>.last &lt; <i class="n">0</i> { <i class="k">self</i>.first = id.at; } <i class="k">else</i> { <i class="k">self</i>.behind[<i class="k">self</i>.last] = id.at; }
+        <i class="k">self</i>.last = id.at;
+    }
+
+    <i class="c">/// Takes the first entry out.</i>
+    <i class="k">@no_alloc</i>
+    <i class="k">pub</i> <i class="k">fn</i> <i class="f">take</i>(<i class="k">mut</i> <i class="k">self</i>) -&gt; <i class="t">Option</i>&lt;<i class="t">Id</i>&lt;<i class="t">T</i>&gt;&gt; {
+        <i class="k">val</i> id = <i class="k">self</i>.<i class="f">first</i>() ?? { <i class="k">return</i> <i class="k">none</i>; };
+        <i class="k">self</i>.<i class="f">remove</i>(id);
+        <i class="f">some</i>(id)
+    }
+
+    <i class="c">/// Takes an entry out, wherever it is, and says whether it was there.</i>
+    <i class="k">@no_alloc</i>
+    <i class="k">pub</i> <i class="k">fn</i> <i class="f">remove</i>(<i class="k">mut</i> <i class="k">self</i>, id: <i class="t">Id</i>&lt;<i class="t">T</i>&gt;) -&gt; <i class="t">Bool</i> {
+        <i class="k">if</i> !<i class="k">self</i>.<i class="f">has</i>(id) { <i class="k">return</i> <i class="k">false</i>; }
+        <i class="k">val</i> (a, b) = (<i class="k">self</i>.before[id.at], <i class="k">self</i>.behind[id.at]);
+        <i class="k">if</i> a &lt; <i class="n">0</i> { <i class="k">self</i>.first = b; } <i class="k">else</i> { <i class="k">self</i>.behind[a] = b; }
+        <i class="k">if</i> b &lt; <i class="n">0</i> { <i class="k">self</i>.last = a; } <i class="k">else</i> { <i class="k">self</i>.before[b] = a; }
+        <i class="k">self</i>.ids[id.at] = <i class="k">none</i>;
+        <i class="k">true</i>
+    }
+}</code></pre></figure><h2 id="src-table-table_test-tsr">src/table/table_test.tsr</h2><figure class="code"><pre tabindex="0"><code><i class="c">/// A number that looks random, from the one before.</i>
+<i class="k">fn</i> <i class="f">next</i>(<i class="k">mut</i> state: <i class="t">Int</i>) -&gt; <i class="t">Int</i> {
+    state = (state * <i class="n">1103515245</i> + <i class="n">12345</i>) % <i class="n">2147483648</i>;
+    state / <i class="n">65536</i>
+}
+
+<i class="k">test</i> <i class="s">&quot;an entry is found by its number until it is removed&quot;</i> {
+    <i class="k">mut</i> t = <i class="t">Table</i>&lt;<i class="t">Int</i>, <i class="n">3</i>&gt;.<i class="f">new</i>();
+    <i class="k">val</i> (a, b) = (t.<i class="f">add</i>(<i class="n">10</i>), t.<i class="f">add</i>(<i class="n">20</i>));
+    t[a] += <i class="n">1</i>;
+    <i class="f">expect_eq</i>((t[a], t[b], t.<i class="f">len</i>()), (<i class="n">11</i>, <i class="n">20</i>, <i class="n">2</i>));
+    <i class="f">expect_eq</i>(t.<i class="f">remove</i>(a), <i class="f">some</i>(<i class="n">11</i>));
+    <i class="f">expect_eq</i>(t.<i class="f">remove</i>(a), <i class="k">none</i>);
+    <i class="c">// The place is used again, and the old number stays wrong.</i>
+    <i class="k">val</i> c = t.<i class="f">add</i>(<i class="n">30</i>);
+    <i class="f">expect</i>(!t.<i class="f">has</i>(a) &amp;&amp; t.<i class="f">has</i>(c) &amp;&amp; a != c);
+    <i class="f">expect_eq</i>((t[c], t.<i class="f">len</i>()), (<i class="n">30</i>, <i class="n">2</i>));
+    _ = t.<i class="f">add</i>(<i class="n">40</i>);
+    <i class="f">expect</i>(t.<i class="f">is_full</i>());
+}
+
+<i class="k">test</i> <i class="s">&quot;an old number and a full table end in a panic&quot;</i> {
+    <i class="k">mut</i> t = <i class="t">Table</i>&lt;<i class="t">Int</i>, <i class="n">1</i>&gt;.<i class="f">new</i>();
+    <i class="k">val</i> a = t.<i class="f">add</i>(<i class="n">1</i>);
+    <i class="f">expect_panics</i>(<i class="k">fn</i>() {
+        <i class="k">mut</i> full = <i class="t">Table</i>&lt;<i class="t">Int</i>, <i class="n">1</i>&gt;.<i class="f">new</i>();
+        _ = full.<i class="f">add</i>(<i class="n">1</i>);
+        _ = full.<i class="f">add</i>(<i class="n">2</i>);
+    });
+    _ = t.<i class="f">remove</i>(a);
+    _ = t.<i class="f">add</i>(<i class="n">2</i>);
+    <i class="f">expect_panics</i>(<i class="k">fn</i>() { _ = t[a]; });
+}
+
+<i class="k">test</i> <i class="s">&quot;a table without places is empty and full&quot;</i> {
+    <i class="k">val</i> t = <i class="t">Table</i>&lt;<i class="t">Int</i>, <i class="n">0</i>&gt;.<i class="f">new</i>();
+    <i class="f">expect</i>(t.<i class="f">is_empty</i>() &amp;&amp; t.<i class="f">is_full</i>() &amp;&amp; t.<i class="f">first</i>().<i class="f">is_none</i>());
+}
+
+<i class="k">test</i> <i class="s">&quot;entries can be removed while they are visited&quot;</i> {
+    <i class="k">mut</i> t = <i class="t">Table</i>&lt;<i class="t">Int</i>, <i class="n">8</i>&gt;.<i class="f">new</i>();
+    <i class="k">for</i> i <i class="k">in</i> <i class="n">0..8</i> { _ = t.<i class="f">add</i>(i); }
+    <i class="k">mut</i> at = t.<i class="f">first</i>();
+    <i class="k">mut</i> seen: <i class="t">List</i>&lt;<i class="t">Int</i>&gt; = [];
+    <i class="k">while</i> at <i class="k">is</i> <i class="f">some</i>(id) {
+        seen.<i class="f">push</i>(t[id]);
+        <i class="k">if</i> t[id] % <i class="n">2</i> == <i class="n">0</i> { _ = t.<i class="f">remove</i>(id); }
+        at = t.<i class="f">after</i>(id);
+    }
+    <i class="f">expect_eq</i>((seen, t.<i class="f">len</i>()), ([<i class="n">0</i>, <i class="n">1</i>, <i class="n">2</i>, <i class="n">3</i>, <i class="n">4</i>, <i class="n">5</i>, <i class="n">6</i>, <i class="n">7</i>], <i class="n">4</i>));
+}
+
+<i class="c">/// The table does what a list of pairs does, and never finds an entry that was</i>
+<i class="c">/// removed.</i>
+<i class="k">test</i> <i class="s">&quot;a table agrees with a simple model&quot;</i> <i class="k">for</i> seed <i class="k">in</i> <i class="n">1..9</i> {
+    <i class="k">mut</i> state = seed;
+    <i class="k">mut</i> t = <i class="t">Table</i>&lt;<i class="t">Int</i>, <i class="n">16</i>&gt;.<i class="f">new</i>();
+    <i class="k">mut</i> live: <i class="t">List</i>&lt;(<i class="t">Id</i>&lt;<i class="t">Int</i>&gt;, <i class="t">Int</i>)&gt; = [];
+    <i class="k">mut</i> dead: <i class="t">List</i>&lt;<i class="t">Id</i>&lt;<i class="t">Int</i>&gt;&gt; = [];
+    <i class="k">for</i> step <i class="k">in</i> <i class="n">0..2000</i> {
+        <i class="k">val</i> n = <i class="f">next</i>(&amp;state);
+        <i class="k">if</i> n % <i class="n">5</i> &lt; <i class="n">3</i> &amp;&amp; !t.<i class="f">is_full</i>() {
+            live.<i class="f">push</i>((t.<i class="f">add</i>(step), step));
+        } <i class="k">else</i> <i class="k">if</i> !live.<i class="f">is_empty</i>() {
+            <i class="k">val</i> (id, x) = live.<i class="f">remove</i>(n % live.<i class="f">len</i>());
+            <i class="f">assert</i>(t.<i class="f">remove</i>(id) == <i class="f">some</i>(x));
+            dead.<i class="f">push</i>(id);
+        }
+        <i class="f">assert</i>(t.<i class="f">len</i>() == live.<i class="f">len</i>() &amp;&amp; t.<i class="f">is_full</i>() == (live.<i class="f">len</i>() == <i class="n">16</i>));
+        <i class="k">for</i> (id, x) <i class="k">in</i> live { <i class="f">assert</i>(t.<i class="f">has</i>(id) &amp;&amp; t[id] == x); }
+        <i class="k">if</i> !dead.<i class="f">is_empty</i>() { <i class="f">assert</i>(!t.<i class="f">has</i>(dead[n % dead.<i class="f">len</i>()])); }
+    }
+    <i class="k">mut</i> found: <i class="t">List</i>&lt;<i class="t">Int</i>&gt; = [];
+    <i class="k">mut</i> at = t.<i class="f">first</i>();
+    <i class="k">while</i> at <i class="k">is</i> <i class="f">some</i>(id) {
+        found.<i class="f">push</i>(t[id]);
+        at = t.<i class="f">after</i>(id);
+    }
+    <i class="f">expect_eq</i>(found.<i class="f">sorted</i>(), live.<i class="f">iter</i>().<i class="f">map</i>(<i class="k">fn</i>(e) =&gt; e.<i class="n">1</i>).<i class="f">to_list</i>().<i class="f">sorted</i>());
+}
+
+<i class="k">test</i> <i class="s">&quot;a queue agrees with a list&quot;</i> <i class="k">for</i> seed <i class="k">in</i> <i class="n">1..9</i> {
+    <i class="k">mut</i> state = seed;
+    <i class="k">mut</i> t = <i class="t">Table</i>&lt;<i class="t">Int</i>, <i class="n">12</i>&gt;.<i class="f">new</i>();
+    <i class="k">val</i> ids = <i class="t">List</i>.<i class="f">from_fn</i>(<i class="n">12</i>, <i class="k">fn</i>(i) =&gt; t.<i class="f">add</i>(i));
+    <i class="k">mut</i> q = <i class="t">Queue</i>&lt;<i class="t">Int</i>, <i class="n">12</i>&gt;.<i class="f">new</i>();
+    <i class="k">mut</i> model: <i class="t">List</i>&lt;<i class="t">Id</i>&lt;<i class="t">Int</i>&gt;&gt; = [];
+    <i class="k">for</i> _ <i class="k">in</i> <i class="n">0..2000</i> {
+        <i class="k">val</i> n = <i class="f">next</i>(&amp;state);
+        <i class="k">val</i> id = ids[<i class="f">next</i>(&amp;state) % <i class="n">12</i>];
+        <i class="f">assert</i>(q.<i class="f">has</i>(id) == model.<i class="f">contains</i>(id));
+        <i class="k">if</i> n % <i class="n">3</i> == <i class="n">0</i> {
+            <i class="k">val</i> expected = <i class="k">if</i> model.<i class="f">is_empty</i>() { <i class="k">none</i> } <i class="k">else</i> { <i class="f">some</i>(model.<i class="f">remove</i>(<i class="n">0</i>)) };
+            <i class="f">assert</i>(q.<i class="f">first</i>() == expected &amp;&amp; q.<i class="f">take</i>() == expected);
+        } <i class="k">else</i> <i class="k">if</i> q.<i class="f">has</i>(id) {
+            <i class="f">assert</i>(q.<i class="f">remove</i>(id));
+            model = model.<i class="f">iter</i>().<i class="f">filter</i>(<i class="k">fn</i>(m) =&gt; m != id).<i class="f">to_list</i>();
+        } <i class="k">else</i> {
+            q.<i class="f">add</i>(id);
+            <i class="f">assert</i>(q.<i class="f">remove</i>(id) &amp;&amp; !q.<i class="f">remove</i>(id));
+            q.<i class="f">add</i>(id);
+            model.<i class="f">push</i>(id);
+        }
+        <i class="f">assert</i>(q.<i class="f">is_empty</i>() == model.<i class="f">is_empty</i>());
+    }
+    <i class="k">while</i> q.<i class="f">take</i>() <i class="k">is</i> <i class="f">some</i>(id) { <i class="f">assert</i>(model.<i class="f">remove</i>(<i class="n">0</i>) == id); }
+    <i class="f">expect_eq</i>(model, []);
+}
+
+<i class="k">test</i> <i class="s">&quot;nothing is in a queue twice&quot;</i> {
+    <i class="k">mut</i> t = <i class="t">Table</i>&lt;<i class="t">Int</i>, <i class="n">2</i>&gt;.<i class="f">new</i>();
+    <i class="k">val</i> a = t.<i class="f">add</i>(<i class="n">1</i>);
+    <i class="k">mut</i> q = <i class="t">Queue</i>&lt;<i class="t">Int</i>, <i class="n">2</i>&gt;.<i class="f">new</i>();
+    q.<i class="f">add</i>(a);
+    <i class="f">expect_panics</i>(<i class="k">fn</i>() {
+        <i class="k">mut</i> other = <i class="t">Queue</i>&lt;<i class="t">Int</i>, <i class="n">2</i>&gt;.<i class="f">new</i>();
+        other.<i class="f">add</i>(a);
+        other.<i class="f">add</i>(a);
+    });
+    <i class="f">expect_eq</i>((q.<i class="f">take</i>(), q.<i class="f">take</i>()), (<i class="f">some</i>(a), <i class="k">none</i>));
+}
+
+<i class="k">struct</i> <i class="t">Named</i> { name: <i class="t">Str</i>, log: <i class="t">List</i>&lt;<i class="t">Int</i>&gt; }
+
+<i class="k">test</i> <i class="s">&quot;entries can own memory&quot;</i> {
+    <i class="k">mut</i> t = <i class="t">Table</i>&lt;<i class="t">Named</i>, <i class="n">3</i>&gt;.<i class="f">new</i>();
+    <i class="k">val</i> a = t.<i class="f">add</i>(<i class="t">Named</i> { name: <i class="s">&quot;a&quot;</i>, log: [<i class="n">1</i>] });
+    <i class="k">val</i> b = t.<i class="f">add</i>(<i class="t">Named</i> { name: <i class="s">&quot;b&quot;</i>, log: [] });
+    t[a].log.<i class="f">push</i>(<i class="n">2</i>);
+    t[b].log.<i class="f">push</i>(<i class="n">3</i>);
+    <i class="k">val</i> gone = t.<i class="f">remove</i>(a) ?? <i class="f">panic</i>(<i class="s">&quot;it is there&quot;</i>);
+    <i class="f">expect_eq</i>((gone.name, gone.log, t[b].log.<i class="f">copy</i>()), (<i class="s">&quot;a&quot;</i>, [<i class="n">1</i>, <i class="n">2</i>], [<i class="n">3</i>]));
+    <i class="c">// What is left in the table is destroyed with it.</i>
+    _ = t.<i class="f">add</i>(<i class="t">Named</i> { name: <i class="s">&quot;c&quot;</i>, log: [<i class="n">4</i>, <i class="n">5</i>] });
+}</code></pre></figure><h2 id="src-transfer-transfer-tsr">src/transfer/transfer.tsr</h2><figure class="code"><pre tabindex="0"><code><i class="c">//! A page that a device writes or reads by itself, while the program goes on.</i>
+<i class="c">//!</i>
+<i class="c">//! `Transfer.start` takes the page, and only `finish` gives it back, after the</i>
+<i class="c">//! device has confirmed the end. When a `Transfer` is destroyed earlier, its page</i>
+<i class="c">//! stays with the device until then. So a device never changes a page that</i>
+<i class="c">//! belongs to somebody else.</i>
+
+<i class="k">import</i> ~/once.{<i class="t">Once</i>, <i class="t">Single</i>};
+<i class="k">import</i> ~/pages.{<i class="t">Frame</i>, <i class="t">Machine</i>};
+<i class="k">import</i> ~/table.{<i class="t">Id</i>, <i class="t">Table</i>};
+
+<i class="c">/// A device that uses pages by itself, as the name of its transfers.</i>
+<i class="k">pub</i> <i class="k">trait</i> <i class="t">Dma</i>: <i class="t">Send</i> {
+    <i class="k">type</i> <i class="t">Of</i>: <i class="t">Machine</i>;
+}
+
+<i class="c">/// How many transfers a device can have at the same time.</i>
+<i class="k">pub</i> <i class="k">val</i> <i class="t">MOST</i>: <i class="t">Int</i> = <i class="n">32</i>;
+
+<i class="c">/// A page that the device has. The program can wait for the end, or not.</i>
+<i class="k">pub</i> <i class="k">struct</i> <i class="t">Work</i>&lt;<i class="t">D</i>: <i class="t">Dma</i>&gt; { page: <i class="t">Frame</i>&lt;<i class="t">D</i>.<i class="t">Of</i>&gt;, is_done: <i class="t">Bool</i>, is_left: <i class="t">Bool</i> }
+
+<i class="c">/// All transfers of a device. A kernel starts it once.</i>
+<i class="k">pub</i> <i class="k">struct</i> <i class="t">Transfers</i>&lt;<i class="t">D</i>: <i class="t">Dma</i>&gt; { all: <i class="t">Table</i>&lt;<i class="t">Work</i>&lt;<i class="t">D</i>&gt;, <i class="n">32</i>&gt; }
+
+<i class="k">impl</i>&lt;<i class="t">D</i>: <i class="t">Dma</i>&gt; <i class="t">Single</i> <i class="k">for</i> <i class="t">Transfers</i>&lt;<i class="t">D</i>&gt; {
+    <i class="k">type</i> <i class="t">On</i> = <i class="t">D</i>.<i class="t">Of</i>;
+}
+
+<i class="k">impl</i>&lt;<i class="t">D</i>: <i class="t">Dma</i>&gt; <i class="t">Transfers</i>&lt;<i class="t">D</i>&gt; {
+    <i class="k">@no_alloc</i>
+    <i class="k">pub</i> <i class="k">fn</i> <i class="f">new</i>() -&gt; <i class="t">Transfers</i>&lt;<i class="t">D</i>&gt; =&gt; <i class="t">Transfers</i> { all: <i class="t">Table</i>&lt;<i class="t">Work</i>&lt;<i class="t">D</i>&gt;, <i class="n">32</i>&gt;.<i class="f">new</i>() };
+
+    <i class="c">/// How many pages the device has.</i>
+    <i class="k">@no_alloc</i>
+    <i class="k">pub</i> <i class="k">fn</i> <i class="f">running</i>() -&gt; <i class="t">Int</i> =&gt; <i class="t">Once</i>&lt;<i class="t">Transfers</i>&lt;<i class="t">D</i>&gt;&gt;.<i class="f">lend</i>(<i class="k">fn</i>(<i class="k">mut</i> t) =&gt; t.all.<i class="f">len</i>());
+}
+
+<i class="c">/// An operation of the device `D`.</i>
+<i class="k">pub</i> <i class="k">struct</i> <i class="t">Transfer</i>&lt;<i class="t">D</i>: <i class="t">Dma</i>&gt; { id: <i class="t">Id</i>&lt;<i class="t">Work</i>&lt;<i class="t">D</i>&gt;&gt; }
+
+<i class="k">impl</i>&lt;<i class="t">D</i>: <i class="t">Dma</i>&gt; <i class="t">Transfer</i>&lt;<i class="t">D</i>&gt; {
+    <i class="c">/// Gives a page to the device. `tell` gets its physical address and the</i>
+    <i class="c">/// number for `confirm`, and starts the device. Panics when `MOST` are</i>
+    <i class="c">/// running.</i>
+    <i class="c">///</i>
+    <i class="c">/// Safety: until `confirm`, the device uses only this page.</i>
+    <i class="k">@no_alloc</i>
+    <i class="k">@system</i>
+    <i class="k">pub</i> <i class="k">fn</i> <i class="f">start</i>(<i class="k">own</i> page: <i class="t">Frame</i>&lt;<i class="t">D</i>.<i class="t">Of</i>&gt;, tell: <i class="k">fn</i>(<i class="t">UInt</i>, <i class="t">Id</i>&lt;<i class="t">Work</i>&lt;<i class="t">D</i>&gt;&gt;) -&gt; ()) -&gt; <i class="t">Transfer</i>&lt;<i class="t">D</i>&gt; {
+        <i class="k">val</i> address = page.<i class="f">address</i>();
+        <i class="k">mut</i> given = <i class="f">some</i>(page);
+        <i class="k">val</i> id = <i class="t">Once</i>&lt;<i class="t">Transfers</i>&lt;<i class="t">D</i>&gt;&gt;.<i class="f">lend</i>(<i class="k">fn</i>(<i class="k">mut</i> t) {
+            <i class="c">// A closure can&#x27;t give away what it captured, so `take` does.</i>
+            <i class="k">val</i> gone = given.<i class="f">take</i>() ?? <i class="f">panic</i>(<i class="s">&quot;the page is gone&quot;</i>);
+            t.all.<i class="f">add</i>(<i class="t">Work</i> { page: gone, is_done: <i class="k">false</i>, is_left: <i class="k">false</i> })
+        });
+        <i class="k">val</i> transfer = <i class="t">Transfer</i>&lt;<i class="t">D</i>&gt; { id };
+        <i class="f">tell</i>(address, id);
+        transfer
+    }
+
+    <i class="k">@no_alloc</i>
+    <i class="k">pub</i> <i class="k">fn</i> <i class="f">is_done</i>(<i class="k">self</i>) -&gt; <i class="t">Bool</i> =&gt; <i class="t">Once</i>&lt;<i class="t">Transfers</i>&lt;<i class="t">D</i>&gt;&gt;.<i class="f">lend</i>(<i class="k">fn</i>(<i class="k">mut</i> t) =&gt; t.all[<i class="k">self</i>.id].is_done);
+
+    <i class="c">/// The page, or the transfer again when the device still has it.</i>
+    <i class="k">@no_alloc</i>
+    <i class="k">pub</i> <i class="k">fn</i> <i class="f">finish</i>(<i class="k">own</i> <i class="k">self</i>) -&gt; <i class="t">Result</i>&lt;<i class="t">Frame</i>&lt;<i class="t">D</i>.<i class="t">Of</i>&gt;, <i class="t">Transfer</i>&lt;<i class="t">D</i>&gt;&gt; {
+        <i class="k">if</i> !<i class="k">self</i>.<i class="f">is_done</i>() { <i class="k">return</i> <i class="f">err</i>(<i class="k">self</i>); }
+        <i class="k">val</i> work = <i class="t">Once</i>&lt;<i class="t">Transfers</i>&lt;<i class="t">D</i>&gt;&gt;.<i class="f">lend</i>(<i class="k">fn</i>(<i class="k">mut</i> t) =&gt; t.all.<i class="f">remove</i>(<i class="k">self</i>.id));
+        <i class="f">ok</i>((work ?? <i class="f">panic</i>(<i class="s">&quot;the page is gone&quot;</i>)).page)
+    }
+}
+
+<i class="k">impl</i>&lt;<i class="t">D</i>: <i class="t">Dma</i>&gt; <i class="t">Drop</i> <i class="k">for</i> <i class="t">Transfer</i>&lt;<i class="t">D</i>&gt; {
+    <i class="k">fn</i> <i class="f">drop</i>(<i class="k">mut</i> <i class="k">self</i>) -&gt; () {
+        <i class="c">// The page is destroyed after the lock was given back.</i>
+        _ = <i class="t">Once</i>&lt;<i class="t">Transfers</i>&lt;<i class="t">D</i>&gt;&gt;.<i class="f">lend</i>(<i class="k">fn</i>(<i class="k">mut</i> t) {
+            <i class="c">// `finish` took it.</i>
+            <i class="k">if</i> !t.all.<i class="f">has</i>(<i class="k">self</i>.id) { <i class="k">return</i> <i class="k">none</i>; }
+            <i class="k">if</i> t.all[<i class="k">self</i>.id].is_done { <i class="k">return</i> t.all.<i class="f">remove</i>(<i class="k">self</i>.id); }
+            t.all[<i class="k">self</i>.id].is_left = <i class="k">true</i>;
+            <i class="k">none</i>
+        });
+    }
+}
+
+<i class="c">/// The device has ended an operation. An interrupt can call this.</i>
+<i class="c">///</i>
+<i class="c">/// Safety: it really has: it doesn&#x27;t use the page any more.</i>
+<i class="k">@no_alloc</i>
+<i class="k">@system</i>
+<i class="k">pub</i> <i class="k">fn</i> confirm&lt;<i class="t">D</i>: <i class="t">Dma</i>&gt;(id: <i class="t">Id</i>&lt;<i class="t">Work</i>&lt;<i class="t">D</i>&gt;&gt;) -&gt; () {
+    _ = <i class="t">Once</i>&lt;<i class="t">Transfers</i>&lt;<i class="t">D</i>&gt;&gt;.<i class="f">lend</i>(<i class="k">fn</i>(<i class="k">mut</i> t) {
+        <i class="k">if</i> !t.all.<i class="f">has</i>(id) { <i class="k">return</i> <i class="k">none</i>; }
+        <i class="k">if</i> t.all[id].is_left { <i class="k">return</i> t.all.<i class="f">remove</i>(id); }
+        t.all[id].is_done = <i class="k">true</i>;
+        <i class="k">none</i>
+    });
+}</code></pre></figure><h2 id="src-transfer-transfer_test-tsr">src/transfer/transfer_test.tsr</h2><figure class="code"><pre tabindex="0"><code><i class="k">import</i> std/sys;
+
+<i class="k">import</i> ~/once.{<i class="t">Cpu</i>, <i class="t">Once</i>};
+<i class="k">import</i> ~/pages.{add_frames, <i class="t">Frame</i>, free_frames, <i class="t">Machine</i>, <i class="t">PAGE</i>, start_frames};
+<i class="k">import</i> ~/table.{<i class="t">Id</i>};
+
+<i class="k">val</i> <i class="t">COUNT</i>: <i class="t">Int</i> = <i class="n">40</i>;
+
+<i class="k">struct</i> <i class="t">Room</i> { all: [[<i class="t">Byte</i>; <i class="n">4096</i>]; <i class="n">41</i>] }
+
+<i class="k">fn</i> <i class="f">room</i>() -&gt; <i class="t">UInt</i> {
+    <i class="c">// Safety: only the address is computed.</i>
+    <i class="k">@system</i> { sys.static_of&lt;<i class="t">Room</i>&gt;(align: <i class="n">4096</i>) }
+}
+
+<i class="k">struct</i> <i class="t">Pretended</i> {}
+
+<i class="k">impl</i> <i class="t">Cpu</i> <i class="k">for</i> <i class="t">Pretended</i> {
+    <i class="k">fn</i> <i class="f">interrupts_off</i>() -&gt; <i class="t">Bool</i> =&gt; <i class="k">false</i>;
+    <i class="k">fn</i> <i class="f">interrupts_on</i>() -&gt; () {}
+}
+
+<i class="k">impl</i> <i class="t">Machine</i> <i class="k">for</i> <i class="t">Pretended</i> {
+    <i class="k">fn</i> <i class="f">forget_page</i>(at: <i class="t">UInt</i>) -&gt; () {
+        _ = at;
+    }
+    <i class="k">fn</i> <i class="f">root</i>() -&gt; <i class="t">UInt</i> =&gt; <i class="n">0</i>;
+
+    <i class="c">/// Safety: as in the trait.</i>
+    <i class="k">@system</i>
+    <i class="k">fn</i> <i class="f">use_root</i>(at: <i class="t">UInt</i>) -&gt; () {
+        _ = at;
+    }
+}
+
+<i class="k">struct</i> <i class="t">Disk</i> {}
+<i class="k">impl</i> <i class="t">Dma</i> <i class="k">for</i> <i class="t">Disk</i> {
+    <i class="k">type</i> <i class="t">Of</i> = <i class="t">Pretended</i>;
+}
+
+<i class="k">fn</i> <i class="f">next</i>(<i class="k">mut</i> state: <i class="t">Int</i>) -&gt; <i class="t">Int</i> {
+    state = (state * <i class="n">1103515245</i> + <i class="n">12345</i>) % <i class="n">2147483648</i>;
+    state / <i class="n">65536</i>
+}
+
+<i class="c">/// What the test knows of an operation that the device has.</i>
+<i class="k">struct</i> <i class="t">Job</i> { address: <i class="t">UInt</i>, id: <i class="t">Id</i>&lt;<i class="t">Work</i>&lt;<i class="t">Disk</i>&gt;&gt;, number: <i class="t">UInt</i> }
+
+<i class="k">fn</i> <i class="f">begin</i>(<i class="k">mut</i> jobs: <i class="t">List</i>&lt;<i class="t">Job</i>&gt;, number: <i class="t">UInt</i>) -&gt; <i class="t">Transfer</i>&lt;<i class="t">Disk</i>&gt; {
+    <i class="k">val</i> page = <i class="t">Frame</i>&lt;<i class="t">Pretended</i>&gt;.<i class="f">new</i>() ?? <i class="f">panic</i>(<i class="s">&quot;no page&quot;</i>);
+    <i class="c">// Safety: `complete` writes to this page only before it confirms.</i>
+    <i class="k">@system</i> {
+        <i class="t">Transfer</i>&lt;<i class="t">Disk</i>&gt;.<i class="f">start</i>(page, <i class="k">fn</i>(address, id) { jobs.<i class="f">push</i>(<i class="t">Job</i> { address, id, number }); })
+    }
+}
+
+<i class="c">/// The device writes its number to the page, and confirms.</i>
+<i class="k">fn</i> <i class="f">complete</i>(<i class="k">mut</i> jobs: <i class="t">List</i>&lt;<i class="t">Job</i>&gt;, i: <i class="t">Int</i>) -&gt; () {
+    <i class="k">val</i> job = jobs.<i class="f">remove</i>(i);
+    <i class="c">// Safety: the page belongs to the device until `confirm`.</i>
+    <i class="k">@system</i> {
+        sys.write_at&lt;<i class="t">UInt</i>&gt;(<i class="f">room</i>() + job.address, job.number);
+        confirm&lt;<i class="t">Disk</i>&gt;(job.id);
+        <i class="c">// A device that says it twice changes nothing.</i>
+        confirm&lt;<i class="t">Disk</i>&gt;(job.id);
+    }
+}
+
+<i class="c">/// Operations start, end, are waited for and are left in a random order. Each</i>
+<i class="c">/// page comes back with what the device wrote, and none is free while the device</i>
+<i class="c">/// has it.</i>
+<i class="k">test</i> <i class="s">&quot;a page stays with the device until it has confirmed&quot;</i> {
+    <i class="c">// Safety: the room is only for this test.</i>
+    <i class="k">@system</i> {
+        start_frames&lt;<i class="t">Pretended</i>&gt;(<i class="f">room</i>());
+        add_frames&lt;<i class="t">Pretended</i>&gt;(<i class="t">PAGE</i>, <i class="t">COUNT</i>);
+    }
+    <i class="t">Once</i>&lt;<i class="t">Transfers</i>&lt;<i class="t">Disk</i>&gt;&gt;.<i class="f">start</i>(<i class="t">Transfers</i>&lt;<i class="t">Disk</i>&gt;.<i class="f">new</i>());
+    <i class="k">mut</i> state = <i class="n">3</i>;
+    <i class="k">mut</i> jobs: <i class="t">List</i>&lt;<i class="t">Job</i>&gt; = [];
+    <i class="k">mut</i> mine: <i class="t">List</i>&lt;(<i class="t">Transfer</i>&lt;<i class="t">Disk</i>&gt;, <i class="t">UInt</i>)&gt; = [];
+    <i class="k">mut</i> lost = <i class="n">0</i>;
+    <i class="k">for</i> step <i class="k">in</i> <i class="n">1..4000</i> {
+        <i class="k">val</i> n = <i class="f">next</i>(&amp;state);
+        <i class="k">val</i> number = <i class="t">UInt</i>(step);
+        <i class="k">match</i> n % <i class="n">5</i> {
+            <i class="n">0</i> | <i class="n">1</i> <i class="k">if</i> <i class="t">Transfers</i>&lt;<i class="t">Disk</i>&gt;.<i class="f">running</i>() &lt; <i class="t">MOST</i> =&gt; mine.<i class="f">push</i>((<i class="f">begin</i>(&amp;jobs, number), number)),
+            <i class="n">2</i> <i class="k">if</i> !jobs.<i class="f">is_empty</i>() =&gt; <i class="f">complete</i>(&amp;jobs, <i class="f">next</i>(&amp;state) % jobs.<i class="f">len</i>()),
+            <i class="n">3</i> <i class="k">if</i> !mine.<i class="f">is_empty</i>() =&gt; {
+                <i class="k">val</i> (transfer, wanted) = mine.<i class="f">remove</i>(<i class="f">next</i>(&amp;state) % mine.<i class="f">len</i>());
+                <i class="k">val</i> ended = !jobs.<i class="f">any</i>(<i class="k">fn</i>(j) =&gt; j.number == wanted);
+                <i class="f">expect_eq</i>(transfer.<i class="f">is_done</i>(), ended);
+                <i class="k">match</i> transfer.<i class="f">finish</i>() {
+                    <i class="f">ok</i>(<i class="k">mut</i> page) =&gt; <i class="f">expect_eq</i>(
+                        (page.<i class="f">lend</i>(<i class="k">fn</i>(<i class="k">mut</i> all) =&gt; all[<i class="n">0</i>]), ended),
+                        (wanted, <i class="k">true</i>),
+                    ),
+                    <i class="f">err</i>(again) =&gt; {
+                        <i class="f">expect</i>(!ended);
+                        mine.<i class="f">push</i>((again, wanted));
+                    }
+                }
+            }
+            <i class="n">4</i> <i class="k">if</i> !mine.<i class="f">is_empty</i>() =&gt; {
+                <i class="c">// Nobody waits for this one.</i>
+                _ = mine.<i class="f">remove</i>(<i class="f">next</i>(&amp;state) % mine.<i class="f">len</i>());
+                lost += <i class="n">1</i>;
+            }
+            _ =&gt; {}
+        }
+        <i class="k">val</i> done = mine.<i class="f">count</i>(<i class="k">fn</i>(m) =&gt; m.<i class="n">0.is_done</i>());
+        <i class="f">expect_eq</i>(<i class="t">Transfers</i>&lt;<i class="t">Disk</i>&gt;.<i class="f">running</i>(), jobs.<i class="f">len</i>() + done);
+        <i class="f">expect_eq</i>(free_frames&lt;<i class="t">Pretended</i>&gt;(), <i class="t">COUNT</i> - jobs.<i class="f">len</i>() - done);
+    }
+    <i class="f">expect</i>(lost &gt; <i class="n">100</i>);
+    mine.<i class="f">clear</i>();
+    <i class="k">while</i> !jobs.<i class="f">is_empty</i>() { <i class="f">complete</i>(&amp;jobs, <i class="n">0</i>); }
+    <i class="f">expect_eq</i>((<i class="t">Transfers</i>&lt;<i class="t">Disk</i>&gt;.<i class="f">running</i>(), free_frames&lt;<i class="t">Pretended</i>&gt;()), (<i class="n">0</i>, <i class="t">COUNT</i>));
+}</code></pre></figure><p class="edit"><a href="https://github.com/tsootr/examples/tree/main/projects/kernel">See this page on GitHub</a></p><nav class="step" aria-label="Previous and next"><a href="gzip.html"><span>Previous</span>gzip</a><a class="nx" href="../traits/eq.html" style="background:#f4813e"><span>Next</span>eq.tsr</a></nav></main>
+<aside class="toc"><nav aria-label="On this page"><h2>On this page</h2><ul><li><a href="#tsootr-toml">tsootr.toml</a></li><li><a href="#src-device-device-tsr">src/device/device.tsr</a></li><li><a href="#src-device-device_test-tsr">src/device/device_test.tsr</a></li><li><a href="#src-flow-flow-tsr">src/flow/flow.tsr</a></li><li><a href="#src-once-once-tsr">src/once/once.tsr</a></li><li><a href="#src-once-once_test-tsr">src/once/once_test.tsr</a></li><li><a href="#src-pages-pages-tsr">src/pages/pages.tsr</a></li><li><a href="#src-pages-pages_test-tsr">src/pages/pages_test.tsr</a></li><li><a href="#src-table-table-tsr">src/table/table.tsr</a></li><li><a href="#src-table-table_test-tsr">src/table/table_test.tsr</a></li><li><a href="#src-transfer-transfer-tsr">src/transfer/transfer.tsr</a></li><li><a href="#src-transfer-transfer_test-tsr">src/transfer/transfer_test.tsr</a></li></ul></nav></aside></div>
+<footer class="g ink"><span>Tsootr is open source under MIT or Apache 2.0, as you choose.</span><a href="https://github.com/tsootr/" aria-label="Tsootr on GitHub" title="Tsootr on GitHub"><svg width="28" height="28" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/></svg></a><a class="pv" href="../../privacy.html">Privacy</a></footer>
+</body></html>

@@ -6,7 +6,7 @@
 
 Needs markdown-it-py. Pages are plain files: no server is needed to read them.
 """
-import hashlib,html,os,posixpath,re,subprocess,sys,tempfile
+import hashlib,html,json,os,posixpath,re,subprocess,sys,tempfile
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from markdown_it import MarkdownIt
@@ -22,15 +22,20 @@ written=set()
 
 SECTIONS={ # repo: folder, name, colour, tile
  'book':('book','Book',Y,boxes(B,Y,R,O)),
- 'reference':('reference','Reference',L,term(Y,K,'#fff',Y)),
+ 'lang':('reference','Reference',L,term(Y,K,'#fff',Y)),
  'std-docs':('std','Standard library',N,db(Y,B,'#fff',O)),
  'examples':('examples','Examples',O,net(K,'#fff',Y,L))}
 
 # ---------- where every source page goes
 pages={}
-for repo in('book','reference','std-docs'):
+for repo in('book','std-docs'):
     for f in sorted((REPOS/repo).glob('*.md')):
         pages[repo,f.name]=f"{SECTIONS[repo][0]}/{'index' if f.name=='README.md' else f.stem}.html"
+for part,folder in(('reference',''),('rules','rules/'),('errors','errors/')):
+    for f in sorted((REPOS/'lang/docs'/part).glob('*.md')):
+        pages['lang',f'docs/{part}/{f.name}']=f"reference/{folder}{'index' if f.name=='README.md' else f.stem}.html"
+# the page of each error code
+codes={c:pages['lang',f'docs/errors/{f.name}'] for f in sorted((REPOS/'lang/docs/errors').glob('*.md')) for c in re.findall(r'^### (E\d{4})',f.read_text(),re.M)}
 pages['examples','README.md']='examples/index.html'
 for f in sorted((REPOS/'examples').glob('*/*.tsr')):
     pages['examples',f"{f.parent.name}/{f.name}"]=f'examples/{f.parent.name}/{f.stem}.html'
@@ -39,15 +44,16 @@ for p in projects: pages['examples','projects/'+p]=f'examples/projects/{p}.html'
 pages['tsootr','README.md']='index.html'
 
 def rel(out,to): return posixpath.relpath(to,posixpath.dirname(out) or '.')
-def resolve(repo,out,href):
+def resolve(repo,src,out,href):
     """A link of the documentation, as a link of the website."""
     m=re.match(r'https://github\.com/tsootr/([\w-]+)(?:/(?:blob|tree)/main/([^#]*))?(#.*)?$',href)
     if m: r2,path,frag=m[1],(m[2] or 'README.md').rstrip('/'),m[3] or ''
     elif re.match(r'[a-z]+:',href) or href.startswith('#'): return href
     else:
         path,_,frag=href.partition('#'); frag='#'+frag if frag else ''
-        r2,path=repo,posixpath.normpath(path)
+        r2,path=repo,posixpath.normpath(posixpath.join(posixpath.dirname(src),path))
     if (r2,path) in pages: return rel(out,pages[r2,path])+frag
+    if (r2,path+'/README.md') in pages: return rel(out,pages[r2,path+'/README.md'])+frag
     kind='tree' if (REPOS/r2/path).is_dir() else 'blob'
     return f'{G}{r2}/{kind}/main/{path}{frag}'
 
@@ -59,7 +65,7 @@ def fence(tokens,i,options,env):
         if x.startswith('file='): cap=f'<figcaption>{esc(x[5:])}</figcaption>'
         if x=='compile_fail':
             e=info[k+2] if len(info)>k+2 else ''
-            href=rel(env['out'],'reference/diagnostics.html')+'#'+e.lower()
+            href=rel(env['out'],codes[e])+'#'+e.lower() if e else ''
             cap=f'<figcaption class="bad">Does not compile'+(f': <a href="{href}">{esc(e)}</a>' if e else '')+'</figcaption>'
         if x=='no_run': cap='<figcaption>Not run</figcaption>'
     # setup lines that start with "# " are compiled, but not shown (doc-tests.md, rule 7)
@@ -79,8 +85,8 @@ md.renderer.rules['table_close']=lambda *a:'</table></div>'
 def links(tokens,env):
     for t in tokens:
         for c in t.children or []:
-            if c.type=='link_open': c.attrSet('href',resolve(env['repo'],env['out'],c.attrGet('href')))
-            if c.type=='image': c.attrSet('src',resolve(env['repo'],env['out'],c.attrGet('src')))
+            if c.type=='link_open': c.attrSet('href',resolve(env['repo'],env['src'],env['out'],c.attrGet('href')))
+            if c.type=='image': c.attrSet('src',resolve(env['repo'],env['src'],env['out'],c.attrGet('src')))
 def inline(text,env):
     t=md.parseInline(text); links(t,env); return md.renderer.render(t,md.options,env)
 def plain(tok): return ''.join(c.content for c in tok.children if c.type in('text','code_inline'))
@@ -159,7 +165,7 @@ def hero(colour,title,lead,tiles,act=''):
     return f'<div class="lead" style="background:{colour}"><div class="g"><h1>{title}</h1><p>{lead}</p>{act}</div>{art}</div>'
 
 def doc(repo,src,out,label,side,prev=None,nxt=None,note='',body=None):
-    folder,name,colour,art=SECTIONS[repo]; env={'repo':repo,'out':out}
+    folder,name,colour,art=SECTIONS[repo]; env={'repo':repo,'src':src,'out':out}
     title,lead,text,heads=body or document((REPOS/repo/src).read_text(),env)
     toc=''.join(f'<li><a href="#{i}">{esc(n)}</a></li>' for l,i,n in heads if l==2)
     items=''
@@ -180,7 +186,7 @@ def sequence(repo,flat,side,note=lambda src:''):
         doc(repo,src,pages[repo,src],label,side,p(i-1) if i else None,p(i+1) if i+1<len(flat) else None,note(src))
 
 def book():
-    out='book/index.html'; env={'repo':'book','out':out}; text=(REPOS/'book/README.md').read_text()
+    out='book/index.html'; env={'repo':'book','src':'README.md','out':out}; text=(REPOS/'book/README.md').read_text()
     groups=[(h,r) for h,r in rows(text) if r and r[0][0].isdigit()]
     flat=[]; side=[]; body=''
     for (h,rs),c in zip(groups,(Y,L,O,N)):
@@ -196,24 +202,52 @@ def book():
 
 def finder(what,extra=''): return f'<div class="find g"><label for="q">Find {what}</label><input id="q" type="search" autocomplete="off" spellcheck="false">{extra}<p id="count" role="status"></p></div>'
 def reference():
-    out='reference/index.html'; env={'repo':'reference','out':out}; text=(REPOS/'reference/README.md').read_text()
+    out='reference/index.html'; src='docs/reference/README.md'; env={'repo':'lang','src':src,'out':out}; text=(REPOS/'lang'/src).read_text()
     flat=[]; side=[]; body=''
-    for h,rs in rows(text):
+    def group(h,entries):
+        nonlocal body
         ls=[]; li=''
-        for link,desc in rs:
-            m=re.match(r'\[(.+?)\]\((.+?)\)$',link); name=inline(m[1],env); href=resolve('reference',out,m[2])
-            if ('reference',m[2]) in pages: flat.append((m[2],name)); ls.append((pages['reference',m[2]],name))
-            li+=f'<li data-f><a href="{href}"><h3>{name}</h3></a><p>{inline(desc[0].upper()+desc[1:],env)}</p></li>'
+        for f,name,desc in entries:
+            o=pages['lang',f]; flat.append((f,name)); ls.append((o,name))
+            li+=f'<li data-f><a href="{rel(out,o)}"><h3>{name}</h3></a><p>{desc[0].upper()+desc[1:]}</p></li>'
         side.append((h,ls)); body+=f'<section class="cards g"><h2>{h}</h2><ul>{li}</ul></section>'
-    codes=sorted(set(re.findall(r'\bE\d{4}\b',(REPOS/'reference/diagnostics.md').read_text())))
+    for h,rs in rows(text):
+        group(h,[(f'docs/reference/{m[2]}',inline(m[1],env),inline(desc,env)) for link,desc in rs for m in [LINK.match(link)]])
+    for part,h,first in(('rules','Rules','what a rule is, and how it is numbered'),('errors','Error codes','how the codes are numbered')):
+        folder=f'docs/{part}/'; e={**env,'src':folder+'README.md'}
+        table=rows((REPOS/'lang'/folder/'README.md').read_text())[0][1]
+        def name(f): return inline((REPOS/'lang'/folder/f).read_text().split('\n',1)[0][2:],e)
+        group(h,[(folder+'README.md','Overview',first)]+[(folder+f,name(f),inline(f'{numbers}: {concern}',e)) for numbers,concern,link in table for f in [LINK.match(link)[2]]])
+    count=sum(len(re.findall(r'^### R\d{4}',f.read_text(),re.M)) for f in (REPOS/'lang/docs/rules').glob('*.md') if f.name!='README.md')
     goals=document(section(text,'Design goals'),env)[2]; non=document(section(text,'Non-goals'),env)[2]
     write(out,'Tsootr reference','The exact rules of the Tsootr language, its syntax, types and tools.',
-     hero(L,'Language reference','The exact rules, for looking things up. To learn the language, start with <a href="../book/index.html">the book</a>.',[term(Y,K,'#fff',Y),chip(B,Y,L,K),weave(Y,R,O),tick(R,Y,K),star(B,'#fff',O),sun(N,Y,O,R)],f'<div class="act"><a class="btn p" href="grammar.html">Read the grammar</a><a class="btn" href="diagnostics.html">Look up an error code</a></div>')
-     +f'<main id="main">{finder("a page, a keyword or a topic")}{body}<section class="goals"><div class="text g" style="background:{Y}"><h2 id="design-goals">Design goals</h2>{goals}</div><div class="text g" style="background:{O}"><h2 id="non-goals">Not goals</h2>{non}<p>The reference explains {len(codes)} error codes, each with its rule.</p></div></section></main>',L)
-    sequence('reference',flat,side)
+     hero(L,'Language reference','The exact rules, for looking things up. To learn the language, start with <a href="../book/index.html">the book</a>.',[term(Y,K,'#fff',Y),chip(B,Y,L,K),weave(Y,R,O),tick(R,Y,K),star(B,'#fff',O),sun(N,Y,O,R)],f'<div class="act"><a class="btn p" href="grammar.html">Read the grammar</a><a class="btn" href="errors/index.html">Look up an error code</a></div>')
+     +f'<main id="main">{finder("a page, a keyword or a topic")}{body}<section class="goals"><div class="text g" style="background:{Y}"><h2 id="design-goals">Design goals</h2>{goals}</div><div class="text g" style="background:{O}"><h2 id="non-goals">Not goals</h2>{non}<p>The language has {count} numbered rules, and {len(codes)} error codes that name them.</p></div></section></main>',L)
+    sequence('lang',flat,side)
+
+# The pages of the reference that had another address once. Links from elsewhere still find them.
+MOVED={'attributes':'compile-time','builtin-types':'built-in-types','cli':'tool','concurrency':'tasks','diagnostics':'errors/index',
+ 'interop':'calling-c','keywords':'grammar','names-and-bindings':'names','testing':'tests',
+ 'kernels':G+'reference/blob/main/kernels.md'}
+def moved():
+    for old,new in MOVED.items():
+        find=''; to=new if ':' in new else new+'.html'
+        if old=='diagnostics': # diagnostics.html#e0302 was the place of an error
+            find=f"const pages={json.dumps({c.lower():rel('reference/',o) for c,o in codes.items()})},code=location.hash.slice(1);if(pages[code])location.replace(pages[code]+location.hash);else "
+        out=f'reference/{old}.html'
+        (SITE/out).write_text(f'''<!DOCTYPE html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Moved · Tsootr</title>
+<link rel="canonical" href="{to}">
+<script>{find}location.replace("{to}")</script>
+<noscript><meta http-equiv="refresh" content="0; url={to}"></noscript>
+<p>This page is <a href="{to}">here</a> now.</p>
+</html>
+'''); written.add(out)
 
 def std():
-    out='std/index.html'; env={'repo':'std-docs','out':out}; text=(REPOS/'std-docs/README.md').read_text()
+    out='std/index.html'; env={'repo':'std-docs','src':'README.md','out':out}; text=(REPOS/'std-docs/README.md').read_text()
     built=set(BUILT.read_text().split()); tabs=rows(section(text,'Modules'))
     always,imported=tabs[0][1],tabs[1][1]
     flat=[]; planned=set(); a=t=''; s1=[]; s2=[]
@@ -249,7 +283,7 @@ def needs(files):
     w=[f'<code>{m}</code>' for m in sorted(want)]; t=w[0] if len(w)==1 else ', '.join(w[:-1])+' and '+w[-1]
     return f'<p class="warn"><b>This example doesn’t run yet.</b> It needs {t}, which the compiler doesn’t include yet.</p>'
 def examples():
-    out='examples/index.html'; env={'repo':'examples','out':out}; text=(REPOS/'examples/README.md').read_text()
+    out='examples/index.html'; env={'repo':'examples','src':'README.md','out':out}; text=(REPOS/'examples/README.md').read_text()
     pro={}; groups=[]
     for h,rs in rows(text):
         if h=='Projects' or LINK.search(rs[0][0])[2].startswith('projects/'):
@@ -272,7 +306,7 @@ def examples():
     desc={s:r[-1] for _,rs in groups for s,r in rs}
     flat=[('projects/'+p,p) for p in pro]+[(s,label(s)) for _,rs in groups for s,_ in rs]
     for i,(src,l) in enumerate(flat):
-        o=pages['examples',src]; e={'repo':'examples','out':o}; path=REPOS/'examples'/src
+        o=pages['examples',src]; e={'repo':'examples','src':'README.md','out':o}; path=REPOS/'examples'/src
         if path.is_dir():
             files=sorted((f for f in path.rglob('*') if f.is_file() and f.suffix in('.tsr','.toml','.sql') and 'target' not in f.parts),key=lambda f:(f.suffix!='.toml',f.name!='main.tsr',str(f)))
             heads=[]; t=''
@@ -295,7 +329,7 @@ def start():
     write('start.html','Build Tsootr from source','Build the Tsootr compiler and run a first program.',
      hero(R,'Build from source','There is no installer yet. You need a computer with Linux on x86-64, and three steps.',[term(Y,K,'#fff',Y),chip(B,Y,L,K),star(O,Y,R),cloud(L,'#fff',Y,B),weave(Y,R,O),tick(N,Y,K)])
      +f'''<main id="main"><ol class="steps">{li}</ol>
-<section class="g tools"><h2>One tool for the rest</h2><dl>{''.join(f'<div><dt><code>tsootr {a}</code></dt><dd>{b[0].upper()+b[1:]}</dd></div>' for a,b in tools)}</dl><p><a href="reference/cli.html">See every command</a></p></section>
+<section class="g tools"><h2>One tool for the rest</h2><dl>{''.join(f'<div><dt><code>tsootr {a}</code></dt><dd>{b[0].upper()+b[1:]}</dd></div>' for a,b in tools)}</dl><p><a href="reference/tool.html">See every command</a></p></section>
 <section class="goals"><div class="text g" style="background:{B}"><h2>Your editor</h2><p>There is an extension for Visual Studio Code, with highlighting and snippets. You build it yourself, too.</p><p><a href="{G}editors/tree/main/vscode">Set up the extension</a></p></div><div class="text g" style="background:{Y}"><h2>Next</h2><p>Chapter 1 of the book explains what you just ran, and goes on from there.</p><p><a class="btn p" href="book/01-getting-started.html">Read chapter 1</a></p></div></section></main>''',R)
 # Who answers for the site, and where to write to them.
 OWNER='Liva Ramarolahy'
@@ -340,7 +374,7 @@ def check_modules():
 if __name__=='__main__':
     if '--check-modules' in sys.argv: check_modules()
     write('index.html','Tsootr','Tsootr is a programming language for cloud services and system tools. Simple, memory safe and quiet when idle.',home(nav))
-    book(); reference(); std(); examples(); start(); privacy(); missing()
+    book(); reference(); moved(); std(); examples(); start(); privacy(); missing()
     for old in(SITE/'assets').iterdir():
         if re.fullmatch(r'(style(\.[0-9a-f]{8})?\.css|site(\.[0-9a-f]{8})?\.js)',old.name): old.unlink()
     for f,to in ASSETS.items(): (SITE/to).write_text((SITE/'src'/f).read_text())

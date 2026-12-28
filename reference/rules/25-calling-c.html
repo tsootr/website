@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Calling C · Tsootr</title>
+<meta name="description" content="How a package calls functions of a C library. The reference explains these rules with examples, and std/interop has the types for text and objects of C. This part isn&#x27;t frozen, and can change with eve">
+<link rel="icon" href="../../assets/favicon.ico">
+<link rel="preload" href="../../assets/fonts/familjen-grotesk-v11-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/style.151df075.css">
+<script src="../../assets/site.4d4ec9cb.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar g" style="background:#63bcda"><a class="brand" href="../../index.html"><svg class="word" viewBox="281 863 684 127" role="img" aria-label="Tsootr" fill="currentColor" fill-rule="evenodd"><path d="M281 865.3H421.1L403.5 886.9H359.5V988.7H331.9V886.9H281Z"/><path d="M508.4 891.4H437C421 891.4 404.9 900 404.9 921C404.9 937 415 946.3 434 948.6L470 953.2C478 954.2 482 956.5 482 961C482 966 478 968.8 470 968.8H405.2V988.7H474C492 988.7 512.1 979 512.1 961C512.1 946.5 497 937.6 484 935.9L443 930.4C436 929.4 432.9 926 432.9 921C432.9 915 437 911 446 911H498.1Z"/><path d="M558.6 889.9H608.3a36 36 0 0 1 36 36V952.9a36 36 0 0 1-36 36H558.6a36 36 0 0 1-36-36V925.9a36 36 0 0 1 36-36ZM565.9 910.7a16 16 0 0 0-16 16V952.9a16 16 0 0 0 16 16H601.5a16 16 0 0 0 16-16V926.7a16 16 0 0 0-16-16Z"/><path d="M695.4 889.9H745.1a36 36 0 0 1 36 36V952.9a36 36 0 0 1-36 36H695.4a36 36 0 0 1-36-36V925.9a36 36 0 0 1 36-36ZM702.7 910.7a16 16 0 0 0-16 16V952.9a16 16 0 0 0 16 16H738.3a16 16 0 0 0 16-16V926.7a16 16 0 0 0-16-16Z"/><path d="M803.1 863.7H830.8V890.4H876V911H830.8V952.5a16 16 0 0 0 16 16H876V988.7H837.1a34 34 0 0 1-34-34Z"/><path d="M964.2 889.9V910.7H937.5a16 16 0 0 0-16 16V988.7H893.9V925.9a36 36 0 0 1 36-36Z"/></svg></a><nav aria-label="Main"><a href="../../book/index.html">Book</a><a href="../index.html" class=in>Reference</a><a href="../../std/index.html">Standard library</a><a href="../../examples/index.html">Examples</a><a href="https://github.com/tsootr/">GitHub</a></nav></header><div class="title" style="background:#63bcda"><div class="g"><a class="up" href="../index.html">Reference</a><h1>Calling C</h1></div><svg preserveAspectRatio="xMidYMid slice" viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" fill="#f3d559"/><path d="M12 18H88V82H12Z" fill="#171310"/><path d="M12 18H88V32H12Z" fill="#fff"/><path d="M25 44L39 56L25 68M47 69H69" stroke="#f3d559" stroke-width="8" fill="none"/></svg></div>
+<div class="doc"><div class="side"><button class="menu" aria-expanded="false" aria-controls="side">All of reference</button><nav id="side" aria-label="Reference"><h2>The language</h2><ul><li><a href="../names.html">Names</a></li><li><a href="../expressions.html">Expressions and control flow</a></li><li><a href="../functions.html">Functions and closures</a></li><li><a href="../types.html">Structs, enums and methods</a></li><li><a href="../traits.html">Traits</a></li><li><a href="../generics.html">Generics</a></li><li><a href="../memory.html">Memory</a></li><li><a href="../errors.html">Errors</a></li><li><a href="../modules.html">Modules and packages</a></li><li><a href="../capabilities.html">Capabilities</a></li><li><a href="../tasks.html">Tasks</a></li><li><a href="../compile-time.html">Compile-time code and attributes</a></li><li><a href="../contracts.html">Contracts</a></li><li><a href="../tests.html">Tests</a></li></ul><h2>Syntax, types and tools</h2><ul><li><a href="../grammar.html">Grammar</a></li><li><a href="../operators.html">Literals, numbers and operators</a></li><li><a href="../built-in-types.html">Built-in types</a></li><li><a href="../runtime.html">The runtime</a></li><li><a href="../tool.html">The tool <code>tsootr</code></a></li><li><a href="../calling-c.html">Calling C</a></li><li><a href="../system-layer.html">The system layer</a></li><li><a href="../programs-without-a-system.html">Programs without an operating system</a></li><li><a href="../glossary.html">Glossary</a></li></ul><h2>Rules</h2><ul><li><a href="index.html">Overview</a></li><li><a href="01-names.html">Names: files, statements, variables and scopes</a></li><li><a href="02-expressions.html">Expressions and control flow</a></li><li><a href="03-memory.html">Memory: owning and borrowing</a></li><li><a href="04-functions.html">Functions and closures</a></li><li><a href="05-types.html">Structs, enums and methods</a></li><li><a href="06-traits.html">Traits</a></li><li><a href="07-errors.html">Errors</a></li><li><a href="09-tasks.html">Tasks</a></li><li><a href="10-capabilities.html">Capabilities</a></li><li><a href="12-modules.html">Modules and packages</a></li><li><a href="13-compile-time.html">Compile-time code and attributes</a></li><li><a href="17-contracts.html">Contracts</a></li><li><a href="19-system-layer.html">The system layer</a></li><li><a href="20-life-of-a-value.html">Memory: the life of a value</a></li><li><a href="21-numbers-and-operators.html">Literals, numbers and operators</a></li><li><a href="22-built-in-types.html">Built-in types</a></li><li><a href="23-generics.html">Generics</a></li><li><a href="24-tests.html">Tests</a></li><li><a href="25-calling-c.html" aria-current=page>Calling C</a></li><li><a href="26-programs-without-a-system.html">Programs without an operating system</a></li><li><a href="27-grammar.html">Grammar</a></li><li><a href="28-runtime.html">Runtime</a></li><li><a href="29-tool.html">The tool <code>tsootr</code></a></li><li><a href="30-versions.html">Versions</a></li></ul><h2>Error codes</h2><ul><li><a href="../errors/index.html">Overview</a></li><li><a href="../errors/00-general.html">General errors</a></li><li><a href="../errors/01-names.html">Errors about names</a></li><li><a href="../errors/02-expressions.html">Errors about types, expressions and patterns</a></li><li><a href="../errors/03-memory.html">Errors about memory</a></li><li><a href="../errors/04-functions.html">Errors about functions</a></li><li><a href="../errors/06-traits.html">Errors about traits and generics</a></li><li><a href="../errors/07-errors.html">Errors about failing functions</a></li><li><a href="../errors/09-tasks.html">Errors about tasks</a></li><li><a href="../errors/10-capabilities.html">Errors about capabilities</a></li><li><a href="../errors/12-modules.html">Errors about modules and packages</a></li><li><a href="../errors/13-compile-time.html">Errors about compile-time code and attributes</a></li><li><a href="../errors/14-formats.html">Errors about texts of a format</a></li><li><a href="../errors/17-contracts.html">Errors about contracts</a></li><li><a href="../errors/19-system-layer.html">Errors about system code and calls of C</a></li></ul></nav></div>
+<main id="main" class="text"><p class="intro">How a package calls functions of a C library. The <a href="../calling-c.html">reference</a> explains these rules with examples, and <a href="../../std/interop.html">std/interop</a> has the types for text and objects of C. This part isn't frozen, and can change with every version.</p><h2 id="declarations">Declarations</h2>
+<h3 id="r2501-externc-name-declares-a-function-of-c">R2501 <code>@extern(c, &quot;name&quot;)</code> declares a function of C</h3>
+<p>The name has ASCII letters, digits and <code>_</code>, and doesn't start with a digit.</p>
+<ul>
+<li>Error: E1903</li>
+</ul>
+<h3 id="r2502-a-package-asks-for-calls-of-c">R2502 A package asks for calls of C</h3>
+<p><code>[interop] c = true</code> in its <code>tsootr.toml</code> allows <code>@extern</code>. A single file can't have it, and the standard library doesn't use it.</p>
+<ul>
+<li>Error: E1903</li>
+</ul>
+<h3 id="r2503-a-function-of-c-is-declared-in-a-module">R2503 A function of C is declared in a module</h3>
+<p>It doesn't stand in an <code>impl</code>, a trait or another function.</p>
+<ul>
+<li>Error: E1903</li>
+</ul>
+<h3 id="r2504-what-a-declaration-of-c-cant-have">R2504 What a declaration of C can't have</h3>
+<p>It has no type parameters, no <code>comptime</code> parameters and no <code>fails</code>.</p>
+<ul>
+<li>Error: E1903</li>
+</ul>
+<h3 id="r2505-extern-and-a-body-exclude-each-other">R2505 <code>@extern</code> and a body exclude each other</h3>
+<p>A function without a body has <code>@extern</code>.</p>
+<ul>
+<li>Error: E1903</li>
+</ul>
+<h3 id="r2506-a-function-of-c-is-used-like-any-other">R2506 A function of C is used like any other</h3>
+<p>It can be <code>pub</code>, have <code>with</code>, default values and contracts, and be a value. It has <code>with</code> when it reads or writes something outside the program.</p>
+<h3 id="r2507-the-author-answers-for-the-declaration">R2507 The author answers for the declaration</h3>
+<ul>
+<li>Why: the compiler can't see the function of C, and a wrong declaration can damage any memory.</li>
+</ul>
+<h2 id="types">Types</h2>
+<h3 id="r2508-what-a-parameter-of-c-can-be">R2508 What a parameter of C can be</h3>
+<div class="tw"><table><thead>
+<tr>
+<th>Parameter</th>
+<th>What C gets</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>an integer of up to 64 bits, <code>Float</code>, <code>Float32</code>, <code>Bool</code></td>
+<td>the number (R2510)</td>
+</tr>
+<tr>
+<td><code>Str</code>, <code>Bytes</code></td>
+<td>two arguments: the address of the first byte, and the number of bytes (<code>size_t</code>)</td>
+</tr>
+<tr>
+<td><code>CStr</code></td>
+<td>the address of the text, which ends with a zero byte</td>
+</tr>
+<tr>
+<td><code>Handle&lt;T&gt;</code></td>
+<td>the address that C gave</td>
+</tr>
+<tr>
+<td><code>Option&lt;CStr&gt;</code>, <code>Option&lt;Handle&lt;T&gt;&gt;</code></td>
+<td>the same, and the null address for <code>none</code></td>
+</tr>
+<tr>
+<td><code>mut</code> a number or <code>Bool</code></td>
+<td>the address of the variable, which C can change</td>
+</tr>
+<tr>
+<td><code>mut BytesBuilder</code></td>
+<td>two arguments: the address of the first byte, and the number of bytes. C can change them</td>
+</tr>
+<tr>
+<td><code>mut Option&lt;Handle&lt;T&gt;&gt;</code></td>
+<td>the address of a variable for an address or null, which C can change</td>
+</tr>
+</tbody>
+</table></div><ul>
+<li>Error: E1904</li>
+</ul>
+<h3 id="r2509-what-a-function-of-c-can-return">R2509 What a function of C can return</h3>
+<p>A number of R2508, <code>Bool</code>, <code>()</code>, <code>Option&lt;CStr&gt;</code> or <code>Option&lt;Handle&lt;T&gt;&gt;</code>. The null address becomes <code>none</code>. The text of a <code>CStr</code> is copied.</p>
+<ul>
+<li>Error: E1904</li>
+</ul>
+<h3 id="r2510-the-numbers-of-c">R2510 The numbers of C</h3>
+<p>They are those of 64-bit Linux:</p>
+<div class="tw"><table><thead>
+<tr>
+<th>Tsootr</th>
+<th>C</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Int8</code>, <code>Int16</code>, <code>Int32</code></td>
+<td><code>signed char</code>, <code>short</code>, <code>int</code></td>
+</tr>
+<tr>
+<td><code>Int</code>, <code>Int64</code></td>
+<td><code>long</code>, <code>long long</code>, <code>ssize_t</code></td>
+</tr>
+<tr>
+<td><code>Byte</code>, <code>UInt16</code>, <code>UInt32</code></td>
+<td><code>unsigned char</code>, <code>unsigned short</code>, <code>unsigned int</code></td>
+</tr>
+<tr>
+<td><code>UInt</code>, <code>UInt64</code></td>
+<td><code>unsigned long</code>, <code>unsigned long long</code>, <code>size_t</code></td>
+</tr>
+<tr>
+<td><code>Float32</code>, <code>Float</code></td>
+<td><code>float</code>, <code>double</code></td>
+</tr>
+<tr>
+<td><code>Bool</code></td>
+<td><code>bool</code></td>
+</tr>
+</tbody>
+</table></div><p>An <code>enum</code> is an <code>Int32</code> or a <code>UInt32</code>, and a <code>char</code> that is a number is an <code>Int8</code>.</p>
+<h3 id="r2511-the-address-of-bytes-is-never-null">R2511 The address of bytes is never null</h3>
+<p>This holds for <code>Str</code>, <code>Bytes</code> and <code>BytesBuilder</code> without bytes, too.</p>
+<h3 id="r2512-c-changes-only-the-bytes-of-the-builder">R2512 C changes only the bytes of the builder</h3>
+<p>Bytes that a <code>mut BytesBuilder</code> shares with other values are copied before the call.</p>
+<h3 id="r2513-no-parameter-of-c-is-own">R2513 No parameter of C is <code>own</code></h3>
+<ul>
+<li>Error: E1904</li>
+<li>Why: C never owns a value of Tsootr.</li>
+</ul>
+<h2 id="libraries">Libraries</h2>
+<h3 id="r2514-libs-names-the-libraries">R2514 <code>libs</code> names the libraries</h3>
+<p><code>libs = [&quot;libz.so.1&quot;]</code> in <code>[interop]</code>, by the names that the system knows, without a directory. It needs <code>c = true</code>. <code>libc.so.6</code> needs no entry.</p>
+<ul>
+<li>Error: E1204</li>
+</ul>
+<h3 id="r2515-the-system-loads-the-libraries-when-the-program-starts">R2515 The system loads the libraries when the program starts</h3>
+<p>Building doesn't need them. When a library or function is missing, the program doesn't start.</p>
+<h3 id="r2516-only-a-program-that-can-call-c-needs-a-library">R2516 Only a program that can call C needs a library</h3>
+<p>Every other program is static.</p>
+<h3 id="r2517-a-function-with-several-versions-is-the-one-that-c-takes">R2517 A function with several versions is the one that C takes</h3>
+<h3 id="r2518-an-object-file-leaves-the-functions-open">R2518 An object file leaves the functions open</h3>
+<p>After <code>tsootr build --emit=obj</code>, another linker finds them, also in a static library. <code>libs</code> has no effect there.</p>
+<h3 id="r2519-calls-of-c-work-with-glibc-on-linux">R2519 Calls of C work with glibc on Linux</h3>
+<p>From version 2.34 on.</p>
+<h2 id="calls">Calls</h2>
+<h3 id="r2520-c-runs-on-a-stack-of-the-thread">R2520 C runs on a stack of the thread</h3>
+<p>It has 8 MiB, and isn't that of the task.</p>
+<h3 id="r2521-a-call-of-c-stops-its-worker">R2521 A call of C stops its worker</h3>
+<p>It runs no other task until the function returns.</p>
+<ul>
+<li>Except: R2522</li>
+</ul>
+<h3 id="r2522-blocking-is-for-functions-of-c-that-take-long">R2522 <code>@blocking</code> is for functions of C that take long</h3>
+<p>The call runs on another thread, and only its task waits. At most 64 such calls and calls for files run at once.</p>
+<h3 id="r2523-a-blocking-function-keeps-nothing-for-its-thread">R2523 A <code>@blocking</code> function keeps nothing for its thread</h3>
+<ul>
+<li>Why: two calls of one task can run on different threads.</li>
+</ul>
+<h3 id="r2524-a-cancelled-task-waits-for-its-call-of-c">R2524 A cancelled task waits for its call of C</h3>
+<p>It stops at the next place where it waits.</p>
+<ul>
+<li>See: R0943</li>
+</ul>
+<h3 id="r2525-a-program-with-c-ends-like-one-in-c">R2525 A program with C ends like one in C</h3>
+<p>What the C library still holds for its output files is written first.</p>
+<h2 id="what-c-has-to-keep">What C has to keep</h2>
+<p>The author of the package makes sure of these.</p>
+<h3 id="r2526-c-doesnt-keep-an-address-of-a-value">R2526 C doesn't keep an address of a value</h3>
+<p>An address of a <code>Str</code>, <code>Bytes</code>, <code>CStr</code>, <code>BytesBuilder</code> or <code>mut</code> variable isn't used after the function returned.</p>
+<h3 id="r2527-c-changes-only-what-is-mut-or-its-own">R2527 C changes only what is <code>mut</code> or its own</h3>
+<h3 id="r2528-several-tasks-can-use-one-handle-at-once">R2528 Several tasks can use one <code>Handle</code> at once</h3>
+<p>When the library doesn't allow that, the package gives only one task access, for example with a method that takes <code>mut self</code>.</p>
+<h3 id="r2529-c-returns-normally">R2529 C returns normally</h3>
+<p>It doesn't leave the call with <code>longjmp</code> or an exception of C++.</p>
+<h3 id="r2530-c-cant-call-a-function-of-tsootr">R2530 C can't call a function of Tsootr</h3>
+<ul>
+<li>Error: E1904</li>
+<li>Planned: functions as arguments of C.</li>
+</ul>
+<h2 id="running-and-testing">Running and testing</h2>
+<h3 id="r2531-a-program-that-can-call-c-is-compiled-to-run">R2531 A program that can call C is compiled to run</h3>
+<p><code>tsootr run</code> does this by itself.</p>
+<h3 id="r2532-a-test-that-can-call-c-is-a-process-of-its-own">R2532 A test that can call C is a process of its own</h3>
+<p>It runs in the directory of the package. When C stops the process, only this test fails.</p>
+<h3 id="r2533-a-compiled-test-has-one-worker">R2533 A compiled test has one worker</h3>
+<p>A test with the capability <code>Clock</code> can have more, with the variable <code>TSOOTR_WORKERS</code>.</p>
+<ul>
+<li>See: R2448</li>
+</ul>
+<h3 id="r2534-c-cant-run-during-compilation">R2534 C can't run during compilation</h3>
+<ul>
+<li>Error: E1302</li>
+</ul>
+<p class="edit"><a href="https://github.com/tsootr/lang/blob/main/docs/rules/25-calling-c.md">See this page on GitHub</a></p><nav class="step" aria-label="Previous and next"><a href="24-tests.html"><span>Previous</span>Tests</a><a class="nx" href="26-programs-without-a-system.html" style="background:#63bcda"><span>Next</span>Programs without an operating system</a></nav></main>
+<aside class="toc"><nav aria-label="On this page"><h2>On this page</h2><ul><li><a href="#declarations">Declarations</a></li><li><a href="#types">Types</a></li><li><a href="#libraries">Libraries</a></li><li><a href="#calls">Calls</a></li><li><a href="#what-c-has-to-keep">What C has to keep</a></li><li><a href="#running-and-testing">Running and testing</a></li></ul></nav></aside></div>
+<footer class="g ink"><span>Tsootr is open source under MIT or Apache 2.0, as you choose.</span><a href="https://github.com/tsootr/" aria-label="Tsootr on GitHub" title="Tsootr on GitHub"><svg width="28" height="28" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/></svg></a><a class="pv" href="../../privacy.html">Privacy</a></footer>
+</body></html>

@@ -305,7 +305,7 @@
     <i class="k">fn</i> <i class="f">sync</i>(<i class="k">self</i>) -&gt; () <i class="k">fails</i> <i class="t">FsError</i>;
     <i class="k">fn</i> <i class="f">metadata</i>(<i class="k">self</i>) -&gt; <i class="t">Metadata</i> <i class="k">fails</i> <i class="t">FsError</i>;
 }</code></pre></figure>
-<p><code>SystemFs</code> is the file system of the computer, which <code>main</code> starts with.</p>
+<p><code>SystemFs</code> is the file system of the computer, which <code>main</code> starts with. Only <code>main</code> and <code>@integration</code> tests can name it (<a href="../reference/capabilities.html#the-rights-of-a-program">capabilities</a>).</p>
 <h2 id="testing">Testing</h2>
 <p><code>MemFs</code> implements <code>Fs</code> in memory:</p>
 <figure class="code"><pre tabindex="0"><code><i class="k">import</i> std/testing.{<i class="t">MemFs</i>};

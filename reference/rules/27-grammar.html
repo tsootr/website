@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Grammar · Tsootr</title>
+<meta name="description" content="How the text of a program is read: comments, literals, words, and forms that could mean two things. The grammar itself is a page of the reference. How statements end and what an identifier is, is in n">
+<link rel="icon" href="../../assets/favicon.ico">
+<link rel="preload" href="../../assets/fonts/familjen-grotesk-v11-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/style.151df075.css">
+<script src="../../assets/site.4d4ec9cb.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar g" style="background:#63bcda"><a class="brand" href="../../index.html"><svg class="word" viewBox="281 863 684 127" role="img" aria-label="Tsootr" fill="currentColor" fill-rule="evenodd"><path d="M281 865.3H421.1L403.5 886.9H359.5V988.7H331.9V886.9H281Z"/><path d="M508.4 891.4H437C421 891.4 404.9 900 404.9 921C404.9 937 415 946.3 434 948.6L470 953.2C478 954.2 482 956.5 482 961C482 966 478 968.8 470 968.8H405.2V988.7H474C492 988.7 512.1 979 512.1 961C512.1 946.5 497 937.6 484 935.9L443 930.4C436 929.4 432.9 926 432.9 921C432.9 915 437 911 446 911H498.1Z"/><path d="M558.6 889.9H608.3a36 36 0 0 1 36 36V952.9a36 36 0 0 1-36 36H558.6a36 36 0 0 1-36-36V925.9a36 36 0 0 1 36-36ZM565.9 910.7a16 16 0 0 0-16 16V952.9a16 16 0 0 0 16 16H601.5a16 16 0 0 0 16-16V926.7a16 16 0 0 0-16-16Z"/><path d="M695.4 889.9H745.1a36 36 0 0 1 36 36V952.9a36 36 0 0 1-36 36H695.4a36 36 0 0 1-36-36V925.9a36 36 0 0 1 36-36ZM702.7 910.7a16 16 0 0 0-16 16V952.9a16 16 0 0 0 16 16H738.3a16 16 0 0 0 16-16V926.7a16 16 0 0 0-16-16Z"/><path d="M803.1 863.7H830.8V890.4H876V911H830.8V952.5a16 16 0 0 0 16 16H876V988.7H837.1a34 34 0 0 1-34-34Z"/><path d="M964.2 889.9V910.7H937.5a16 16 0 0 0-16 16V988.7H893.9V925.9a36 36 0 0 1 36-36Z"/></svg></a><nav aria-label="Main"><a href="../../book/index.html">Book</a><a href="../index.html" class=in>Reference</a><a href="../../std/index.html">Standard library</a><a href="../../examples/index.html">Examples</a><a href="https://github.com/tsootr/">GitHub</a></nav></header><div class="title" style="background:#63bcda"><div class="g"><a class="up" href="../index.html">Reference</a><h1>Grammar</h1></div><svg preserveAspectRatio="xMidYMid slice" viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" fill="#f3d559"/><path d="M12 18H88V82H12Z" fill="#171310"/><path d="M12 18H88V32H12Z" fill="#fff"/><path d="M25 44L39 56L25 68M47 69H69" stroke="#f3d559" stroke-width="8" fill="none"/></svg></div>
+<div class="doc"><div class="side"><button class="menu" aria-expanded="false" aria-controls="side">All of reference</button><nav id="side" aria-label="Reference"><h2>The language</h2><ul><li><a href="../names.html">Names</a></li><li><a href="../expressions.html">Expressions and control flow</a></li><li><a href="../functions.html">Functions and closures</a></li><li><a href="../types.html">Structs, enums and methods</a></li><li><a href="../traits.html">Traits</a></li><li><a href="../generics.html">Generics</a></li><li><a href="../memory.html">Memory</a></li><li><a href="../errors.html">Errors</a></li><li><a href="../modules.html">Modules and packages</a></li><li><a href="../capabilities.html">Capabilities</a></li><li><a href="../tasks.html">Tasks</a></li><li><a href="../compile-time.html">Compile-time code and attributes</a></li><li><a href="../contracts.html">Contracts</a></li><li><a href="../tests.html">Tests</a></li></ul><h2>Syntax, types and tools</h2><ul><li><a href="../grammar.html">Grammar</a></li><li><a href="../operators.html">Literals, numbers and operators</a></li><li><a href="../built-in-types.html">Built-in types</a></li><li><a href="../runtime.html">The runtime</a></li><li><a href="../tool.html">The tool <code>tsootr</code></a></li><li><a href="../calling-c.html">Calling C</a></li><li><a href="../system-layer.html">The system layer</a></li><li><a href="../programs-without-a-system.html">Programs without an operating system</a></li><li><a href="../glossary.html">Glossary</a></li></ul><h2>Rules</h2><ul><li><a href="index.html">Overview</a></li><li><a href="01-names.html">Names: files, statements, variables and scopes</a></li><li><a href="02-expressions.html">Expressions and control flow</a></li><li><a href="03-memory.html">Memory: owning and borrowing</a></li><li><a href="04-functions.html">Functions and closures</a></li><li><a href="05-types.html">Structs, enums and methods</a></li><li><a href="06-traits.html">Traits</a></li><li><a href="07-errors.html">Errors</a></li><li><a href="09-tasks.html">Tasks</a></li><li><a href="10-capabilities.html">Capabilities</a></li><li><a href="12-modules.html">Modules and packages</a></li><li><a href="13-compile-time.html">Compile-time code and attributes</a></li><li><a href="17-contracts.html">Contracts</a></li><li><a href="19-system-layer.html">The system layer</a></li><li><a href="20-life-of-a-value.html">Memory: the life of a value</a></li><li><a href="21-numbers-and-operators.html">Literals, numbers and operators</a></li><li><a href="22-built-in-types.html">Built-in types</a></li><li><a href="23-generics.html">Generics</a></li><li><a href="24-tests.html">Tests</a></li><li><a href="25-calling-c.html">Calling C</a></li><li><a href="26-programs-without-a-system.html">Programs without an operating system</a></li><li><a href="27-grammar.html" aria-current=page>Grammar</a></li><li><a href="28-runtime.html">Runtime</a></li><li><a href="29-tool.html">The tool <code>tsootr</code></a></li><li><a href="30-versions.html">Versions</a></li></ul><h2>Error codes</h2><ul><li><a href="../errors/index.html">Overview</a></li><li><a href="../errors/00-general.html">General errors</a></li><li><a href="../errors/01-names.html">Errors about names</a></li><li><a href="../errors/02-expressions.html">Errors about types, expressions and patterns</a></li><li><a href="../errors/03-memory.html">Errors about memory</a></li><li><a href="../errors/04-functions.html">Errors about functions</a></li><li><a href="../errors/06-traits.html">Errors about traits and generics</a></li><li><a href="../errors/07-errors.html">Errors about failing functions</a></li><li><a href="../errors/09-tasks.html">Errors about tasks</a></li><li><a href="../errors/10-capabilities.html">Errors about capabilities</a></li><li><a href="../errors/12-modules.html">Errors about modules and packages</a></li><li><a href="../errors/13-compile-time.html">Errors about compile-time code and attributes</a></li><li><a href="../errors/14-formats.html">Errors about texts of a format</a></li><li><a href="../errors/17-contracts.html">Errors about contracts</a></li><li><a href="../errors/19-system-layer.html">Errors about system code and calls of C</a></li></ul></nav></div>
+<main id="main" class="text"><p class="intro">How the text of a program is read: comments, literals, words, and forms that could mean two things. The <a href="../grammar.html">grammar</a> itself is a page of the reference. How statements end and what an identifier is, is in <a href="01-names.html">names</a>.</p><h2 id="the-text">The text</h2>
+<h3 id="r2701-a-program-follows-the-grammar">R2701 A program follows the grammar</h3>
+<p>The <a href="../grammar.html">grammar</a> lists every form.</p>
+<ul>
+<li>Error: E0002</li>
+</ul>
+<h3 id="r2702-a-line-break-is-a-space">R2702 A line break is a space</h3>
+<p>A program means the same with other line breaks, except in a <code>//</code> comment and in a text.</p>
+<ul>
+<li>Why: code that loses or gains line breaks, for example when it is copied, keeps its meaning.</li>
+</ul>
+<h3 id="r2742-a-mark-at-the-start-of-a-file-is-ignored">R2742 A mark at the start of a file is ignored</h3>
+<p>It is the character U+FEFF, with which some editors begin a file. This holds for <code>tsootr.toml</code> as well.</p>
+<h3 id="r2746-code-nests-at-most-200-levels-deep">R2746 Code nests at most 200 levels deep</h3>
+<ul>
+<li>Error: E0002</li>
+</ul>
+<h3 id="r2703--begins-a-comment-until-the-end-of-the-line">R2703 <code>//</code> begins a comment until the end of the line</h3>
+<h3 id="r2704--and--can-be-inside-each-other">R2704 <code>/*</code> and <code>*/</code> can be inside each other</h3>
+<p><code>/* a /* b */ c */</code> is one comment.</p>
+<ul>
+<li>Error: E0002</li>
+</ul>
+<h3 id="r2705--documents-the-declaration-after-it">R2705 <code>///</code> documents the declaration after it</h3>
+<p><code>//!</code> documents the file or module that it stands in.</p>
+<h3 id="r2744--without-a-declaration-after-it-has-no-effect">R2744 <code>///</code> without a declaration after it has no effect</h3>
+<h2 id="numbers">Numbers</h2>
+<h3 id="r2706-a-whole-number-has-one-of-four-forms">R2706 A whole number has one of four forms</h3>
+<p>Decimal, or with a prefix <code>0x</code>, <code>0o</code> or <code>0b</code>. The prefix is in lower case. <code>007</code> is 7.</p>
+<ul>
+<li>Error: E0002</li>
+</ul>
+<h3 id="r2707-_-separates-digits">R2707 <code>_</code> separates digits</h3>
+<p>One <code>_</code> can stand between two digits: <code>1_000</code>.</p>
+<ul>
+<li>Error: E0002</li>
+</ul>
+<h3 id="r2708-a-number-with-a-fraction-has-digits-on-both-sides">R2708 A number with a fraction has digits on both sides</h3>
+<p><code>1.5</code>, and not <code>1.</code> or <code>.5</code>. An exponent can follow: <code>1.5e-3</code>. It can also follow a whole number, as in <code>1e3</code>, which then is a float.</p>
+<ul>
+<li>Error: E0002</li>
+</ul>
+<h3 id="r2709-a-decimal-number-with-a-unit-is-a-duration">R2709 A decimal number with a unit is a <code>Duration</code></h3>
+<p>The units are <code>ns</code>, <code>us</code>, <code>ms</code>, <code>s</code>, <code>m</code>, <code>h</code> and <code>d</code>, without a space: <code>1.5s</code>. <code>1d</code> is 24 hours. Every other suffix is an error.</p>
+<ul>
+<li>Error: E0002</li>
+</ul>
+<h3 id="r2743-a-duration-is-rounded-to-nanoseconds">R2743 A <code>Duration</code> is rounded to nanoseconds</h3>
+<p><code>0.4ns</code> is <code>0s</code>, and <code>0.5ns</code> is <code>1ns</code>.</p>
+<h2 id="texts">Texts</h2>
+<h3 id="r2710-a-text-in--ends-on-its-line">R2710 A text in <code>&quot;</code> ends on its line</h3>
+<ul>
+<li>Error: E0002</li>
+</ul>
+<h3 id="r2711-the-escapes-in-a-text">R2711 The escapes in a text</h3>
+<p><code>\n</code>, <code>\t</code>, <code>\r</code>, <code>\0</code>, <code>\\</code>, <code>\&quot;</code>, <code>\'</code>, <code>\{</code>, <code>\}</code>, and <code>\u{…}</code> with the number of a character in hexadecimal.</p>
+<ul>
+<li>Error: E0002</li>
+</ul>
+<h3 id="r2712--in-a-text-inserts-a-value">R2712 <code>{…}</code> in a text inserts a value</h3>
+<p><code>{{</code> and <code>}}</code>, or <code>\{</code> and <code>\}</code>, are braces of the text. The expression can contain texts itself.</p>
+<ul>
+<li>Error: E0002</li>
+</ul>
+<h3 id="r2713-a-format-can-follow-the-value">R2713 A format can follow the value</h3>
+<p><code>{x:.1}</code>. The formats and their types are in <a href="../../std/str.html">std/str</a>.</p>
+<ul>
+<li>Error: E0217</li>
+</ul>
+<h3 id="r2714--begins-a-text-that-can-have-several-lines">R2714 <code>&quot;&quot;&quot;</code> begins a text that can have several lines</h3>
+<p>It ends at the next <code>&quot;&quot;&quot;</code>. A <code>&quot;</code> in it needs no escape.</p>
+<h3 id="r2715-the-indentation-of-such-a-text-isnt-part-of-it">R2715 The indentation of such a text isn't part of it</h3>
+<p>When a line break follows the opening <code>&quot;&quot;&quot;</code>, it isn't part of the text, and neither is the indentation that all lines have in common. The line with the closing <code>&quot;&quot;&quot;</code> counts, too.</p>
+<h3 id="r2745-a-tab-in-the-indentation-counts-as-one-character">R2745 A tab in the indentation counts as one character</h3>
+<p>A space does, too.</p>
+<h3 id="r2741-a-line-break-in-a-text-is-n">R2741 A line break in a text is <code>\n</code></h3>
+<p>This holds also when the file has the line ends of Windows.</p>
+<h3 id="r2716-r-and-r-contain-no-escapes-and-no-values">R2716 <code>r&quot;…&quot;</code> and <code>r&quot;&quot;&quot;…&quot;&quot;&quot;</code> contain no escapes and no values</h3>
+<p><code>\</code> and <code>{</code> are ordinary characters there.</p>
+<h3 id="r2717-re-is-read-like-r">R2717 <code>re&quot;…&quot;</code> is read like <code>r&quot;…&quot;</code></h3>
+<ul>
+<li>Why: <code>\d</code> and <code>{3}</code> keep their meaning in the pattern.</li>
+</ul>
+<h3 id="r2718-a-tag-touches-its-text">R2718 A tag touches its text</h3>
+<p><code>html&quot;…&quot;</code>, without a space.</p>
+<ul>
+<li>See: R1358</li>
+</ul>
+<h2 id="characters-and-bytes">Characters and bytes</h2>
+<h3 id="r2719-a-char-is-one-character-in-">R2719 A <code>Char</code> is one character in <code>'</code></h3>
+<ul>
+<li>Error: E0002</li>
+</ul>
+<h3 id="r2720-b-is-a-bytes-and-b-a-byte">R2720 <code>b&quot;…&quot;</code> is a <code>Bytes</code>, and <code>b'…'</code> a <code>Byte</code></h3>
+<p>They have ASCII characters and escapes. <code>{</code> and <code>}</code> are ordinary characters.</p>
+<ul>
+<li>Error: E0002</li>
+</ul>
+<h3 id="r2721-x-is-one-byte">R2721 <code>\x</code> is one byte</h3>
+<p><code>b&quot;\xE0&quot;</code>, with two digits. It isn't allowed in a text, where <code>\u{…}</code> says which character is meant. <code>b'…'</code> takes <code>\u{…}</code> only up to <code>7F</code>.</p>
+<ul>
+<li>Error: E0002</li>
+</ul>
+<h2 id="forms-that-could-mean-two-things">Forms that could mean two things</h2>
+<h3 id="r2722-when--opens-type-arguments-in-an-expression">R2722 When <code>&lt;</code> opens type arguments in an expression</h3>
+<p>It stands after a name, and a matching <code>&gt;</code> follows with only types and whole numbers between them. After this <code>&gt;</code> comes one of <code>(</code> <code>.</code> <code>{</code> <code>?.</code> <code>)</code> <code>]</code> <code>,</code> <code>;</code> <code>}</code>. In every other expression, <code>&lt;</code> compares.</p>
+<p><code>f(a &lt; b, c &gt; (d))</code> is a call with type arguments. Write <code>f((a &lt; b), c &gt; (d))</code> to compare.</p>
+<ul>
+<li>Lint: <code>ambiguous-angle</code></li>
+<li>Planned: the lint.</li>
+</ul>
+<h3 id="r2723--never-opens-type-arguments">R2723 <code>[</code> never opens type arguments</h3>
+<h3 id="r2724-a--after-a-condition-opens-the-block">R2724 A <code>{</code> after a condition opens the block</h3>
+<p>This holds after the head of <code>if</code>, <code>while</code>, <code>for</code>, <code>match</code>, <code>guard</code>, <code>using</code>, an arm of <code>select</code>, and a contract. A struct literal there needs parentheses: <code>if p == (Point { x: 0 }) { … }</code>.</p>
+<ul>
+<li>Error: E0002</li>
+<li>Except: R2725</li>
+</ul>
+<h3 id="r2725-a--before-another--is-a-struct-literal">R2725 A <code>{…}</code> before another <code>{</code> is a struct literal</h3>
+<p><code>using Users = Fake {} { … }</code> needs no parentheses. In <code>using</code>, it is also one before <code>, name =</code>.</p>
+<h3 id="r2726-a-statement-that-ends-with-a-block-ends-there">R2726 A statement that ends with a block ends there</h3>
+<p>The next line is a new statement or arm, also when it begins with <code>-</code>. Only a <code>.name</code> or <code>?.name</code> goes on: <code>spawn { … }.join()</code>. To calculate with an <code>if</code> or a <code>match</code>, put it after <code>=</code> or in parentheses.</p>
+<h3 id="r2727-name-after-an-arm-with-a-block-is-a-new-arm">R2727 <code>.Name</code> after an arm with a block is a new arm</h3>
+<ul>
+<li>See: R0111</li>
+</ul>
+<h3 id="r2728-the-list-after-fails-or-with-in-a-function-type">R2728 The list after <code>fails</code> or <code>with</code> in a function type</h3>
+<p>It goes on at each <code>,</code>, unless a name with <code>:</code> or a closing bracket follows: <code>fn apply(f: fn(Int) -&gt; Int fails A, n: Int)</code>.</p>
+<h3 id="r2729-break-name-is-a-label-if-there-is-a-loop-with-it">R2729 <code>break name</code> is a label if there is a loop with it</h3>
+<p>Otherwise, <code>name</code> is a value.</p>
+<h3 id="r2730-fn-before--or--begins-a-closure">R2730 <code>fn</code> before <code>(</code> or <code>[</code> begins a closure</h3>
+<p>Before a name, it begins a declaration.</p>
+<h3 id="r2731-the-body-of-a-short-closure-goes-as-far-as-it-can">R2731 The body of a short closure goes as far as it can</h3>
+<p>It ends at <code>,</code>, <code>)</code>, <code>;</code> or <code>}</code>.</p>
+<h3 id="r2732-sspawn-starts-a-task-and-sspawn-calls-a-method">R2732 <code>s.spawn</code> starts a task, and <code>s.spawn(…)</code> calls a method</h3>
+<h3 id="r2733-the-clauses-of-a-function-have-a-fixed-order">R2733 The clauses of a function have a fixed order</h3>
+<p><code>fails</code>, <code>with</code>, <code>where</code>, then <code>requires</code> and <code>ensures</code>.</p>
+<ul>
+<li>Error: E0002</li>
+</ul>
+<h3 id="r2734--stands-before-a-value-or-in-">R2734 <code>!</code> stands before a value or in <code>!=</code></h3>
+<p>No operator stands after a value, and there is no <code>T?</code> or <code>T!</code>.</p>
+<ul>
+<li>Error: E0002</li>
+</ul>
+<h3 id="r2740-the-parts-of-an-import-path">R2740 The parts of an import path</h3>
+<p>A part can join words with <code>.</code> and <code>-</code>, without spaces: <code>import github.com/acme/my-lib as lib;</code>. A word there can be a reserved one.</p>
+<ul>
+<li>Error: E0002</li>
+</ul>
+<h2 id="words">Words</h2>
+<h3 id="r2735-the-reserved-words">R2735 The reserved words</h3>
+<p><code>as</code> <code>bench</code> <code>break</code> <code>capability</code> <code>catch</code> <code>comptime</code> <code>continue</code> <code>contract</code> <code>defer</code> <code>derive</code> <code>else</code> <code>enum</code> <code>errdefer</code> <code>fail</code> <code>fails</code> <code>false</code> <code>fn</code> <code>for</code> <code>fuzz</code> <code>guard</code> <code>if</code> <code>impl</code> <code>import</code> <code>in</code> <code>is</code> <code>loop</code> <code>match</code> <code>mut</code> <code>none</code> <code>own</code> <code>parallel</code> <code>pub</code> <code>quote</code> <code>return</code> <code>scope</code> <code>select</code> <code>self</code> <code>Self</code> <code>spawn</code> <code>struct</code> <code>subscript</code> <code>test</code> <code>trait</code> <code>true</code> <code>try</code> <code>type</code> <code>using</code> <code>val</code> <code>where</code> <code>while</code> <code>with</code> <code>yield</code></p>
+<ul>
+<li>Error: E0002</li>
+<li>See: R0118, R0119</li>
+</ul>
+<h3 id="r2736-some-words-are-special-in-one-place-only">R2736 Some words are special in one place only</h3>
+<p>Elsewhere, they are ordinary names.</p>
+<div class="tw"><table><thead>
+<tr>
+<th>Word</th>
+<th>Where</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>requires</code>, <code>ensures</code></td>
+<td>after the signature of a function</td>
+</tr>
+<tr>
+<td><code>old</code>, <code>result</code></td>
+<td>in <code>ensures</code></td>
+</tr>
+<tr>
+<td><code>invariant</code></td>
+<td>in a struct</td>
+</tr>
+<tr>
+<td><code>group</code></td>
+<td>after <code>test</code></td>
+</tr>
+<tr>
+<td><code>any</code></td>
+<td>after <code>in</code> in a property test</td>
+</tr>
+<tr>
+<td><code>timeout</code>, <code>race</code></td>
+<td>before a block</td>
+</tr>
+<tr>
+<td><code>after</code>, <code>default</code></td>
+<td>in an arm of <code>select</code></td>
+</tr>
+<tr>
+<td><code>pkg</code></td>
+<td>in <code>pub(pkg)</code></td>
+</tr>
+<tr>
+<td><code>context</code></td>
+<td>after an expression with <code>try</code></td>
+</tr>
+<tr>
+<td><code>measure</code></td>
+<td>in a <code>bench</code></td>
+</tr>
+</tbody>
+</table></div><h3 id="r2737-words-of-other-languages-are-ordinary-names">R2737 Words of other languages are ordinary names</h3>
+<p><code>async</code> <code>await</code> <code>class</code> <code>extends</code> <code>macro</code> <code>unsafe</code> <code>gen</code> <code>actor</code> <code>effect</code> <code>static</code> <code>const</code> <code>let</code> <code>var</code> <code>inout</code> <code>sink</code> <code>dyn</code> <code>and</code> <code>or</code> <code>not</code></p>
+<h3 id="r2738-a-form-of-another-language-is-an-error-that-helps">R2738 A form of another language is an error that helps</h3>
+<div class="tw"><table><thead>
+<tr>
+<th>Written</th>
+<th>In Tsootr</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>let x = 1</code>, <code>var x = 1</code></td>
+<td><code>val x = 1</code>, or <code>mut x = 1</code> if it changes</td>
+</tr>
+<tr>
+<td><code>if let some(x) = value</code></td>
+<td><code>if value is some(x)</code></td>
+</tr>
+<tr>
+<td><code>static X = 1</code>, <code>const X = 1</code></td>
+<td><code>val X = 1</code> outside functions</td>
+</tr>
+<tr>
+<td><code>static fn</code></td>
+<td>a function without <code>self</code> in an <code>impl</code></td>
+</tr>
+<tr>
+<td><code>class A</code></td>
+<td><code>struct A</code>, <code>impl A</code> and <code>trait</code></td>
+</tr>
+<tr>
+<td><code>struct A extends B</code></td>
+<td>a field of type <code>B</code>, or a <code>trait</code></td>
+</tr>
+<tr>
+<td><code>trait A extends B</code></td>
+<td><code>trait A: B</code></td>
+</tr>
+<tr>
+<td><code>async fn</code>, <code>await f()</code>, <code>f().await</code></td>
+<td><code>fn</code> and <code>f()</code></td>
+</tr>
+<tr>
+<td><code>async { … }</code></td>
+<td><code>spawn { … }</code> in a <code>scope</code></td>
+</tr>
+<tr>
+<td><code>actor A</code></td>
+<td>a task that receives from a channel</td>
+</tr>
+<tr>
+<td><code>effect A</code></td>
+<td><code>capability trait A</code></td>
+</tr>
+<tr>
+<td><code>macro a</code></td>
+<td>a function, a <code>comptime</code> function or a <code>derive</code></td>
+</tr>
+<tr>
+<td><code>gen fn</code></td>
+<td>a type that implements <code>Iterator</code></td>
+</tr>
+<tr>
+<td><code>unsafe { … }</code>, <code>unsafe fn</code></td>
+<td>nothing, or <code>@system</code> in system code</td>
+</tr>
+<tr>
+<td><code>inout x: T</code>, <code>sink x: T</code></td>
+<td><code>mut x: T</code>, <code>own x: T</code></td>
+</tr>
+<tr>
+<td><code>dyn Shape</code></td>
+<td><code>Shape</code></td>
+</tr>
+<tr>
+<td><code>a and b</code>, <code>a or b</code>, <code>not a</code></td>
+<td><code>a &amp;&amp; b</code>, <code>a || b</code>, <code>!a</code></td>
+</tr>
+</tbody>
+</table></div><ul>
+<li>Error: E0001</li>
+</ul>
+<h3 id="r2739-bench-and-fuzz-arent-checked-yet">R2739 <code>bench</code> and <code>fuzz</code> aren't checked yet</h3>
+<ul>
+<li>Lint: <code>unchecked-block</code></li>
+<li>Planned: running them.</li>
+</ul>
+<p class="edit"><a href="https://github.com/tsootr/lang/blob/main/docs/rules/27-grammar.md">See this page on GitHub</a></p><nav class="step" aria-label="Previous and next"><a href="26-programs-without-a-system.html"><span>Previous</span>Programs without an operating system</a><a class="nx" href="28-runtime.html" style="background:#63bcda"><span>Next</span>Runtime</a></nav></main>
+<aside class="toc"><nav aria-label="On this page"><h2>On this page</h2><ul><li><a href="#the-text">The text</a></li><li><a href="#numbers">Numbers</a></li><li><a href="#texts">Texts</a></li><li><a href="#characters-and-bytes">Characters and bytes</a></li><li><a href="#forms-that-could-mean-two-things">Forms that could mean two things</a></li><li><a href="#words">Words</a></li></ul></nav></aside></div>
+<footer class="g ink"><span>Tsootr is open source under MIT or Apache 2.0, as you choose.</span><a href="https://github.com/tsootr/" aria-label="Tsootr on GitHub" title="Tsootr on GitHub"><svg width="28" height="28" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/></svg></a><a class="pv" href="../../privacy.html">Privacy</a></footer>
+</body></html>

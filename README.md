@@ -1,6 +1,6 @@
 # The Tsootr website
 
-The pages of tsootr.org: the homepage, [the book](https://github.com/tsootr/book), [the reference](https://github.com/tsootr/reference), [the standard library](https://github.com/tsootr/std-docs) and [the examples](https://github.com/tsootr/examples). They are plain HTML files. Open `index.html` to read them; no server is needed.
+The pages of tsootr.org: the homepage, [the book](https://github.com/tsootr/book), [the reference](https://github.com/tsootr/lang/blob/main/docs/reference/README.md), [the standard library](https://github.com/tsootr/std-docs) and [the examples](https://github.com/tsootr/examples). They are plain HTML files. Open `index.html` to read them; no server is needed.
 
 ## Changing it
 
@@ -15,7 +15,7 @@ Don't edit the HTML files: they are generated. The texts come from the repositor
 | `src/art/` | the mascot and the logo |
 | `src/built-modules.txt` | the modules of the standard library that the compiler includes |
 
-The generator needs Python and `markdown-it-py`, and these repositories in folders beside this one: `book`, `reference`, `std-docs`, `examples` and `bootstrap`.
+The generator needs Python and `markdown-it-py`, and these repositories in folders beside this one: `book`, `lang`, `std-docs`, `examples` and `bootstrap`.
 
 ```console
 $ pip install markdown-it-py

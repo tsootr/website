@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Runtime · Tsootr</title>
-<meta name="description" content="Every Tsootr binary embeds a small runtime (around 300 KB) that provides the scheduler, the I/O reactor, the allocator and panic handling. There is no VM and no GC. The runtime is written in Tsootr, i">
+<title>The runtime · Tsootr</title>
+<meta name="description" content="What a program contains besides its own code. This page explains it. The exact rules are in runtime (R28xx).">
 <link rel="icon" href="../assets/favicon.ico">
 <link rel="preload" href="../assets/fonts/familjen-grotesk-v11-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/style.151df075.css">
@@ -12,119 +12,45 @@
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<header class="bar g" style="background:#63bcda"><a class="brand" href="../index.html"><svg class="word" viewBox="281 863 684 127" role="img" aria-label="Tsootr" fill="currentColor" fill-rule="evenodd"><path d="M281 865.3H421.1L403.5 886.9H359.5V988.7H331.9V886.9H281Z"/><path d="M508.4 891.4H437C421 891.4 404.9 900 404.9 921C404.9 937 415 946.3 434 948.6L470 953.2C478 954.2 482 956.5 482 961C482 966 478 968.8 470 968.8H405.2V988.7H474C492 988.7 512.1 979 512.1 961C512.1 946.5 497 937.6 484 935.9L443 930.4C436 929.4 432.9 926 432.9 921C432.9 915 437 911 446 911H498.1Z"/><path d="M558.6 889.9H608.3a36 36 0 0 1 36 36V952.9a36 36 0 0 1-36 36H558.6a36 36 0 0 1-36-36V925.9a36 36 0 0 1 36-36ZM565.9 910.7a16 16 0 0 0-16 16V952.9a16 16 0 0 0 16 16H601.5a16 16 0 0 0 16-16V926.7a16 16 0 0 0-16-16Z"/><path d="M695.4 889.9H745.1a36 36 0 0 1 36 36V952.9a36 36 0 0 1-36 36H695.4a36 36 0 0 1-36-36V925.9a36 36 0 0 1 36-36ZM702.7 910.7a16 16 0 0 0-16 16V952.9a16 16 0 0 0 16 16H738.3a16 16 0 0 0 16-16V926.7a16 16 0 0 0-16-16Z"/><path d="M803.1 863.7H830.8V890.4H876V911H830.8V952.5a16 16 0 0 0 16 16H876V988.7H837.1a34 34 0 0 1-34-34Z"/><path d="M964.2 889.9V910.7H937.5a16 16 0 0 0-16 16V988.7H893.9V925.9a36 36 0 0 1 36-36Z"/></svg></a><nav aria-label="Main"><a href="../book/index.html">Book</a><a href="index.html" class=in>Reference</a><a href="../std/index.html">Standard library</a><a href="../examples/index.html">Examples</a><a href="https://github.com/tsootr/">GitHub</a></nav></header><div class="title" style="background:#63bcda"><div class="g"><a class="up" href="index.html">Reference</a><h1>Runtime</h1></div><svg preserveAspectRatio="xMidYMid slice" viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" fill="#f3d559"/><path d="M12 18H88V82H12Z" fill="#171310"/><path d="M12 18H88V32H12Z" fill="#fff"/><path d="M25 44L39 56L25 68M47 69H69" stroke="#f3d559" stroke-width="8" fill="none"/></svg></div>
-<div class="doc"><div class="side"><button class="menu" aria-expanded="false" aria-controls="side">All of reference</button><nav id="side" aria-label="Reference"><h2>The language</h2><ul><li><a href="names-and-bindings.html">Names and bindings</a></li><li><a href="expressions.html">Expressions and control flow</a></li><li><a href="functions.html">Functions</a></li><li><a href="types.html">Types</a></li><li><a href="memory.html">Memory</a></li><li><a href="errors.html">Errors</a></li><li><a href="modules.html">Modules and packages</a></li><li><a href="capabilities.html">Capabilities</a></li><li><a href="concurrency.html">Concurrency</a></li><li><a href="attributes.html">Compile-time code and attributes</a></li><li><a href="interop.html">Calling C</a></li><li><a href="contracts.html">Contracts</a></li><li><a href="testing.html">Tests</a></li><li><a href="kernels.html">Kernels</a></li><li><a href="diagnostics.html">Diagnostics</a></li></ul><h2>Syntax, types and tools</h2><ul><li><a href="grammar.html">Grammar</a></li><li><a href="keywords.html">Keywords</a></li><li><a href="operators.html">Operators</a></li><li><a href="builtin-types.html">Built-in types</a></li><li><a href="runtime.html" aria-current=page>Runtime</a></li><li><a href="cli.html">The <code>tsootr</code> tool</a></li><li><a href="system-layer.html">The system layer</a></li><li><a href="glossary.html">Glossary</a></li></ul></nav></div>
-<main id="main" class="text"><p class="intro">Every Tsootr binary embeds a small runtime (around 300 KB) that provides the scheduler, the I/O reactor, the allocator and panic handling. There is no VM and no GC. The runtime is written in Tsootr, in the restricted form that only the standard library and the runtime may use to reach the kernel (<a href="system-layer.html">system layer</a>); no C or assembly source is involved.</p><h2 id="compilation-pipeline">Compilation pipeline</h2>
-<figure class="code"><pre tabindex="0"><code>source → parse → resolve → type check → ownership &amp; exclusivity check
-       → Tsootr IR (SIR, SSA with explicit moves/drops) → optimisations
-       → LLVM (release) | fast backend (debug, single-pass) → native object → link (static)</code></pre></figure>
-<ul>
-<li>The ownership pass inserts <code>drop</code> calls, turns last uses into moves, and checks exclusivity and captures. It works on SIR, function by function, which is possible because borrows never escape.</li>
-<li>Debug builds use a fast non-LLVM backend: the target is under 1 s incremental rebuild for a 100k-line service. The stages and back ends are described in the <a href="https://github.com/tsootr/bootstrap/blob/main/docs/internals/specs/compiler-architecture.md">compiler architecture</a>.</li>
-<li>Supported targets: <code>linux-x64</code>, <code>linux-arm64</code>, <code>macos-arm64</code>, <code>macos-x64</code>, <code>windows-x64</code>, and <code>wasm32-wasi</code> (single-threaded scheduler). A browser target, <code>wasm32-web</code>, is planned for the <code>webgpu</code> GPU backend; it is an open question (<a href="system-layer.html#per-platform">system layer</a>, <a href="https://github.com/tsootr/bootstrap/blob/main/docs/internals/research/design-and-research.md#known-risks-and-open-questions">design and research</a>).</li>
-</ul>
-<h2 id="scheduler">Scheduler</h2>
-<ul>
-<li><strong>M:N work-stealing</strong>: N worker threads (default: the number of cores, <code>TSOOTR_WORKERS</code>), each with a local run queue, plus a global queue and stealing.</li>
-<li><strong>Stackful tasks</strong>: each task gets a stack in reserved virtual memory (default reservation 1 MiB, committed lazily from 8 KiB). Task switches save a few registers, take about 20–50 ns and don't allocate.</li>
-<li><strong>Preemption</strong>: there are cooperative yield points at every suspension (I/O, channels, locks, <code>sleep</code>), and the compiler inserts cheap preemption checks at loop back-edges and function prologues, so a CPU-bound task gets preempted after about 10 ms.</li>
-<li><strong>Blocking pool</strong>: <code>@blocking</code> foreign calls and synchronous file I/O on platforms without async file APIs run on a separate, growable pool.</li>
-<li><strong>GPU waits</strong>: waiting for a GPU queue (<code>finish</code>, <code>download</code>) parks the task like I/O; the runtime polls GPU completion from the reactor (<a href="../book/19-gpu-programming.html">19</a>).</li>
-<li><strong>Deterministic mode</strong> (tests): one worker, seeded choice of the next task, virtual time (<a href="../book/11-testing.html#testing-concurrent-code">11</a>).</li>
-</ul>
-<h2 id="io">I/O</h2>
-<ul>
-<li>epoll (Linux), kqueue (macOS/BSD) and IOCP (Windows). Calls for files run on the blocking pool. On Linux, io_uring does them instead in a program with two or more workers, where the kernel allows it. <code>TSOOTR_IO</code> chooses one of the two.</li>
-<li>All of <code>std/net</code>, <code>std/fs</code>, <code>std/http</code> and <code>std/sql</code> drivers sit on the reactor. From the programmer's point of view every call is synchronous, and the task is parked while the call is in flight.</li>
-<li>Timers use a hierarchical timing wheel per worker.</li>
-</ul>
-<h2 id="allocator">Allocator</h2>
-<ul>
-<li>The default is a thread-caching size-class allocator (mimalloc-style), with per-worker heaps and free lists that tasks can migrate between.</li>
-<li><strong>Request arenas</strong> (an optimisation, not a semantic feature): the HTTP server can serve each request with a bump arena for allocations that the compiler proves don't escape the handler. Freeing is then just a pointer reset.</li>
-<li><code>tsootr build --alloc=system</code> falls back to the system allocator, and <code>TSOOTR_ALLOC_STATS=1</code> prints statistics.</li>
-<li>An allocation that fails (out of memory) aborts the process. Treating OOM as an error everywhere would burden all code for a case services can't really handle.</li>
-</ul>
-<h2 id="drop-order-normative">Drop order (normative)</h2>
-<ol>
-<li>On scope exit, undo the scope in reverse order of the source: run each <code>defer</code>/<code>errdefer</code> action and drop each live local, whichever came last first. The value of a destructuring <code>val</code>, such as <code>val (a, b) = pair()</code>, and of <code>val _</code> is one local: the parts that weren't moved are dropped in the order of rules 3 to 5.</li>
-<li>Moved-out locals are skipped (tracked statically, and with a drop flag only where control flow makes it ambiguous).</li>
-<li>When a struct is dropped, its <code>Drop.drop</code> runs first (if implemented), then its fields <strong>in declaration order</strong>.</li>
-<li>Enums drop the active variant's fields in declaration order.</li>
-<li><code>List</code> drops its elements front to back, and <code>Set</code> in iteration order. A <code>Map</code> drops its keys and then its values, both in iteration order.</li>
-<li>A temporary is dropped after the call or operator that uses it, or a part of it: in <code>load_user().name.len()</code>, the user is dropped when <code>len</code> returns. What a <code>match</code>, an <code>is</code> test or a <code>for</code> loop looks at is kept longer (<a href="memory.html#destruction">memory</a>).</li>
-</ol>
+<header class="bar g" style="background:#63bcda"><a class="brand" href="../index.html"><svg class="word" viewBox="281 863 684 127" role="img" aria-label="Tsootr" fill="currentColor" fill-rule="evenodd"><path d="M281 865.3H421.1L403.5 886.9H359.5V988.7H331.9V886.9H281Z"/><path d="M508.4 891.4H437C421 891.4 404.9 900 404.9 921C404.9 937 415 946.3 434 948.6L470 953.2C478 954.2 482 956.5 482 961C482 966 478 968.8 470 968.8H405.2V988.7H474C492 988.7 512.1 979 512.1 961C512.1 946.5 497 937.6 484 935.9L443 930.4C436 929.4 432.9 926 432.9 921C432.9 915 437 911 446 911H498.1Z"/><path d="M558.6 889.9H608.3a36 36 0 0 1 36 36V952.9a36 36 0 0 1-36 36H558.6a36 36 0 0 1-36-36V925.9a36 36 0 0 1 36-36ZM565.9 910.7a16 16 0 0 0-16 16V952.9a16 16 0 0 0 16 16H601.5a16 16 0 0 0 16-16V926.7a16 16 0 0 0-16-16Z"/><path d="M695.4 889.9H745.1a36 36 0 0 1 36 36V952.9a36 36 0 0 1-36 36H695.4a36 36 0 0 1-36-36V925.9a36 36 0 0 1 36-36ZM702.7 910.7a16 16 0 0 0-16 16V952.9a16 16 0 0 0 16 16H738.3a16 16 0 0 0 16-16V926.7a16 16 0 0 0-16-16Z"/><path d="M803.1 863.7H830.8V890.4H876V911H830.8V952.5a16 16 0 0 0 16 16H876V988.7H837.1a34 34 0 0 1-34-34Z"/><path d="M964.2 889.9V910.7H937.5a16 16 0 0 0-16 16V988.7H893.9V925.9a36 36 0 0 1 36-36Z"/></svg></a><nav aria-label="Main"><a href="../book/index.html">Book</a><a href="index.html" class=in>Reference</a><a href="../std/index.html">Standard library</a><a href="../examples/index.html">Examples</a><a href="https://github.com/tsootr/">GitHub</a></nav></header><div class="title" style="background:#63bcda"><div class="g"><a class="up" href="index.html">Reference</a><h1>The runtime</h1></div><svg preserveAspectRatio="xMidYMid slice" viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" fill="#f3d559"/><path d="M12 18H88V82H12Z" fill="#171310"/><path d="M12 18H88V32H12Z" fill="#fff"/><path d="M25 44L39 56L25 68M47 69H69" stroke="#f3d559" stroke-width="8" fill="none"/></svg></div>
+<div class="doc"><div class="side"><button class="menu" aria-expanded="false" aria-controls="side">All of reference</button><nav id="side" aria-label="Reference"><h2>The language</h2><ul><li><a href="names.html">Names</a></li><li><a href="expressions.html">Expressions and control flow</a></li><li><a href="functions.html">Functions and closures</a></li><li><a href="types.html">Structs, enums and methods</a></li><li><a href="traits.html">Traits</a></li><li><a href="generics.html">Generics</a></li><li><a href="memory.html">Memory</a></li><li><a href="errors.html">Errors</a></li><li><a href="modules.html">Modules and packages</a></li><li><a href="capabilities.html">Capabilities</a></li><li><a href="tasks.html">Tasks</a></li><li><a href="compile-time.html">Compile-time code and attributes</a></li><li><a href="contracts.html">Contracts</a></li><li><a href="tests.html">Tests</a></li></ul><h2>Syntax, types and tools</h2><ul><li><a href="grammar.html">Grammar</a></li><li><a href="operators.html">Literals, numbers and operators</a></li><li><a href="built-in-types.html">Built-in types</a></li><li><a href="runtime.html" aria-current=page>The runtime</a></li><li><a href="tool.html">The tool <code>tsootr</code></a></li><li><a href="calling-c.html">Calling C</a></li><li><a href="system-layer.html">The system layer</a></li><li><a href="programs-without-a-system.html">Programs without an operating system</a></li><li><a href="glossary.html">Glossary</a></li></ul><h2>Rules</h2><ul><li><a href="rules/index.html">Overview</a></li><li><a href="rules/01-names.html">Names: files, statements, variables and scopes</a></li><li><a href="rules/02-expressions.html">Expressions and control flow</a></li><li><a href="rules/03-memory.html">Memory: owning and borrowing</a></li><li><a href="rules/04-functions.html">Functions and closures</a></li><li><a href="rules/05-types.html">Structs, enums and methods</a></li><li><a href="rules/06-traits.html">Traits</a></li><li><a href="rules/07-errors.html">Errors</a></li><li><a href="rules/09-tasks.html">Tasks</a></li><li><a href="rules/10-capabilities.html">Capabilities</a></li><li><a href="rules/12-modules.html">Modules and packages</a></li><li><a href="rules/13-compile-time.html">Compile-time code and attributes</a></li><li><a href="rules/17-contracts.html">Contracts</a></li><li><a href="rules/19-system-layer.html">The system layer</a></li><li><a href="rules/20-life-of-a-value.html">Memory: the life of a value</a></li><li><a href="rules/21-numbers-and-operators.html">Literals, numbers and operators</a></li><li><a href="rules/22-built-in-types.html">Built-in types</a></li><li><a href="rules/23-generics.html">Generics</a></li><li><a href="rules/24-tests.html">Tests</a></li><li><a href="rules/25-calling-c.html">Calling C</a></li><li><a href="rules/26-programs-without-a-system.html">Programs without an operating system</a></li><li><a href="rules/27-grammar.html">Grammar</a></li><li><a href="rules/28-runtime.html">Runtime</a></li><li><a href="rules/29-tool.html">The tool <code>tsootr</code></a></li><li><a href="rules/30-versions.html">Versions</a></li></ul><h2>Error codes</h2><ul><li><a href="errors/index.html">Overview</a></li><li><a href="errors/00-general.html">General errors</a></li><li><a href="errors/01-names.html">Errors about names</a></li><li><a href="errors/02-expressions.html">Errors about types, expressions and patterns</a></li><li><a href="errors/03-memory.html">Errors about memory</a></li><li><a href="errors/04-functions.html">Errors about functions</a></li><li><a href="errors/06-traits.html">Errors about traits and generics</a></li><li><a href="errors/07-errors.html">Errors about failing functions</a></li><li><a href="errors/09-tasks.html">Errors about tasks</a></li><li><a href="errors/10-capabilities.html">Errors about capabilities</a></li><li><a href="errors/12-modules.html">Errors about modules and packages</a></li><li><a href="errors/13-compile-time.html">Errors about compile-time code and attributes</a></li><li><a href="errors/14-formats.html">Errors about texts of a format</a></li><li><a href="errors/17-contracts.html">Errors about contracts</a></li><li><a href="errors/19-system-layer.html">Errors about system code and calls of C</a></li></ul></nav></div>
+<main id="main" class="text"><p class="intro">What a program contains besides its own code. This page explains it. The exact rules are in <a href="rules/28-runtime.html">runtime</a> (<code>R28xx</code>).</p><p>Every program has a small runtime, which is written in Tsootr: it runs tasks, waits for input and output, gives out memory and reports panics. There is no virtual machine and no garbage collector.</p>
+<h2 id="tasks">Tasks</h2>
+<p>A task has a stack of its own and runs on a worker, which is a thread. There is a worker for each processor (R2801), and one that has nothing to do takes tasks from the others. When a task waits, for a channel, a timer or a file, its worker runs another one (R2803). So code that waits looks like any other code.</p>
+<p>A task that only computes gives way from time to time (R2802). Don't rely on an order: it can differ in each run (R2804).</p>
 <h2 id="panics">Panics</h2>
-<ul>
-<li>A panic unwinds the current task: it runs <code>defer</code> and <code>Drop</code> for every frame up to the task boundary.</li>
-<li>At a <code>scope</code> boundary the siblings are cancelled, and the panic continues unwinding in the parent once they have stopped (<a href="../book/13-concurrency.html#errors-and-cancellation">13</a>).</li>
-<li><code>isolate(fn() =&gt; …)</code> stops a panic: it returns <code>err(TaskPanicked { message, backtrace })</code> instead of unwinding further.</li>
-<li>The HTTP server converts a request-task panic into a <code>500</code> response.</li>
-<li>A second panic while values are destroyed because of the first one aborts the process at once (<a href="memory.html#destruction">memory</a>).</li>
-<li>The backtrace of a panic shows the 100 innermost calls, and says when there are more.</li>
-<li>A panic in <code>main</code>'s task prints a message and backtrace on standard error and exits with code 101. When <code>main</code> returns an error, its message and those of its sources are printed there (<a href="../book/08-errors.html#the-catch-all-error">08</a>), and the exit code is 1.</li>
-<li>A task that uses up its stack, usually because a recursion doesn't end, ends the process: it prints <code>error: stack overflow</code> and a backtrace, without unwinding.</li>
-<li><code>tsootr build --panic=abort</code> skips unwinding, for smaller binaries.</li>
-</ul>
-<p>The message of a panic is followed by one line for each active function, the innermost first. Functions of the standard library are left out, so the first line is the place in your code:</p>
+<p>A panic leaves every function of its task (R0758) and destroys what is in scope (R2009). When nothing stops it, the program prints a report (R2808) and ends with status 101 (R2806):</p>
 <figure class="code"><pre tabindex="0"><code>panic: index 5 is out of bounds for length 3
   at src/main.tsr:2:5 in `third`
   at src/main.tsr:6:13 in `main`</code></pre></figure>
-<h3 id="exit-codes">Exit codes</h3>
+<p>A fatal error ends the program at once, without <code>defer</code> and <code>drop</code> (R2809). An example is a recursion that doesn't end.</p>
+<h2 id="variables-of-the-environment">Variables of the environment</h2>
 <div class="tw"><table><thead>
 <tr>
-<th>Code</th>
-<th>Meaning</th>
+<th>Variable</th>
+<th>Effect</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>0</td>
-<td>success</td>
+<td><code>TSOOTR_WORKERS</code></td>
+<td>how many workers there are (R2801)</td>
 </tr>
 <tr>
-<td>1</td>
-<td><code>main</code> returned an error</td>
+<td><code>TSOOTR_IO</code></td>
+<td>who reads files on Linux: <code>epoll</code> or <code>uring</code> (R2805)</td>
 </tr>
 <tr>
-<td>2</td>
-<td>invalid command-line arguments (<code>cli.parse_or_exit</code>, <a href="../std/cli.html#exit-codes">std/cli</a>)</td>
+<td><code>TSOOTR_SHUTDOWN_GRACE</code></td>
+<td>how long a program can clean up after a signal (R2810, <em>planned</em>)</td>
 </tr>
 <tr>
-<td>101</td>
-<td>panic</td>
-</tr>
-<tr>
-<td>134</td>
-<td>aborted: a stack overflow, or a panic in a <code>drop</code> that ran because of a panic</td>
-</tr>
-<tr>
-<td>130 / 143</td>
-<td>interrupted / terminated after graceful shutdown timed out</td>
+<td><code>TSOOTR_TRACE=tasks</code></td>
+<td>shows when tasks start and end (R2811, <em>planned</em>)</td>
 </tr>
 </tbody>
-</table></div><h2 id="signals-and-shutdown">Signals and shutdown</h2>
-<ul>
-<li>SIGINT/SIGTERM cancel the root scope. A second signal, or the end of the grace period (<code>TSOOTR_SHUTDOWN_GRACE</code>, default 10 s), aborts.</li>
-<li><code>os.signals([.Hangup])</code> returns a channel for custom handling (<a href="../std/os.html#signals">std/os</a>).</li>
-</ul>
-<h2 id="interop">Interop</h2>
-<p>Services sometimes need a C library that exists only as a binary, such as the SDK of a vendor. A package that declares <code>[interop] c = true</code> in its <code>tsootr.toml</code> can call it; <a href="interop.html">calling C</a> has the rules. The preferred path is to write the library in Tsootr, with the tools of <a href="../book/18-writing-libraries.html">18</a>.</p>
-<ul>
-<li>Every C function runs on a full-size stack of its thread. One marked <code>@blocking</code> runs on the blocking pool, so it never stalls a worker.</li>
-<li>A program that can call C functions is loaded together with its C libraries by the system. Its threads are started through the C library, which needs memory of its own for each thread.</li>
-<li>The standard library never uses this interop. It reaches the kernel and GPU drivers through the <a href="system-layer.html">system layer</a>, which also allows addresses, C structs and callbacks, but only inside <code>std/</code>.</li>
-</ul>
-<blockquote>
-<p><strong>Open question:</strong> support for embedding WebAssembly components as a safer alternative to C interop (sandboxed plugins).</p>
-</blockquote>
-<h2 id="observability-built-into-the-runtime">Observability built into the runtime</h2>
-<ul>
-<li><code>TSOOTR_TRACE=tasks</code> prints task spawn, join and cancel events.</li>
-<li><code>tsootr debug dump &lt;pid&gt;</code> dumps a running process's task tree, showing each task with its scope, stack and what it is blocked on. Structured concurrency makes this dump a tree, not a soup.</li>
-<li>Runtime metrics (task count, scheduler latency, allocator usage) can be exported via <code>std/metrics</code>.</li>
-</ul>
-<p class="edit"><a href="https://github.com/tsootr/reference/blob/main/runtime.md">See this page on GitHub</a></p><nav class="step" aria-label="Previous and next"><a href="builtin-types.html"><span>Previous</span>Built-in types</a><a class="nx" href="cli.html" style="background:#63bcda"><span>Next</span>The <code>tsootr</code> tool</a></nav></main>
-<aside class="toc"><nav aria-label="On this page"><h2>On this page</h2><ul><li><a href="#compilation-pipeline">Compilation pipeline</a></li><li><a href="#scheduler">Scheduler</a></li><li><a href="#io">I/O</a></li><li><a href="#allocator">Allocator</a></li><li><a href="#drop-order-normative">Drop order (normative)</a></li><li><a href="#panics">Panics</a></li><li><a href="#signals-and-shutdown">Signals and shutdown</a></li><li><a href="#interop">Interop</a></li><li><a href="#observability-built-into-the-runtime">Observability built into the runtime</a></li></ul></nav></aside></div>
+</table></div><p><em>Planned</em> as well: <code>TSOOTR_BACKTRACE</code>, <code>TSOOTR_ALLOC_STATS</code>, <code>TSOOTR_GPU</code> and <code>TSOOTR_GPU_TUNE</code>.</p>
+<p class="edit"><a href="https://github.com/tsootr/lang/blob/main/docs/reference/runtime.md">See this page on GitHub</a></p><nav class="step" aria-label="Previous and next"><a href="built-in-types.html"><span>Previous</span>Built-in types</a><a class="nx" href="tool.html" style="background:#63bcda"><span>Next</span>The tool <code>tsootr</code></a></nav></main>
+<aside class="toc"><nav aria-label="On this page"><h2>On this page</h2><ul><li><a href="#tasks">Tasks</a></li><li><a href="#panics">Panics</a></li><li><a href="#variables-of-the-environment">Variables of the environment</a></li></ul></nav></aside></div>
 <footer class="g ink"><span>Tsootr is open source under MIT or Apache 2.0, as you choose.</span><a href="https://github.com/tsootr/" aria-label="Tsootr on GitHub" title="Tsootr on GitHub"><svg width="28" height="28" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/></svg></a><a class="pv" href="../privacy.html">Privacy</a></footer>
 </body></html>

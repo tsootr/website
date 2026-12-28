@@ -43,7 +43,7 @@
 }
 <i class="c">// Output: [12.0, 24.0, 36.0]</i></code></pre></figure>
 <blockquote>
-<p>The exact rules of this chapter are in the reference: <a href="../reference/kernels.html">kernels</a>. Error codes are explained in <a href="../reference/diagnostics.html">diagnostics</a>.</p>
+<p>The exact rules of this chapter are in the reference: <a href="https://github.com/tsootr/reference/blob/main/kernels.md">kernels</a>. Error codes are explained in <a href="../reference/errors/index.html">diagnostics</a>.</p>
 </blockquote>
 <h2 id="how-a-gpu-runs-code">How a GPU runs code</h2>
 <p>A GPU program is a <strong>kernel</strong>: one function that the GPU runs many times at once, once per <strong>thread</strong>. Every thread runs the same code, and each one asks for its own number (<code>gpu.thread_id()</code>) to decide which part of the data it works on. To add two lists of a million numbers, you launch a million threads, and thread <code>i</code> adds element <code>i</code>.</p>
@@ -368,7 +368,7 @@ q.<i class="f">launch</i>(<i class="f">softmax_rows</i>(x, &amp;out, <i class="n
         <i class="f">expect_eq</i>(<i class="k">try</i> out.<i class="f">download</i>(), xs.<i class="f">map</i>(<i class="k">fn</i>(v) =&gt; <i class="n">3.0</i> * v));
     }
 }</code></pre></figure>
-<p><code>CpuGpu</code> runs every thread on the CPU, in a fixed, reproducible order, with every bounds check and race check active. It emulates subgroups of a chosen size (<code>CpuGpu.new(subgroup: 32)</code>), so code that assumes one size is caught by running the tests with another. <code>tsootr test --gpu=all</code> runs the same tests again on each real GPU backend of the machine (<a href="../reference/cli.html#tsootr-test-flags">CLI</a>).</p>
+<p><code>CpuGpu</code> runs every thread on the CPU, in a fixed, reproducible order, with every bounds check and race check active. It emulates subgroups of a chosen size (<code>CpuGpu.new(subgroup: 32)</code>), so code that assumes one size is caught by running the tests with another. <code>tsootr test --gpu=all</code> runs the same tests again on each real GPU backend of the machine (<a href="../reference/tool.html#flags">CLI</a>).</p>
 <h2 id="targets">Targets</h2>
 <p>The compiler produces the GPU code itself; building needs no vendor toolkit. <code>tsootr.toml</code> lists the targets to include (<a href="10-modules-and-packages.html#packages">10</a>):</p>
 <figure class="code"><pre tabindex="0"><code>[gpu]
@@ -404,7 +404,7 @@ targets = [&quot;cuda:sm_80&quot;, &quot;rocm:gfx1100&quot;, &quot;metal&quot;, 
 <tr>
 <td><code>webgpu</code></td>
 <td>the GPU of a browser, through WebGPU</td>
-<td>WGSL; needs the browser target <code>wasm32-web</code>, which is still an open question (<a href="../reference/system-layer.html#per-platform">system layer</a>)</td>
+<td>WGSL; needs the browser target <code>wasm32-web</code>, which is still an open question (<a href="https://github.com/tsootr/reference/blob/main/system-layer.md#per-platform">system layer</a>)</td>
 </tr>
 <tr>
 <td><code>ascend</code></td>
@@ -412,7 +412,7 @@ targets = [&quot;cuda:sm_80&quot;, &quot;rocm:gfx1100&quot;, &quot;metal&quot;, 
 <td>AscendNPU IR; tile kernels only</td>
 </tr>
 </tbody>
-</table></div><p>Every code generator is part of the Tsootr compiler, and every driver is called from the standard library, which is written in Tsootr (<a href="../reference/system-layer.html#per-platform">system layer</a>). Two targets end in source or intermediate code that the vendor's software finishes on the user's machine: Metal (generated Metal source, compiled by the Metal framework, which is part of the operating system) and Ascend (below). Neither needs code written by hand in another language.</p>
+</table></div><p>Every code generator is part of the Tsootr compiler, and every driver is called from the standard library, which is written in Tsootr (<a href="https://github.com/tsootr/reference/blob/main/system-layer.md#per-platform">system layer</a>). Two targets end in source or intermediate code that the vendor's software finishes on the user's machine: Metal (generated Metal source, compiled by the Metal framework, which is part of the operating system) and Ascend (below). Neither needs code written by hand in another language.</p>
 <p>At run time, the program picks the best backend of the machine: the vendor's own (CUDA, HIP, Metal) when its driver is installed, otherwise Vulkan. <code>vulkan</code> is the portable fallback and the only target for Intel, Qualcomm and mobile GPUs.</p>
 <p><strong>Ascend.</strong> The compiler produces AscendNPU IR, the open intermediate form that Huawei publishes for its compiler. The last step, from that form to the NPU's machine code, is done by Huawei's compiler from the CANN software, which must be installed on the machine to run anything on an Ascend NPU. It runs when the program first loads its kernels on that machine, and the result is cached, so building still needs no vendor toolkit. This is the only target whose last compilation step is a vendor tool.</p>
 <p><strong>Other GPUs from Chinese vendors.</strong> GPUs with threads like other GPUs are reached through <code>vulkan</code> when the vendor ships a Vulkan driver (Moore Threads does). Vendors whose software is compatible with CUDA or HIP only at the source-code level (Hygon, MetaX, Biren and others) are not covered by the <code>cuda</code> and <code>rocm</code> targets, which produce machine-level code; native targets for them are an open question (<a href="https://github.com/tsootr/bootstrap/blob/main/docs/internals/research/design-and-research.md#chinese-accelerators">design and research</a>). NPUs of other vendors (Cambricon, Enflame) could be added through tile kernels, if their vendor publishes a compiler entry point as Huawei does. The drivers are loaded when the program starts; a program built with GPU targets still starts on a machine without a GPU, and <code>gpu.best()</code> fails with <code>NoDevice</code> (<a href="../std/gpu.html#devices">std/gpu</a>).</p>
