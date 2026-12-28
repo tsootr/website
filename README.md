@@ -33,4 +33,4 @@ When `src/style.css` or `src/site.js` changes, push the new files in `assets/` f
 
 ## Licence
 
-[MIT](LICENSE-MIT) or [Apache 2.0](LICENSE-APACHE), as you choose.
+[MIT](LICENSE-MIT) or [Apache 2.0](LICENSE-APACHE), as you choose. The fonts in `assets/fonts/`, Familjen Grotesk and Geist Mono, are under the [SIL Open Font License](assets/fonts/OFL-familjen-grotesk.txt).

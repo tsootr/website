@@ -122,7 +122,6 @@ def nav(out):
     top=out.split('/')[0]
     a=''.join(f'<a href="{rel(out,h)}"{" aria-current=page" if h==out else " class=in" if top==h.split("/")[0] else ""}>{n}</a>' for h,n in NAVS)
     return f'<nav aria-label="Main">{a}<a href="{G}">GitHub</a></nav>'
-FONTS='family=Familjen+Grotesk:wght@400;500;600;700&family=Geist+Mono:wght@400;500'
 # The names change with the contents, so that no cache can answer with an old file. A ?v= isn't enough: Railway ignores it.
 def versioned(f):
     name,ext=f.split('.'); return f"assets/{name}.{hashlib.sha256((SITE/'src'/f).read_bytes()).hexdigest()[:8]}.{ext}"
@@ -143,8 +142,7 @@ def write(out,title,desc,main,colour=None,root=None):
 <title>{esc(title)}</title>
 <meta name="description" content="{esc(desc)}">
 <link rel="icon" href="{r('assets/favicon.ico')}">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?{FONTS}&amp;display=swap" rel="stylesheet">
+<link rel="preload" href="{r('assets/fonts/familjen-grotesk-v11-latin.woff2')}" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{r(ASSETS['style.css'])}">
 <script src="{r(ASSETS['site.js'])}" defer></script>
 </head>
@@ -317,8 +315,7 @@ def privacy():
 <h2>What happens on every visit</h2>
 <ul>
 <li><strong>Your choice about cookies</strong> is kept in your browser’s local storage, so that we don’t ask again. It isn’t sent to us. You can remove it by clearing this site’s data in your browser.</li>
-<li><strong>Fonts</strong> come from Google Fonts. Your browser asks Google for them, so Google receives your IP address and browser type. We do this to show the site as designed, which is our legitimate interest.</li>
-<li><strong>Hosting</strong> is by Railway. To deliver the pages and keep the service secure, it processes your IP address and the address of the page you ask for, which is also our legitimate interest. See <a href="https://railway.com/legal/privacy">Railway’s privacy policy</a>.</li>
+<li><strong>Hosting</strong> is by Railway, and the pages reach you through Cloudflare. To deliver them and keep the service secure, both process your IP address and the address of the page you ask for. This is our legitimate interest. See the privacy policies of <a href="https://railway.com/legal/privacy">Railway</a> and <a href="https://www.cloudflare.com/privacypolicy/">Cloudflare</a>.</li>
 </ul>
 <h2>Your rights</h2>
 <p>Depending on where you live, you can ask for a copy of your data, ask us to correct or delete it, or object to its use. We may be unable to tell which records are yours, because we don’t know your name. In the EU and the UK you can also complain to your data protection authority.</p>
