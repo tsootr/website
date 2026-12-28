@@ -127,6 +127,7 @@ FONTS='family=Familjen+Grotesk:wght@400;500;600;700&family=Geist+Mono:wght@400;5
 def versioned(f):
     name,ext=f.split('.'); return f"assets/{name}.{hashlib.sha256((SITE/'src'/f).read_bytes()).hexdigest()[:8]}.{ext}"
 ASSETS={f:versioned(f) for f in('style.css','site.js')}
+GITHUB='<svg width="28" height="28" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/></svg>'
 def write(out,title,desc,main,colour=None,root=None):
     r=lambda p: (root+p) if root is not None else rel(out,p)
     bar='' if out=='index.html' else f'<header class="bar g" style="background:{colour}"><a class="brand" href="{r("index.html")}">{WORD}</a>{nav(out) if root is None else nav("index.html").replace(chr(34)+"book/",chr(34)+root+"book/").replace(chr(34)+"reference/",chr(34)+root+"reference/").replace(chr(34)+"std/",chr(34)+root+"std/").replace(chr(34)+"examples/",chr(34)+root+"examples/")}</header>'
@@ -150,7 +151,7 @@ def write(out,title,desc,main,colour=None,root=None):
 <body>
 <a class="skip" href="#main">Skip to content</a>
 {bar}{main}
-<footer class="g ink"><span>Tsootr is open source under MIT or Apache 2.0, as you choose.</span><a href="{G}">github.com/tsootr</a></footer>
+<footer class="g ink"><span>Tsootr is open source under MIT or Apache 2.0, as you choose.</span><a href="{G}" aria-label="Tsootr on GitHub" title="Tsootr on GitHub">{GITHUB}</a><a class="pv" href="{r("privacy.html")}">Privacy</a></footer>
 </body></html>'''
     p=SITE/out; p.parent.mkdir(parents=True,exist_ok=True); p.write_text(page); written.add(out)
 def strip_tags(s): return html.unescape(re.sub(r'<[^>]+>','',s))
@@ -298,6 +299,32 @@ def start():
      +f'''<main id="main"><ol class="steps">{li}</ol>
 <section class="g tools"><h2>One tool for the rest</h2><dl>{''.join(f'<div><dt><code>tsootr {a}</code></dt><dd>{b[0].upper()+b[1:]}</dd></div>' for a,b in tools)}</dl><p><a href="reference/cli.html">See every command</a></p></section>
 <section class="goals"><div class="text g" style="background:{B}"><h2>Your editor</h2><p>There is an extension for Visual Studio Code, with highlighting and snippets. You build it yourself, too.</p><p><a href="{G}editors/tree/main/vscode">Set up the extension</a></p></div><div class="text g" style="background:{Y}"><h2>Next</h2><p>Chapter 1 of the book explains what you just ran, and goes on from there.</p><p><a class="btn p" href="book/01-getting-started.html">Read chapter 1</a></p></div></section></main>''',R)
+# Who answers for the site, and where to write to them.
+OWNER='Liva Ramarolahy'
+CONTACT='liva.ramarolahy@gmail.com'
+def privacy():
+    write('privacy.html','Privacy · Tsootr','What tsootr.org collects about its visitors, why, and how to refuse.',
+     f'''<div class="title" style="background:{L}"><div class="g"><h1>Privacy</h1></div>{cover(tile(eye(Y,'#fff',B,K)))}</div>
+<main id="main" class="text">
+<p class="intro">You can read all of tsootr.org without an account and without cookies. If you agree, we use Google Analytics to see which pages are read.</p>
+<p>Last changed: 28 December 2026</p>
+<h2>Who is responsible</h2>
+<p>{OWNER} runs tsootr.org and decides how the data described here is used. Write to <a href="mailto:{CONTACT}">{CONTACT}</a> with any question or request.</p>
+<h2>Google Analytics, only if you accept</h2>
+<p>Nothing is sent to Google Analytics until you choose Accept. After that, it records the pages you visit, when, the site you came from, your type of device, browser and language, and your approximate location. We use this to learn which pages help and which need work.</p>
+<p>It sets cookies whose names start with <code>_ga</code>. They hold a random number that recognises your browser, and last up to two years. Google processes the data for us, and may do so outside your country, including in the United States. See <a href="https://policies.google.com/technologies/partner-sites">how Google uses this data</a>.</p>
+<p>The legal basis is your consent. You can withdraw it at any time: choose Cookies at the bottom of any page, then Decline. That deletes the cookies and stops the recording in that browser. What was recorded before stays in Google Analytics until its retention period ends.</p>
+<h2>What happens on every visit</h2>
+<ul>
+<li><strong>Your choice about cookies</strong> is kept in your browser’s local storage, so that we don’t ask again. It isn’t sent to us. You can remove it by clearing this site’s data in your browser.</li>
+<li><strong>Fonts</strong> come from Google Fonts. Your browser asks Google for them, so Google receives your IP address and browser type. We do this to show the site as designed, which is our legitimate interest.</li>
+<li><strong>Hosting</strong> is by Railway. To deliver the pages and keep the service secure, it processes your IP address and the address of the page you ask for, which is also our legitimate interest. See <a href="https://railway.com/legal/privacy">Railway’s privacy policy</a>.</li>
+</ul>
+<h2>Your rights</h2>
+<p>Depending on where you live, you can ask for a copy of your data, ask us to correct or delete it, or object to its use. We may be unable to tell which records are yours, because we don’t know your name. In the EU and the UK you can also complain to your data protection authority.</p>
+<h2>Changes</h2>
+<p>If this page changes, so does the date at the top. The site’s <a href="{G}website">history on GitHub</a> shows every earlier version.</p>
+</main>''',L)
 def missing():
     head=svg('the-foosa.svg','z','lost',ring=False)
     write('404.html','Page not found · Tsootr','This page doesn’t exist.',f'<main id="main" class="nf g" style="background:{Y}"><div><h1>There is nothing here</h1><p>The page may have moved, or the address has a mistake.</p><div class="act"><a class="btn p" href="/index.html">Go to the homepage</a><a class="btn" href="/book/index.html">Open the book</a></div></div>{head}</main>',Y,root='/')
@@ -316,7 +343,7 @@ def check_modules():
 if __name__=='__main__':
     if '--check-modules' in sys.argv: check_modules()
     write('index.html','Tsootr','Tsootr is a programming language for cloud services and system tools. Simple, memory safe and quiet when idle.',home(nav))
-    book(); reference(); std(); examples(); start(); missing()
+    book(); reference(); std(); examples(); start(); privacy(); missing()
     for old in(SITE/'assets').iterdir():
         if re.fullmatch(r'(style(\.[0-9a-f]{8})?\.css|site(\.[0-9a-f]{8})?\.js)',old.name): old.unlink()
     for f,to in ASSETS.items(): (SITE/to).write_text((SITE/'src'/f).read_text())
