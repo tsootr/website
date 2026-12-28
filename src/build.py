@@ -6,7 +6,7 @@
 
 Needs markdown-it-py. Pages are plain files: no server is needed to read them.
 """
-import html,os,posixpath,re,subprocess,sys,tempfile
+import hashlib,html,os,posixpath,re,subprocess,sys,tempfile
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from markdown_it import MarkdownIt
@@ -123,6 +123,8 @@ def nav(out):
     a=''.join(f'<a href="{rel(out,h)}"{" aria-current=page" if h==out else " class=in" if top==h.split("/")[0] else ""}>{n}</a>' for h,n in NAVS)
     return f'<nav aria-label="Main">{a}<a href="{G}">GitHub</a></nav>'
 FONTS='family=Familjen+Grotesk:wght@400;500;600;700&family=Geist+Mono:wght@400;500'
+# Changes with the two files, so that no browser pairs a new one with an old one from its cache.
+VERSION=hashlib.sha256(b''.join((SITE/'src'/f).read_bytes() for f in('style.css','site.js'))).hexdigest()[:8]
 def write(out,title,desc,main,colour=None,root=None):
     r=lambda p: (root+p) if root is not None else rel(out,p)
     bar='' if out=='index.html' else f'<header class="bar g" style="background:{colour}"><a class="brand" href="{r("index.html")}">{WORD}</a>{nav(out) if root is None else nav("index.html").replace(chr(34)+"book/",chr(34)+root+"book/").replace(chr(34)+"reference/",chr(34)+root+"reference/").replace(chr(34)+"std/",chr(34)+root+"std/").replace(chr(34)+"examples/",chr(34)+root+"examples/")}</header>'
@@ -140,8 +142,8 @@ def write(out,title,desc,main,colour=None,root=None):
 <link rel="icon" href="{r('assets/favicon.ico')}">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?{FONTS}&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="{r('assets/style.css')}">
-<script src="{r('assets/site.js')}" defer></script>
+<link rel="stylesheet" href="{r('assets/style.css')}?v={VERSION}">
+<script src="{r('assets/site.js')}?v={VERSION}" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>

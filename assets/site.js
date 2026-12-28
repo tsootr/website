@@ -53,7 +53,7 @@ if(/^(www\.)?tsootr\.org$/.test(location.hostname)){
     for(const c of document.cookie.split('; ')){const n=c.split('=')[0];if(/^_ga/.test(n))for(const d of['','; domain='+location.hostname,'; domain=.tsootr.org'])document.cookie=n+'=; max-age=0; path=/'+d}
   };
   const box=document.createElement('section');box.className='ask';box.hidden=true;box.setAttribute('aria-label','Cookies');
-  box.innerHTML='<p>May we use Google Analytics cookies to see which pages are read? The site works the same without them.</p><div class="act"><button class="btn" data-v="no">Decline</button><button class="btn" data-v="yes">Accept</button></div>';
+  box.innerHTML='<svg viewBox="0 0 100 100" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path fill="#3a9bc8" d="M0 0H100V100H0Z"/><path fill="#f4813e" d="M50 14A36 36 0 1 0 86 50A13 13 0 0 1 70 34A15 15 0 0 1 50 14Z"/><g fill="#171310"><circle cx="38" cy="37" r="5"/><circle cx="56" cy="50" r="6"/><circle cx="33" cy="58" r="5.5"/><circle cx="52" cy="72" r="5"/><circle cx="71" cy="62" r="4"/></g><g fill="#f3d559"><circle cx="77" cy="20" r="5"/><circle cx="89" cy="32" r="3"/></g></svg><p>May we use Google Analytics cookies to see which pages are read? The site works the same without them.</p><div class="act"><button class="btn" data-v="no">Decline</button><button class="btn" data-v="yes">Accept</button></div>';
   document.querySelector('.skip').after(box);
   const again=document.createElement('button');again.className='ck';again.textContent='Cookies';
   document.querySelector('footer').append(again);
