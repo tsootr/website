@@ -48,22 +48,27 @@
    |               ----- used here
    <b class="h">= help:</b> write `names: names.copy()` to keep an independent copy
    <b class="h">= fix:</b> replace `names` (5:23) with `names: names.copy()`</code></pre></div><div><h2>Errors that tell you what to write</h2><p>Each one has a stable code, the place, the reason and, where possible, the fix. <code>tsootr explain E0302</code> tells you more, offline.</p></div></section>
-<section class="cap sec g"><div><h2>Swap the world for a fake</h2><p>A function that touches the outside says so: <code>with Weather</code>, <code>with Clock</code>, <code>with Net</code>. A test gives it a fake with <code>using</code>, and the compiler checks that nothing was forgotten.</p><p><a href="book/12-capabilities.html">Read about capabilities</a></p></div><div class="ink"><pre tabindex="0" role="region" aria-label="A function with a capability"><code><i class="k">capability</i> <i class="k">trait</i> <i class="t">Weather</i> {
+<section class="cap sec g"><div><h2>You choose what the code talks to</h2><p>A function that touches the outside says so: <code>with Weather</code>, <code>with Clock</code>, <code>with Net</code>. Whoever calls it provides the implementation with <code>using</code>: in <code>main</code>, in a test, or anywhere in between. The compiler checks that nothing was forgotten.</p><p><a href="book/12-capabilities.html">Read about capabilities</a></p></div><div class="ink"><pre tabindex="0" role="region" aria-label="A function with a capability"><code><i class="k">capability</i> <i class="k">trait</i> <i class="t">Weather</i> {
     <i class="k">fn</i> <i class="f">degrees</i>(<i class="k">self</i>, city: <i class="t">Str</i>) -&gt; <i class="t">Int</i>;
 }
 
 <i class="k">fn</i> <i class="f">advice</i>(city: <i class="t">Str</i>) -&gt; <i class="t">Str</i> <i class="k">with</i> <i class="t">Weather</i> {
     <i class="k">if</i> <i class="t">Weather</i>.<i class="f">degrees</i>(city) &gt; <i class="n">25</i> { <i class="s">&quot;Take a hat&quot;</i> } <i class="k">else</i> { <i class="s">&quot;Take a coat&quot;</i> }
-}</code></pre></div><div class="ink" style="grid-column:1/-1"><pre tabindex="0" role="region" aria-label="Its fake and its test"><code><i class="k">struct</i> <i class="t">FakeWeather</i> { value: <i class="t">Int</i> }
+}</code></pre></div><div class="ink" style="grid-column:1/-1"><pre tabindex="0" role="region" aria-label="An implementation, used in main and in a test"><code><i class="k">struct</i> <i class="t">FixedWeather</i> { value: <i class="t">Int</i> }
 
-<i class="k">impl</i> <i class="t">Weather</i> <i class="k">for</i> <i class="t">FakeWeather</i> {
+<i class="k">impl</i> <i class="t">Weather</i> <i class="k">for</i> <i class="t">FixedWeather</i> {
     <i class="k">fn</i> <i class="f">degrees</i>(<i class="k">self</i>, city: <i class="t">Str</i>) -&gt; <i class="t">Int</i> {
         <i class="k">self</i>.value
     }
 }
 
+<i class="k">fn</i> <i class="f">main</i>() -&gt; () {
+    <i class="k">using</i> <i class="t">Weather</i> = <i class="t">FixedWeather</i> { value: <i class="n">18</i> } { <i class="f">println</i>(<i class="f">advice</i>(<i class="s">&quot;Oslo&quot;</i>)) }
+}
+<i class="c">// Output: Take a coat</i>
+
 <i class="k">test</i> <i class="s">&quot;a hot day&quot;</i> {
-    <i class="k">using</i> <i class="t">Weather</i> = <i class="t">FakeWeather</i> { value: <i class="n">31</i> } { <i class="f">expect_eq</i>(<i class="f">advice</i>(<i class="s">&quot;Cairo&quot;</i>), <i class="s">&quot;Take a hat&quot;</i>) }
+    <i class="k">using</i> <i class="t">Weather</i> = <i class="t">FixedWeather</i> { value: <i class="n">31</i> } { <i class="f">expect_eq</i>(<i class="f">advice</i>(<i class="s">&quot;Cairo&quot;</i>), <i class="s">&quot;Take a hat&quot;</i>) }
 }</code></pre></div></section>
 <section class="ts sec g"><svg class="hand" viewBox="0 0 260 400" role="img" aria-label="Drawing of a handheld game console"><path d="M22 0H238a22 22 0 0 1 22 22V340a60 60 0 0 1-60 60H22a22 22 0 0 1-22-22V22A22 22 0 0 1 22 0Z" fill="#ef4430"/><path d="M238 0a22 22 0 0 1 22 22V340a60 60 0 0 1-60 60H180a60 60 0 0 0 60-60V0Z" fill="#c9301f"/><rect x="24" y="26" width="196" height="164" rx="10" fill="#171310"/><rect x="52" y="44" width="140" height="126" fill="#f3d559"/><g fill="#171310"><path d="M52 158H192V170H52Z"/><path d="M66 128h36v8H66zM132 104h40v8h-40z"/><path d="M78 108h12v6h6v8h-6v6h-4v-5h-4v5h-4zM144 66h10v10h-10zM166 84h10v10h-10zM112 58h6v6h-6z"/></g><g fill="#171310"><path d="M52 238h24v24h24v24H76v24H52V286H28V262H52Z"/></g><circle cx="208" cy="250" r="19" fill="#f3d559"/><circle cx="160" cy="276" r="19" fill="#f3d559"/><g stroke="#171310" stroke-width="9" stroke-linecap="round"><path d="M86 350l22-10M130 350l22-10"/></g></svg><div><h2>It already plays a whole game</h2><p>Tsidy, an emulator of the first Game Boy, is the largest Tsootr program so far. It has picture, sound and saved games, and plays a whole game to its ending.</p><p><a href="https://github.com/tsootr/tsidy">See Tsidy’s code</a></p></div></section>
 <section class="st"><div style="background:#6db351"><h2>Works today</h2><ul><li>Checking, running, testing and formatting programs</li><li>Building them for Linux on x86-64</li></ul></div><div style="background:#f3d559"><h2>Still to come</h2><ul><li>A large part of the standard library</li><li>Optimised release builds</li><li>A stable language: it can still change</li></ul></div></section>

@@ -88,16 +88,21 @@ CAPS='''capability trait Weather {
 fn advice(city: Str) -> Str with Weather {
     if Weather.degrees(city) > 25 { "Take a hat" } else { "Take a coat" }
 }'''
-CAPTEST='''struct FakeWeather { value: Int }
+CAPTEST='''struct FixedWeather { value: Int }
 
-impl Weather for FakeWeather {
+impl Weather for FixedWeather {
     fn degrees(self, city: Str) -> Int {
         self.value
     }
 }
 
+fn main() -> () {
+    using Weather = FixedWeather { value: 18 } { println(advice("Oslo")) }
+}
+// Output: Take a coat
+
 test "a hot day" {
-    using Weather = FakeWeather { value: 31 } { expect_eq(advice("Toliara"), "Take a hat") }
+    using Weather = FixedWeather { value: 31 } { expect_eq(advice("Cairo"), "Take a hat") }
 }'''
 TEAM='''fn main() -> () {
     val names = ["Soa", "Rivo"];
