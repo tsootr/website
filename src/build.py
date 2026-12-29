@@ -20,17 +20,19 @@ md=MarkdownIt('commonmark').enable('table')
 esc=html.escape
 written=set()
 
-SECTIONS={ # repo: folder, name, colour, tile
- 'book':('book','Book',Y,boxes(B,Y,R,O)),
- 'lang':('reference','Reference',L,term(Y,K,'#fff',Y)),
- 'std-docs':('std','Standard library',N,db(Y,B,'#fff',O)),
- 'examples':('examples','Examples',O,net(K,'#fff',Y,L))}
+SECTIONS={ # folder: name, colour, tile
+ 'book':('Book',Y,boxes(B,Y,R,O)),
+ 'reference':('Reference',L,term(Y,K,'#fff',Y)),
+ 'std':('Standard library',N,db(Y,B,'#fff',O)),
+ 'examples':('Examples',O,net(K,'#fff',Y,L))}
 
 # ---------- where every source page goes
 pages={}
-for repo in('book','std-docs'):
-    for f in sorted((REPOS/repo).glob('*.md')):
-        pages[repo,f.name]=f"{SECTIONS[repo][0]}/{'index' if f.name=='README.md' else f.stem}.html"
+for f in sorted((REPOS/'book').glob('*.md')):
+    pages['book',f.name]=f"book/{'index' if f.name=='README.md' else f.stem}.html"
+STD='docs/std/'
+for f in sorted((REPOS/'lang'/STD).glob('*.md')):
+    pages['lang',STD+f.name]=f"std/{'index' if f.name=='README.md' else f.stem}.html"
 for part,folder in(('reference',''),('rules','rules/'),('errors','errors/')):
     for f in sorted((REPOS/'lang/docs'/part).glob('*.md')):
         pages['lang',f'docs/{part}/{f.name}']=f"reference/{folder}{'index' if f.name=='README.md' else f.stem}.html"
@@ -165,7 +167,7 @@ def hero(colour,title,lead,tiles,act=''):
     return f'<div class="lead" style="background:{colour}"><div class="g"><h1>{title}</h1><p>{lead}</p>{act}</div>{art}</div>'
 
 def doc(repo,src,out,label,side,prev=None,nxt=None,note='',body=None):
-    folder,name,colour,art=SECTIONS[repo]; env={'repo':repo,'src':src,'out':out}
+    folder=out.split('/')[0]; name,colour,art=SECTIONS[folder]; env={'repo':repo,'src':src,'out':out}
     title,lead,text,heads=body or document((REPOS/repo/src).read_text(),env)
     toc=''.join(f'<li><a href="#{i}">{esc(n)}</a></li>' for l,i,n in heads if l==2)
     items=''
@@ -247,18 +249,18 @@ def moved():
 '''); written.add(out)
 
 def std():
-    out='std/index.html'; env={'repo':'std-docs','src':'README.md','out':out}; text=(REPOS/'std-docs/README.md').read_text()
+    out='std/index.html'; env={'repo':'lang','src':STD+'README.md','out':out}; text=(REPOS/'lang'/STD/'README.md').read_text()
     built=set(BUILT.read_text().split()); tabs=rows(section(text,'Modules'))
     always,imported=tabs[0][1],tabs[1][1]
     flat=[]; planned=set(); a=t=''; s1=[]; s2=[]
     for link,desc in always:
-        name,src=LINK.search(link).groups(); flat.append((src,name)); s1.append((pages['std-docs',src],name))
-        a+=f'<li data-f data-now><a href="{rel(out,pages["std-docs",src])}"><h3>{name}</h3></a><p>{inline(desc[0].upper()+desc[1:] if desc[0]!="`" else desc,env)}</p></li>'
+        name,src=LINK.search(link).groups(); src=STD+src; flat.append((src,name)); s1.append((pages['lang',src],name))
+        a+=f'<li data-f data-now><a href="{rel(out,pages["lang",src])}"><h3>{name}</h3></a><p>{inline(desc[0].upper()+desc[1:] if desc[0]!="`" else desc,env)}</p></li>'
     for mod,link,cap,desc in imported:
-        mod=mod.strip('`'); src=LINK.search(link)[2]; ok=mod in built
+        mod=mod.strip('`'); src=STD+LINK.search(link)[2]; ok=mod in built
         if not ok: planned.add(src)
-        flat.append((src,mod)); s2.append((pages['std-docs',src],mod+('' if ok else ' <small>planned</small>')))
-        t+=f'<tr data-f{" data-now" if ok else ""}><th scope="row"><a href="{rel(out,pages["std-docs",src])}">{mod}</a></th><td>{inline(desc[0].upper()+desc[1:] if desc[0]!="`" else desc,env)}</td><td>{inline(cap,env)}</td><td><span class="tag{" ok" if ok else ""}">{"In the compiler" if ok else "Planned"}</span></td></tr>'
+        flat.append((src,mod)); s2.append((pages['lang',src],mod+('' if ok else ' <small>planned</small>')))
+        t+=f'<tr data-f{" data-now" if ok else ""}><th scope="row"><a href="{rel(out,pages["lang",src])}">{mod}</a></th><td>{inline(desc[0].upper()+desc[1:] if desc[0]!="`" else desc,env)}</td><td>{inline(cap,env)}</td><td><span class="tag{" ok" if ok else ""}">{"In the compiler" if ok else "Planned"}</span></td></tr>'
     how=document(section(text,'How to read these pages'),env)[2]; n=len(imported); k=sum(m[0].strip('`') in built for m in imported)
     write(out,'Tsootr standard library','Every module, type and function of the Tsootr standard library.',
      hero(N,'Standard library','Everything a production web service needs, without a third-party package. That is the goal. '+f'Today the compiler includes {k} of the {n} modules you can import.',[db(Y,B,'#fff',O),cloud(B,'#fff',Y,L),net(K,'#fff',Y,L),chip(O,Y,R,K),boxes(L,R,Y,B),star(R,Y,R)],'<div class="act"><a class="btn p" href="prelude.html">See what is always there</a><a class="btn" href="http.html">Open std/http</a></div>')
@@ -267,13 +269,13 @@ def std():
 <section class="g mods"><h2>With an import</h2><p>A module that is in the compiler can still miss parts of what its page describes.</p><div class="tw"><table><thead><tr><th>Module</th><th>What is in it</th><th>Capability</th><th>State</th></tr></thead><tbody>{t}</tbody></table></div></section>
 <section class="goals one"><div class="text g" style="background:{Y}"><h2>How to read these pages</h2>{how}</div></section></main>''',N)
     warn='<p class="warn"><b>This module is planned.</b> The compiler doesn’t include it yet. The page describes how it will work.</p>'
-    sequence('std-docs',flat,[('Always there',s1),('With an import',s2)],lambda src:warn if src in planned else '')
+    sequence('lang',flat,[('Always there',s1),('With an import',s2)],lambda src:warn if src in planned else '')
 
 ART={'shorty':cloud(B,'#fff',Y,L),'logstat':term(L,K,'#fff',Y),'tinygen':chip(Y,B,R,K),'ledger':db(R,Y,O,'#fff'),'tasks':tick(Y,B,'#fff'),'crawler':net(K,'#fff',Y,L),'notes':boxes(B,Y,O,'#fff'),'gzip':weave(Y,R,K)}
 def needs(files):
     """A notice, when an example imports modules that the compiler doesn't include."""
     built=set(BUILT.read_text().split())
-    known=re.findall(r'^\| `(std/[a-z/]+)`',(REPOS/'std-docs/README.md').read_text(),re.M)
+    known=re.findall(r'^\| `(std/[a-z/]+)`',(REPOS/'lang'/STD/'README.md').read_text(),re.M)
     want=set()
     for f in files:
         for i in re.findall(r'^import (std/[\w/]+)',f.read_text(),re.M):
@@ -362,7 +364,7 @@ def missing():
 
 def check_modules():
     exe=REPOS/'bootstrap/target/debug/tsootr'
-    mods=re.findall(r'^\| `(std/[a-z/]+)`',(REPOS/'std-docs/README.md').read_text(),re.M)
+    mods=re.findall(r'^\| `(std/[a-z/]+)`',(REPOS/'lang'/STD/'README.md').read_text(),re.M)
     def ok(m):
         with tempfile.TemporaryDirectory() as d:
             f=Path(d)/'m.tsr'; f.write_text(f'import {m};\n\nfn main() -> () {{}}\n')

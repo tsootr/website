@@ -141,7 +141,7 @@
     <i class="k">fails</i> <i class="t">ConfigError</i>
     <i class="k">with</i>  <i class="t">Fs</i>
 {
-    <i class="k">val</i> text = <i class="k">try</i> fs.<i class="f">read_to_str</i>(path);           <i class="c">// FsError → ConfigError</i>
+    <i class="k">val</i> text = <i class="k">try</i> fs.<i class="f">read_to_str</i>(path);           <i class="c">// FsError, Utf8Error → ConfigError</i>
     <i class="k">val</i> cfg  = <i class="k">try</i> toml.decode&lt;<i class="t">Config</i>&gt;(text);      <i class="c">// TomlError → ConfigError</i>
     <i class="k">try</i> cfg.<i class="f">validate</i>();
     cfg

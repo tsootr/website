@@ -6,6 +6,7 @@ std/os
 std/net
 std/http
 std/json
+std/toml
 std/hash
 std/interop
 std/template
