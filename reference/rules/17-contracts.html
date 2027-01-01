@@ -18,7 +18,7 @@
 <h2 id="declaring-a-contract">Declaring a contract</h2><a id="r1701"></a><h3 id="r1701-a-contract-is-a-condition-with-a-name"><a href="R1701.html">R1701 A contract is a condition with a name</a></h3><p><code>contract name(params) = expr;</code>, where <code>expr</code> is a <code>Bool</code>.</p>
 <a id="r1702"></a><h3 id="r1702-a-contract-can-have-several-clauses"><a href="R1702.html">R1702 A contract can have several clauses</a></h3><p>In <code>contract name(params) { a; b; }</code>, each clause is a <code>Bool</code>, and the contract holds when all of them do. The block contains at least one, and no other statements.</p>
 <a id="r1703"></a><h3 id="r1703-the-result-type-of-a-contract-isnt-written"><a href="R1703.html">R1703 The result type of a contract isn't written</a></h3><p>It is <code>Bool</code>.</p>
-<a id="r1704"></a><h3 id="r1704-a-contract-can-be-generic-and-pub"><a href="R1704.html">R1704 A contract can be generic and <code>pub</code></a></h3><p>Type parameters, bounds and visibility work as for a function.</p>
+<a id="r1704"></a><h3 id="r1704-a-contract-can-be-generic-and-export"><a href="R1704.html">R1704 A contract can be generic and <code>export</code></a></h3><p>Type parameters, bounds and visibility work as for a function.</p>
 <a id="r1705"></a><h3 id="r1705-a-contract-can-belong-to-a-type-or-a-trait"><a href="R1705.html">R1705 A contract can belong to a type or a trait</a></h3><p>It is declared in an <code>impl</code> block or a trait, takes <code>self</code>, and is called as <code>x.name(…)</code>.</p>
 <a id="r1706"></a><h3 id="r1706-else-gives-a-message"><a href="R1706.html">R1706 <code>else</code> gives a message</a></h3><p><code>else</code> and an expression of type <code>Str</code> can follow each condition, usually a text such as <code>else &quot;{n} is too big&quot;</code>. It can use the parameters, and stands in the report.</p>
 <a id="r1707"></a><h3 id="r1707-a-contract-is-also-a-function"><a href="R1707.html">R1707 A contract is also a function</a></h3><p>Outside a clause, it is called like one and gives a <code>Bool</code>.</p>
@@ -48,7 +48,7 @@
 <li>the invariant of <code>self</code>, after a <code>mut self</code> method</li>
 <li><code>ensures</code>, in the order of the source</li>
 </ol>
-<h2 id="invariants">Invariants</h2><a id="r1728"></a><h3 id="r1728-invariant-says-what-is-true-for-every-value-of-a-struct"><a href="R1728.html">R1728 <code>invariant</code> says what is true for every value of a struct</a></h3><p>It stands among the fields and has one condition. A struct can have several. Fields are named directly or through <code>self</code>.</p>
+<h2 id="invariants">Invariants</h2><a id="r1728"></a><h3 id="r1728-invariant-says-what-is-true-for-every-value-of-a-struct"><a href="R1728.html">R1728 <code>invariant</code> says what is true for every value of a struct</a></h3><p>It stands among the fields and has one condition. A struct can have several. Fields are named directly or through <code>self</code>. An <code>export struct</code> with an invariant is <code>readonly</code> or <code>opaque</code>.</p>
 <a id="r1729"></a><h3 id="r1729-an-invariant-is-checked-when-a-value-is-made"><a href="R1729.html">R1729 An invariant is checked when a value is made</a></h3><p>An invariant is checked when a value is made.</p>
 <a id="r1730"></a><h3 id="r1730-an-invariant-is-checked-after-each-mut-self-method"><a href="R1730.html">R1730 An invariant is checked after each <code>mut self</code> method</a></h3><p>This holds also when the method fails, and when another method of the type called it.</p>
 <a id="r1731"></a><h3 id="r1731-an-invariant-isnt-checked-elsewhere"><a href="R1731.html">R1731 An invariant isn't checked elsewhere</a></h3><p>Not after <code>drop</code>, not after a panic, and not after a field was assigned outside a <code>mut self</code> method.</p>
@@ -91,8 +91,8 @@
 <td>debug builds, <code>tsootr run</code>, <code>tsootr test</code>, <code>tsootr fuzz</code></td>
 </tr>
 <tr>
-<td><code>pub</code></td>
-<td><code>requires</code> of <code>pub</code> functions</td>
+<td><code>export</code></td>
+<td><code>requires</code> of <code>export</code> functions, and of methods that other packages can use</td>
 <td></td>
 </tr>
 <tr>
@@ -101,7 +101,7 @@
 <td>release builds</td>
 </tr>
 </tbody>
-</table></div><p>A method of a trait counts as <code>pub</code> when the trait is.</p>
+</table></div><p>A method of a trait counts as <code>export</code> when the trait is.</p>
 <a id="r1738"></a><h3 id="r1738-a-release-build-checks-no-contract"><a href="R1738.html">R1738 A release build checks no contract</a></h3><p><code>--release</code> and <code>--contracts</code> can't be used together.</p>
 <a id="r1739"></a><h3 id="r1739-leaving-out-the-checks-changes-no-correct-program"><a href="R1739.html">R1739 Leaving out the checks changes no correct program</a></h3><p><code>old(…)</code> is evaluated only where its clause is checked.</p>
 <a id="r1740"></a><h3 id="r1740-during-compilation-every-clause-is-checked"><a href="R1740.html">R1740 During compilation every clause is checked</a></h3><p>A broken one makes the constant an error.</p>

@@ -29,7 +29,7 @@
 }</code></pre></figure>
 <ul>
 <li>Test blocks may appear in any file. They are compiled only by <code>tsootr test</code>, and they can see the private items of their module.</li>
-<li>They can also live in <code>*_test.tsr</code> files of the same module, or in <code>tests/</code> for black-box tests that see only <code>pub</code> items.</li>
+<li>They can also live in <code>*_test.tsr</code> files of the same module, or in <code>tests/</code> for black-box tests that see only <code>export</code> items.</li>
 <li>A test body is a function <code>-&gt; () fails Error</code>, so you can use <code>try</code> freely and a returned error fails the test with its context chain.</li>
 <li>Tests run <strong>in parallel</strong> by default, each in its own task. They have no capabilities unless provided, so isolation is the default: no shared filesystem, network or clock.</li>
 </ul>

@@ -24,7 +24,7 @@
 <p>After <code>import std/term;</code>, the methods of every trait of this module that the file can see are available. As a name, the trait is still <code>term.Style</code>.</p>
 <h2 id="examples">Examples</h2>
 <p>Accepted:</p>
-<figure class="code"><pre tabindex="0"><code><i class="k">pub</i> <i class="k">trait</i> <i class="t">Named</i> { <i class="k">fn</i> <i class="f">name</i>(<i class="k">self</i>) -&gt; <i class="t">Str</i>; }
+<figure class="code"><pre tabindex="0"><code><i class="k">export</i> <i class="k">trait</i> <i class="t">Named</i> { <i class="k">fn</i> <i class="f">name</i>(<i class="k">self</i>) -&gt; <i class="t">Str</i>; }
 <i class="k">impl</i> <i class="t">Named</i> <i class="k">for</i> <i class="t">Int</i> { <i class="k">fn</i> <i class="f">name</i>(<i class="k">self</i>) -&gt; <i class="t">Str</i> =&gt; <i class="s">&quot;int&quot;</i>; }
 <i class="f">println</i>(<i class="s">&quot;</i>{<i class="n">1.name</i>()}<i class="s"> </i>{<i class="t">SinglePtr</i>.<i class="f">new</i>(<i class="n">1</i>).<i class="f">name</i>()}<i class="s"> </i>{<i class="t">SharedPtr</i>.<i class="f">new</i>(<i class="n">1</i>).<i class="f">name</i>()}<i class="s">&quot;</i>);
 <i class="c">// Output: int int int</i></code></pre></figure>

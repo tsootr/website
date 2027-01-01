@@ -133,7 +133,7 @@
 <a id="r2922"></a><h3 id="r2922-the-exit-status-of-a-command"><a href="R2922.html">R2922 The exit status of a command</a></h3><p>It is 0 without errors, 1 with errors, and 2 when the command couldn't run. Warnings don't change it.</p>
 <a id="r2923"></a><h3 id="r2923-tsootr-run-checks-and-runs-a-program"><a href="R2923.html">R2923 <code>tsootr run</code> checks and runs a program</a></h3><p>What stands after <code>--</code> is for the program, whose exit status it gives.</p>
 <a id="r2924"></a><h3 id="r2924-tsootr-run-and-a-built-program-do-the-same"><a href="R2924.html">R2924 <code>tsootr run</code> and a built program do the same</a></h3><p>In <code>lang</code>, <code>run</code> builds the program and starts it. <code>bootstrap</code> uses its interpreter, which is slower, except for system code and calls of C.</p>
-<a id="r2925"></a><h3 id="r2925---contracts-chooses-the-contracts-that-are-checked"><a href="R2925.html">R2925 <code>--contracts</code> chooses the contracts that are checked</a></h3><p><code>all</code> is the default for <code>build</code>, <code>run</code> and <code>test</code>; <code>pub</code> and <code>none</code> check fewer.</p>
+<a id="r2925"></a><h3 id="r2925---contracts-chooses-the-contracts-that-are-checked"><a href="R2925.html">R2925 <code>--contracts</code> chooses the contracts that are checked</a></h3><p><code>all</code> is the default for <code>build</code>, <code>run</code> and <code>test</code>; <code>export</code> and <code>none</code> check fewer.</p>
 <a id="r2926"></a><h3 id="r2926-tsootr-test---docs-tests-the-examples-of-documentation"><a href="R2926.html">R2926 <code>tsootr test --docs</code> tests the examples of documentation</a></h3><p>It compiles each <code>tsootr</code> block, runs it and compares the output. Such a block can mix imports, declarations and statements. A <code>no_run</code> block isn't run, and a <code>compile_fail</code> block has to give its error.</p>
 <a id="r2927"></a><h3 id="r2927-tsootr-test---json-writes-one-object-for-each-test"><a href="R2927.html">R2927 <code>tsootr test --json</code> writes one object for each test</a></h3><div class="tw"><table><thead>
 <tr>
@@ -353,7 +353,7 @@
 <td><a href="R0420.html">R0420</a></td>
 </tr>
 <tr>
-<td><code>pub-error-type</code></td>
+<td><code>export-error-type</code></td>
 <td>warn</td>
 <td><code>fails Error</code> in a library</td>
 <td><a href="R0753.html">R0753</a></td>

@@ -28,13 +28,13 @@
 <h2 id="wrong">Wrong</h2>
 <figure class="code"><pre tabindex="0"><code>-- src/main.tsr
 import std/sys;
-pub struct Page { at: Int }
-impl Page { pub fn start(self) -&gt; sys.Ptr&lt;Byte&gt; =&gt; sys.Ptr.at(UInt(self.at)); }
+export(package) struct Page { at: Int }
+impl Page { fn start(self) -&gt; sys.Ptr&lt;Byte&gt; =&gt; sys.Ptr.at(UInt(self.at)); }
 fn main() -&gt; () { println(Page { at: 4096 }.at); }</code></pre></figure>
 <h2 id="corrected">Corrected</h2>
 <figure class="code"><pre tabindex="0"><code>-- src/main.tsr
 import std/sys;
-pub struct Page { at: sys.Ptr&lt;Byte&gt; }
+export(package) struct Page { at: sys.Ptr&lt;Byte&gt; }
 fn main() -&gt; () { println(Page { at: sys.Ptr.at(4096) }.at.addr()); }</code></pre></figure>
 <p class="edit"><a href="https://github.com/tsootr/lang/blob/main/docs/errors/E1902.md">See this page on GitHub</a></p><nav class="step" aria-label="Previous and next"><a href="E1901.html"><span>Previous</span>E1901 System code without permission</a><a class="nx" href="E1905.html" style="background:#63bcda"><span>Next</span>E1905 System code without a <code>Safety:</code> text</a></nav></main>
 <aside class="toc"><nav aria-label="On this page"><h2>On this page</h2><ul><li><a href="#message">Message</a></li><li><a href="#description">Description</a></li><li><a href="#wrong">Wrong</a></li><li><a href="#corrected">Corrected</a></li></ul></nav></aside></div>

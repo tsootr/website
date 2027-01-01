@@ -427,9 +427,9 @@ Content-Type: application/problem+json
 }</code></pre></figure>
 <figure class="code"><pre tabindex="0"><code><b class="e">error</b>: loading configuration
 caused by: config.toml:3:7: expected integer for `port`, found &quot;eighty&quot;</code></pre></figure>
-<p>Library guideline (enforced by the <code>pub-error-type</code> lint): public library APIs use <strong>concrete</strong> error types, so callers can match on them. Applications use <code>Error</code>.</p>
+<p>Library guideline (enforced by the <code>export-error-type</code> lint): public library APIs use <strong>concrete</strong> error types, so callers can match on them. Applications use <code>Error</code>.</p>
 <h3 id="api-evolution">API evolution</h3>
-<p>Adding an error type to the <code>fails</code> clause of a <code>pub</code> function is a <strong>breaking change</strong>: callers that handle the errors exhaustively no longer compile. That is intentional, because the caller should have to decide about the new failure. <code>tsootr semver</code> flags such changes. To leave room for growth, declare an error enum with <code>@non_exhaustive</code>, which forces callers to have an <code>e =&gt; …</code> arm.</p>
+<p>Adding an error type to the <code>fails</code> clause of an <code>export</code> function is a <strong>breaking change</strong>: callers that handle the errors exhaustively no longer compile. That is intentional, because the caller should have to decide about the new failure. <code>tsootr semver</code> flags such changes. To leave room for growth, declare an error enum with <code>@non_exhaustive</code>, which forces callers to have an <code>e =&gt; …</code> arm.</p>
 <h2 id="panics">Panics</h2>
 <p>A panic signals a bug, never an expected condition:</p>
 <ul>

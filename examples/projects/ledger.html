@@ -28,7 +28,7 @@ main = &quot;src/main.tsr&quot;</code></pre></figure><h2 id="src-main-tsr">src/m
 <i class="k">import</i> ~/report;
 
 <i class="k">@derive</i>(<i class="t">Copy</i>, <i class="t">Eq</i>, <i class="t">Debug</i>)
-<i class="k">pub</i> <i class="k">enum</i> <i class="t">Command</i> {
+<i class="k">export</i>(<i class="k">package</i>) <i class="k">enum</i> <i class="t">Command</i> {
     <i class="c">/// The total of every account.</i>
     <i class="t">Balance</i>(file: <i class="t">Str</i>),
     <i class="c">/// The postings to one account.</i>
@@ -38,7 +38,7 @@ main = &quot;src/main.tsr&quot;</code></pre></figure><h2 id="src-main-tsr">src/m
 }
 
 <i class="k">@derive</i>(<i class="t">Error</i>, <i class="t">Eq</i>, <i class="t">Debug</i>)
-<i class="k">pub</i> <i class="k">enum</i> <i class="t">UsageError</i> {
+<i class="k">export</i>(<i class="k">package</i>) <i class="k">enum</i> <i class="t">UsageError</i> {
     @{ msg: <i class="s">&quot;usage: ledger balance|register|check &lt;file&gt; [account]&quot;</i> }
     <i class="t">Usage</i>,
     @{ msg: <i class="s">&quot;no command `</i>{name}<i class="s">`&quot;</i> }
@@ -60,7 +60,7 @@ main = &quot;src/main.tsr&quot;</code></pre></figure><h2 id="src-main-tsr">src/m
 }
 
 <i class="c">/// Runs one command and gives what it prints.</i>
-<i class="k">pub</i> <i class="k">fn</i> <i class="f">run</i>(args: <i class="t">List</i>&lt;<i class="t">Str</i>&gt;) -&gt; <i class="t">Str</i> <i class="k">fails</i> <i class="t">UsageError</i>, <i class="t">FileError</i>, <i class="t">SyntaxError</i> <i class="k">with</i> <i class="t">Files</i> {
+<i class="k">export</i>(<i class="k">package</i>) <i class="k">fn</i> <i class="f">run</i>(args: <i class="t">List</i>&lt;<i class="t">Str</i>&gt;) -&gt; <i class="t">Str</i> <i class="k">fails</i> <i class="t">UsageError</i>, <i class="t">FileError</i>, <i class="t">SyntaxError</i> <i class="k">with</i> <i class="t">Files</i> {
     <i class="k">match</i> <i class="k">try</i> <i class="f">parse_args</i>(args) {
         .<i class="t">Balance</i>(file) =&gt; {
             <i class="k">mut</i> tree = <i class="t">Account</i>.<i class="f">from_transactions</i>(<i class="k">try</i> <i class="f">load</i>(file));
@@ -122,7 +122,7 @@ main = &quot;src/main.tsr&quot;</code></pre></figure><h2 id="src-main-tsr">src/m
 
 <i class="c">/// An account and those below it: `expenses:food` is below `expenses`.</i>
 <i class="k">@derive</i>(<i class="t">Default</i>, <i class="t">Eq</i>, <i class="t">Debug</i>)
-<i class="k">pub</i> <i class="k">struct</i> <i class="t">Account</i> {
+<i class="k">export</i>(<i class="k">package</i>) <i class="k">struct</i> <i class="t">Account</i> {
     <i class="c">/// What was put in this account and in those below it.</i>
     total: <i class="t">Money</i>,
     <i class="c">/// The accounts right below this one, by their names.</i>
@@ -131,7 +131,7 @@ main = &quot;src/main.tsr&quot;</code></pre></figure><h2 id="src-main-tsr">src/m
 
 <i class="k">impl</i> <i class="t">Account</i> {
     <i class="c">/// The tree of every account that the transactions name.</i>
-    <i class="k">pub</i> <i class="k">fn</i> <i class="f">from_transactions</i>(all: <i class="t">List</i>&lt;<i class="t">Transaction</i>&gt;) -&gt; <i class="t">Account</i> {
+    <i class="k">fn</i> <i class="f">from_transactions</i>(all: <i class="t">List</i>&lt;<i class="t">Transaction</i>&gt;) -&gt; <i class="t">Account</i> {
         <i class="k">mut</i> root = <i class="t">Account</i>.<i class="f">default</i>();
         <i class="k">for</i> t <i class="k">in</i> all { <i class="k">for</i> p <i class="k">in</i> t.postings { root.<i class="f">add</i>(p.account.<i class="f">split</i>(<i class="s">&quot;:&quot;</i>), at: <i class="n">0</i>, amount: p.amount); } }
         root
@@ -147,21 +147,21 @@ main = &quot;src/main.tsr&quot;</code></pre></figure><h2 id="src-main-tsr">src/m
     }
 
     <i class="c">/// The total of the account with a full name.</i>
-    <i class="k">pub</i> <i class="k">fn</i> <i class="f">total_of</i>(<i class="k">self</i>, name: <i class="t">Str</i>) -&gt; <i class="t">Option</i>&lt;<i class="t">Money</i>&gt; {
+    <i class="k">fn</i> <i class="f">total_of</i>(<i class="k">self</i>, name: <i class="t">Str</i>) -&gt; <i class="t">Option</i>&lt;<i class="t">Money</i>&gt; {
         <i class="k">val</i> (first, rest) = name.<i class="f">split_once</i>(<i class="s">&quot;:&quot;</i>) ?? (name, <i class="s">&quot;&quot;</i>);
         <i class="k">guard</i> <i class="k">self</i>.children[first] <i class="k">is</i> <i class="f">some</i>(child) <i class="k">else</i> { <i class="k">return</i> <i class="k">none</i>; }
         <i class="k">if</i> rest.<i class="f">is_empty</i>() { child.total } <i class="k">else</i> { child.<i class="f">total_of</i>(rest) }
     }
 
     <i class="c">/// Removes the accounts whose total is zero.</i>
-    <i class="k">pub</i> <i class="k">fn</i> <i class="f">prune</i>(<i class="k">mut</i> <i class="k">self</i>) -&gt; () {
+    <i class="k">fn</i> <i class="f">prune</i>(<i class="k">mut</i> <i class="k">self</i>) -&gt; () {
         <i class="k">for</i> <i class="k">mut</i> (_, c) <i class="k">in</i> <i class="k">self</i>.children { c.<i class="f">prune</i>(); }
         <i class="k">self</i>.children.<i class="f">retain</i>(<i class="k">fn</i>(_, c) =&gt; !c.total.<i class="f">is_zero</i>() || !c.children.<i class="f">is_empty</i>());
     }
 
     <i class="c">/// Calls `see` with the depth, the name and the total of each account,</i>
     <i class="c">/// in the order of the names.</i>
-    <i class="k">pub</i> <i class="k">fn</i> <i class="f">walk</i>(<i class="k">self</i>, see: <i class="k">fn</i>(<i class="t">Int</i>, <i class="t">Str</i>, <i class="t">Money</i>) -&gt; ()) -&gt; () =&gt; <i class="k">self</i>.<i class="f">walk_from</i>(<i class="n">0</i>, see);
+    <i class="k">fn</i> <i class="f">walk</i>(<i class="k">self</i>, see: <i class="k">fn</i>(<i class="t">Int</i>, <i class="t">Str</i>, <i class="t">Money</i>) -&gt; ()) -&gt; () =&gt; <i class="k">self</i>.<i class="f">walk_from</i>(<i class="n">0</i>, see);
 
     <i class="k">fn</i> <i class="f">walk_from</i>(<i class="k">self</i>, depth: <i class="t">Int</i>, see: <i class="k">fn</i>(<i class="t">Int</i>, <i class="t">Str</i>, <i class="t">Money</i>) -&gt; ()) -&gt; () {
         <i class="k">for</i> name <i class="k">in</i> <i class="k">self</i>.children.<i class="f">keys</i>().<i class="f">to_list</i>().<i class="f">sorted</i>() {
@@ -201,19 +201,19 @@ main = &quot;src/main.tsr&quot;</code></pre></figure><h2 id="src-main-tsr">src/m
     t.<i class="f">prune</i>();
     <i class="f">expect_eq</i>(<i class="f">names</i>(t), [<i class="s">&quot;0 a -5.00&quot;</i>, <i class="s">&quot;1 y -5.00&quot;</i>, <i class="s">&quot;0 b 5.00&quot;</i>]);
 }</code></pre></figure><h2 id="src-files-tsr">src/files.tsr</h2><figure class="code"><pre tabindex="0"><code><i class="c">/// Where the files come from. `main` and the tests provide `MemFiles`.</i>
-<i class="k">pub</i> <i class="k">capability</i> <i class="k">trait</i> <i class="t">Files</i> {
+<i class="k">export</i>(<i class="k">package</i>) <i class="k">capability</i> <i class="k">trait</i> <i class="t">Files</i> {
     <i class="k">fn</i> <i class="f">read</i>(<i class="k">self</i>, path: <i class="t">Str</i>) -&gt; <i class="t">Str</i> <i class="k">fails</i> <i class="t">FileError</i>;
 }
 
 <i class="k">@derive</i>(<i class="t">Error</i>, <i class="t">Eq</i>, <i class="t">Debug</i>)
 @{ msg: <i class="s">&quot;no file `</i>{path}<i class="s">`&quot;</i> }
-<i class="k">pub</i> <i class="k">struct</i> <i class="t">FileError</i> { path: <i class="t">Str</i> }
+<i class="k">export</i>(<i class="k">package</i>) <i class="k">struct</i> <i class="t">FileError</i> { path: <i class="t">Str</i> }
 
 <i class="c">/// Files that exist only in memory.</i>
-<i class="k">pub</i> <i class="k">struct</i> <i class="t">MemFiles</i> { files: <i class="t">Map</i>&lt;<i class="t">Str</i>, <i class="t">Str</i>&gt; }
+<i class="k">export</i>(<i class="k">package</i>) <i class="k">struct</i> <i class="t">MemFiles</i> { files: <i class="t">Map</i>&lt;<i class="t">Str</i>, <i class="t">Str</i>&gt; }
 
 <i class="k">impl</i> <i class="t">MemFiles</i> {
-    <i class="k">pub</i> <i class="k">fn</i> <i class="f">of</i>(<i class="k">own</i> files: <i class="t">Map</i>&lt;<i class="t">Str</i>, <i class="t">Str</i>&gt;) -&gt; <i class="t">MemFiles</i> =&gt; <i class="t">MemFiles</i> { files };
+    <i class="k">fn</i> <i class="f">of</i>(<i class="k">own</i> files: <i class="t">Map</i>&lt;<i class="t">Str</i>, <i class="t">Str</i>&gt;) -&gt; <i class="t">MemFiles</i> =&gt; <i class="t">MemFiles</i> { files };
 }
 
 <i class="k">impl</i> <i class="t">Files</i> <i class="k">for</i> <i class="t">MemFiles</i> {
@@ -260,16 +260,14 @@ main = &quot;src/main.tsr&quot;</code></pre></figure><h2 id="src-main-tsr">src/m
 
 <i class="c">/// One line of a transaction: an amount that goes to an account.</i>
 <i class="k">@derive</i>(<i class="t">Copy</i>, <i class="t">Eq</i>, <i class="t">Debug</i>)
-<i class="k">@open</i>
-<i class="k">pub</i> <i class="k">struct</i> <i class="t">Posting</i> { account: <i class="t">Str</i>, amount: <i class="t">Money</i> }
+<i class="k">export</i>(<i class="k">package</i>) <i class="k">struct</i> <i class="t">Posting</i> { account: <i class="t">Str</i>, amount: <i class="t">Money</i> }
 
 <i class="c">/// Amounts that move between accounts. Their sum is zero.</i>
 <i class="k">@derive</i>(<i class="t">Copy</i>, <i class="t">Eq</i>, <i class="t">Debug</i>)
-<i class="k">@open</i>
-<i class="k">pub</i> <i class="k">struct</i> <i class="t">Transaction</i> { line: <i class="t">Int</i>, date: <i class="t">Str</i>, payee: <i class="t">Str</i>, postings: <i class="t">List</i>&lt;<i class="t">Posting</i>&gt; }
+<i class="k">export</i>(<i class="k">package</i>) <i class="k">struct</i> <i class="t">Transaction</i> { line: <i class="t">Int</i>, date: <i class="t">Str</i>, payee: <i class="t">Str</i>, postings: <i class="t">List</i>&lt;<i class="t">Posting</i>&gt; }
 
 <i class="k">@derive</i>(<i class="t">Copy</i>, <i class="t">Eq</i>, <i class="t">Debug</i>)
-<i class="k">pub</i> <i class="k">enum</i> <i class="t">Problem</i> {
+<i class="k">export</i>(<i class="k">package</i>) <i class="k">enum</i> <i class="t">Problem</i> {
     <i class="t">BadDate</i>(text: <i class="t">Str</i>),
     <i class="t">MissingPayee</i>,
     <i class="t">BadAmount</i>(text: <i class="t">Str</i>),
@@ -294,8 +292,7 @@ main = &quot;src/main.tsr&quot;</code></pre></figure><h2 id="src-main-tsr">src/m
 <i class="c">/// A mistake in a file, and the line where it is.</i>
 <i class="k">@derive</i>(<i class="t">Copy</i>, <i class="t">Error</i>, <i class="t">Eq</i>, <i class="t">Debug</i>)
 @{ msg: <i class="s">&quot;line </i>{line}<i class="s">: </i>{problem}<i class="s">&quot;</i> }
-<i class="k">@open</i>
-<i class="k">pub</i> <i class="k">struct</i> <i class="t">SyntaxError</i> { line: <i class="t">Int</i>, problem: <i class="t">Problem</i> }</code></pre></figure><h2 id="src-journal-journal_test-tsr">src/journal/journal_test.tsr</h2><figure class="code"><pre tabindex="0"><code><i class="k">import</i> ~/money.{<i class="t">Money</i>};
+<i class="k">export</i>(<i class="k">package</i>) <i class="k">struct</i> <i class="t">SyntaxError</i> { line: <i class="t">Int</i>, problem: <i class="t">Problem</i> }</code></pre></figure><h2 id="src-journal-journal_test-tsr">src/journal/journal_test.tsr</h2><figure class="code"><pre tabindex="0"><code><i class="k">import</i> ~/money.{<i class="t">Money</i>};
 
 <i class="k">val</i> <i class="t">GOOD</i> = <i class="s">&quot;&quot;&quot;
     # A comment.
@@ -353,7 +350,7 @@ main = &quot;src/main.tsr&quot;</code></pre></figure><h2 id="src-main-tsr">src/m
 <i class="k">struct</i> <i class="t">Parser</i> { done: <i class="t">List</i>&lt;<i class="t">Transaction</i>&gt;, open: <i class="t">Option</i>&lt;<i class="t">Open</i>&gt; }
 
 <i class="c">/// Reads every transaction of `text`.</i>
-<i class="k">pub</i> <i class="k">fn</i> <i class="f">parse</i>(text: <i class="t">Str</i>) -&gt; <i class="t">List</i>&lt;<i class="t">Transaction</i>&gt; <i class="k">fails</i> <i class="t">SyntaxError</i> {
+<i class="k">export</i>(<i class="k">package</i>) <i class="k">fn</i> <i class="f">parse</i>(text: <i class="t">Str</i>) -&gt; <i class="t">List</i>&lt;<i class="t">Transaction</i>&gt; <i class="k">fails</i> <i class="t">SyntaxError</i> {
     <i class="k">mut</i> p = <i class="t">Parser</i> { done: [], open: <i class="k">none</i> };
     <i class="k">for</i> i, line <i class="k">in</i> text.<i class="f">lines</i>().<i class="f">enumerate</i>() { <i class="k">try</i> p.<i class="f">line</i>(i + <i class="n">1</i>, line); }
     <i class="k">try</i> p.<i class="f">close</i>();
@@ -361,7 +358,7 @@ main = &quot;src/main.tsr&quot;</code></pre></figure><h2 id="src-main-tsr">src/m
 }
 
 <i class="c">/// Every mistake of `text`, not only the first.</i>
-<i class="k">pub</i> <i class="k">fn</i> <i class="f">mistakes</i>(text: <i class="t">Str</i>) -&gt; <i class="t">List</i>&lt;<i class="t">SyntaxError</i>&gt; {
+<i class="k">export</i>(<i class="k">package</i>) <i class="k">fn</i> <i class="f">mistakes</i>(text: <i class="t">Str</i>) -&gt; <i class="t">List</i>&lt;<i class="t">SyntaxError</i>&gt; {
     <i class="k">mut</i> p = <i class="t">Parser</i> { done: [], open: <i class="k">none</i> };
     <i class="k">mut</i> found = [];
     <i class="k">for</i> i, line <i class="k">in</i> text.<i class="f">lines</i>().<i class="f">enumerate</i>() { p.<i class="f">line</i>(i + <i class="n">1</i>, line) <i class="k">catch</i> { e =&gt; found.<i class="f">push</i>(e) }; }
@@ -475,16 +472,16 @@ main = &quot;src/main.tsr&quot;</code></pre></figure><h2 id="src-main-tsr">src/m
     <i class="f">expect_eq</i>(<i class="f">ledger</i>(line) <i class="k">catch</i> { e =&gt; <i class="s">&quot;</i>{e}<i class="s">&quot;</i> }, message);
 }</code></pre></figure><h2 id="src-money-money-tsr">src/money/money.tsr</h2><figure class="code"><pre tabindex="0"><code><i class="c">/// An amount of money, in cents.</i>
 <i class="k">@derive</i>(<i class="t">Plain</i>, <i class="t">Default</i>, <i class="t">Eq</i>, <i class="t">Ord</i>, <i class="t">Debug</i>)
-<i class="k">pub</i> <i class="k">struct</i> <i class="t">Money</i> { cents: <i class="t">Int</i> }
+<i class="k">export</i>(<i class="k">package</i>) <i class="k">struct</i> <i class="t">Money</i> { cents: <i class="t">Int</i> }
 
 <i class="k">impl</i> <i class="t">Money</i> {
-    <i class="k">pub</i> <i class="k">fn</i> <i class="f">from_cents</i>(cents: <i class="t">Int</i>) -&gt; <i class="t">Money</i> =&gt; <i class="t">Money</i> { cents };
+    <i class="k">fn</i> <i class="f">from_cents</i>(cents: <i class="t">Int</i>) -&gt; <i class="t">Money</i> =&gt; <i class="t">Money</i> { cents };
 
-    <i class="k">pub</i> <i class="k">fn</i> <i class="f">is_zero</i>(<i class="k">self</i>) -&gt; <i class="t">Bool</i> =&gt; <i class="k">self</i>.cents == <i class="n">0</i>;
+    <i class="k">fn</i> <i class="f">is_zero</i>(<i class="k">self</i>) -&gt; <i class="t">Bool</i> =&gt; <i class="k">self</i>.cents == <i class="n">0</i>;
 
     <i class="c">/// `12`, `12.5` or `-12.50`. `none` for other texts, and for amounts that</i>
     <i class="c">/// are too large.</i>
-    <i class="k">pub</i> <i class="k">fn</i> <i class="f">parse</i>(s: <i class="t">Str</i>) -&gt; <i class="t">Option</i>&lt;<i class="t">Money</i>&gt; {
+    <i class="k">fn</i> <i class="f">parse</i>(s: <i class="t">Str</i>) -&gt; <i class="t">Option</i>&lt;<i class="t">Money</i>&gt; {
         <i class="k">val</i> (negative, digits) = <i class="k">match</i> s.<i class="f">strip_prefix</i>(<i class="s">&quot;-&quot;</i>) {
             <i class="f">some</i>(rest) =&gt; (<i class="k">true</i>, rest),
             <i class="k">none</i> =&gt; (<i class="k">false</i>, s),
@@ -550,14 +547,14 @@ main = &quot;src/main.tsr&quot;</code></pre></figure><h2 id="src-main-tsr">src/m
 <i class="k">import</i> ~/money.{<i class="t">Money</i>};
 
 <i class="c">/// The tree of accounts, with the total of each.</i>
-<i class="k">pub</i> <i class="k">fn</i> <i class="f">balance</i>(tree: <i class="t">Account</i>) -&gt; <i class="t">Str</i> {
+<i class="k">export</i>(<i class="k">package</i>) <i class="k">fn</i> <i class="f">balance</i>(tree: <i class="t">Account</i>) -&gt; <i class="t">Str</i> {
     <i class="k">mut</i> rows = [];
     tree.<i class="f">walk</i>(<i class="k">fn</i>(depth, name, total) =&gt; rows.<i class="f">push</i>([<i class="s">&quot;  &quot;</i>.<i class="f">repeat</i>(depth) + name, <i class="s">&quot;</i>{total}<i class="s">&quot;</i>]));
     <i class="f">table</i>(rows)
 }
 
 <i class="c">/// Every posting to `account` or to one below it, and the sum so far.</i>
-<i class="k">pub</i> <i class="k">fn</i> <i class="f">register</i>(all: <i class="t">List</i>&lt;<i class="t">Transaction</i>&gt;, account: <i class="t">Str</i>) -&gt; <i class="t">Str</i> {
+<i class="k">export</i>(<i class="k">package</i>) <i class="k">fn</i> <i class="f">register</i>(all: <i class="t">List</i>&lt;<i class="t">Transaction</i>&gt;, account: <i class="t">Str</i>) -&gt; <i class="t">Str</i> {
     <i class="k">mut</i> sum = <i class="t">Money</i>.<i class="f">default</i>();
     <i class="k">mut</i> rows = [];
     <i class="k">for</i> t <i class="k">in</i> all {

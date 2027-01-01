@@ -18,19 +18,50 @@
 <li>Topic: Modules</li>
 <li>Stability: stable</li>
 <li>Since: 0.0.1</li>
-<li>Rules: <a href="rules/R0504.html">R0504</a>, <a href="rules/R1222.html">R1222</a>, <a href="rules/R1223.html">R1223</a>, <a href="rules/R1227.html">R1227</a></li>
+<li>Rules: <a href="rules/R0504.html">R0504</a>, <a href="rules/R1222.html">R1222</a>, <a href="rules/R1223.html">R1223</a>, <a href="rules/R1227.html">R1227</a>, <a href="rules/R3149.html">R3149</a>, <a href="rules/R3150.html">R3150</a>, <a href="rules/R3151.html">R3151</a>, <a href="rules/R3152.html">R3152</a></li>
 </ul>
 <h2 id="synopsis">Synopsis</h2>
-<figure class="code"><pre tabindex="0"><code>pub    pub(pkg)    @open</code></pre></figure>
+<figure class="code"><pre tabindex="0"><code>export    export(package)
+export readonly struct    export opaque struct    helper fn</code></pre></figure>
 <h2 id="description">Description</h2>
-<p>An item is visible in its module unless it says more: <code>pub(pkg)</code> for the package, <code>pub</code> for everybody (<a href="rules/R1222.html">R1222</a>). Fields and methods have their own visibility (<a href="rules/R0504.html">R0504</a>, <a href="rules/R1223.html">R1223</a>).</p>
-<figure class="code"><pre tabindex="0"><code><i class="k">pub</i> <i class="k">struct</i> <i class="t">Account</i> {
-    <i class="k">pub</i> owner: <i class="t">Str</i>,
-    balance: <i class="t">Int</i>,           <i class="c">// only this module can change it</i>
+<p>An item is visible in its module unless it says more: <code>export(package)</code> for the package, <code>export</code> for everybody (<a href="rules/R1222.html">R1222</a>).</p>
+<p>Fields and members are as visible as the type (<a href="rules/R0504.html">R0504</a>, <a href="rules/R1223.html">R1223</a>). For other packages, the type can say less:</p>
+<div class="tw"><table><thead>
+<tr>
+<th>Written</th>
+<th>Read fields</th>
+<th>Change fields</th>
+<th>Make a value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>export struct</code></td>
+<td>yes</td>
+<td>yes</td>
+<td>yes</td>
+</tr>
+<tr>
+<td><code>export readonly struct</code> (<a href="rules/R3149.html">R3149</a>)</td>
+<td>yes</td>
+<td>no</td>
+<td>no</td>
+</tr>
+<tr>
+<td><code>export opaque struct</code> (<a href="rules/R3150.html">R3150</a>)</td>
+<td>no</td>
+<td>no</td>
+<td>no</td>
+</tr>
+</tbody>
+</table></div><p><code>helper</code> before a member keeps it inside the package (<a href="rules/R3151.html">R3151</a>). The three words stand only where other packages see the type (<a href="rules/R3152.html">R3152</a>). The files in <code>tests/</code> count as another package (<a href="rules/R1229.html">R1229</a>).</p>
+<figure class="code"><pre tabindex="0"><code><i class="k">export</i> <i class="k">readonly</i> <i class="k">struct</i> <i class="t">Account</i> {
+    owner: <i class="t">Str</i>,
+    balance: <i class="t">Int</i>,           <i class="c">// other packages can read it</i>
 }
 <i class="k">impl</i> <i class="t">Account</i> {
-    <i class="k">pub</i> <i class="k">fn</i> <i class="f">open</i>(owner: <i class="t">Str</i>) -&gt; <i class="t">Account</i> =&gt; <i class="t">Account</i> { owner, balance: <i class="n">0</i> };
-    <i class="k">fn</i> <i class="f">check</i>(<i class="k">self</i>) -&gt; () {}
+    <i class="k">fn</i> <i class="f">open</i>(owner: <i class="t">Str</i>) -&gt; <i class="t">Account</i> =&gt; <i class="t">Account</i> { owner, balance: <i class="n">0</i> };
+    <i class="k">helper</i> <i class="k">fn</i> <i class="f">check</i>(<i class="k">self</i>) -&gt; () {}
 }</code></pre></figure>
 <p>A signature can't use a type that its users can't see (<a href="rules/R1227.html">R1227</a>).</p>
 <h2 id="see-also">See also</h2>

@@ -21,7 +21,7 @@
 <i class="k">val</i> wide = <i class="t">Window</i> { width: <i class="n">200</i>, ..small };
 <i class="f">println</i>(<i class="s">&quot;</i>{wide:?}<i class="s">&quot;</i>);
 <i class="c">// Output: Window { title: &quot;log&quot;, width: 200, height: 24 }</i></code></pre></figure>
-<p>Fields are private to the module (<a href="rules/R0504.html">R0504</a>). When a struct has a private field, only its module can make a value of it (<a href="rules/R0508.html">R0508</a>), so the module decides which values exist. <code>@open</code> makes every field as visible as the struct (<a href="rules/R0513.html">R0513</a>).</p>
+<p>Fields are as visible as the struct (<a href="rules/R0504.html">R0504</a>). <code>export readonly struct</code> lets other packages only read them (<a href="rules/R3149.html">R3149</a>), and <code>export opaque struct</code> hides them (<a href="rules/R3150.html">R3150</a>). Other packages can then make no value with a literal (<a href="rules/R0508.html">R0508</a>), so the package decides which values exist.</p>
 <a id="l0025"></a><h3 id="structs-without-names-or-without-fields"><a href="L0025.html">L0025 Structs with fields by position, or without fields</a></h3><p>A tuple struct has fields by position (<a href="rules/R0509.html">R0509</a>). With one field, it gives a number or a text a meaning of its own, because nothing converts by itself (<a href="rules/R0512.html">R0512</a>):</p>
 <figure class="code"><figcaption class="bad">Does not compile: <a href="errors/E0201.html">E0201</a></figcaption><pre tabindex="0"><code><i class="k">struct</i> <i class="t">UserId</i>(<i class="t">Int</i>);
 <i class="k">struct</i> <i class="t">OrderId</i>(<i class="t">Int</i>);

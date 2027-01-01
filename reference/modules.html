@@ -25,21 +25,51 @@
       admin.tsr       the same module
       user_test.tsr   its tests
   tests/
-    orders.tsr        sees only what is `pub`</code></pre></figure>
+    orders.tsr        sees only what is `export`</code></pre></figure>
 <p>So a file can be split without a change anywhere else. The order of the declarations doesn't matter either (<a href="rules/R1202.html">R1202</a>).</p>
 <a id="l0061"></a><h3 id="imports"><a href="L0061.html">L0061 Imports</a></h3><figure class="code"><pre tabindex="0"><code><i class="k">import</i> std/http;                            <i class="c">// `http.Request`</i>
 <i class="k">import</i> ~/users.{<i class="t">User</i>};                      <i class="c">// `User`, from this package</i>
 <i class="k">import</i> github.com/acme/zstd-sys <i class="k">as</i> zstd;    <i class="c">// from another package, with another name</i></code></pre></figure>
 <p>An import holds for its file (<a href="rules/R1205.html">R1205</a>). The start of the path says where the module is (<a href="rules/R1206.html">R1206</a>). What a file imports and doesn't use is an error (<a href="rules/R1216.html">R1216</a>), so the imports always show what a file depends on.</p>
 <p>Modules can't import each other in a circle (<a href="rules/R1217.html">R1217</a>). What two of them need goes into a third. Their tests can, because they are compiled later (<a href="rules/R1218.html">R1218</a>).</p>
-<a id="l0062"></a><h3 id="visibility"><a href="L0062.html">L0062 Visibility</a></h3><p>An item is visible in its module unless it says more: <code>pub(pkg)</code> for the package, <code>pub</code> for everybody (<a href="rules/R1222.html">R1222</a>). Fields and methods have their own visibility (<a href="rules/R0504.html">R0504</a>, <a href="rules/R1223.html">R1223</a>).</p>
-<figure class="code"><pre tabindex="0"><code><i class="k">pub</i> <i class="k">struct</i> <i class="t">Account</i> {
-    <i class="k">pub</i> owner: <i class="t">Str</i>,
-    balance: <i class="t">Int</i>,           <i class="c">// only this module can change it</i>
+<a id="l0062"></a><h3 id="visibility"><a href="L0062.html">L0062 Visibility</a></h3><p>An item is visible in its module unless it says more: <code>export(package)</code> for the package, <code>export</code> for everybody (<a href="rules/R1222.html">R1222</a>).</p>
+<p>Fields and members are as visible as the type (<a href="rules/R0504.html">R0504</a>, <a href="rules/R1223.html">R1223</a>). For other packages, the type can say less:</p>
+<div class="tw"><table><thead>
+<tr>
+<th>Written</th>
+<th>Read fields</th>
+<th>Change fields</th>
+<th>Make a value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>export struct</code></td>
+<td>yes</td>
+<td>yes</td>
+<td>yes</td>
+</tr>
+<tr>
+<td><code>export readonly struct</code> (<a href="rules/R3149.html">R3149</a>)</td>
+<td>yes</td>
+<td>no</td>
+<td>no</td>
+</tr>
+<tr>
+<td><code>export opaque struct</code> (<a href="rules/R3150.html">R3150</a>)</td>
+<td>no</td>
+<td>no</td>
+<td>no</td>
+</tr>
+</tbody>
+</table></div><p><code>helper</code> before a member keeps it inside the package (<a href="rules/R3151.html">R3151</a>). The three words stand only where other packages see the type (<a href="rules/R3152.html">R3152</a>). The files in <code>tests/</code> count as another package (<a href="rules/R1229.html">R1229</a>).</p>
+<figure class="code"><pre tabindex="0"><code><i class="k">export</i> <i class="k">readonly</i> <i class="k">struct</i> <i class="t">Account</i> {
+    owner: <i class="t">Str</i>,
+    balance: <i class="t">Int</i>,           <i class="c">// other packages can read it</i>
 }
 <i class="k">impl</i> <i class="t">Account</i> {
-    <i class="k">pub</i> <i class="k">fn</i> <i class="f">open</i>(owner: <i class="t">Str</i>) -&gt; <i class="t">Account</i> =&gt; <i class="t">Account</i> { owner, balance: <i class="n">0</i> };
-    <i class="k">fn</i> <i class="f">check</i>(<i class="k">self</i>) -&gt; () {}
+    <i class="k">fn</i> <i class="f">open</i>(owner: <i class="t">Str</i>) -&gt; <i class="t">Account</i> =&gt; <i class="t">Account</i> { owner, balance: <i class="n">0</i> };
+    <i class="k">helper</i> <i class="k">fn</i> <i class="f">check</i>(<i class="k">self</i>) -&gt; () {}
 }</code></pre></figure>
 <p>A signature can't use a type that its users can't see (<a href="rules/R1227.html">R1227</a>).</p>
 <a id="l0063"></a><h3 id="packages"><a href="L0063.html">L0063 Packages</a></h3><p>A directory with <code>tsootr.toml</code> is a package (<a href="rules/R1232.html">R1232</a>). Its name looks like an address (<a href="rules/R1233.html">R1233</a>). A dependency is another directory for now (<a href="rules/R1238.html">R1238</a>), because packages can't be downloaded yet (<a href="rules/R1239.html">R1239</a>).</p>

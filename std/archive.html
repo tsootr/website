@@ -228,7 +228,7 @@
 </tbody>
 </table></div><p>Paths must be relative and use <code>/</code>. Adding a path with <code>..</code> or a leading <code>/</code> fails with <code>UnsafePath</code>, so archives produced by Tsootr are always safe to extract.</p>
 <figure class="code"><pre tabindex="0"><code><i class="c">// an HTTP handler; `Files`, `ApiError` and `current_user` belong to the application</i>
-<i class="k">fn</i> <i class="f">export</i>(req: <i class="t">Request</i>) -&gt; <i class="t">Response</i> <i class="k">fails</i> <i class="t">ApiError</i> <i class="k">with</i> <i class="t">Files</i> {
+<i class="k">fn</i> <i class="k">export</i>(req: <i class="t">Request</i>) -&gt; <i class="t">Response</i> <i class="k">fails</i> <i class="t">ApiError</i> <i class="k">with</i> <i class="t">Files</i> {
     <i class="k">val</i> user = <i class="k">try</i> <i class="f">current_user</i>(req);
     <i class="t">Response</i>.<i class="f">stream_with</i>(content_type: <i class="s">&quot;application/zip&quot;</i>, <i class="k">fn</i>(<i class="k">mut</i> out) {
         <i class="k">mut</i> zip = archive.<i class="f">writer</i>(out, .<i class="t">Zip</i>);

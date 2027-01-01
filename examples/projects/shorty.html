@@ -64,7 +64,7 @@ main = &quot;src/main.tsr&quot;</code></pre></figure><h2 id="src-main-tsr">src/m
 
 <i class="c">/// A random code of 7 characters. With 56 possible characters there are</i>
 <i class="c">/// 56⁷, about 1.7 million million, different codes.</i>
-<i class="k">pub</i> <i class="k">fn</i> <i class="f">random_code</i>() -&gt; <i class="t">Str</i> <i class="k">with</i> <i class="t">Rand</i> {
+<i class="k">export</i>(<i class="k">package</i>) <i class="k">fn</i> <i class="f">random_code</i>() -&gt; <i class="t">Str</i> <i class="k">with</i> <i class="t">Rand</i> {
     <i class="k">val</i> chars: <i class="t">List</i>&lt;<i class="t">Char</i>&gt; = <i class="t">ALPHABET</i>.<i class="f">chars</i>().<i class="f">collect</i>();
     <i class="k">mut</i> code = <i class="s">&quot;&quot;</i>;
     <i class="k">for</i> _ <i class="k">in</i> <i class="n">0..7</i> {
@@ -74,7 +74,7 @@ main = &quot;src/main.tsr&quot;</code></pre></figure><h2 id="src-main-tsr">src/m
 }
 
 <i class="c">/// Checks `new` and stores it, under its own code or a random one.</i>
-<i class="k">pub</i> <i class="k">fn</i> <i class="f">create</i>(new: <i class="t">NewLink</i>) -&gt; <i class="t">Link</i> <i class="k">fails</i> <i class="t">LinkError</i> <i class="k">with</i> <i class="t">LinkStore</i>, <i class="t">Clock</i>, <i class="t">Rand</i> {
+<i class="k">export</i>(<i class="k">package</i>) <i class="k">fn</i> <i class="f">create</i>(new: <i class="t">NewLink</i>) -&gt; <i class="t">Link</i> <i class="k">fails</i> <i class="t">LinkError</i> <i class="k">with</i> <i class="t">LinkStore</i>, <i class="t">Clock</i>, <i class="t">Rand</i> {
     <i class="k">try</i> <i class="f">check_url</i>(new.url);
     <i class="k">if</i> new.code <i class="k">is</i> <i class="f">some</i>(code) {
         <i class="k">try</i> <i class="f">check_code</i>(code);
@@ -94,8 +94,7 @@ main = &quot;src/main.tsr&quot;</code></pre></figure><h2 id="src-main-tsr">src/m
 
 <i class="c">/// A short link: `GET /{code}` redirects to `url`.</i>
 <i class="k">@derive</i>(<i class="t">Data</i>, <i class="t">Row</i>, <i class="t">Eq</i>, <i class="t">Debug</i>)
-<i class="k">@open</i>
-<i class="k">pub</i> <i class="k">struct</i> <i class="t">Link</i> {
+<i class="k">export</i>(<i class="k">package</i>) <i class="k">struct</i> <i class="t">Link</i> {
     code: <i class="t">Str</i>,
     url: <i class="t">Str</i>,
     created_at: <i class="t">Time</i>,
@@ -104,8 +103,7 @@ main = &quot;src/main.tsr&quot;</code></pre></figure><h2 id="src-main-tsr">src/m
 
 <i class="c">/// The body of `POST /api/links`. Without a `code`, one is chosen at random.</i>
 <i class="k">@derive</i>(<i class="t">Data</i>, <i class="t">Debug</i>)
-<i class="k">@open</i>
-<i class="k">pub</i> <i class="k">struct</i> <i class="t">NewLink</i> {
+<i class="k">export</i>(<i class="k">package</i>) <i class="k">struct</i> <i class="t">NewLink</i> {
     url: <i class="t">Str</i>,
     code: <i class="t">Option</i>&lt;<i class="t">Str</i>&gt; = <i class="k">none</i>,
 }
@@ -113,7 +111,7 @@ main = &quot;src/main.tsr&quot;</code></pre></figure><h2 id="src-main-tsr">src/m
 <i class="c">/// Everything that can go wrong with a link. `Problem` turns each variant</i>
 <i class="c">/// into a JSON error response with its status.</i>
 <i class="k">@derive</i>(<i class="t">Error</i>, <i class="t">Problem</i>, <i class="t">Debug</i>)
-<i class="k">pub</i> <i class="k">enum</i> <i class="t">LinkError</i> {
+<i class="k">export</i>(<i class="k">package</i>) <i class="k">enum</i> <i class="t">LinkError</i> {
     @{ status: <i class="n">404</i>, msg: <i class="s">&quot;no link with code </i>{code}<i class="s">&quot;</i> }
     <i class="t">NotFound</i>(code: <i class="t">Str</i>),
 
@@ -134,7 +132,7 @@ main = &quot;src/main.tsr&quot;</code></pre></figure><h2 id="src-main-tsr">src/m
 <i class="k">val</i> <i class="t">RESERVED</i> = [<i class="s">&quot;api&quot;</i>, <i class="s">&quot;health&quot;</i>];
 
 <i class="c">/// Only absolute `http` and `https` links can be shortened.</i>
-<i class="k">pub</i> <i class="k">fn</i> <i class="f">check_url</i>(url: <i class="t">Str</i>) -&gt; () <i class="k">fails</i> <i class="t">LinkError</i> {
+<i class="k">export</i>(<i class="k">package</i>) <i class="k">fn</i> <i class="f">check_url</i>(url: <i class="t">Str</i>) -&gt; () <i class="k">fails</i> <i class="t">LinkError</i> {
     <i class="k">guard</i> url.<i class="f">len</i>() &lt;= <i class="n">2048</i> <i class="k">else</i> { <i class="k">fail</i> .<i class="t">Invalid</i>(reason: <i class="s">&quot;a link has at most 2048 characters&quot;</i>); }
     <i class="k">val</i> parsed = <i class="t">Url</i>.<i class="f">parse</i>(url) <i class="k">catch</i> { _ =&gt; <i class="k">fail</i> .<i class="t">Invalid</i>(reason: <i class="s">&quot;not a valid URL&quot;</i>) };
     <i class="k">guard</i> parsed.<i class="f">scheme</i>() == <i class="s">&quot;http&quot;</i> || parsed.<i class="f">scheme</i>() == <i class="s">&quot;https&quot;</i> <i class="k">else</i> {
@@ -143,7 +141,7 @@ main = &quot;src/main.tsr&quot;</code></pre></figure><h2 id="src-main-tsr">src/m
 }
 
 <i class="c">/// A code chosen by the client: 4 to 32 letters, digits, `-` or `_`.</i>
-<i class="k">pub</i> <i class="k">fn</i> <i class="f">check_code</i>(code: <i class="t">Str</i>) -&gt; () <i class="k">fails</i> <i class="t">LinkError</i> {
+<i class="k">export</i>(<i class="k">package</i>) <i class="k">fn</i> <i class="f">check_code</i>(code: <i class="t">Str</i>) -&gt; () <i class="k">fails</i> <i class="t">LinkError</i> {
     <i class="k">guard</i> code.<i class="f">len</i>() &gt;= <i class="n">4</i> &amp;&amp; code.<i class="f">len</i>() &lt;= <i class="n">32</i> <i class="k">else</i> {
         <i class="k">fail</i> .<i class="t">Invalid</i>(reason: <i class="s">&quot;a code has 4 to 32 characters&quot;</i>);
     }
@@ -227,7 +225,7 @@ main = &quot;src/main.tsr&quot;</code></pre></figure><h2 id="src-main-tsr">src/m
 
 <i class="c">/// Where links are kept. Code that reads or writes links asks for this</i>
 <i class="c">/// capability; `main` provides `SqlLinks`, and tests can provide another.</i>
-<i class="k">pub</i> <i class="k">capability</i> <i class="k">trait</i> <i class="t">LinkStore</i> {
+<i class="k">export</i>(<i class="k">package</i>) <i class="k">capability</i> <i class="k">trait</i> <i class="t">LinkStore</i> {
     <i class="k">fn</i> <i class="f">insert</i>(<i class="k">self</i>, code: <i class="t">Str</i>, url: <i class="t">Str</i>, at: <i class="t">Time</i>) -&gt; <i class="t">Link</i> <i class="k">fails</i> <i class="t">LinkError</i>;
     <i class="k">fn</i> <i class="f">get</i>(<i class="k">self</i>, code: <i class="t">Str</i>) -&gt; <i class="t">Link</i> <i class="k">fails</i> <i class="t">LinkError</i>;
     <i class="c">/// Counts one visit and returns the link&#x27;s URL.</i>
@@ -236,11 +234,11 @@ main = &quot;src/main.tsr&quot;</code></pre></figure><h2 id="src-main-tsr">src/m
 }
 
 <i class="c">/// The links in an SQL database.</i>
-<i class="k">pub</i> <i class="k">struct</i> <i class="t">SqlLinks</i> { db: <i class="t">Db</i> }
+<i class="k">export</i>(<i class="k">package</i>) <i class="k">struct</i> <i class="t">SqlLinks</i> { db: <i class="t">Db</i> }
 
 <i class="k">impl</i> <i class="t">SqlLinks</i> {
     <i class="c">/// Applies the pending migrations, then uses the database.</i>
-    <i class="k">pub</i> <i class="k">fn</i> <i class="f">open</i>(<i class="k">own</i> db: <i class="t">Db</i>) -&gt; <i class="t">SqlLinks</i> <i class="k">fails</i> sql.<i class="t">Error</i>, <i class="t">FsError</i> <i class="k">with</i> <i class="t">Fs</i>, <i class="t">Log</i> {
+    <i class="k">fn</i> <i class="f">open</i>(<i class="k">own</i> db: <i class="t">Db</i>) -&gt; <i class="t">SqlLinks</i> <i class="k">fails</i> sql.<i class="t">Error</i>, <i class="t">FsError</i> <i class="k">with</i> <i class="t">Fs</i>, <i class="t">Log</i> {
         <i class="k">for</i> name <i class="k">in</i> <i class="k">try</i> sql.<i class="f">migrate</i>(db, sql.<i class="f">embedded_migrations</i>()) {
             log.<i class="f">info</i>(<i class="s">&quot;migration applied&quot;</i>, [<i class="s">&quot;name&quot;</i>: name]);
         }
@@ -283,8 +281,7 @@ main = &quot;src/main.tsr&quot;</code></pre></figure><h2 id="src-main-tsr">src/m
 <i class="k">import</i> ~/links.{<i class="t">Link</i>, <i class="t">LinkStore</i>, <i class="t">NewLink</i>, <i class="t">LinkError</i>};
 
 <i class="c">/// What the web layer needs to know from the configuration.</i>
-<i class="k">@open</i>
-<i class="k">pub</i> <i class="k">struct</i> <i class="t">WebConfig</i> {
+<i class="k">export</i>(<i class="k">package</i>) <i class="k">struct</i> <i class="t">WebConfig</i> {
     <i class="c">/// The address clients use, such as `https://sho.rt`; short URLs start with it.</i>
     public_url: <i class="t">Str</i>,
     <i class="c">/// The key that `/api` requests must send.</i>
@@ -293,7 +290,7 @@ main = &quot;src/main.tsr&quot;</code></pre></figure><h2 id="src-main-tsr">src/m
 
 <i class="c">/// A link as the API returns it.</i>
 <i class="k">@derive</i>(<i class="t">Data</i>, <i class="t">Debug</i>)
-<i class="k">pub</i> <i class="k">struct</i> <i class="t">LinkView</i> {
+<i class="k">export</i>(<i class="k">package</i>) <i class="k">struct</i> <i class="t">LinkView</i> {
     code: <i class="t">Str</i>,
     url: <i class="t">Str</i>,
     short_url: <i class="t">Str</i>,
@@ -311,7 +308,7 @@ main = &quot;src/main.tsr&quot;</code></pre></figure><h2 id="src-main-tsr">src/m
     }
 }
 
-<i class="k">pub</i> <i class="k">fn</i> <i class="f">routes</i>(cfg: <i class="t">WebConfig</i>) -&gt; <i class="t">Router</i> <i class="k">with</i> <i class="t">LinkStore</i>, <i class="t">Clock</i>, <i class="t">Rand</i> {
+<i class="k">export</i>(<i class="k">package</i>) <i class="k">fn</i> <i class="f">routes</i>(cfg: <i class="t">WebConfig</i>) -&gt; <i class="t">Router</i> <i class="k">with</i> <i class="t">LinkStore</i>, <i class="t">Clock</i>, <i class="t">Rand</i> {
     <i class="t">Router</i>.<i class="f">new</i>()
         .<i class="f">get</i>(<i class="s">&quot;/health&quot;</i>, <i class="k">fn</i>(_) =&gt; <i class="s">&quot;ok&quot;</i>)
         .<i class="f">get</i>(<i class="s">&quot;/:code&quot;</i>, follow)

@@ -414,11 +414,11 @@
 <li><a href="R0501.html">R0501</a> A struct has named fields</li>
 <li><a href="R0502.html">R0502</a> A field can have a default value</li>
 <li><a href="R0503.html">R0503</a> The fields of a struct have different names</li>
-<li><a href="R0504.html">R0504</a> A field is private to its module</li>
+<li><a href="R0504.html">R0504</a> The fields of a struct are as visible as the struct</li>
 <li><a href="R0505.html">R0505</a> A struct literal gives every field once</li>
 <li><a href="R0506.html">R0506</a> A variable can stand for the field with its name</li>
 <li><a href="R0507.html">R0507</a> A literal can take the other fields from a value</li>
-<li><a href="R0508.html">R0508</a> A struct with a private field is made in its module</li>
+<li><a href="R0508.html">R0508</a> Who can make a value of a struct</li>
 <li><a href="R0509.html">R0509</a> A tuple struct has positional fields</li>
 <li><a href="R0510.html">R0510</a> A positional field has no visibility of its own</li>
 <li><a href="R0511.html">R0511</a> A struct can have no fields</li>
@@ -426,6 +426,8 @@
 <li><a href="R0513.html">R0513</a> <code>@open</code> makes all fields as visible as the struct</li>
 <li><a href="R0514.html">R0514</a> Where <code>@open</code> stands</li>
 <li><a href="R0515.html">R0515</a> Only fields that exist can be named</li>
+<li><a href="R3149.html">R3149</a> <code>readonly</code>: other packages only read the fields</li>
+<li><a href="R3150.html">R3150</a> <code>opaque</code>: other packages don't see the fields</li>
 </ul>
 <h3 id="types--enums">Types / Enums</h3>
 <ul>
@@ -575,7 +577,7 @@
 <li><a href="R0711.html">R0711</a> The error set decides the open type arguments of an error</li>
 <li><a href="R0712.html">R0712</a> <code>fail .Variant</code> finds the enum in the error set</li>
 <li><a href="R0713.html">R0713</a> A function without <code>fails</code> can't fail</li>
-<li><a href="R0714.html">R0714</a> A new type in <code>fails</code> of a <code>pub</code> function breaks its users</li>
+<li><a href="R0714.html">R0714</a> A new type in <code>fails</code> of an <code>export</code> function breaks its users</li>
 </ul>
 <h3 id="errors--calling-a-failing-function">Errors / Calling a failing function</h3>
 <ul>
@@ -852,16 +854,18 @@
 <h3 id="modules--visibility">Modules / Visibility</h3>
 <ul>
 <li><a href="R1222.html">R1222</a> Who can see an item</li>
-<li><a href="R1223.html">R1223</a> The members of an <code>impl</code> have a visibility of their own</li>
+<li><a href="R1223.html">R1223</a> The members of an <code>impl</code> are as visible as the type</li>
 <li><a href="R1224.html">R1224</a> The members of a trait are as visible as the trait</li>
-<li><a href="R1249.html">R1249</a> A declaration in a function has no <code>pub</code></li>
+<li><a href="R1249.html">R1249</a> A declaration in a function has no visibility</li>
 <li><a href="R1225.html">R1225</a> An implementation is visible where its trait and its type are</li>
-<li><a href="R1226.html">R1226</a> A private method hides nothing outside its module</li>
+<li><a href="R1226.html">R1226</a> A <code>helper</code> hides nothing outside its package</li>
 <li><a href="R1227.html">R1227</a> A signature uses only types that its users can see</li>
-<li><a href="R1228.html">R1228</a> <code>@internal</code> leaves a <code>pub</code> item out of the documentation</li>
-<li><a href="R1229.html">R1229</a> The files in <code>tests/</code> see only what is <code>pub</code></li>
+<li><a href="R1228.html">R1228</a> <code>@internal</code> leaves an <code>export</code> item out of the documentation</li>
+<li><a href="R1229.html">R1229</a> The files in <code>tests/</code> see only what is <code>export</code></li>
 <li><a href="R1230.html">R1230</a> A directory in <code>tests/</code> is a module for tests</li>
 <li><a href="R1231.html">R1231</a> A directory in <code>tests/</code> with a <code>tsootr.toml</code> is a package of its own</li>
+<li><a href="R3151.html">R3151</a> <code>helper</code> keeps a member inside the package</li>
+<li><a href="R3152.html">R3152</a> Where <code>readonly</code>, <code>opaque</code> and <code>helper</code> stand</li>
 </ul>
 <h3 id="modules--packages">Modules / Packages</h3>
 <ul>
@@ -953,7 +957,7 @@
 <li><a href="R1348.html">R1348</a> <code>@inline</code> and <code>@cold</code> are advice</li>
 <li><a href="R1349.html">R1349</a> The result of a <code>@must_use</code> function is used</li>
 <li><a href="R1350.html">R1350</a> A use of something deprecated is reported</li>
-<li><a href="R1351.html">R1351</a> <code>@internal</code> stands only on something <code>pub</code></li>
+<li><a href="R1351.html">R1351</a> <code>@internal</code> stands only on something with <code>export</code></li>
 <li><a href="R1352.html">R1352</a> An attribute that isn't built yet is an error</li>
 <li><a href="R1364.html">R1364</a> A function for a GPU has a mark</li>
 </ul>
@@ -981,7 +985,7 @@
 <li><a href="R1701.html">R1701</a> A contract is a condition with a name</li>
 <li><a href="R1702.html">R1702</a> A contract can have several clauses</li>
 <li><a href="R1703.html">R1703</a> The result type of a contract isn't written</li>
-<li><a href="R1704.html">R1704</a> A contract can be generic and <code>pub</code></li>
+<li><a href="R1704.html">R1704</a> A contract can be generic and <code>export</code></li>
 <li><a href="R1705.html">R1705</a> A contract can belong to a type or a trait</li>
 <li><a href="R1706.html">R1706</a> <code>else</code> gives a message</li>
 <li><a href="R1707.html">R1707</a> A contract is also a function</li>
@@ -1065,7 +1069,7 @@
 <li><a href="R1910.html">R1910</a> A <code>@system</code> method belongs to a <code>@system</code> method of the trait</li>
 <li><a href="R1911.html">R1911</a> <code>main</code> can't be <code>@system</code></li>
 <li><a href="R1912.html">R1912</a> Each mark has a <code>Safety:</code> text</li>
-<li><a href="R1913.html">R1913</a> A <code>pub</code> function with an address is <code>@system</code></li>
+<li><a href="R1913.html">R1913</a> An <code>export</code> function with an address is <code>@system</code></li>
 <li><a href="R1914.html">R1914</a> System code switches no check off</li>
 <li><a href="R1915.html">R1915</a> <code>tsootr audit --system</code> lists the marks</li>
 <li><a href="R1916.html">R1916</a> Code that uses <code>std/sys</code> is compiled to run</li>

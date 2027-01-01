@@ -34,7 +34,7 @@ main = &quot;src/main.tsr&quot;</code></pre></figure><h2 id="src-main-tsr">src/m
 <i class="c">/// chip8: runs programs for CHIP-8, a very small machine from 1977.</i>
 <i class="k">@derive</i>(<i class="t">Cli</i>, <i class="t">Eq</i>, <i class="t">Debug</i>)
 <i class="k">@cli</i>(version: <i class="s">&quot;0.1.0&quot;</i>)
-<i class="k">pub</i> <i class="k">enum</i> <i class="t">Command</i> {
+<i class="k">export</i>(<i class="k">package</i>) <i class="k">enum</i> <i class="t">Command</i> {
     <i class="c">/// Runs a program and draws its pictures in the terminal.</i>
     <i class="t">Run</i>(<i class="t">RunArgs</i>),
     <i class="c">/// Shows the instructions of a program.</i>
@@ -42,7 +42,7 @@ main = &quot;src/main.tsr&quot;</code></pre></figure><h2 id="src-main-tsr">src/m
 }
 
 <i class="k">@derive</i>(<i class="t">Cli</i>, <i class="t">Eq</i>, <i class="t">Debug</i>)
-<i class="k">pub</i> <i class="k">struct</i> <i class="t">RunArgs</i> {
+<i class="k">export</i>(<i class="k">package</i>) <i class="k">struct</i> <i class="t">RunArgs</i> {
     <i class="c">/// The program: a .ch8 file, or a .hex file with commented code.</i>
     <i class="k">@cli</i>(positional) file: <i class="t">Path</i>,
     <i class="c">/// A file with the keys to press.</i>
@@ -58,7 +58,7 @@ main = &quot;src/main.tsr&quot;</code></pre></figure><h2 id="src-main-tsr">src/m
 }
 
 <i class="k">@derive</i>(<i class="t">Cli</i>, <i class="t">Eq</i>, <i class="t">Debug</i>)
-<i class="k">pub</i> <i class="k">struct</i> <i class="t">ListArgs</i> {
+<i class="k">export</i>(<i class="k">package</i>) <i class="k">struct</i> <i class="t">ListArgs</i> {
     <i class="c">/// The program: a .ch8 or .hex file.</i>
     <i class="k">@cli</i>(positional) file: <i class="t">Path</i>,
 }
@@ -68,7 +68,7 @@ main = &quot;src/main.tsr&quot;</code></pre></figure><h2 id="src-main-tsr">src/m
 }
 
 <i class="c">/// Runs one command. Tests call it with the capabilities they choose.</i>
-<i class="k">pub</i> <i class="k">fn</i> <i class="f">run</i>(cmd: <i class="t">Command</i>) -&gt; () <i class="k">fails</i> <i class="t">Error</i> <i class="k">with</i> <i class="t">Fs</i>, <i class="t">Stdio</i>, <i class="t">Clock</i> {
+<i class="k">export</i>(<i class="k">package</i>) <i class="k">fn</i> <i class="f">run</i>(cmd: <i class="t">Command</i>) -&gt; () <i class="k">fails</i> <i class="t">Error</i> <i class="k">with</i> <i class="t">Fs</i>, <i class="t">Stdio</i>, <i class="t">Clock</i> {
     <i class="k">match</i> cmd {
         .<i class="t">Run</i>(args) =&gt; <i class="k">try</i> <i class="f">play</i>(args),
         .<i class="t">List</i>(args) =&gt; {
@@ -103,23 +103,22 @@ main = &quot;src/main.tsr&quot;</code></pre></figure><h2 id="src-main-tsr">src/m
 <i class="c">/// has a line for each change: `40 down 6` presses the key 6 before picture</i>
 <i class="c">/// 40. `#` starts a comment.</i>
 <i class="k">@derive</i>(<i class="t">Copy</i>, <i class="t">Eq</i>, <i class="t">Debug</i>)
-<i class="k">pub</i> <i class="k">struct</i> <i class="t">Recording</i> { changes: <i class="t">List</i>&lt;<i class="t">Change</i>&gt; }
+<i class="k">export</i>(<i class="k">package</i>) <i class="k">struct</i> <i class="t">Recording</i> { changes: <i class="t">List</i>&lt;<i class="t">Change</i>&gt; }
 
 <i class="c">/// A key that goes down or up.</i>
 <i class="k">@derive</i>(<i class="t">Copy</i>, <i class="t">Eq</i>, <i class="t">Debug</i>)
-<i class="k">@open</i>
-<i class="k">pub</i> <i class="k">struct</i> <i class="t">Change</i> { frame: <i class="t">Int</i>, key: <i class="t">Int</i>, down: <i class="t">Bool</i> }
+<i class="k">export</i>(<i class="k">package</i>) <i class="k">struct</i> <i class="t">Change</i> { frame: <i class="t">Int</i>, key: <i class="t">Int</i>, down: <i class="t">Bool</i> }
 
 <i class="k">@derive</i>(<i class="t">Error</i>, <i class="t">Copy</i>, <i class="t">Eq</i>, <i class="t">Debug</i>)
-<i class="k">pub</i> <i class="k">enum</i> <i class="t">RecordingError</i> {
+<i class="k">export</i>(<i class="k">package</i>) <i class="k">enum</i> <i class="t">RecordingError</i> {
     @{ msg: <i class="s">&quot;line </i>{line}<i class="s">: expected a line such as `40 down 6`&quot;</i> }
     <i class="t">NotAChange</i>(line: <i class="t">Int</i>),
 }
 
 <i class="k">impl</i> <i class="t">Recording</i> {
-    <i class="k">pub</i> <i class="k">fn</i> <i class="f">empty</i>() -&gt; <i class="t">Recording</i> =&gt; <i class="t">Recording</i> { changes: [] };
+    <i class="k">fn</i> <i class="f">empty</i>() -&gt; <i class="t">Recording</i> =&gt; <i class="t">Recording</i> { changes: [] };
 
-    <i class="k">pub</i> <i class="k">fn</i> <i class="f">parse</i>(text: <i class="t">Str</i>) -&gt; <i class="t">Recording</i> <i class="k">fails</i> <i class="t">RecordingError</i> {
+    <i class="k">fn</i> <i class="f">parse</i>(text: <i class="t">Str</i>) -&gt; <i class="t">Recording</i> <i class="k">fails</i> <i class="t">RecordingError</i> {
         <i class="k">mut</i> changes = [];
         <i class="k">for</i> (n, line) <i class="k">in</i> text.<i class="f">lines</i>().<i class="f">enumerate</i>() {
             <i class="k">val</i> (words, _) = line.<i class="f">split_once</i>(<i class="s">&quot;#&quot;</i>) ?? (line, <i class="s">&quot;&quot;</i>);
@@ -130,7 +129,7 @@ main = &quot;src/main.tsr&quot;</code></pre></figure><h2 id="src-main-tsr">src/m
     }
 
     <i class="c">/// The changes before a picture.</i>
-    <i class="k">pub</i> <i class="k">fn</i> <i class="f">at</i>(<i class="k">self</i>, frame: <i class="t">Int</i>) -&gt; <i class="t">List</i>&lt;<i class="t">Change</i>&gt; =&gt; <i class="k">self</i>.changes.<i class="f">filter</i>(<i class="k">fn</i>(c) =&gt; c.frame == frame);
+    <i class="k">fn</i> <i class="f">at</i>(<i class="k">self</i>, frame: <i class="t">Int</i>) -&gt; <i class="t">List</i>&lt;<i class="t">Change</i>&gt; =&gt; <i class="k">self</i>.changes.<i class="f">filter</i>(<i class="k">fn</i>(c) =&gt; c.frame == frame);
 }
 
 <i class="k">fn</i> <i class="f">change</i>(line: <i class="t">Str</i>) -&gt; <i class="t">Option</i>&lt;<i class="t">Change</i>&gt; {
@@ -163,7 +162,7 @@ main = &quot;src/main.tsr&quot;</code></pre></figure><h2 id="src-main-tsr">src/m
 ] {
     <i class="f">expect_err</i>(<i class="t">Recording</i>.<i class="f">parse</i>(<i class="s">&quot;1 up 1\n</i>{line}<i class="s">&quot;</i>), .<i class="t">NotAChange</i>(line: <i class="n">2</i>));
 }</code></pre></figure><h2 id="src-machine-machine-tsr">src/machine/machine.tsr</h2><figure class="code"><pre tabindex="0"><code><i class="c">/// Where programs begin. The place before was for the interpreter.</i>
-<i class="k">pub</i> <i class="k">val</i> <i class="t">START</i> = <i class="n">0x200</i>;
+<i class="k">export</i>(<i class="k">package</i>) <i class="k">val</i> <i class="t">START</i> = <i class="n">0x200</i>;
 
 <i class="k">val</i> <i class="t">MEMORY</i> = <i class="n">4096</i>;
 
@@ -193,7 +192,7 @@ main = &quot;src/main.tsr&quot;</code></pre></figure><h2 id="src-main-tsr">src/m
 <i class="c">/// A mistake in the program that the machine runs. `at` is the address of the</i>
 <i class="c">/// instruction.</i>
 <i class="k">@derive</i>(<i class="t">Error</i>, <i class="t">Copy</i>, <i class="t">Eq</i>, <i class="t">Debug</i>)
-<i class="k">pub</i> <i class="k">enum</i> <i class="t">MachineError</i> {
+<i class="k">export</i>(<i class="k">package</i>) <i class="k">enum</i> <i class="t">MachineError</i> {
     @{ msg: <i class="s">&quot;the program has </i>{size}<i class="s"> bytes, and only </i>{most}<i class="s"> fit&quot;</i> }
     <i class="t">TooLarge</i>(size: <i class="t">Int</i>, most: <i class="t">Int</i>),
     @{ msg: <i class="s">&quot;</i>{at:<i class="n">03X</i>}<i class="s">: </i>{word:<i class="n">04X</i>}<i class="s"> is not an instruction&quot;</i> }
@@ -209,8 +208,8 @@ main = &quot;src/main.tsr&quot;</code></pre></figure><h2 id="src-main-tsr">src/m
 <i class="c">/// A CHIP-8 machine, with the habits of the first one from 1977. It uses no</i>
 <i class="c">/// capability: the same program, keys and seed always give the same pictures.</i>
 <i class="k">@derive</i>(<i class="t">Copy</i>, <i class="t">Eq</i>, <i class="t">Debug</i>)
-<i class="k">pub</i> <i class="k">struct</i> <i class="t">Machine</i> {
-    <i class="k">pub</i> screen: <i class="t">Screen</i>,
+<i class="k">export</i>(<i class="k">package</i>) <i class="k">struct</i> <i class="t">Machine</i> {
+    screen: <i class="t">Screen</i>,
     memory: [<i class="t">Byte</i>; <i class="t">MEMORY</i>],
     <i class="c">/// The variables V0 to VF. Some instructions leave a flag in VF.</i>
     v: [<i class="t">Byte</i>; <i class="n">16</i>],
@@ -230,7 +229,7 @@ main = &quot;src/main.tsr&quot;</code></pre></figure><h2 id="src-main-tsr">src/m
 <i class="k">impl</i> <i class="t">Machine</i> {
     <i class="c">/// A machine with `program` in its memory. `seed` decides which random</i>
     <i class="c">/// numbers it gives.</i>
-    <i class="k">pub</i> <i class="k">fn</i> <i class="f">new</i>(program: <i class="t">Bytes</i>, seed: <i class="t">Int</i> = <i class="n">1</i>) -&gt; <i class="t">Machine</i> <i class="k">fails</i> <i class="t">MachineError</i> {
+    <i class="k">fn</i> <i class="f">new</i>(program: <i class="t">Bytes</i>, seed: <i class="t">Int</i> = <i class="n">1</i>) -&gt; <i class="t">Machine</i> <i class="k">fails</i> <i class="t">MachineError</i> {
         <i class="k">val</i> most = <i class="t">MEMORY</i> - <i class="t">START</i>;
         <i class="k">guard</i> program.<i class="f">len</i>() &lt;= most <i class="k">else</i> { <i class="k">fail</i> .<i class="t">TooLarge</i>(size: program.<i class="f">len</i>(), most); }
         <i class="k">mut</i> memory: [<i class="t">Byte</i>; <i class="t">MEMORY</i>] = [<i class="n">0</i>; <i class="t">MEMORY</i>];
@@ -255,24 +254,24 @@ main = &quot;src/main.tsr&quot;</code></pre></figure><h2 id="src-main-tsr">src/m
     }
 
     <i class="c">/// Presses or releases a key, 0 to 15.</i>
-    <i class="k">pub</i> <i class="k">fn</i> <i class="f">set_key</i>(<i class="k">mut</i> <i class="k">self</i>, key: <i class="t">Int</i>, down: <i class="t">Bool</i>) -&gt; () {
+    <i class="k">fn</i> <i class="f">set_key</i>(<i class="k">mut</i> <i class="k">self</i>, key: <i class="t">Int</i>, down: <i class="t">Bool</i>) -&gt; () {
         <i class="k">self</i>.keys[key] = down;
     }
 
     <i class="c">/// Whether the machine beeps.</i>
-    <i class="k">pub</i> <i class="k">fn</i> <i class="f">is_beeping</i>(<i class="k">self</i>) -&gt; <i class="t">Bool</i> =&gt; <i class="k">self</i>.sound &gt; <i class="n">0</i>;
+    <i class="k">fn</i> <i class="f">is_beeping</i>(<i class="k">self</i>) -&gt; <i class="t">Bool</i> =&gt; <i class="k">self</i>.sound &gt; <i class="n">0</i>;
 
     <i class="c">/// Runs up to `speed` instructions: what happens between two pictures, 60</i>
     <i class="c">/// times a second. Drawing waits for the next picture, as on the first</i>
     <i class="c">/// machine, so programs can rely on it for their speed.</i>
-    <i class="k">pub</i> <i class="k">fn</i> <i class="f">frame</i>(<i class="k">mut</i> <i class="k">self</i>, speed: <i class="t">Int</i>) -&gt; () <i class="k">fails</i> <i class="t">MachineError</i> {
+    <i class="k">fn</i> <i class="f">frame</i>(<i class="k">mut</i> <i class="k">self</i>, speed: <i class="t">Int</i>) -&gt; () <i class="k">fails</i> <i class="t">MachineError</i> {
         <i class="k">self</i>.delay = <i class="k">self</i>.delay.<i class="f">saturating_sub</i>(<i class="n">1</i>);
         <i class="k">self</i>.sound = <i class="k">self</i>.sound.<i class="f">saturating_sub</i>(<i class="n">1</i>);
         <i class="k">for</i> _ <i class="k">in</i> <i class="n">0..speed</i> { <i class="k">if</i> <i class="k">try</i> <i class="k">self</i>.<i class="f">step</i>() <i class="k">is</i> .<i class="t">Draw</i>(..) { <i class="k">break</i>; } }
     }
 
     <i class="c">/// Runs one instruction, and gives it.</i>
-    <i class="k">pub</i> <i class="k">fn</i> <i class="f">step</i>(<i class="k">mut</i> <i class="k">self</i>) -&gt; <i class="t">Op</i> <i class="k">fails</i> <i class="t">MachineError</i> {
+    <i class="k">fn</i> <i class="f">step</i>(<i class="k">mut</i> <i class="k">self</i>) -&gt; <i class="t">Op</i> <i class="k">fails</i> <i class="t">MachineError</i> {
         <i class="k">val</i> at = <i class="k">self</i>.next;
         <i class="k">guard</i> at + <i class="n">1</i> &lt; <i class="t">MEMORY</i> <i class="k">else</i> { <i class="k">fail</i> .<i class="t">Outside</i>(at, address: at + <i class="n">1</i>); }
         <i class="k">val</i> word = <i class="t">UInt16</i>(<i class="k">self</i>.memory[at]) &lt;&lt; <i class="n">8</i> | <i class="t">UInt16</i>(<i class="k">self</i>.memory[at + <i class="n">1</i>]);
@@ -603,7 +602,7 @@ main = &quot;src/main.tsr&quot;</code></pre></figure><h2 id="src-main-tsr">src/m
 <i class="c">/// comments use the names of the usual descriptions of CHIP-8: `Vx` is a</i>
 <i class="c">/// variable, and `I` the address register.</i>
 <i class="k">@derive</i>(<i class="t">Copy</i>, <i class="t">Eq</i>, <i class="t">Debug</i>)
-<i class="k">pub</i> <i class="k">enum</i> <i class="t">Op</i> {
+<i class="k">export</i>(<i class="k">package</i>) <i class="k">enum</i> <i class="t">Op</i> {
     <i class="c">/// 00E0: clears the screen.</i>
     <i class="t">Clear</i>,
     <i class="c">/// 00EE: goes back to where the subroutine was called.</i>
@@ -660,11 +659,11 @@ main = &quot;src/main.tsr&quot;</code></pre></figure><h2 id="src-main-tsr">src/m
 
 <i class="c">/// What an instruction 8xy_ does with `Vx` and `Vy`. The result goes to `Vx`.</i>
 <i class="k">@derive</i>(<i class="t">Copy</i>, <i class="t">Eq</i>, <i class="t">Debug</i>)
-<i class="k">pub</i> <i class="k">enum</i> <i class="t">MathOp</i> { <i class="t">Copy</i>, <i class="t">Or</i>, <i class="t">And</i>, <i class="t">Xor</i>, <i class="t">Add</i>, <i class="t">Sub</i>, <i class="t">ShiftRight</i>, <i class="t">SubFrom</i>, <i class="t">ShiftLeft</i> }
+<i class="k">export</i>(<i class="k">package</i>) <i class="k">enum</i> <i class="t">MathOp</i> { <i class="t">Copy</i>, <i class="t">Or</i>, <i class="t">And</i>, <i class="t">Xor</i>, <i class="t">Add</i>, <i class="t">Sub</i>, <i class="t">ShiftRight</i>, <i class="t">SubFrom</i>, <i class="t">ShiftLeft</i> }
 
 <i class="k">impl</i> <i class="t">Op</i> {
     <i class="c">/// The instruction that a word means; `none` when it means nothing.</i>
-    <i class="k">pub</i> <i class="k">fn</i> <i class="f">decode</i>(word: <i class="t">UInt16</i>) -&gt; <i class="t">Option</i>&lt;<i class="t">Op</i>&gt; {
+    <i class="k">fn</i> <i class="f">decode</i>(word: <i class="t">UInt16</i>) -&gt; <i class="t">Option</i>&lt;<i class="t">Op</i>&gt; {
         <i class="k">val</i> (x, y, n) = (<i class="f">nibble</i>(word, <i class="n">2</i>), <i class="f">nibble</i>(word, <i class="n">1</i>), <i class="f">nibble</i>(word, <i class="n">0</i>));
         <i class="k">val</i> nnn = <i class="t">Int</i>(word &amp; <i class="n">0xFFF</i>);
         <i class="k">val</i> kk = word.truncate&lt;<i class="t">Byte</i>&gt;();
@@ -764,23 +763,23 @@ main = &quot;src/main.tsr&quot;</code></pre></figure><h2 id="src-main-tsr">src/m
         .<i class="t">SubFrom</i> =&gt; <i class="s">&quot;SUBN&quot;</i>,
         .<i class="t">ShiftLeft</i> =&gt; <i class="s">&quot;SHL&quot;</i>,
     };
-}</code></pre></figure><h2 id="src-machine-screen-tsr">src/machine/screen.tsr</h2><figure class="code"><pre tabindex="0"><code><i class="k">pub</i> <i class="k">val</i> <i class="t">WIDTH</i> = <i class="n">64</i>;
-<i class="k">pub</i> <i class="k">val</i> <i class="t">HEIGHT</i> = <i class="n">32</i>;
+}</code></pre></figure><h2 id="src-machine-screen-tsr">src/machine/screen.tsr</h2><figure class="code"><pre tabindex="0"><code><i class="k">export</i>(<i class="k">package</i>) <i class="k">val</i> <i class="t">WIDTH</i> = <i class="n">64</i>;
+<i class="k">export</i>(<i class="k">package</i>) <i class="k">val</i> <i class="t">HEIGHT</i> = <i class="n">32</i>;
 
 <i class="c">/// The picture: 64 columns and 32 rows of points that are on or off. A row is</i>
 <i class="c">/// one number, and its highest bit is the point on the left.</i>
 <i class="k">@derive</i>(<i class="t">Copy</i>, <i class="t">Eq</i>, <i class="t">Debug</i>)
-<i class="k">pub</i> <i class="k">struct</i> <i class="t">Screen</i> { rows: [<i class="t">UInt64</i>; <i class="t">HEIGHT</i>] }
+<i class="k">export</i>(<i class="k">package</i>) <i class="k">struct</i> <i class="t">Screen</i> { rows: [<i class="t">UInt64</i>; <i class="t">HEIGHT</i>] }
 
 <i class="k">impl</i> <i class="t">Screen</i> {
-    <i class="k">pub</i> <i class="k">fn</i> <i class="f">new</i>() -&gt; <i class="t">Screen</i> =&gt; <i class="t">Screen</i> { rows: [<i class="n">0</i>; <i class="t">HEIGHT</i>] };
+    <i class="k">fn</i> <i class="f">new</i>() -&gt; <i class="t">Screen</i> =&gt; <i class="t">Screen</i> { rows: [<i class="n">0</i>; <i class="t">HEIGHT</i>] };
 
-    <i class="k">pub</i> <i class="k">fn</i> <i class="f">is_on</i>(<i class="k">self</i>, x: <i class="t">Int</i>, y: <i class="t">Int</i>) -&gt; <i class="t">Bool</i> =&gt; <i class="k">self</i>.rows[y] &lt;&lt; x &gt;&gt; <i class="t">WIDTH</i> - <i class="n">1</i> == <i class="n">1</i>;
+    <i class="k">fn</i> <i class="f">is_on</i>(<i class="k">self</i>, x: <i class="t">Int</i>, y: <i class="t">Int</i>) -&gt; <i class="t">Bool</i> =&gt; <i class="k">self</i>.rows[y] &lt;&lt; x &gt;&gt; <i class="t">WIDTH</i> - <i class="n">1</i> == <i class="n">1</i>;
 
     <i class="c">/// Changes the points that are set in `sprite`, 8 in a row. Gives whether</i>
     <i class="c">/// one of them was on before. The place wraps around the edges, but what</i>
     <i class="c">/// sticks out of the screen there is cut off.</i>
-    <i class="k">pub</i> <i class="k">fn</i> <i class="f">draw</i>(<i class="k">mut</i> <i class="k">self</i>, x: <i class="t">Int</i>, y: <i class="t">Int</i>, sprite: <i class="t">List</i>&lt;<i class="t">Byte</i>&gt;) -&gt; <i class="t">Bool</i> {
+    <i class="k">fn</i> <i class="f">draw</i>(<i class="k">mut</i> <i class="k">self</i>, x: <i class="t">Int</i>, y: <i class="t">Int</i>, sprite: <i class="t">List</i>&lt;<i class="t">Byte</i>&gt;) -&gt; <i class="t">Bool</i> {
         <i class="k">val</i> (left, top) = (x % <i class="t">WIDTH</i>, y % <i class="t">HEIGHT</i>);
         <i class="k">mut</i> hit = <i class="k">false</i>;
         <i class="k">for</i> (i, line) <i class="k">in</i> sprite.<i class="f">enumerate</i>() {
@@ -861,20 +860,20 @@ main = &quot;src/main.tsr&quot;</code></pre></figure><h2 id="src-main-tsr">src/m
 <i class="k">import</i> ~/machine.{<i class="t">Op</i>, <i class="t">START</i>};
 
 <i class="k">@derive</i>(<i class="t">Error</i>, <i class="t">Copy</i>, <i class="t">Eq</i>, <i class="t">Debug</i>)
-<i class="k">pub</i> <i class="k">enum</i> <i class="t">ProgramError</i> {
+<i class="k">export</i>(<i class="k">package</i>) <i class="k">enum</i> <i class="t">ProgramError</i> {
     @{ msg: <i class="s">&quot;line </i>{line}<i class="s">: `</i>{word}<i class="s">` is not a list of bytes such as `6A02`&quot;</i> }
     <i class="t">NotHex</i>(line: <i class="t">Int</i>, word: <i class="t">Str</i>),
 }
 
 <i class="c">/// Reads a program: the bytes of a `.ch8` file, or the text of a `.hex` file.</i>
-<i class="k">pub</i> <i class="k">fn</i> <i class="f">load</i>(path: <i class="t">Path</i>) -&gt; <i class="t">Bytes</i> <i class="k">fails</i> <i class="t">FsError</i>, <i class="t">Utf8Error</i>, <i class="t">ProgramError</i> <i class="k">with</i> <i class="t">Fs</i> {
+<i class="k">export</i>(<i class="k">package</i>) <i class="k">fn</i> <i class="f">load</i>(path: <i class="t">Path</i>) -&gt; <i class="t">Bytes</i> <i class="k">fails</i> <i class="t">FsError</i>, <i class="t">Utf8Error</i>, <i class="t">ProgramError</i> <i class="k">with</i> <i class="t">Fs</i> {
     <i class="k">if</i> path.<i class="f">extension</i>() == <i class="f">some</i>(<i class="s">&quot;hex&quot;</i>) { <i class="k">return</i> <i class="k">try</i> <i class="f">from_hex</i>(<i class="k">try</i> fs.<i class="f">read_to_str</i>(path)); }
     <i class="k">try</i> fs.<i class="f">read</i>(path)
 }
 
 <i class="c">/// Reads bytes written as text, two digits each. Spaces between them don&#x27;t</i>
 <i class="c">/// count, and `;` starts a comment.</i>
-<i class="k">pub</i> <i class="k">fn</i> <i class="f">from_hex</i>(text: <i class="t">Str</i>) -&gt; <i class="t">Bytes</i> <i class="k">fails</i> <i class="t">ProgramError</i> {
+<i class="k">export</i>(<i class="k">package</i>) <i class="k">fn</i> <i class="f">from_hex</i>(text: <i class="t">Str</i>) -&gt; <i class="t">Bytes</i> <i class="k">fails</i> <i class="t">ProgramError</i> {
     <i class="k">mut</i> out: <i class="t">List</i>&lt;<i class="t">Byte</i>&gt; = [];
     <i class="k">for</i> (n, line) <i class="k">in</i> text.<i class="f">lines</i>().<i class="f">enumerate</i>() {
         <i class="k">val</i> (code, _) = line.<i class="f">split_once</i>(<i class="s">&quot;;&quot;</i>) ?? (line, <i class="s">&quot;&quot;</i>);
@@ -894,7 +893,7 @@ main = &quot;src/main.tsr&quot;</code></pre></figure><h2 id="src-main-tsr">src/m
 <i class="c">/// Every two bytes with their address and the instruction that they mean.</i>
 <i class="c">/// Nothing in a program says which bytes are pictures, so some of these</i>
 <i class="c">/// instructions are never run.</i>
-<i class="k">pub</i> <i class="k">fn</i> <i class="f">listing</i>(program: <i class="t">Bytes</i>) -&gt; <i class="t">List</i>&lt;<i class="t">Str</i>&gt; {
+<i class="k">export</i>(<i class="k">package</i>) <i class="k">fn</i> <i class="f">listing</i>(program: <i class="t">Bytes</i>) -&gt; <i class="t">List</i>&lt;<i class="t">Str</i>&gt; {
     <i class="k">mut</i> out = [];
     <i class="k">for</i> at <i class="k">in</i> (<i class="n">0..program.len</i>() - <i class="n">1</i>).<i class="f">step_by</i>(<i class="n">2</i>) {
         <i class="k">val</i> word = program.<i class="f">u16_be</i>(at);

@@ -20,7 +20,7 @@
 <i class="k">fn</i> <i class="f">getenv</i>(name: <i class="t">CStr</i>) -&gt; <i class="t">Option</i>&lt;<i class="t">CStr</i>&gt; <i class="k">with</i> <i class="t">Env</i>;
 
 <i class="c">/// The directory for temporary files.</i>
-<i class="k">pub</i> <i class="k">fn</i> <i class="f">temp_dir</i>() -&gt; <i class="t">Str</i> <i class="k">with</i> <i class="t">Env</i> {
+<i class="k">export</i> <i class="k">fn</i> <i class="f">temp_dir</i>() -&gt; <i class="t">Str</i> <i class="k">with</i> <i class="t">Env</i> {
     <i class="k">val</i> name = <i class="t">CStr</i>.<i class="f">new</i>(<i class="s">&quot;TMPDIR&quot;</i>) <i class="k">catch</i> { _ =&gt; <i class="k">return</i> <i class="s">&quot;/tmp&quot;</i> };
     <i class="k">guard</i> <i class="f">getenv</i>(name) <i class="k">is</i> <i class="f">some</i>(dir) <i class="k">else</i> { <i class="k">return</i> <i class="s">&quot;/tmp&quot;</i>; }
     dir.<i class="f">to_str</i>() <i class="k">catch</i> { _ =&gt; <i class="s">&quot;/tmp&quot;</i> }
@@ -108,7 +108,7 @@
 <i class="k">fn</i> <i class="f">gzclose</i>(file: <i class="t">Handle</i>&lt;<i class="t">GzFile</i>&gt;) -&gt; <i class="t">Int32</i>;
 
 <i class="c">/// A compressed file.</i>
-<i class="k">pub</i> <i class="k">struct</i> <i class="t">Reader</i> { file: <i class="t">Handle</i>&lt;<i class="t">GzFile</i>&gt; }
+<i class="k">export</i> <i class="k">opaque</i> <i class="k">struct</i> <i class="t">Reader</i> { file: <i class="t">Handle</i>&lt;<i class="t">GzFile</i>&gt; }
 
 <i class="k">impl</i> <i class="t">Drop</i> <i class="k">for</i> <i class="t">Reader</i> {
     <i class="k">fn</i> <i class="f">drop</i>(<i class="k">mut</i> <i class="k">self</i>) -&gt; () { _ = <i class="f">gzclose</i>(<i class="k">self</i>.file); }

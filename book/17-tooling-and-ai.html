@@ -109,7 +109,7 @@
 <ul>
 <li><strong>Specification for generated code.</strong> A model asked to implement <code>transfer</code> gets a precise, machine-checked target. <code>tsootr context transfer</code> (<em>planned</em>) includes the contracts.</li>
 <li><strong>Free test oracles.</strong> Property tests and fuzzers use <code>requires</code> to filter inputs and <code>ensures</code> to judge outputs (<a href="16-contracts.html#contracts-and-testing">16</a>), so an AI-written change that breaks a contract fails right away, with clause-level blame.</li>
-<li><strong>Checked in debug builds, tests and fuzzing.</strong> Release builds check nothing, and <code>--contracts=all|pub|none</code> chooses the checks of the others. Because contracts are pure, removing them never changes behaviour.</li>
+<li><strong>Checked in debug builds, tests and fuzzing.</strong> Release builds check nothing, and <code>--contracts=all|export|none</code> chooses the checks of the others. Because contracts are pure, removing them never changes behaviour.</li>
 <li><strong>Shared specs for fakes.</strong> Contracts on capability trait methods bind both the production implementation and the test fakes (<a href="16-contracts.html#contracts-on-trait-methods">16</a>).</li>
 </ul>
 <h2 id="reviewing-a-rewrite">Reviewing a rewrite</h2>
@@ -197,7 +197,7 @@
 <td>blocking I/O while holding a <code>Mutex</code> (<em>planned</em>)</td>
 </tr>
 <tr>
-<td><code>pub-error-type</code></td>
+<td><code>export-error-type</code></td>
 <td>warn</td>
 <td>public functions of a library that <code>fails Error</code></td>
 </tr>
@@ -238,7 +238,7 @@
 </tr>
 <tr>
 <td><code>missing-docs</code></td>
-<td>allow (warn for <code>pub</code> in libraries)</td>
+<td>allow (warn for <code>export</code> in libraries)</td>
 <td>undocumented public items (<em>planned</em>)</td>
 </tr>
 <tr>

@@ -177,20 +177,19 @@ targets = [&quot;cuda:sm_80&quot;, &quot;rocm:gfx1100&quot;, &quot;metal&quot;, 
 
 <i class="c">/// Limits that protect the GPU&#x27;s memory and keep waiting times fair.</i>
 <i class="k">@derive</i>(<i class="t">Config</i>, <i class="t">Debug</i>, <i class="t">Plain</i>)
-<i class="k">pub</i> <i class="k">struct</i> <i class="t">Limits</i> {
+<i class="k">export</i>(<i class="k">package</i>) <i class="k">struct</i> <i class="t">Limits</i> {
     <i class="c">/// Sequences generated together in one step.</i>
-    <i class="k">@config</i>(default: <i class="n">8</i>) <i class="k">pub</i> max_batch: <i class="t">Int</i>,
+    <i class="k">@config</i>(default: <i class="n">8</i>) max_batch: <i class="t">Int</i>,
     <i class="c">/// The longest prompt accepted, in bytes.</i>
-    <i class="k">@config</i>(default: <i class="n">2048</i>) <i class="k">pub</i> max_prompt: <i class="t">Int</i>,
+    <i class="k">@config</i>(default: <i class="n">2048</i>) max_prompt: <i class="t">Int</i>,
     <i class="c">/// The most tokens one request may ask for.</i>
-    <i class="k">@config</i>(default: <i class="n">512</i>) <i class="k">pub</i> max_tokens: <i class="t">Int</i>,
+    <i class="k">@config</i>(default: <i class="n">512</i>) max_tokens: <i class="t">Int</i>,
     <i class="c">/// Tokens the KV cache holds, for every sequence together.</i>
-    <i class="k">@config</i>(default: <i class="n">16384</i>) <i class="k">pub</i> cache_tokens: <i class="t">Int</i>,
+    <i class="k">@config</i>(default: <i class="n">16384</i>) cache_tokens: <i class="t">Int</i>,
 }
 
 <i class="c">/// One request for text, sent by an HTTP handler to the generator.</i>
-<i class="k">@open</i>
-<i class="k">pub</i> <i class="k">struct</i> <i class="t">Job</i> {
+<i class="k">export</i>(<i class="k">package</i>) <i class="k">struct</i> <i class="t">Job</i> {
     prompt: <i class="t">Bytes</i>,
     max_tokens: <i class="t">Int</i>,
     sampling: <i class="t">Sampling</i>,
@@ -201,8 +200,7 @@ targets = [&quot;cuda:sm_80&quot;, &quot;rocm:gfx1100&quot;, &quot;metal&quot;, 
 <i class="c">/// How the next token is chosen. A temperature of 0 always takes the most</i>
 <i class="c">/// likely token; higher temperatures choose more freely.</i>
 <i class="k">@derive</i>(<i class="t">Plain</i>, <i class="t">Debug</i>)
-<i class="k">@open</i>
-<i class="k">pub</i> <i class="k">struct</i> <i class="t">Sampling</i> {
+<i class="k">export</i>(<i class="k">package</i>) <i class="k">struct</i> <i class="t">Sampling</i> {
     temperature: <i class="t">Float</i>,
     top_p: <i class="t">Float</i>,
     seed: <i class="t">Int</i>,
@@ -210,14 +208,13 @@ targets = [&quot;cuda:sm_80&quot;, &quot;rocm:gfx1100&quot;, &quot;metal&quot;, 
 
 <i class="c">/// What a job sends back: pieces of text, then one `Done`.</i>
 <i class="k">@derive</i>(<i class="t">Eq</i>, <i class="t">Debug</i>)
-<i class="k">pub</i> <i class="k">enum</i> <i class="t">Piece</i> {
+<i class="k">export</i>(<i class="k">package</i>) <i class="k">enum</i> <i class="t">Piece</i> {
     <i class="t">Text</i>(<i class="t">Str</i>),
     <i class="t">Done</i>(<i class="t">Finish</i>),
 }
 
 <i class="k">@derive</i>(<i class="t">Data</i>, <i class="t">Eq</i>, <i class="t">Debug</i>)
-<i class="k">@open</i>
-<i class="k">pub</i> <i class="k">struct</i> <i class="t">Finish</i> {
+<i class="k">export</i>(<i class="k">package</i>) <i class="k">struct</i> <i class="t">Finish</i> {
     reason: <i class="t">StopReason</i>,
     prompt_tokens: <i class="t">Int</i>,
     generated_tokens: <i class="t">Int</i>,
@@ -225,7 +222,7 @@ targets = [&quot;cuda:sm_80&quot;, &quot;rocm:gfx1100&quot;, &quot;metal&quot;, 
 
 <i class="k">@derive</i>(<i class="t">Data</i>, <i class="t">Eq</i>, <i class="t">Debug</i>)
 <i class="k">@data</i>(rename_all: <i class="s">&quot;snake_case&quot;</i>)
-<i class="k">pub</i> <i class="k">enum</i> <i class="t">StopReason</i> {
+<i class="k">export</i>(<i class="k">package</i>) <i class="k">enum</i> <i class="t">StopReason</i> {
     <i class="c">/// The job&#x27;s `max_tokens` were generated.</i>
     <i class="t">Length</i>,
     <i class="c">/// The model chose to end the text.</i>
@@ -278,7 +275,7 @@ targets = [&quot;cuda:sm_80&quot;, &quot;rocm:gfx1100&quot;, &quot;metal&quot;, 
 <i class="c">/// Generates the jobs that arrive on `inbox`, several at a time, until the</i>
 <i class="c">/// channel is closed. It is the only code that uses the GPU, so it decides</i>
 <i class="c">/// alone how its memory is shared.</i>
-<i class="k">pub</i> <i class="k">fn</i> <i class="f">run_generator</i>(model: <i class="t">Model</i>, inbox: <i class="t">Receiver</i>&lt;<i class="t">Job</i>&gt;, limits: <i class="t">Limits</i>) -&gt; () <i class="k">fails</i> <i class="t">GpuError</i> {
+<i class="k">export</i>(<i class="k">package</i>) <i class="k">fn</i> <i class="f">run_generator</i>(model: <i class="t">Model</i>, inbox: <i class="t">Receiver</i>&lt;<i class="t">Job</i>&gt;, limits: <i class="t">Limits</i>) -&gt; () <i class="k">fails</i> <i class="t">GpuError</i> {
     <i class="k">val</i> q = model.device.<i class="f">queue</i>();
     <i class="k">mut</i> cache = <i class="k">try</i> model.<i class="f">new_cache</i>(limits.cache_tokens);
     <i class="k">mut</i> waiting: <i class="t">List</i>&lt;<i class="t">Job</i>&gt; = [];
@@ -361,14 +358,14 @@ targets = [&quot;cuda:sm_80&quot;, &quot;rocm:gfx1100&quot;, &quot;metal&quot;, 
 }</code></pre></figure><h2 id="src-gen-text-tsr">src/gen/text.tsr</h2><figure class="code"><pre tabindex="0"><code><i class="c">/// Turns generated bytes into text. A character takes 1 to 4 bytes, and the</i>
 <i class="c">/// model generates them one at a time, so an incomplete character waits for</i>
 <i class="c">/// the rest of its bytes before it is sent.</i>
-<i class="k">pub</i> <i class="k">struct</i> <i class="t">Utf8Decoder</i> {
+<i class="k">export</i>(<i class="k">package</i>) <i class="k">struct</i> <i class="t">Utf8Decoder</i> {
     pending: <i class="t">List</i>&lt;<i class="t">Byte</i>&gt; = [],
 }
 
 <i class="k">impl</i> <i class="t">Utf8Decoder</i> {
     <i class="c">/// The text that `b` completes, if any. A byte sequence that can&#x27;t be</i>
     <i class="c">/// UTF-8 becomes the replacement character &quot;\u{FFFD}&quot; (�).</i>
-    <i class="k">pub</i> <i class="k">fn</i> <i class="f">push</i>(<i class="k">mut</i> <i class="k">self</i>, b: <i class="t">Byte</i>) -&gt; <i class="t">Option</i>&lt;<i class="t">Str</i>&gt; {
+    <i class="k">fn</i> <i class="f">push</i>(<i class="k">mut</i> <i class="k">self</i>, b: <i class="t">Byte</i>) -&gt; <i class="t">Option</i>&lt;<i class="t">Str</i>&gt; {
         <i class="k">self</i>.pending.<i class="f">push</i>(b);
         <i class="k">val</i> need = <i class="f">char_len</i>(<i class="k">self</i>.pending[<i class="n">0</i>]);
         <i class="k">if</i> need &gt; <i class="n">0</i> &amp;&amp; <i class="k">self</i>.pending.<i class="f">len</i>() &lt; need {
@@ -398,7 +395,7 @@ targets = [&quot;cuda:sm_80&quot;, &quot;rocm:gfx1100&quot;, &quot;metal&quot;, 
     <i class="c">/// the text. It has the shape of a real model, so every operation runs,</i>
     <i class="c">/// but the outputs of its attention and feed-forward parts are zero.</i>
     <i class="c">/// For tests, and for trying the service with `model = &quot;builtin:counting&quot;`.</i>
-    <i class="k">pub</i> <i class="k">fn</i> <i class="f">counting</i>(<i class="k">own</i> device: <i class="t">Device</i>) -&gt; <i class="t">Model</i> <i class="k">fails</i> <i class="t">GpuError</i> {
+    <i class="k">fn</i> <i class="f">counting</i>(<i class="k">own</i> device: <i class="t">Device</i>) -&gt; <i class="t">Model</i> <i class="k">fails</i> <i class="t">GpuError</i> {
         <i class="k">val</i> c = <i class="t">ModelConfig</i> { vocab: <i class="n">257</i>, dim: <i class="n">320</i>, layers: <i class="n">2</i>, heads: <i class="n">4</i>, kv_heads: <i class="n">4</i>, head_dim: <i class="n">80</i>, ffn_dim: <i class="n">640</i> };
         <i class="k">val</i> q = device.<i class="f">queue</i>();
         <i class="c">// Token t is represented by the unit vector t, and output row v reads</i>
@@ -451,7 +448,7 @@ targets = [&quot;cuda:sm_80&quot;, &quot;rocm:gfx1100&quot;, &quot;metal&quot;, 
 <i class="c">/// `tokens` are split evenly between `seqs`: either one sequence with all</i>
 <i class="c">/// the tokens of its prompt, or several sequences with one new token each.</i>
 <i class="c">/// Their keys and values are added to `cache`.</i>
-<i class="k">pub</i> <i class="k">fn</i> <i class="f">forward</i>(m: <i class="t">Model</i>, q: <i class="t">Queue</i>, <i class="k">mut</i> cache: <i class="t">KvCache</i>, tokens: <i class="t">List</i>&lt;<i class="t">Int32</i>&gt;, seqs: <i class="t">List</i>&lt;<i class="t">SeqId</i>&gt;) -&gt; <i class="t">Tensor</i>&lt;<i class="t">Float32</i>&gt; <i class="k">fails</i> <i class="t">GpuError</i> {
+<i class="k">export</i>(<i class="k">package</i>) <i class="k">fn</i> <i class="f">forward</i>(m: <i class="t">Model</i>, q: <i class="t">Queue</i>, <i class="k">mut</i> cache: <i class="t">KvCache</i>, tokens: <i class="t">List</i>&lt;<i class="t">Int32</i>&gt;, seqs: <i class="t">List</i>&lt;<i class="t">SeqId</i>&gt;) -&gt; <i class="t">Tensor</i>&lt;<i class="t">Float32</i>&gt; <i class="k">fails</i> <i class="t">GpuError</i> {
     <i class="k">val</i> per_seq = tokens.<i class="f">len</i>() / seqs.<i class="f">len</i>();
     <i class="c">// Each sequence continues where its cached tokens end.</i>
     <i class="k">mut</i> positions: <i class="t">List</i>&lt;<i class="t">Int32</i>&gt; = [];
@@ -484,12 +481,11 @@ targets = [&quot;cuda:sm_80&quot;, &quot;rocm:gfx1100&quot;, &quot;metal&quot;, 
 <i class="k">import</i> std/gpu/ops.{<i class="t">Tensor</i>, <i class="t">QTensor</i>, <i class="t">Quant</i>, <i class="t">QuantError</i>, <i class="t">KvCache</i>, <i class="t">AttentionParams</i>, <i class="t">RopeParams</i>};
 
 <i class="c">/// The token that ends a text. Tokens 0 to 255 are the bytes of the text.</i>
-<i class="k">pub</i> <i class="k">val</i> <i class="t">END</i>: <i class="t">Int32</i> = <i class="n">256</i>;
+<i class="k">export</i>(<i class="k">package</i>) <i class="k">val</i> <i class="t">END</i>: <i class="t">Int32</i> = <i class="n">256</i>;
 
 <i class="c">/// The shape of a model, from `model.json`.</i>
 <i class="k">@derive</i>(<i class="t">Data</i>, <i class="t">Debug</i>, <i class="t">Plain</i>)
-<i class="k">@open</i>
-<i class="k">pub</i> <i class="k">struct</i> <i class="t">ModelConfig</i> {
+<i class="k">export</i>(<i class="k">package</i>) <i class="k">struct</i> <i class="t">ModelConfig</i> {
     <i class="c">/// 257: the 256 byte values, and `END`.</i>
     vocab: <i class="t">Int</i>,
     <i class="c">/// The width of the vector that represents each token.</i>
@@ -504,16 +500,15 @@ targets = [&quot;cuda:sm_80&quot;, &quot;rocm:gfx1100&quot;, &quot;metal&quot;, 
 }
 
 <i class="k">impl</i> <i class="t">ModelConfig</i> {
-    <i class="k">pub</i> <i class="k">fn</i> <i class="f">attention</i>(<i class="k">self</i>) -&gt; <i class="t">AttentionParams</i> =&gt;
+    <i class="k">fn</i> <i class="f">attention</i>(<i class="k">self</i>) -&gt; <i class="t">AttentionParams</i> =&gt;
         <i class="t">AttentionParams</i> { heads: <i class="k">self</i>.heads, kv_heads: <i class="k">self</i>.kv_heads, head_dim: <i class="k">self</i>.head_dim };
 
-    <i class="k">pub</i> <i class="k">fn</i> <i class="f">rope</i>(<i class="k">self</i>) -&gt; <i class="t">RopeParams</i> =&gt;
+    <i class="k">fn</i> <i class="f">rope</i>(<i class="k">self</i>) -&gt; <i class="t">RopeParams</i> =&gt;
         <i class="t">RopeParams</i> { dims: <i class="k">self</i>.head_dim, base: <i class="k">self</i>.rope_base, pairs: .<i class="t">Halves</i> };
 }
 
 <i class="c">/// The weights of one layer. Matrices are compressed, one output per row.</i>
-<i class="k">@open</i>
-<i class="k">pub</i> <i class="k">struct</i> <i class="t">Layer</i> {
+<i class="k">export</i>(<i class="k">package</i>) <i class="k">struct</i> <i class="t">Layer</i> {
     attn_norm: <i class="t">Tensor</i>&lt;<i class="t">Float32</i>&gt;,
     wq: <i class="t">QTensor</i>,
     wk: <i class="t">QTensor</i>,
@@ -526,8 +521,7 @@ targets = [&quot;cuda:sm_80&quot;, &quot;rocm:gfx1100&quot;, &quot;metal&quot;, 
 }
 
 <i class="c">/// A model whose weights are on the GPU.</i>
-<i class="k">@open</i>
-<i class="k">pub</i> <i class="k">struct</i> <i class="t">Model</i> {
+<i class="k">export</i>(<i class="k">package</i>) <i class="k">struct</i> <i class="t">Model</i> {
     device: <i class="t">Device</i>,
     config: <i class="t">ModelConfig</i>,
     embed: <i class="t">QTensor</i>,
@@ -538,13 +532,13 @@ targets = [&quot;cuda:sm_80&quot;, &quot;rocm:gfx1100&quot;, &quot;metal&quot;, 
 
 <i class="k">impl</i> <i class="t">Model</i> {
     <i class="c">/// Memory for the keys and values of `tokens` tokens, shared by every sequence.</i>
-    <i class="k">pub</i> <i class="k">fn</i> <i class="f">new_cache</i>(<i class="k">self</i>, tokens: <i class="t">Int</i>) -&gt; <i class="t">KvCache</i> <i class="k">fails</i> <i class="t">GpuError</i> =&gt;
+    <i class="k">fn</i> <i class="f">new_cache</i>(<i class="k">self</i>, tokens: <i class="t">Int</i>) -&gt; <i class="t">KvCache</i> <i class="k">fails</i> <i class="t">GpuError</i> =&gt;
         <i class="k">try</i> <i class="t">KvCache</i>.<i class="f">new</i>(<i class="k">self</i>.device, layers: <i class="k">self</i>.config.layers, kv_heads: <i class="k">self</i>.config.kv_heads,
             head_dim: <i class="k">self</i>.config.head_dim, max_tokens: tokens);
 }
 
 <i class="k">@derive</i>(<i class="t">Error</i>, <i class="t">Debug</i>)
-<i class="k">pub</i> <i class="k">enum</i> <i class="t">LoadError</i> {
+<i class="k">export</i>(<i class="k">package</i>) <i class="k">enum</i> <i class="t">LoadError</i> {
     @{ msg: <i class="s">&quot;the model has no tensor named </i>{name}<i class="s">&quot;</i> }
     <i class="t">Missing</i>(name: <i class="t">Str</i>),
 
@@ -587,7 +581,7 @@ targets = [&quot;cuda:sm_80&quot;, &quot;rocm:gfx1100&quot;, &quot;metal&quot;, 
     <i class="c">/// Loads a model directory: `model.json` describes the tensors, and</i>
     <i class="c">/// `weights.bin` holds them. Each tensor goes from the file to the GPU in</i>
     <i class="c">/// pieces, so the file is never held in memory.</i>
-    <i class="k">pub</i> <i class="k">fn</i> <i class="f">load</i>(<i class="k">own</i> device: <i class="t">Device</i>, dir: <i class="t">Path</i>) -&gt; <i class="t">Model</i> <i class="k">fails</i> <i class="t">LoadError</i> <i class="k">with</i> <i class="t">Fs</i> {
+    <i class="k">fn</i> <i class="f">load</i>(<i class="k">own</i> device: <i class="t">Device</i>, dir: <i class="t">Path</i>) -&gt; <i class="t">Model</i> <i class="k">fails</i> <i class="t">LoadError</i> <i class="k">with</i> <i class="t">Fs</i> {
         <i class="k">val</i> file = <i class="k">try</i> json.decode&lt;<i class="t">ModelFile</i>&gt;(<i class="k">try</i> fs.<i class="f">read_to_str</i>(dir / <i class="s">&quot;model.json&quot;</i>));
         <i class="k">val</i> c = file.config;
         <i class="k">val</i> w = <i class="t">Weights</i> { path: dir / <i class="s">&quot;weights.bin&quot;</i>, tensors: file.tensors };
@@ -718,8 +712,7 @@ targets = [&quot;cuda:sm_80&quot;, &quot;rocm:gfx1100&quot;, &quot;metal&quot;, 
 
 <i class="c">/// The body of `POST /v1/generate`.</i>
 <i class="k">@derive</i>(<i class="t">Data</i>, <i class="t">Debug</i>)
-<i class="k">@open</i>
-<i class="k">pub</i> <i class="k">struct</i> <i class="t">GenerateRequest</i> {
+<i class="k">export</i>(<i class="k">package</i>) <i class="k">struct</i> <i class="t">GenerateRequest</i> {
     prompt: <i class="t">Str</i>,
     max_tokens: <i class="t">Int</i> = <i class="n">128</i>,
     temperature: <i class="t">Float</i> = <i class="n">0.8</i>,
@@ -727,7 +720,7 @@ targets = [&quot;cuda:sm_80&quot;, &quot;rocm:gfx1100&quot;, &quot;metal&quot;, 
 }
 
 <i class="k">@derive</i>(<i class="t">Error</i>, <i class="t">Problem</i>, <i class="t">Debug</i>)
-<i class="k">pub</i> <i class="k">enum</i> <i class="t">ApiError</i> {
+<i class="k">export</i>(<i class="k">package</i>) <i class="k">enum</i> <i class="t">ApiError</i> {
     @{ status: <i class="n">422</i>, msg: <i class="s">&quot;</i>{reason}<i class="s">&quot;</i> }
     <i class="t">Invalid</i>(reason: <i class="t">Str</i>),
 
@@ -738,7 +731,7 @@ targets = [&quot;cuda:sm_80&quot;, &quot;rocm:gfx1100&quot;, &quot;metal&quot;, 
     <i class="t">ShuttingDown</i>,
 }
 
-<i class="k">pub</i> <i class="k">fn</i> <i class="f">routes</i>(<i class="k">own</i> jobs: <i class="t">Sender</i>&lt;<i class="t">Job</i>&gt;, limits: <i class="t">Limits</i>) -&gt; <i class="t">Router</i> <i class="k">with</i> <i class="t">Rand</i> {
+<i class="k">export</i>(<i class="k">package</i>) <i class="k">fn</i> <i class="f">routes</i>(<i class="k">own</i> jobs: <i class="t">Sender</i>&lt;<i class="t">Job</i>&gt;, limits: <i class="t">Limits</i>) -&gt; <i class="t">Router</i> <i class="k">with</i> <i class="t">Rand</i> {
     <i class="t">Router</i>.<i class="f">new</i>()
         .<i class="f">get</i>(<i class="s">&quot;/health&quot;</i>, <i class="k">fn</i>(_) =&gt; <i class="s">&quot;ok&quot;</i>)
         .<i class="f">post</i>(<i class="s">&quot;/v1/generate&quot;</i>, <i class="k">fn</i>(req) =&gt; <i class="k">try</i> <i class="f">generate</i>(req, jobs, limits))

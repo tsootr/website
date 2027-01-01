@@ -68,25 +68,27 @@
 <td>its module</td>
 </tr>
 <tr>
-<td><code>pub(pkg)</code></td>
+<td><code>export(package)</code></td>
 <td>its package</td>
 </tr>
 <tr>
-<td><code>pub</code></td>
+<td><code>export</code></td>
 <td>every package</td>
 </tr>
 </tbody>
 </table></div><p>Using it elsewhere is an error.</p>
-<a id="r1223"></a><h3 id="r1223-the-members-of-an-impl-have-a-visibility-of-their-own"><a href="R1223.html">R1223 The members of an <code>impl</code> have a visibility of their own</a></h3><p>Methods, functions, constants and subscripts are private by default, also when the type is <code>pub</code>.</p>
-<a id="r1224"></a><h3 id="r1224-the-members-of-a-trait-are-as-visible-as-the-trait"><a href="R1224.html">R1224 The members of a trait are as visible as the trait</a></h3><p>So <code>pub</code> can't stand before them.</p>
-<a id="r1249"></a><h3 id="r1249-a-declaration-in-a-function-has-no-pub"><a href="R1249.html">R1249 A declaration in a function has no <code>pub</code></a></h3><p>Only this function sees it.</p>
+<a id="r1223"></a><h3 id="r1223-the-members-of-an-impl-are-as-visible-as-the-type"><a href="R1223.html">R1223 The members of an <code>impl</code> are as visible as the type</a></h3><p>This is so for methods, functions, constants and subscripts. No visibility stands before them.</p>
+<a id="r1224"></a><h3 id="r1224-the-members-of-a-trait-are-as-visible-as-the-trait"><a href="R1224.html">R1224 The members of a trait are as visible as the trait</a></h3><p>No visibility and no <code>helper</code> stands before them.</p>
+<a id="r1249"></a><h3 id="r1249-a-declaration-in-a-function-has-no-visibility"><a href="R1249.html">R1249 A declaration in a function has no visibility</a></h3><p>Only this function sees it. No <code>export</code> stands before it.</p>
 <a id="r1225"></a><h3 id="r1225-an-implementation-is-visible-where-its-trait-and-its-type-are"><a href="R1225.html">R1225 An implementation is visible where its trait and its type are</a></h3><p>An implementation is visible where its trait and its type are.</p>
-<a id="r1226"></a><h3 id="r1226-a-private-method-hides-nothing-outside-its-module"><a href="R1226.html">R1226 A private method hides nothing outside its module</a></h3><p>Where it can't be seen, the method of a trait with the same name is found.</p>
-<a id="r1227"></a><h3 id="r1227-a-signature-uses-only-types-that-its-users-can-see"><a href="R1227.html">R1227 A signature uses only types that its users can see</a></h3><p>A type in the signature is at least as visible as the item. For a struct, this is about the fields that can be seen. A method counts as at most as visible as its type.</p>
-<a id="r1228"></a><h3 id="r1228-internal-leaves-a-pub-item-out-of-the-documentation"><a href="R1228.html">R1228 <code>@internal</code> leaves a <code>pub</code> item out of the documentation</a></h3><p>Its visibility doesn't change.</p>
-<a id="r1229"></a><h3 id="r1229-the-files-in-tests-see-only-what-is-pub"><a href="R1229.html">R1229 The files in <code>tests/</code> see only what is <code>pub</code></a></h3><p>The files in <code>tests/</code> see only what is <code>pub</code>.</p>
+<a id="r1226"></a><h3 id="r1226-a-helper-hides-nothing-outside-its-package"><a href="R1226.html">R1226 A <code>helper</code> hides nothing outside its package</a></h3><p>Where it can't be seen, the method of a trait with the same name is found.</p>
+<a id="r1227"></a><h3 id="r1227-a-signature-uses-only-types-that-its-users-can-see"><a href="R1227.html">R1227 A signature uses only types that its users can see</a></h3><p>A type in the signature is at least as visible as the item. A field of a struct counts where other packages can read it, so not in an <code>opaque</code> struct. A member of an <code>impl</code> counts where other packages can use it, so not with <code>helper</code>.</p>
+<a id="r1228"></a><h3 id="r1228-internal-leaves-an-export-item-out-of-the-documentation"><a href="R1228.html">R1228 <code>@internal</code> leaves an <code>export</code> item out of the documentation</a></h3><p>Its visibility doesn't change.</p>
+<a id="r1229"></a><h3 id="r1229-the-files-in-tests-see-only-what-is-export"><a href="R1229.html">R1229 The files in <code>tests/</code> see only what is <code>export</code></a></h3><p>They count as another package. So <code>readonly</code> and <code>opaque</code> hold for them, and they can't use a <code>helper</code>.</p>
 <a id="r1230"></a><h3 id="r1230-a-directory-in-tests-is-a-module-for-tests"><a href="R1230.html">R1230 A directory in <code>tests/</code> is a module for tests</a></h3><p>Its files share their names. No other module can import it.</p>
 <a id="r1231"></a><h3 id="r1231-a-directory-in-tests-with-a-tsootrtoml-is-a-package-of-its-own"><a href="R1231.html">R1231 A directory in <code>tests/</code> with a <code>tsootr.toml</code> is a package of its own</a></h3><p>A directory in <code>tests/</code> with a <code>tsootr.toml</code> is a package of its own.</p>
+<a id="r3151"></a><h3 id="r3151-helper-keeps-a-member-inside-the-package"><a href="R3151.html">R3151 <code>helper</code> keeps a member inside the package</a></h3><p>It stands before a method, a function, a constant or a subscript in an <code>impl</code> of a type with <code>export</code>. Other packages can't use this member. For them, the method of a trait with the same name is found.</p>
+<a id="r3152"></a><h3 id="r3152-where-readonly-opaque-and-helper-stand"><a href="R3152.html">R3152 Where <code>readonly</code>, <code>opaque</code> and <code>helper</code> stand</a></h3><p><code>readonly</code> and <code>opaque</code> stand between <code>export</code> and <code>struct</code>. <code>helper</code> stands before a member of an <code>impl</code> without a trait, and the type of this <code>impl</code> is <code>export</code>. On anything that other packages can't see, each of the three is an error, because it would change nothing.</p>
 <h2 id="packages">Packages</h2><a id="r1232"></a><h3 id="r1232-a-package-is-a-directory-with-tsootrtoml"><a href="R1232.html">R1232 A package is a directory with <code>tsootr.toml</code></a></h3><p>It has a library, one or more programs, or both.</p>
 <a id="r1233"></a><h3 id="r1233-the-name-of-a-package-is-a-path"><a href="R1233.html">R1233 The name of a package is a path</a></h3><p>It looks like an address: <code>github.com/acme/billing</code>.</p>
 <a id="r1234"></a><h3 id="r1234-a-build-takes-the-lowest-version-that-is-enough"><a href="R1234.html">R1234 A build takes the lowest version that is enough</a></h3><p><code>tsootr.lock</code> records the versions and the hashes of their contents.</p>

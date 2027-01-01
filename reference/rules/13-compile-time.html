@@ -74,7 +74,7 @@
 </tbody>
 </table></div><a id="r1319"></a><h3 id="r1319-what-is-a-primitive-type"><a href="R1319.html">R1319 What is a primitive type</a></h3><p>The numbers, <code>Bool</code>, <code>Char</code>, <code>Duration</code>, <code>()</code> and <code>Never</code>.</p>
 <a id="r1320"></a><h3 id="r1320-a-type-can-be-compared-and-shown"><a href="R1320.html">R1320 A <code>Type</code> can be compared and shown</a></h3><p>Two are equal when they are the same type with the same arguments. <code>Type</code> has <code>Eq</code>, <code>Copy</code>, <code>Show</code> and <code>Debug</code>, and is shown with its arguments: <code>List&lt;Int&gt;</code>.</p>
-<a id="r1321"></a><h3 id="r1321-what-a-field-can-tell"><a href="R1321.html">R1321 What a <code>Field</code> can tell</a></h3><p><code>name</code>, <code>ty</code>, <code>is_pub</code> and <code>has_default</code>. A positional field is named <code>0</code>, <code>1</code> and so on.</p>
+<a id="r1321"></a><h3 id="r1321-what-a-field-can-tell"><a href="R1321.html">R1321 What a <code>Field</code> can tell</a></h3><p><code>name</code>, <code>ty</code>, <code>is_open</code> and <code>has_default</code>. A positional field is named <code>0</code>, <code>1</code> and so on. <code>is_open</code> says whether other packages can read the field.</p>
 <a id="r1322"></a><h3 id="r1322-fdefault-gives-the-code-of-a-default-value"><a href="R1322.html">R1322 <code>f.default()</code> gives the code of a default value</a></h3><p>It panics when the field has none.</p>
 <a id="r1323"></a><h3 id="r1323-what-a-variant-can-tell"><a href="R1323.html">R1323 What a <code>Variant</code> can tell</a></h3><p><code>name</code> and <code>fields</code>. <code>v.pattern()</code> gives the code of a pattern that binds each field to its name, and positional ones to <code>_0</code>, <code>_1</code> and so on.</p>
 <a id="r1324"></a><h3 id="r1324-doc-gives-the-text-of-the-documentation"><a href="R1324.html">R1324 <code>doc()</code> gives the text of the documentation</a></h3><p>A type, a field and a variant have it. It is the text of the <code>///</code> lines without the <code>///</code> and one space, and <code>&quot;&quot;</code> without any.</p>
@@ -147,11 +147,6 @@
 <td><a href="R0520.html">R0520</a>, <a href="R0541.html">R0541</a>, <a href="R1939.html">R1939</a></td>
 </tr>
 <tr>
-<td><code>@open</code></td>
-<td>struct</td>
-<td><a href="R0513.html">R0513</a></td>
-</tr>
-<tr>
 <td><code>@tailrec</code></td>
 <td>function</td>
 <td><a href="R0409.html">R0409</a></td>
@@ -178,7 +173,7 @@
 </tr>
 <tr>
 <td><code>@internal</code></td>
-<td><code>pub</code> item</td>
+<td><code>export</code> item</td>
 <td><a href="R1228.html">R1228</a>, <a href="R1351.html">R1351</a></td>
 </tr>
 <tr>
@@ -206,7 +201,7 @@
 <a id="r1348"></a><h3 id="r1348-inline-and-cold-are-advice"><a href="R1348.html">R1348 <code>@inline</code> and <code>@cold</code> are advice</a></h3><p>They never change what a program does.</p>
 <a id="r1349"></a><h3 id="r1349-the-result-of-a-must_use-function-is-used"><a href="R1349.html">R1349 The result of a <code>@must_use</code> function is used</a></h3><p>A call as a statement is an error, also with <code>try</code> or <code>catch</code>. <code>_ = f();</code> says that the result isn't needed.</p>
 <a id="r1350"></a><h3 id="r1350-a-use-of-something-deprecated-is-reported"><a href="R1350.html">R1350 A use of something deprecated is reported</a></h3><p><code>@deprecated(&quot;text&quot;)</code> gives the text. A pattern and a struct literal aren't reported, because they have to name everything. Code that is deprecated itself isn't either.</p>
-<a id="r1351"></a><h3 id="r1351-internal-stands-only-on-something-pub"><a href="R1351.html">R1351 <code>@internal</code> stands only on something <code>pub</code></a></h3><p><code>@internal</code> stands only on something <code>pub</code>.</p>
+<a id="r1351"></a><h3 id="r1351-internal-stands-only-on-something-with-export"><a href="R1351.html">R1351 <code>@internal</code> stands only on something with <code>export</code></a></h3><p><code>@internal</code> stands only on something with <code>export</code>.</p>
 <a id="r1352"></a><h3 id="r1352-an-attribute-that-isnt-built-yet-is-an-error"><a href="R1352.html">R1352 An attribute that isn't built yet is an error</a></h3><p>An attribute that isn't built yet is an error.</p>
 <a id="r1364"></a><h3 id="r1364-a-function-for-a-gpu-has-a-mark"><a href="R1364.html">R1364 A function for a GPU has a mark</a></h3><p><code>@kernel</code> marks one that runs once for each thread of a launch, and <code>@tile_kernel</code> one that works on parts of a tensor.</p>
 <h2 id="attributes-of-derives">Attributes of derives</h2><a id="r1353"></a><h3 id="r1353-a-derive-names-its-attributes-in-attrs"><a href="R1353.html">R1353 A derive names its attributes in <code>attrs</code></a></h3><p><code>attrs { name: Type = default }</code>. One without a default is required on the struct, or on each variant.</p>

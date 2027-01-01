@@ -41,11 +41,11 @@
 <h3 id="expression-form">Expression form</h3>
 <figure class="code"><pre tabindex="0"><code><i class="k">contract</i> <i class="f">at_most_100</i>(n: <i class="t">Int</i>) = n &lt;= <i class="n">100</i>;
 <i class="k">contract</i> non_empty&lt;<i class="t">T</i>&gt;(xs: <i class="t">List</i>&lt;<i class="t">T</i>&gt;) = !xs.<i class="f">is_empty</i>();
-<i class="k">pub</i> <i class="k">contract</i> <i class="f">valid_email</i>(s: <i class="t">Str</i>) = s.<i class="f">contains</i>(<i class="s">&#x27;@&#x27;</i>) &amp;&amp; s.<i class="f">len</i>() &lt;= <i class="n">254</i>
+<i class="k">export</i> <i class="k">contract</i> <i class="f">valid_email</i>(s: <i class="t">Str</i>) = s.<i class="f">contains</i>(<i class="s">&#x27;@&#x27;</i>) &amp;&amp; s.<i class="f">len</i>() &lt;= <i class="n">254</i>
     <i class="k">else</i> <i class="s">&quot;not a valid email address: </i>{s}<i class="s">&quot;</i>;</code></pre></figure>
 <ul>
 <li>The return type is always <code>Bool</code>, and you never write it.</li>
-<li>Generics, bounds and <code>pub</code> work exactly as they do for functions.</li>
+<li>Generics, bounds and <code>export</code> work exactly as they do for functions.</li>
 <li><code>else &quot;message&quot;</code> is optional. The message is an interpolated string that can use the parameters, and it appears in the violation report.</li>
 </ul>
 <h3 id="block-form-a-list-of-clauses">Block form: a list of clauses</h3>
@@ -187,7 +187,7 @@
   values:   amount = -5
   caller:   src/api/payments.tsr:48:17  &lt;- blamed
   callee:   src/bank/account.tsr:22:8</code></pre></figure>
-<p><strong>Checking modes</strong> (<code>tsootr build --contracts=all|pub|none</code>):</p>
+<p><strong>Checking modes</strong> (<code>tsootr build --contracts=all|export|none</code>):</p>
 <div class="tw"><table><thead>
 <tr>
 <th>Mode</th>
@@ -202,9 +202,9 @@
 <td>every clause</td>
 </tr>
 <tr>
-<td><code>pub</code></td>
+<td><code>export</code></td>
 <td>nothing: on request</td>
-<td><code>requires</code> of <code>pub</code> functions (API boundaries). Everything else is compiled out</td>
+<td><code>requires</code> of <code>export</code> functions (API boundaries). Everything else is compiled out</td>
 </tr>
 <tr>
 <td><code>none</code></td>
@@ -240,7 +240,7 @@
 <td>the program prints the report and exits with code 101; in production the process supervisor restarts it</td>
 </tr>
 </tbody>
-</table></div><p><strong>1. Check untrusted input before calling.</strong> A contract on a <code>pub</code> function is a promise the <em>caller</em> must keep. Code that receives input from outside (a request, a file, a message queue) checks it first and fails with a proper error. Contracts are ordinary predicates, so the caller can test the same one:</p>
+</table></div><p><strong>1. Check untrusted input before calling.</strong> A contract on an <code>export</code> function is a promise the <em>caller</em> must keep. Code that receives input from outside (a request, a file, a message queue) checks it first and fails with a proper error. Contracts are ordinary predicates, so the caller can test the same one:</p>
 <figure class="code"><pre tabindex="0"><code><i class="k">fn</i> <i class="f">withdraw_handler</i>(req: <i class="t">Request</i>) -&gt; <i class="t">Response</i> <i class="k">fails</i> <i class="t">ApiError</i> {
     <i class="k">val</i> body = <i class="k">try</i> req.json&lt;<i class="t">WithdrawBody</i>&gt;();
     <i class="k">if</i> !<i class="f">positive</i>(body.cents) {

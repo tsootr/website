@@ -60,7 +60,7 @@ main = &quot;src/main.tsr&quot;</code></pre></figure><h2 id="src-main-tsr">src/m
 <i class="k">struct</i> <i class="t">Visit</i> { job: <i class="t">Job</i>, page: <i class="t">Result</i>&lt;<i class="t">Str</i>, <i class="t">FetchError</i>&gt; }
 
 <i class="c">/// Visits every page of the site that can be reached from `start`, each once.</i>
-<i class="k">pub</i> <i class="k">fn</i> <i class="f">crawl</i>(start: <i class="t">Url</i>, options: <i class="t">Options</i>) -&gt; <i class="t">Report</i> <i class="k">fails</i> <i class="t">FetchError</i> <i class="k">with</i> <i class="t">Clock</i>, <i class="t">Fetcher</i> {
+<i class="k">export</i>(<i class="k">package</i>) <i class="k">fn</i> <i class="f">crawl</i>(start: <i class="t">Url</i>, options: <i class="t">Options</i>) -&gt; <i class="t">Report</i> <i class="k">fails</i> <i class="t">FetchError</i> <i class="k">with</i> <i class="t">Clock</i>, <i class="t">Fetcher</i> {
     <i class="k">val</i> (jobs, todo) = channel&lt;<i class="t">Job</i>&gt;(capacity: options.workers);
     <i class="k">val</i> (done, visits) = channel&lt;<i class="t">Visit</i>&gt;(capacity: options.workers);
     <i class="k">mut</i> report = <i class="t">Report</i>.<i class="f">new</i>();
@@ -206,8 +206,7 @@ main = &quot;src/main.tsr&quot;</code></pre></figure><h2 id="src-main-tsr">src/m
     <i class="f">expect_eq</i>(<i class="f">paths</i>(report), [<i class="s">&quot;/&quot;</i>]);
     <i class="f">expect_eq</i>(site.<i class="f">visits</i>(<i class="s">&quot;/x&quot;</i>), <i class="n">0</i>);
 }</code></pre></figure><h2 id="src-crawl-options-tsr">src/crawl/options.tsr</h2><figure class="code"><pre tabindex="0"><code><i class="c">/// How to crawl.</i>
-<i class="k">@open</i>
-<i class="k">pub</i> <i class="k">struct</i> <i class="t">Options</i> {
+<i class="k">export</i>(<i class="k">package</i>) <i class="k">struct</i> <i class="t">Options</i> {
     workers: <i class="t">Int</i> = <i class="n">4</i>,
     <i class="c">/// How many links away from the start a page can be.</i>
     depth: <i class="t">Int</i> = <i class="n">3</i>,
@@ -218,7 +217,7 @@ main = &quot;src/main.tsr&quot;</code></pre></figure><h2 id="src-main-tsr">src/m
 <i class="k">import</i> ~/site.{<i class="t">FetchError</i>};
 
 <i class="c">/// What a crawl found.</i>
-<i class="k">pub</i> <i class="k">struct</i> <i class="t">Report</i> {
+<i class="k">export</i>(<i class="k">package</i>) <i class="k">struct</i> <i class="t">Report</i> {
     <i class="c">/// The pages with their titles.</i>
     pages: <i class="t">Map</i>&lt;<i class="t">Url</i>, <i class="t">Option</i>&lt;<i class="t">Str</i>&gt;&gt;,
     <i class="c">/// The pages that couldn&#x27;t be read.</i>
@@ -228,22 +227,22 @@ main = &quot;src/main.tsr&quot;</code></pre></figure><h2 id="src-main-tsr">src/m
 }
 
 <i class="k">impl</i> <i class="t">Report</i> {
-    <i class="k">pub</i> <i class="k">fn</i> <i class="f">new</i>() -&gt; <i class="t">Report</i> =&gt; <i class="t">Report</i> { pages: [:], broken: [:], links: [:] };
+    <i class="k">fn</i> <i class="f">new</i>() -&gt; <i class="t">Report</i> =&gt; <i class="t">Report</i> { pages: [:], broken: [:], links: [:] };
 
-    <i class="k">pub</i> <i class="k">fn</i> <i class="f">found</i>(<i class="k">mut</i> <i class="k">self</i>, page: <i class="t">Url</i>, title: <i class="t">Option</i>&lt;<i class="t">Str</i>&gt;) -&gt; () {
+    <i class="k">fn</i> <i class="f">found</i>(<i class="k">mut</i> <i class="k">self</i>, page: <i class="t">Url</i>, title: <i class="t">Option</i>&lt;<i class="t">Str</i>&gt;) -&gt; () {
         <i class="k">self</i>.pages.<i class="f">insert</i>(page.<i class="f">copy</i>(), title);
     }
 
-    <i class="k">pub</i> <i class="k">fn</i> <i class="f">broken</i>(<i class="k">mut</i> <i class="k">self</i>, page: <i class="t">Url</i>, error: <i class="t">FetchError</i>) -&gt; () {
+    <i class="k">fn</i> <i class="f">broken</i>(<i class="k">mut</i> <i class="k">self</i>, page: <i class="t">Url</i>, error: <i class="t">FetchError</i>) -&gt; () {
         <i class="k">self</i>.broken[page.<i class="f">copy</i>()] = error.<i class="f">copy</i>();
     }
 
-    <i class="k">pub</i> <i class="k">fn</i> <i class="f">link</i>(<i class="k">mut</i> <i class="k">self</i>, from: <i class="t">Url</i>, to: <i class="t">Url</i>) -&gt; () {
+    <i class="k">fn</i> <i class="f">link</i>(<i class="k">mut</i> <i class="k">self</i>, from: <i class="t">Url</i>, to: <i class="t">Url</i>) -&gt; () {
         <i class="k">self</i>.links.<i class="f">upsert</i>(to.<i class="f">copy</i>(), [from.<i class="f">copy</i>()], <i class="k">fn</i>(<i class="k">mut</i> all) =&gt; all.<i class="f">push</i>(from.<i class="f">copy</i>()));
     }
 
     <i class="c">/// The pages that couldn&#x27;t be read, with the pages that lead there.</i>
-    <i class="k">pub</i> <i class="k">fn</i> <i class="f">broken_links</i>(<i class="k">self</i>) -&gt; <i class="t">List</i>&lt;(<i class="t">Url</i>, <i class="t">FetchError</i>, <i class="t">List</i>&lt;<i class="t">Url</i>&gt;)&gt; {
+    <i class="k">fn</i> <i class="f">broken_links</i>(<i class="k">self</i>) -&gt; <i class="t">List</i>&lt;(<i class="t">Url</i>, <i class="t">FetchError</i>, <i class="t">List</i>&lt;<i class="t">Url</i>&gt;)&gt; {
         <i class="k">mut</i> all = [];
         <i class="k">for</i> (url, e) <i class="k">in</i> <i class="k">self</i>.broken { all.<i class="f">push</i>((url.<i class="f">copy</i>(), e.<i class="f">copy</i>(), <i class="k">self</i>.links[url] ?? [])); }
         all.<i class="f">sorted_by_key</i>(<i class="k">fn</i>((url, _, _)) =&gt; url.path)
@@ -264,10 +263,10 @@ main = &quot;src/main.tsr&quot;</code></pre></figure><h2 id="src-main-tsr">src/m
         out
     }
 }</code></pre></figure><h2 id="src-page-links-tsr">src/page/links.tsr</h2><figure class="code"><pre tabindex="0"><code><i class="c">/// The links of a page, found one at a time.</i>
-<i class="k">pub</i> <i class="k">struct</i> <i class="t">Links</i> { text: <i class="t">Str</i>, at: <i class="t">Int</i> }
+<i class="k">export</i>(<i class="k">package</i>) <i class="k">struct</i> <i class="t">Links</i> { text: <i class="t">Str</i>, at: <i class="t">Int</i> }
 
 <i class="k">impl</i> <i class="t">Links</i> {
-    <i class="k">pub</i> <i class="k">fn</i> <i class="f">of</i>(html: <i class="t">Str</i>) -&gt; <i class="t">Links</i> =&gt; <i class="t">Links</i> { text: html, at: <i class="n">0</i> };
+    <i class="k">fn</i> <i class="f">of</i>(html: <i class="t">Str</i>) -&gt; <i class="t">Links</i> =&gt; <i class="t">Links</i> { text: html, at: <i class="n">0</i> };
 
     <i class="c">/// The text up to `end`, which is skipped.</i>
     <i class="k">fn</i> <i class="f">until</i>(<i class="k">mut</i> <i class="k">self</i>, end: <i class="t">Str</i>) -&gt; <i class="t">Option</i>&lt;<i class="t">Str</i>&gt; {
@@ -288,7 +287,7 @@ main = &quot;src/main.tsr&quot;</code></pre></figure><h2 id="src-main-tsr">src/m
 }
 
 <i class="c">/// What stands between `&lt;title&gt;` and `&lt;/title&gt;`.</i>
-<i class="k">pub</i> <i class="k">fn</i> <i class="f">title</i>(html: <i class="t">Str</i>) -&gt; <i class="t">Option</i>&lt;<i class="t">Str</i>&gt; {
+<i class="k">export</i>(<i class="k">package</i>) <i class="k">fn</i> <i class="f">title</i>(html: <i class="t">Str</i>) -&gt; <i class="t">Option</i>&lt;<i class="t">Str</i>&gt; {
     <i class="k">mut</i> text = <i class="t">Links</i>.<i class="f">of</i>(html);
     <i class="k">try</i> text.<i class="f">until</i>(<i class="s">&quot;&lt;title&gt;&quot;</i>);
     text.<i class="f">until</i>(<i class="s">&quot;&lt;/title&gt;&quot;</i>)
@@ -326,10 +325,10 @@ main = &quot;src/main.tsr&quot;</code></pre></figure><h2 id="src-main-tsr">src/m
     <i class="f">expect_none</i>(<i class="f">title</i>(<i class="s">&quot;&lt;p&gt;&quot;</i>));
 }</code></pre></figure><h2 id="src-page-url-tsr">src/page/url.tsr</h2><figure class="code"><pre tabindex="0"><code><i class="c">/// An address, such as `http://site.example/a/b`. What follows `#` is left out.</i>
 <i class="k">@derive</i>(<i class="t">Copy</i>, <i class="t">Eq</i>, <i class="t">Hash</i>, <i class="t">Debug</i>)
-<i class="k">pub</i> <i class="k">struct</i> <i class="t">Url</i> {
-    <i class="k">pub</i> host: <i class="t">Str</i>,
+<i class="k">export</i>(<i class="k">package</i>) <i class="k">struct</i> <i class="t">Url</i> {
+    host: <i class="t">Str</i>,
     <i class="c">/// Starts with `/`, and has no `.` or `..` parts.</i>
-    <i class="k">pub</i> path: <i class="t">Str</i>,
+    path: <i class="t">Str</i>,
 }
 
 <i class="k">impl</i> <i class="t">Show</i> <i class="k">for</i> <i class="t">Url</i> {
@@ -338,7 +337,7 @@ main = &quot;src/main.tsr&quot;</code></pre></figure><h2 id="src-main-tsr">src/m
 
 <i class="k">impl</i> <i class="t">Url</i> {
     <i class="c">/// Reads a complete address.</i>
-    <i class="k">pub</i> <i class="k">fn</i> <i class="f">parse</i>(text: <i class="t">Str</i>) -&gt; <i class="t">Option</i>&lt;<i class="t">Url</i>&gt; {
+    <i class="k">fn</i> <i class="f">parse</i>(text: <i class="t">Str</i>) -&gt; <i class="t">Option</i>&lt;<i class="t">Url</i>&gt; {
         <i class="k">val</i> rest = <i class="k">try</i> text.<i class="f">strip_prefix</i>(<i class="s">&quot;http://&quot;</i>);
         <i class="k">val</i> (host, path) = rest.<i class="f">split_once</i>(<i class="s">&quot;/&quot;</i>) ?? (rest, <i class="s">&quot;&quot;</i>);
         <i class="k">if</i> host.<i class="f">is_empty</i>() { <i class="k">return</i> <i class="k">none</i>; }
@@ -346,7 +345,7 @@ main = &quot;src/main.tsr&quot;</code></pre></figure><h2 id="src-main-tsr">src/m
     }
 
     <i class="c">/// Where a link with this text leads from this page.</i>
-    <i class="k">pub</i> <i class="k">fn</i> <i class="f">join</i>(<i class="k">self</i>, link: <i class="t">Str</i>) -&gt; <i class="t">Option</i>&lt;<i class="t">Url</i>&gt; {
+    <i class="k">fn</i> <i class="f">join</i>(<i class="k">self</i>, link: <i class="t">Str</i>) -&gt; <i class="t">Option</i>&lt;<i class="t">Url</i>&gt; {
         <i class="k">if</i> link.<i class="f">contains</i>(<i class="s">&quot;://&quot;</i>) { <i class="k">return</i> <i class="t">Url</i>.<i class="f">parse</i>(link); }
         <i class="k">if</i> link.<i class="f">starts_with</i>(<i class="s">&quot;mailto:&quot;</i>) || link.<i class="f">starts_with</i>(<i class="s">&quot;#&quot;</i>) { <i class="k">return</i> <i class="k">none</i>; }
         <i class="k">if</i> link.<i class="f">starts_with</i>(<i class="s">&quot;/&quot;</i>) { <i class="k">return</i> <i class="t">Url</i> { host: <i class="k">self</i>.host, path: <i class="f">normal</i>(link) }; }
@@ -391,7 +390,7 @@ main = &quot;src/main.tsr&quot;</code></pre></figure><h2 id="src-main-tsr">src/m
 <i class="k">import</i> ~/page.{<i class="t">Url</i>};
 
 <i class="c">/// What a page of a `FakeSite` does.</i>
-<i class="k">pub</i> <i class="k">enum</i> <i class="t">Answer</i> {
+<i class="k">export</i>(<i class="k">package</i>) <i class="k">enum</i> <i class="t">Answer</i> {
     <i class="t">Html</i>(<i class="t">Str</i>),
     <i class="c">/// Is busy the first `times` times.</i>
     <i class="t">Flaky</i>(times: <i class="t">Int</i>, html: <i class="t">Str</i>),
@@ -401,19 +400,19 @@ main = &quot;src/main.tsr&quot;</code></pre></figure><h2 id="src-main-tsr">src/m
 }
 
 <i class="c">/// Pages in memory.</i>
-<i class="k">pub</i> <i class="k">struct</i> <i class="t">FakeSite</i> {
+<i class="k">export</i>(<i class="k">package</i>) <i class="k">struct</i> <i class="t">FakeSite</i> {
     pages: <i class="t">Map</i>&lt;<i class="t">Str</i>, <i class="t">Answer</i>&gt;,
     <i class="c">/// How often each page was asked for.</i>
     visits: <i class="t">Mutex</i>&lt;<i class="t">Map</i>&lt;<i class="t">Str</i>, <i class="t">Int</i>&gt;&gt;,
 }
 
 <i class="k">impl</i> <i class="t">FakeSite</i> {
-    <i class="k">pub</i> <i class="k">fn</i> <i class="f">new</i>(<i class="k">own</i> pages: <i class="t">Map</i>&lt;<i class="t">Str</i>, <i class="t">Answer</i>&gt;) -&gt; <i class="t">FakeSite</i> =&gt; <i class="t">FakeSite</i> {
+    <i class="k">fn</i> <i class="f">new</i>(<i class="k">own</i> pages: <i class="t">Map</i>&lt;<i class="t">Str</i>, <i class="t">Answer</i>&gt;) -&gt; <i class="t">FakeSite</i> =&gt; <i class="t">FakeSite</i> {
         pages,
         visits: <i class="t">Mutex</i>.<i class="f">new</i>([:]),
     };
 
-    <i class="k">pub</i> <i class="k">fn</i> <i class="f">visits</i>(<i class="k">self</i>, path: <i class="t">Str</i>) -&gt; <i class="t">Int</i> =&gt; <i class="k">self</i>.visits.<i class="f">lock</i>(<i class="k">fn</i>(v) =&gt; v[path] ?? <i class="n">0</i>);
+    <i class="k">fn</i> <i class="f">visits</i>(<i class="k">self</i>, path: <i class="t">Str</i>) -&gt; <i class="t">Int</i> =&gt; <i class="k">self</i>.visits.<i class="f">lock</i>(<i class="k">fn</i>(v) =&gt; v[path] ?? <i class="n">0</i>);
 }
 
 <i class="k">impl</i> <i class="t">Fetcher</i> <i class="k">for</i> <i class="t">FakeSite</i> {
@@ -436,12 +435,12 @@ main = &quot;src/main.tsr&quot;</code></pre></figure><h2 id="src-main-tsr">src/m
 }</code></pre></figure><h2 id="src-site-fetcher-tsr">src/site/fetcher.tsr</h2><figure class="code"><pre tabindex="0"><code><i class="k">import</i> ~/page.{<i class="t">Url</i>};
 
 <i class="c">/// Gets pages from somewhere.</i>
-<i class="k">pub</i> <i class="k">capability</i> <i class="k">trait</i> <i class="t">Fetcher</i> {
+<i class="k">export</i>(<i class="k">package</i>) <i class="k">capability</i> <i class="k">trait</i> <i class="t">Fetcher</i> {
     <i class="k">fn</i> <i class="f">fetch</i>(<i class="k">self</i>, url: <i class="t">Url</i>) -&gt; <i class="t">Str</i> <i class="k">fails</i> <i class="t">FetchError</i> <i class="k">with</i> <i class="t">Clock</i>;
 }
 
 <i class="k">@derive</i>(<i class="t">Error</i>, <i class="t">Copy</i>, <i class="t">Eq</i>, <i class="t">Debug</i>)
-<i class="k">pub</i> <i class="k">enum</i> <i class="t">FetchError</i> {
+<i class="k">export</i>(<i class="k">package</i>) <i class="k">enum</i> <i class="t">FetchError</i> {
     @{ msg: <i class="s">&quot;not found&quot;</i> }
     <i class="t">NotFound</i>,
     <i class="c">/// It may work the next time.</i>

@@ -42,7 +42,7 @@
 
 <i class="c">// 2. TryFrom: checking input once, at the edge of the service. After the</i>
 <i class="c">//    conversion, an `Email` value is always valid, so later code never re-checks.</i>
-<i class="c">//    In a library it would be `pub` but not `@open`: other modules can&#x27;t write</i>
+<i class="c">//    In a library it would be `export opaque`: other packages can&#x27;t write</i>
 <i class="c">//    `Email(&quot;junk&quot;)`, so `try_from` is the only way to build one.</i>
 <i class="k">@derive</i>(<i class="t">Eq</i>, <i class="t">Debug</i>)
 <i class="k">struct</i> <i class="t">Email</i>(<i class="t">Str</i>);

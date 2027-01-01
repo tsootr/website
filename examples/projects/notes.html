@@ -114,10 +114,10 @@ main = &quot;src/main.tsr&quot;</code></pre></figure><h2 id="src-main-tsr">src/m
 
 <i class="c">/// What a client sends to add a note.</i>
 <i class="k">@derive</i>(<i class="t">Data</i>)
-<i class="k">pub</i> <i class="k">struct</i> <i class="t">NewNote</i> { <i class="k">pub</i> text: <i class="t">Str</i> }
+<i class="k">export</i>(<i class="k">package</i>) <i class="k">struct</i> <i class="t">NewNote</i> { text: <i class="t">Str</i> }
 
 <i class="c">/// Everything that the service answers.</i>
-<i class="k">pub</i> <i class="k">fn</i> <i class="f">routes</i>() -&gt; <i class="t">Router</i> <i class="k">with</i> <i class="t">NoteStore</i> =&gt; <i class="t">Router</i>.<i class="f">new</i>()
+<i class="k">export</i>(<i class="k">package</i>) <i class="k">fn</i> <i class="f">routes</i>() -&gt; <i class="t">Router</i> <i class="k">with</i> <i class="t">NoteStore</i> =&gt; <i class="t">Router</i>.<i class="f">new</i>()
     .<i class="f">get</i>(<i class="s">&quot;/notes&quot;</i>, list_notes)
     .<i class="f">post</i>(<i class="s">&quot;/notes&quot;</i>, add_note)
     .<i class="f">get</i>(<i class="s">&quot;/notes/:id&quot;</i>, get_note)
@@ -170,14 +170,14 @@ main = &quot;src/main.tsr&quot;</code></pre></figure><h2 id="src-main-tsr">src/m
 <i class="k">import</i> ~/store.{<i class="t">Note</i>};
 
 <i class="c">/// The notes of a service somewhere else.</i>
-<i class="k">pub</i> <i class="k">struct</i> <i class="t">Remote</i> { client: http.<i class="t">Client</i> }
+<i class="k">export</i>(<i class="k">package</i>) <i class="k">struct</i> <i class="t">Remote</i> { client: http.<i class="t">Client</i> }
 
 <i class="k">impl</i> <i class="t">Remote</i> {
-    <i class="k">pub</i> <i class="k">fn</i> <i class="f">new</i>(url: <i class="t">Str</i>) -&gt; <i class="t">Remote</i> {
+    <i class="k">fn</i> <i class="f">new</i>(url: <i class="t">Str</i>) -&gt; <i class="t">Remote</i> {
         <i class="t">Remote</i> { client: http.<i class="t">Client</i>.<i class="f">builder</i>().<i class="f">base_url</i>(url).<i class="f">timeout</i>(<i class="n">10s</i>).<i class="f">build</i>() }
     }
 
-    <i class="k">pub</i> <i class="k">fn</i> <i class="f">add</i>(<i class="k">self</i>, text: <i class="t">Str</i>) -&gt; <i class="t">Note</i> <i class="k">fails</i> http.<i class="t">Error</i> <i class="k">with</i> <i class="t">Net</i>, <i class="t">Clock</i> {
+    <i class="k">fn</i> <i class="f">add</i>(<i class="k">self</i>, text: <i class="t">Str</i>) -&gt; <i class="t">Note</i> <i class="k">fails</i> http.<i class="t">Error</i> <i class="k">with</i> <i class="t">Net</i>, <i class="t">Clock</i> {
         <i class="k">val</i> res = <i class="k">try</i> <i class="k">self</i>.client.<i class="f">post</i>(<i class="s">&quot;/notes&quot;</i>).<i class="f">json</i>(<i class="t">NewNote</i> { text }).<i class="f">send</i>();
         <i class="k">try</i> res.<i class="f">error_for_status</i>();
         <i class="k">try</i> res.json&lt;<i class="t">Note</i>&gt;()
@@ -185,13 +185,13 @@ main = &quot;src/main.tsr&quot;</code></pre></figure><h2 id="src-main-tsr">src/m
 
     <i class="c">/// The notes that contain `text`. Reading can be repeated, so a failure</i>
     <i class="c">/// that may pass is tried again.</i>
-    <i class="k">pub</i> <i class="k">fn</i> <i class="f">list</i>(<i class="k">self</i>, text: <i class="t">Str</i>) -&gt; <i class="t">List</i>&lt;<i class="t">Note</i>&gt; <i class="k">fails</i> http.<i class="t">Error</i> <i class="k">with</i> <i class="t">Net</i>, <i class="t">Clock</i> {
+    <i class="k">fn</i> <i class="f">list</i>(<i class="k">self</i>, text: <i class="t">Str</i>) -&gt; <i class="t">List</i>&lt;<i class="t">Note</i>&gt; <i class="k">fails</i> http.<i class="t">Error</i> <i class="k">with</i> <i class="t">Net</i>, <i class="t">Clock</i> {
         <i class="k">val</i> res = <i class="k">try</i> <i class="k">self</i>.client.<i class="f">get</i>(<i class="s">&quot;/notes&quot;</i>).<i class="f">query</i>([<i class="s">&quot;q&quot;</i>: text]).<i class="f">retry</i>(<i class="n">2</i>).<i class="f">send</i>();
         <i class="k">try</i> res.<i class="f">error_for_status</i>();
         <i class="k">try</i> res.json&lt;<i class="t">List</i>&lt;<i class="t">Note</i>&gt;&gt;()
     }
 
-    <i class="k">pub</i> <i class="k">fn</i> <i class="f">remove</i>(<i class="k">self</i>, id: <i class="t">Int</i>) -&gt; () <i class="k">fails</i> http.<i class="t">Error</i> <i class="k">with</i> <i class="t">Net</i>, <i class="t">Clock</i> {
+    <i class="k">fn</i> <i class="f">remove</i>(<i class="k">self</i>, id: <i class="t">Int</i>) -&gt; () <i class="k">fails</i> http.<i class="t">Error</i> <i class="k">with</i> <i class="t">Net</i>, <i class="t">Clock</i> {
         <i class="k">val</i> res = <i class="k">try</i> <i class="k">self</i>.client.<i class="f">delete</i>(<i class="s">&quot;/notes/</i>{id}<i class="s">&quot;</i>).<i class="f">send</i>();
         <i class="k">try</i> res.<i class="f">error_for_status</i>();
     }
@@ -222,7 +222,7 @@ main = &quot;src/main.tsr&quot;</code></pre></figure><h2 id="src-main-tsr">src/m
 <i class="k">import</i> std/sync.{<i class="t">Mutex</i>};
 
 <i class="k">@derive</i>(<i class="t">Data</i>, <i class="t">Copy</i>, <i class="t">Eq</i>, <i class="t">Debug</i>)
-<i class="k">pub</i> <i class="k">struct</i> <i class="t">Note</i> { <i class="k">pub</i> id: <i class="t">Int</i>, <i class="k">pub</i> text: <i class="t">Str</i> }
+<i class="k">export</i>(<i class="k">package</i>) <i class="k">struct</i> <i class="t">Note</i> { id: <i class="t">Int</i>, text: <i class="t">Str</i> }
 
 <i class="k">impl</i> <i class="t">Show</i> <i class="k">for</i> <i class="t">Note</i> {
     <i class="k">fn</i> <i class="f">show</i>(<i class="k">self</i>) -&gt; <i class="t">Str</i> =&gt; <i class="s">&quot;</i>{<i class="k">self</i>.id}<i class="s">  </i>{<i class="k">self</i>.text}<i class="s">&quot;</i>;
@@ -230,7 +230,7 @@ main = &quot;src/main.tsr&quot;</code></pre></figure><h2 id="src-main-tsr">src/m
 
 <i class="c">/// Why the service refuses a request. `status` is the one of the response.</i>
 <i class="k">@derive</i>(<i class="t">Error</i>, <i class="t">Problem</i>, <i class="t">Eq</i>, <i class="t">Debug</i>)
-<i class="k">pub</i> <i class="k">enum</i> <i class="t">NoteError</i> {
+<i class="k">export</i>(<i class="k">package</i>) <i class="k">enum</i> <i class="t">NoteError</i> {
     @{ status: <i class="n">404</i>, msg: <i class="s">&quot;there is no note </i>{id}<i class="s">&quot;</i> }
     <i class="t">NotFound</i>(id: <i class="t">Int</i>),
 
@@ -242,7 +242,7 @@ main = &quot;src/main.tsr&quot;</code></pre></figure><h2 id="src-main-tsr">src/m
 }
 
 <i class="c">/// Where the notes are kept.</i>
-<i class="k">pub</i> <i class="k">capability</i> <i class="k">trait</i> <i class="t">NoteStore</i> {
+<i class="k">export</i>(<i class="k">package</i>) <i class="k">capability</i> <i class="k">trait</i> <i class="t">NoteStore</i> {
     <i class="k">fn</i> <i class="f">add</i>(<i class="k">self</i>, text: <i class="t">Str</i>) -&gt; <i class="t">Note</i> <i class="k">fails</i> <i class="t">NoteError</i>;
     <i class="k">fn</i> <i class="f">get</i>(<i class="k">self</i>, id: <i class="t">Int</i>) -&gt; <i class="t">Note</i> <i class="k">fails</i> <i class="t">NoteError</i>;
     <i class="k">fn</i> <i class="f">remove</i>(<i class="k">self</i>, id: <i class="t">Int</i>) -&gt; () <i class="k">fails</i> <i class="t">NoteError</i>;
@@ -253,12 +253,12 @@ main = &quot;src/main.tsr&quot;</code></pre></figure><h2 id="src-main-tsr">src/m
 <i class="k">val</i> <i class="t">MOST</i>: <i class="t">Int</i> = <i class="n">500</i>;
 
 <i class="c">/// Notes in memory: they are gone when the program ends.</i>
-<i class="k">pub</i> <i class="k">struct</i> <i class="t">MemNotes</i> { kept: <i class="t">Mutex</i>&lt;<i class="t">Kept</i>&gt; }
+<i class="k">export</i>(<i class="k">package</i>) <i class="k">struct</i> <i class="t">MemNotes</i> { kept: <i class="t">Mutex</i>&lt;<i class="t">Kept</i>&gt; }
 
 <i class="k">struct</i> <i class="t">Kept</i> { notes: <i class="t">Map</i>&lt;<i class="t">Int</i>, <i class="t">Note</i>&gt;, next: <i class="t">Int</i> }
 
 <i class="k">impl</i> <i class="t">MemNotes</i> {
-    <i class="k">pub</i> <i class="k">fn</i> <i class="f">new</i>() -&gt; <i class="t">MemNotes</i> =&gt; <i class="t">MemNotes</i> { kept: <i class="t">Mutex</i>.<i class="f">new</i>(<i class="t">Kept</i> { notes: [:], next: <i class="n">1</i> }) };
+    <i class="k">fn</i> <i class="f">new</i>() -&gt; <i class="t">MemNotes</i> =&gt; <i class="t">MemNotes</i> { kept: <i class="t">Mutex</i>.<i class="f">new</i>(<i class="t">Kept</i> { notes: [:], next: <i class="n">1</i> }) };
 }
 
 <i class="k">impl</i> <i class="t">NoteStore</i> <i class="k">for</i> <i class="t">MemNotes</i> {

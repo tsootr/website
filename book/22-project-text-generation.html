@@ -87,8 +87,7 @@ targets = [&quot;cuda:sm_80&quot;, &quot;rocm:gfx1100&quot;, &quot;metal&quot;, 
 <h2 id="the-model">The model</h2>
 <p>A model is a list of <em>layers</em> with the same structure, plus a table that turns tokens into vectors (<code>embed</code>) and a matrix that turns the last vector into scores (<code>output</code>). Each layer holds matrices of <em>weights</em>:</p>
 <figure class="code"><figcaption>src/model/model.tsr</figcaption><pre tabindex="0"><code><i class="c">/// The weights of one layer. Matrices are compressed, one output per row.</i>
-<i class="k">@open</i>
-<i class="k">pub</i> <i class="k">struct</i> <i class="t">Layer</i> {
+<i class="k">export</i>(<i class="k">package</i>) <i class="k">struct</i> <i class="t">Layer</i> {
     attn_norm: <i class="t">Tensor</i>&lt;<i class="t">Float32</i>&gt;,
     wq: <i class="t">QTensor</i>,
     wk: <i class="t">QTensor</i>,
@@ -101,8 +100,7 @@ targets = [&quot;cuda:sm_80&quot;, &quot;rocm:gfx1100&quot;, &quot;metal&quot;, 
 }
 
 <i class="c">/// A model whose weights are on the GPU.</i>
-<i class="k">@open</i>
-<i class="k">pub</i> <i class="k">struct</i> <i class="t">Model</i> {
+<i class="k">export</i>(<i class="k">package</i>) <i class="k">struct</i> <i class="t">Model</i> {
     device: <i class="t">Device</i>,
     config: <i class="t">ModelConfig</i>,
     embed: <i class="t">QTensor</i>,
@@ -147,7 +145,7 @@ targets = [&quot;cuda:sm_80&quot;, &quot;rocm:gfx1100&quot;, &quot;metal&quot;, 
 <i class="c">/// `tokens` are split evenly between `seqs`: either one sequence with all</i>
 <i class="c">/// the tokens of its prompt, or several sequences with one new token each.</i>
 <i class="c">/// Their keys and values are added to `cache`.</i>
-<i class="k">pub</i> <i class="k">fn</i> <i class="f">forward</i>(m: <i class="t">Model</i>, q: <i class="t">Queue</i>, <i class="k">mut</i> cache: <i class="t">KvCache</i>, tokens: <i class="t">List</i>&lt;<i class="t">Int32</i>&gt;, seqs: <i class="t">List</i>&lt;<i class="t">SeqId</i>&gt;) -&gt; <i class="t">Tensor</i>&lt;<i class="t">Float32</i>&gt; <i class="k">fails</i> <i class="t">GpuError</i> {
+<i class="k">export</i>(<i class="k">package</i>) <i class="k">fn</i> <i class="f">forward</i>(m: <i class="t">Model</i>, q: <i class="t">Queue</i>, <i class="k">mut</i> cache: <i class="t">KvCache</i>, tokens: <i class="t">List</i>&lt;<i class="t">Int32</i>&gt;, seqs: <i class="t">List</i>&lt;<i class="t">SeqId</i>&gt;) -&gt; <i class="t">Tensor</i>&lt;<i class="t">Float32</i>&gt; <i class="k">fails</i> <i class="t">GpuError</i> {
     <i class="k">val</i> per_seq = tokens.<i class="f">len</i>() / seqs.<i class="f">len</i>();
     <i class="c">// Each sequence continues where its cached tokens end.</i>
     <i class="k">mut</i> positions: <i class="t">List</i>&lt;<i class="t">Int32</i>&gt; = [];
@@ -189,7 +187,7 @@ targets = [&quot;cuda:sm_80&quot;, &quot;rocm:gfx1100&quot;, &quot;metal&quot;, 
     <i class="c">/// the text. It has the shape of a real model, so every operation runs,</i>
     <i class="c">/// but the outputs of its attention and feed-forward parts are zero.</i>
     <i class="c">/// For tests, and for trying the service with `model = &quot;builtin:counting&quot;`.</i>
-    <i class="k">pub</i> <i class="k">fn</i> <i class="f">counting</i>(<i class="k">own</i> device: <i class="t">Device</i>) -&gt; <i class="t">Model</i> <i class="k">fails</i> <i class="t">GpuError</i> {
+    <i class="k">fn</i> <i class="f">counting</i>(<i class="k">own</i> device: <i class="t">Device</i>) -&gt; <i class="t">Model</i> <i class="k">fails</i> <i class="t">GpuError</i> {
         <i class="k">val</i> c = <i class="t">ModelConfig</i> { vocab: <i class="n">257</i>, dim: <i class="n">320</i>, layers: <i class="n">2</i>, heads: <i class="n">4</i>, kv_heads: <i class="n">4</i>, head_dim: <i class="n">80</i>, ffn_dim: <i class="n">640</i> };
         <i class="k">val</i> q = device.<i class="f">queue</i>();
         <i class="c">// Token t is represented by the unit vector t, and output row v reads</i>
@@ -223,8 +221,7 @@ request task ──Job──►├─► channel ──► generator task ──
 request task ──Job──►┘          (owns the GPU, the      └──Piece──► request task ──► client
                                  model and the cache)</code></pre></figure>
 <figure class="code"><figcaption>src/gen/generator.tsr</figcaption><pre tabindex="0"><code><i class="c">/// One request for text, sent by an HTTP handler to the generator.</i>
-<i class="k">@open</i>
-<i class="k">pub</i> <i class="k">struct</i> <i class="t">Job</i> {
+<i class="k">export</i>(<i class="k">package</i>) <i class="k">struct</i> <i class="t">Job</i> {
     prompt: <i class="t">Bytes</i>,
     max_tokens: <i class="t">Int</i>,
     sampling: <i class="t">Sampling</i>,
@@ -238,7 +235,7 @@ request task ──Job──►┘          (owns the GPU, the      └──Pie
 <figure class="code"><figcaption>src/gen/generator.tsr</figcaption><pre tabindex="0"><code><i class="c">/// Generates the jobs that arrive on `inbox`, several at a time, until the</i>
 <i class="c">/// channel is closed. It is the only code that uses the GPU, so it decides</i>
 <i class="c">/// alone how its memory is shared.</i>
-<i class="k">pub</i> <i class="k">fn</i> <i class="f">run_generator</i>(model: <i class="t">Model</i>, inbox: <i class="t">Receiver</i>&lt;<i class="t">Job</i>&gt;, limits: <i class="t">Limits</i>) -&gt; () <i class="k">fails</i> <i class="t">GpuError</i> {
+<i class="k">export</i>(<i class="k">package</i>) <i class="k">fn</i> <i class="f">run_generator</i>(model: <i class="t">Model</i>, inbox: <i class="t">Receiver</i>&lt;<i class="t">Job</i>&gt;, limits: <i class="t">Limits</i>) -&gt; () <i class="k">fails</i> <i class="t">GpuError</i> {
     <i class="k">val</i> q = model.device.<i class="f">queue</i>();
     <i class="k">mut</i> cache = <i class="k">try</i> model.<i class="f">new_cache</i>(limits.cache_tokens);
     <i class="k">mut</i> waiting: <i class="t">List</i>&lt;<i class="t">Job</i>&gt; = [];
@@ -313,7 +310,7 @@ request task ──Job──►┘          (owns the GPU, the      └──Pie
 <figure class="code"><figcaption>src/gen/text.tsr</figcaption><pre tabindex="0"><code><i class="k">impl</i> <i class="t">Utf8Decoder</i> {
     <i class="c">/// The text that `b` completes, if any. A byte sequence that can&#x27;t be</i>
     <i class="c">/// UTF-8 becomes the replacement character &quot;\u{FFFD}&quot; (�).</i>
-    <i class="k">pub</i> <i class="k">fn</i> <i class="f">push</i>(<i class="k">mut</i> <i class="k">self</i>, b: <i class="t">Byte</i>) -&gt; <i class="t">Option</i>&lt;<i class="t">Str</i>&gt; {
+    <i class="k">fn</i> <i class="f">push</i>(<i class="k">mut</i> <i class="k">self</i>, b: <i class="t">Byte</i>) -&gt; <i class="t">Option</i>&lt;<i class="t">Str</i>&gt; {
         <i class="k">self</i>.pending.<i class="f">push</i>(b);
         <i class="k">val</i> need = <i class="f">char_len</i>(<i class="k">self</i>.pending[<i class="n">0</i>]);
         <i class="k">if</i> need &gt; <i class="n">0</i> &amp;&amp; <i class="k">self</i>.pending.<i class="f">len</i>() &lt; need {

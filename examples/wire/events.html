@@ -34,7 +34,7 @@
 <i class="c">// field 5 (`coupon`) is new.</i>
 <i class="k">@derive</i>(<i class="t">Wire</i>, <i class="t">Arbitrary</i>, <i class="t">Eq</i>, <i class="t">Debug</i>)
 @{ wire: (reserved: [<i class="n">4</i>]) }
-<i class="k">pub</i> <i class="k">struct</i> <i class="t">OrderPlaced</i> {
+<i class="k">export</i>(<i class="k">package</i>) <i class="k">struct</i> <i class="t">OrderPlaced</i> {
     <i class="k">@wire</i>(<i class="n">1</i>) id: <i class="t">Int</i>,
     <i class="k">@wire</i>(<i class="n">2</i>) customer: <i class="t">Str</i>,
     <i class="k">@wire</i>(<i class="n">3</i>) lines: <i class="t">List</i>&lt;<i class="t">Line</i>&gt;,
@@ -42,7 +42,7 @@
 }
 
 <i class="k">@derive</i>(<i class="t">Wire</i>, <i class="t">Arbitrary</i>, <i class="t">Eq</i>, <i class="t">Debug</i>)
-<i class="k">pub</i> <i class="k">struct</i> <i class="t">Line</i> {
+<i class="k">export</i>(<i class="k">package</i>) <i class="k">struct</i> <i class="t">Line</i> {
     <i class="k">@wire</i>(<i class="n">1</i>) sku: <i class="t">Str</i>,
     <i class="k">@wire</i>(<i class="n">2</i>) quantity: <i class="t">Int32</i>,
     <i class="k">@wire</i>(<i class="n">3</i>) price_cents: <i class="t">Int</i>,

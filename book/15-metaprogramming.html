@@ -68,7 +68,7 @@
 </tr>
 <tr>
 <td><code>ty.fields()</code></td>
-<td>the fields of a struct: <code>f.name</code>, <code>f.ty</code>, <code>f.is_pub</code>, <code>f.has_default</code>, and <code>f.default()</code> for the code of its default value</td>
+<td>the fields of a struct: <code>f.name</code>, <code>f.ty</code>, <code>f.is_open</code>, <code>f.has_default</code>, and <code>f.default()</code> for the code of its default value</td>
 </tr>
 <tr>
 <td><code>ty.variants()</code></td>
@@ -91,7 +91,7 @@
 <h2 id="derives">Derives</h2>
 <p>A derive is a <code>comptime</code> function that receives a type and returns an <code>impl</code> as code. Write one with <code>quote</code>:</p>
 <figure class="code"><pre tabindex="0"><code><i class="c">/// A derive that generates `fn columns() -&gt; List&lt;Str&gt;` for SQL mapping.</i>
-<i class="k">pub</i> <i class="k">derive</i> <i class="t">Columns</i>(ty: <i class="t">Type</i>) -&gt; <i class="t">Impl</i>
+<i class="k">export</i> <i class="k">derive</i> <i class="t">Columns</i>(ty: <i class="t">Type</i>) -&gt; <i class="t">Impl</i>
     attrs { column: <i class="t">Option</i>&lt;<i class="t">Str</i>&gt; = <i class="k">none</i>, skip: <i class="t">Bool</i> = <i class="k">false</i> }
 {
     <i class="k">val</i> names = ty.<i class="f">fields</i>()
@@ -166,10 +166,6 @@
 <tr>
 <td><code>@secret</code></td>
 <td>on a type: its values must not decide a branch or an index; checked by the <code>secret-branch</code> lint (<a href="../std/crypto.html#constant-time-operations">crypto</a>)</td>
-</tr>
-<tr>
-<td><code>@open</code></td>
-<td>on a <code>pub</code> struct: every field has the struct's visibility (<a href="05-structs-and-enums.html#field-visibility">05</a>)</td>
 </tr>
 <tr>
 <td><code>@deprecated(&quot;use X&quot;)</code></td>
@@ -247,7 +243,7 @@
     <i class="t">Invalid</i>(reason: <i class="t">Str</i>),
 }</code></pre></figure>
 <p><strong>A derive declares the attributes it reads</strong>, with their types and whether they are required, in an <code>attrs { … }</code> clause:</p>
-<figure class="code"><pre tabindex="0"><code><i class="k">pub</i> <i class="k">derive</i> <i class="t">Problem</i>(ty: <i class="t">Type</i>) -&gt; <i class="t">Impl</i>
+<figure class="code"><pre tabindex="0"><code><i class="k">export</i> <i class="k">derive</i> <i class="t">Problem</i>(ty: <i class="t">Type</i>) -&gt; <i class="t">Impl</i>
     attrs { status: <i class="t">Int</i> = <i class="n">500</i>, private: <i class="t">List</i>&lt;<i class="t">Field</i>&gt; = [] }
 {
     <i class="k">val</i> arms = ty.<i class="f">variants</i>().<i class="f">map</i>(<i class="k">fn</i>(v) =&gt; quote {
@@ -315,7 +311,7 @@
 }</code></pre></figure>
 <h2 id="template-literals">Template literals</h2>
 <p>A <strong>template literal</strong> is a string literal prefixed with a tag: <code>sql&quot;…&quot;</code>, <code>html&quot;…&quot;</code>, <code>url&quot;…&quot;</code>, <code>shell&quot;…&quot;</code>. The tag names a type that implements the <code>TemplateFormat</code> trait. The format decides, <strong>at compile time</strong>, how the literal's text is parsed and how each <code>{value}</code> is checked and inserted. The result is a typed value (<code>SqlTemplate</code>, <code>Html</code>, <code>Url</code>, …), never a plain <code>Str</code>, so a function that needs safe SQL or HTML can demand it in its signature.</p>
-<figure class="code"><pre tabindex="0"><code><i class="k">pub</i> <i class="k">trait</i> <i class="t">TemplateFormat</i> {
+<figure class="code"><pre tabindex="0"><code><i class="k">export</i> <i class="k">trait</i> <i class="t">TemplateFormat</i> {
     <i class="k">type</i> <i class="t">Output</i>;         <i class="c">// what a literal gives</i>
     <i class="k">type</i> <i class="t">Plan</i>;           <i class="c">// what `parse` finds out about the text</i>
     <i class="k">type</i> <i class="t">Value</i>: <i class="t">Copy</i>;    <i class="c">// what each `{value}` becomes</i>

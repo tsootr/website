@@ -27,7 +27,7 @@ impl Send for Type {}</code></pre></figure>
 <h2 id="description">Description</h2>
 <p>An address doesn't say who may use the memory, so it isn't <code>Send</code> (<a href="rules/R1925.html">R1925</a>). The author of a type can promise that it is (<a href="rules/R1926.html">R1926</a>):</p>
 <figure class="code"><pre tabindex="0"><code><i class="c">/// Pages of memory that one task fills and another one reads.</i>
-<i class="k">pub</i> <i class="k">struct</i> <i class="t">Pages</i> { first: sys.<i class="t">PtrMut</i>&lt;<i class="t">Byte</i>&gt;, count: <i class="t">Int</i> }
+<i class="k">export</i> <i class="k">opaque</i> <i class="k">struct</i> <i class="t">Pages</i> { first: sys.<i class="t">PtrMut</i>&lt;<i class="t">Byte</i>&gt;, count: <i class="t">Int</i> }
 
 <i class="c">// Safety: a `Pages` is the only owner of its memory, which any thread can</i>
 <i class="c">// give back. Only methods with `mut self` write to it.</i>

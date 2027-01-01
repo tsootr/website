@@ -290,7 +290,7 @@
 <li><code>@multiversion(levels: [&quot;x86-64-v3&quot;, &quot;x86-64-v4&quot;])</code> on a function compiles it once per listed level, plus once for the build's level. When the program starts, each such function is bound to the best version the machine supports. Calls cost the same as an ordinary call afterwards.</li>
 </ul>
 <figure class="code"><pre tabindex="0"><code><i class="k">@multiversion</i>(levels: [<i class="s">&quot;x86-64-v3&quot;</i>, <i class="s">&quot;x86-64-v4&quot;</i>])
-<i class="k">pub</i> <i class="k">fn</i> <i class="f">count_newlines</i>(data: <i class="t">Bytes</i>) -&gt; <i class="t">Int</i> =&gt; <i class="f">count_byte</i>(data, <i class="s">b&#x27;\n&#x27;</i>);
+<i class="k">export</i> <i class="k">fn</i> <i class="f">count_newlines</i>(data: <i class="t">Bytes</i>) -&gt; <i class="t">Int</i> =&gt; <i class="f">count_byte</i>(data, <i class="s">b&#x27;\n&#x27;</i>);
 
 <i class="f">println</i>(<i class="f">count_newlines</i>(<i class="s">b&quot;one\ntwo\nthree\n&quot;</i>));
 <i class="c">// Output: 3</i></code></pre></figure>

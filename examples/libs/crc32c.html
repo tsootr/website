@@ -64,11 +64,11 @@
 <i class="c">/// println(&quot;{crc32c(b&quot;123456789&quot;):08x}&quot;);</i>
 <i class="c">/// // Output: e3069283</i>
 <i class="c">/// ```</i>
-<i class="k">pub</i> <i class="k">fn</i> <i class="f">crc32c</i>(data: <i class="t">Bytes</i>) -&gt; <i class="t">UInt32</i> =&gt; <i class="f">update</i>(<i class="n">0</i>, data);
+<i class="k">export</i>(<i class="k">package</i>) <i class="k">fn</i> <i class="f">crc32c</i>(data: <i class="t">Bytes</i>) -&gt; <i class="t">UInt32</i> =&gt; <i class="f">update</i>(<i class="n">0</i>, data);
 
 <i class="c">/// Continues a CRC with more data, for data that arrives in pieces:</i>
 <i class="c">/// `update(crc32c(a), b)` is the CRC of `a` followed by `b`.</i>
-<i class="k">pub</i> <i class="k">fn</i> <i class="f">update</i>(crc: <i class="t">UInt32</i>, data: <i class="t">Bytes</i>) -&gt; <i class="t">UInt32</i> {
+<i class="k">export</i>(<i class="k">package</i>) <i class="k">fn</i> <i class="f">update</i>(crc: <i class="t">UInt32</i>, data: <i class="t">Bytes</i>) -&gt; <i class="t">UInt32</i> {
     <i class="k">mut</i> c = ~crc;
     <i class="k">val</i> full = data.<i class="f">len</i>() - data.<i class="f">len</i>() % <i class="n">4</i>;
     <i class="k">for</i> block <i class="k">in</i> data.<i class="f">slice</i>(<i class="n">0..full</i>).<i class="f">chunks_exact</i>(<i class="n">4</i>) {

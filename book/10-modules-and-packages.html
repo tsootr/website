@@ -76,7 +76,7 @@
 <p>Rules:</p>
 <ul>
 <li>Inside a package, its own modules must be imported with <code>~</code>. Importing them through the package's name is an error, and <code>tsootr fix</code> (<em>planned</em>) rewrites such imports.</li>
-<li>Black-box tests in <code>tests/</code> also use <code>~</code>. Because they live outside <code>src/</code>, they see only <code>pub</code> items, exactly like code in another package. The files of one directory in <code>tests/</code> form one module, so a helper in one of them can be used in the others.</li>
+<li>Black-box tests in <code>tests/</code> also use <code>~</code>. Because they live outside <code>src/</code>, they see only <code>export</code> items, exactly like code in another package. The files of one directory in <code>tests/</code> form one module, so a helper in one of them can be used in the others.</li>
 <li><code>~</code> never reaches outside the current package. Other packages, including other packages of the same workspace, are imported by their full name.</li>
 <li>Diagnostics write the modules of your package as you do, with <code>~</code>. Generated documentation and <code>tsootr query</code> show the full name (<code>myapp/users.find</code>), because a reader of those may be looking at several packages at once.</li>
 <li>Paths are always complete: there are no paths relative to the current file (such as &quot;the directory above this one&quot;). Renaming a file, or splitting it into several files of the same directory, never changes its imports, and the same import line means the same module in every file.</li>
@@ -104,35 +104,38 @@
 <td>the current module (all files in its directory)</td>
 </tr>
 <tr>
-<td><code>pub(pkg)</code></td>
+<td><code>export(package)</code></td>
 <td>the current package</td>
 </tr>
 <tr>
-<td><code>pub</code></td>
+<td><code>export</code></td>
 <td>everyone</td>
 </tr>
 </tbody>
-</table></div><figure class="code"><pre tabindex="0"><code><i class="k">pub</i> <i class="k">struct</i> <i class="t">User</i> {
-    <i class="k">pub</i> id: <i class="t">UserId</i>,
-    <i class="k">pub</i> name: <i class="t">Str</i>,
-    password_hash: <i class="t">Str</i>,        <i class="c">// module-private: cannot be read or set outside</i>
+</table></div><p><code>export</code> is the other side of <code>import</code>.</p>
+<figure class="code"><pre tabindex="0"><code><i class="k">export</i> <i class="k">opaque</i> <i class="k">struct</i> <i class="t">User</i> {
+    id: <i class="t">UserId</i>,
+    name: <i class="t">Str</i>,
+    password_hash: <i class="t">Str</i>,        <i class="c">// other packages can&#x27;t read or set a field of an `opaque` struct</i>
 }
 
-<i class="k">pub</i> <i class="k">fn</i> <i class="f">find</i>(id: <i class="t">UserId</i>) -&gt; <i class="t">Option</i>&lt;<i class="t">User</i>&gt; <i class="k">fails</i> <i class="t">DbError</i> <i class="k">with</i> <i class="t">Db</i> { <i class="k">try</i> <i class="t">Db</i>.<i class="f">user</i>(id) }
+<i class="k">export</i> <i class="k">fn</i> <i class="f">find</i>(id: <i class="t">UserId</i>) -&gt; <i class="t">Option</i>&lt;<i class="t">User</i>&gt; <i class="k">fails</i> <i class="t">DbError</i> <i class="k">with</i> <i class="t">Db</i> { <i class="k">try</i> <i class="t">Db</i>.<i class="f">user</i>(id) }
 <i class="k">fn</i> <i class="f">hash</i>(pw: <i class="t">Str</i>) -&gt; <i class="t">Str</i> { pw }     <i class="c">// private helper (a real one would use std/crypto)</i></code></pre></figure>
 <p>Rules:</p>
 <ul>
-<li>A <code>pub</code> function cannot expose a private type in its signature (an error that says which type).</li>
+<li>An <code>export</code> function cannot expose a private type in its signature (an error that says which type).</li>
 <li>Trait implementations have the visibility of the trait and the type together.</li>
-<li><code>@internal</code> on a <code>pub</code> item hides it from generated docs while keeping it usable. Use it for cross-package internals and treat it as a code smell.</li>
-<li>A struct field has its own visibility, private by default, even in a <code>pub</code> struct. <code>@open</code> on a struct gives every field the struct's visibility, for structs that are only data (<a href="05-structs-and-enums.html#field-visibility">05</a>).</li>
+<li><code>@internal</code> on an <code>export</code> item hides it from generated docs while keeping it usable. Use it for cross-package internals and treat it as a code smell.</li>
+<li>Fields, methods, functions and constants of a type are as visible as the type. Nothing is written before them.</li>
+<li><code>helper</code> before a member of an exported type keeps it inside the package: <code>helper fn check(self) -&gt; () { … }</code>.</li>
+<li><code>readonly</code> and <code>opaque</code> say what other packages can do with the fields of a struct (<a href="05-structs-and-enums.html#field-visibility">05</a>).</li>
 </ul>
-<p>Using a private field from another module is an error. The compiler suggests both ways out:</p>
-<figure class="code"><figcaption class="bad">Does not compile: <a href="../reference/errors/E1202.html">E1202</a></figcaption><pre tabindex="0"><code><i class="k">fn</i> <i class="f">show</i>(u: <i class="t">User</i>) -&gt; () <i class="k">with</i> <i class="t">Stdio</i> {
-    <i class="f">println</i>(u.password_hash);   <i class="c">// error[E1202]: field `password_hash` of `User` is private to module `~/users`</i>
-                                <i class="c">//   help: add `pub` to the field `password_hash`, or `@open` to the struct `User`</i>
+<p>Using a field of an <code>opaque</code> struct from another package is an error:</p>
+<figure class="code"><pre tabindex="0"><code>fn show(u: User) -&gt; () with Stdio {
+    println(u.password_hash);   // error[E1202]: field `password_hash` of `User` can&#x27;t be used here: `User` is `opaque` outside its package
+                                //   help: use a function of `User`
 }</code></pre></figure>
-<p>When a field is private on purpose, as <code>password_hash</code> is, the answer is neither: the <code>users</code> module offers a function for what the caller needs, such as <code>users.check_password(u, attempt)</code>.</p>
+<p>Its package offers a function for what the caller needs, such as <code>users.check_password(u, attempt)</code>.</p>
 <h2 id="packages">Packages</h2>
 <p>A <strong>package</strong> is a directory with a <code>tsootr.toml</code>. It is the unit of versioning and distribution. It contains one library module tree and/or one or more binaries.</p>
 <figure class="code"><pre tabindex="0"><code>[package]
@@ -169,7 +172,7 @@ targets = [&quot;cuda:sm_80&quot;, &quot;rocm:gfx1100&quot;, &quot;metal&quot;, 
 <p>A package can use another one from a directory of the same computer, for example when you split a program into libraries:</p>
 <figure class="code"><pre tabindex="0"><code>[dependencies]
 &quot;acme/shapes&quot; = { path = &quot;../shapes&quot; }</code></pre></figure>
-<p>The name is the one that the package gives itself in its own <code>tsootr.toml</code>. Its modules are imported with it: <code>import acme/shapes;</code>, or <code>import acme/shapes/round.{Circle};</code> for the directory <code>src/round/</code>. You see only what is <code>pub</code> there. Its tests stay out of your program.</p>
+<p>The name is the one that the package gives itself in its own <code>tsootr.toml</code>. Its modules are imported with it: <code>import acme/shapes;</code>, or <code>import acme/shapes/round.{Circle};</code> for the directory <code>src/round/</code>. You see only what is <code>export</code> there. Its tests stay out of your program.</p>
 <p>A package without a <code>path</code> comes from the network (<em>planned</em>):</p>
 <ul>
 <li>Packages are identified by URL-like paths (<code>github.com/acme/billing</code>), resolved through a <strong>content-addressed proxy</strong> with a transparency log (<code>tsootr.sum</code>-style hashes live in <code>tsootr.lock</code>).</li>
@@ -196,7 +199,8 @@ members = [&quot;services/*&quot;, &quot;libs/*&quot;]</code></pre></figure>
 <ul>
 <li><strong>Directory = module</strong> (Go) is the simplest mapping, and it never drifts out of sync with the file system.</li>
 <li><strong><code>~</code> for the current package</strong> keeps the package name in one place (<code>tsootr.toml</code>), so renaming a package touches no source file. The sign <code>~</code> is read as &quot;home&quot;: the package's own root. Paths are always absolute rather than relative to the current file, so an import line reads the same everywhere and survives moving files.</li>
-<li><strong>Private by default</strong> (fields and items): forgetting <code>pub</code> is a compile error with a one-word fix. Forgetting to hide something would raise no error, and once other code uses it, hiding it is a breaking change. Making the cheap mistake the likely one keeps invariants and secrets safe. Public-by-default (Kotlin) and all-public (C) were considered and rejected for this reason; <code>@open</code> keeps data-only structs as short as they would be there.</li>
+<li><strong>Items are private by default</strong>: forgetting <code>export</code> is a compile error with a one-word fix. Forgetting to hide something would raise no error, and once other code uses it, hiding it is a breaking change. Public-by-default (Kotlin) and all-public (C) were considered and rejected for this reason.</li>
+<li><strong>Members follow their type</strong>: most methods of an exported type are meant for its users, so the word stands on the few that aren't. <code>helper</code> is easy to see and easy to search for.</li>
 <li><strong>The prelude is the weakest scope.</strong> Every name you declare or import hides a prelude name with the same spelling. Making prelude names reserved was considered and rejected: each addition to the prelude would then break every program that already used the name. Libraries can't cause such clashes at all, because there are no glob imports. Rust's prelude works the same way.</li>
 <li><strong>No glob imports and no cycles</strong> make the dependency graph clear to humans, tools and AI models, and keep incremental builds fast.</li>
 <li><strong>No install-time scripts</strong> remove the largest supply-chain attack vector in npm/PyPI/crates.</li>

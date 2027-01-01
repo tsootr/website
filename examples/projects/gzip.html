@@ -67,7 +67,7 @@ libs = [&quot;libz.so.1&quot;]</code></pre></figure><h2 id="src-main-tsr">src/ma
 <i class="k">import</i> std/interop.{<i class="t">CStr</i>, <i class="t">Handle</i>, <i class="t">ZeroInside</i>};
 
 <i class="k">@derive</i>(<i class="t">Error</i>, <i class="t">Eq</i>, <i class="t">Debug</i>)
-<i class="k">pub</i> <i class="k">enum</i> <i class="t">GzError</i> {
+<i class="k">export</i>(<i class="k">package</i>) <i class="k">enum</i> <i class="t">GzError</i> {
     @{ msg: <i class="s">&quot;cannot open `</i>{path}<i class="s">`&quot;</i> }
     <i class="t">Open</i>(path: <i class="t">Path</i>),
     @{ msg: <i class="s">&quot;</i>{text}<i class="s">&quot;</i> }
@@ -88,15 +88,15 @@ libs = [&quot;libz.so.1&quot;]</code></pre></figure><h2 id="src-main-tsr">src/ma
 }
 
 <i class="c">/// Reads a compressed file. A file that isn&#x27;t compressed is read as it is.</i>
-<i class="k">pub</i> <i class="k">struct</i> <i class="t">Reader</i> { file: <i class="t">Handle</i>&lt;<i class="t">GzFile</i>&gt; }
+<i class="k">export</i>(<i class="k">package</i>) <i class="k">struct</i> <i class="t">Reader</i> { file: <i class="t">Handle</i>&lt;<i class="t">GzFile</i>&gt; }
 
 <i class="k">impl</i> <i class="t">Reader</i> {
-    <i class="k">pub</i> <i class="k">fn</i> <i class="f">open</i>(path: <i class="t">Path</i>) -&gt; <i class="t">Reader</i> <i class="k">fails</i> <i class="t">GzError</i>, <i class="t">ZeroInside</i> <i class="k">with</i> <i class="t">Fs</i> {
+    <i class="k">fn</i> <i class="f">open</i>(path: <i class="t">Path</i>) -&gt; <i class="t">Reader</i> <i class="k">fails</i> <i class="t">GzError</i>, <i class="t">ZeroInside</i> <i class="k">with</i> <i class="t">Fs</i> {
         <i class="t">Reader</i> { file: <i class="k">try</i> <i class="f">open</i>(path, <i class="s">&quot;rb&quot;</i>) }
     }
 
     <i class="c">/// The next bytes, at most `most`. There are none at the end of the file.</i>
-    <i class="k">pub</i> <i class="k">fn</i> <i class="f">read</i>(<i class="k">mut</i> <i class="k">self</i>, most: <i class="t">Int</i> = <i class="n">65536</i>) -&gt; <i class="t">Bytes</i> <i class="k">fails</i> <i class="t">GzError</i> {
+    <i class="k">fn</i> <i class="f">read</i>(<i class="k">mut</i> <i class="k">self</i>, most: <i class="t">Int</i> = <i class="n">65536</i>) -&gt; <i class="t">Bytes</i> <i class="k">fails</i> <i class="t">GzError</i> {
         <i class="k">mut</i> buf = <i class="t">BytesBuilder</i>.<i class="f">zeros</i>(most);
         <i class="k">val</i> n = <i class="f">gzread</i>(<i class="k">self</i>.file, &amp;buf);
         <i class="c">// A file that ends too early gives 0, like the end of a whole one.</i>
@@ -106,7 +106,7 @@ libs = [&quot;libz.so.1&quot;]</code></pre></figure><h2 id="src-main-tsr">src/ma
     }
 
     <i class="c">/// The rest of the file.</i>
-    <i class="k">pub</i> <i class="k">fn</i> <i class="f">read_all</i>(<i class="k">mut</i> <i class="k">self</i>) -&gt; <i class="t">Bytes</i> <i class="k">fails</i> <i class="t">GzError</i> {
+    <i class="k">fn</i> <i class="f">read_all</i>(<i class="k">mut</i> <i class="k">self</i>) -&gt; <i class="t">Bytes</i> <i class="k">fails</i> <i class="t">GzError</i> {
         <i class="k">mut</i> all = <i class="t">BytesBuilder</i>.<i class="f">new</i>();
         <i class="k">loop</i> {
             <i class="k">val</i> part = <i class="k">try</i> <i class="k">self</i>.<i class="f">read</i>();
@@ -123,12 +123,12 @@ libs = [&quot;libz.so.1&quot;]</code></pre></figure><h2 id="src-main-tsr">src/ma
 }
 
 <i class="c">/// Writes a compressed file.</i>
-<i class="k">pub</i> <i class="k">struct</i> <i class="t">Writer</i> { file: <i class="t">Option</i>&lt;<i class="t">Handle</i>&lt;<i class="t">GzFile</i>&gt;&gt; }
+<i class="k">export</i>(<i class="k">package</i>) <i class="k">struct</i> <i class="t">Writer</i> { file: <i class="t">Option</i>&lt;<i class="t">Handle</i>&lt;<i class="t">GzFile</i>&gt;&gt; }
 
 <i class="k">impl</i> <i class="t">Writer</i> {
     <i class="c">/// Replaces the file if there is one. A higher level, up to 9, takes more</i>
     <i class="c">/// time and less space.</i>
-    <i class="k">pub</i> <i class="k">fn</i> <i class="f">create</i>(path: <i class="t">Path</i>, level: <i class="t">Int</i> = <i class="n">6</i>) -&gt; <i class="t">Writer</i>
+    <i class="k">fn</i> <i class="f">create</i>(path: <i class="t">Path</i>, level: <i class="t">Int</i> = <i class="n">6</i>) -&gt; <i class="t">Writer</i>
         <i class="k">fails</i>    <i class="t">GzError</i>, <i class="t">ZeroInside</i>
         <i class="k">with</i>     <i class="t">Fs</i>
         <i class="k">requires</i> level <i class="k">in</i> <i class="n">0</i>..=<i class="n">9</i>
@@ -136,14 +136,14 @@ libs = [&quot;libz.so.1&quot;]</code></pre></figure><h2 id="src-main-tsr">src/ma
         <i class="t">Writer</i> { file: <i class="f">some</i>(<i class="k">try</i> <i class="f">open</i>(path, <i class="s">&quot;wb</i>{level}<i class="s">&quot;</i>)) }
     }
 
-    <i class="k">pub</i> <i class="k">fn</i> <i class="f">write</i>(<i class="k">mut</i> <i class="k">self</i>, data: <i class="t">Bytes</i>) -&gt; () <i class="k">fails</i> <i class="t">GzError</i> {
+    <i class="k">fn</i> <i class="f">write</i>(<i class="k">mut</i> <i class="k">self</i>, data: <i class="t">Bytes</i>) -&gt; () <i class="k">fails</i> <i class="t">GzError</i> {
         <i class="k">guard</i> <i class="k">self</i>.file <i class="k">is</i> <i class="f">some</i>(file) <i class="k">else</i> { <i class="k">return</i>; }
         <i class="k">if</i> !data.<i class="f">is_empty</i>() &amp;&amp; <i class="f">gzwrite</i>(file, data) == <i class="n">0</i> { <i class="k">try</i> <i class="f">check</i>(file); }
     }
 
     <i class="c">/// Writes what zlib still holds. Without this call `drop` does the same,</i>
     <i class="c">/// and an error stays unnoticed.</i>
-    <i class="k">pub</i> <i class="k">fn</i> <i class="f">finish</i>(<i class="k">own</i> <i class="k">self</i>) -&gt; () <i class="k">fails</i> <i class="t">GzError</i> {
+    <i class="k">fn</i> <i class="f">finish</i>(<i class="k">own</i> <i class="k">self</i>) -&gt; () <i class="k">fails</i> <i class="t">GzError</i> {
         <i class="k">guard</i> <i class="k">self</i>.file.<i class="f">take</i>() <i class="k">is</i> <i class="f">some</i>(file) <i class="k">else</i> { <i class="k">return</i>; }
         <i class="k">val</i> n = <i class="f">gzclose</i>(file);
         <i class="k">if</i> n != <i class="n">0</i> { <i class="k">fail</i> <i class="t">GzError</i>.<i class="t">Data</i>(<i class="s">&quot;error </i>{n}<i class="s"> of zlib at the end of the file&quot;</i>); }
@@ -157,7 +157,7 @@ libs = [&quot;libz.so.1&quot;]</code></pre></figure><h2 id="src-main-tsr">src/ma
 }
 
 <i class="c">/// The checksum that the format uses.</i>
-<i class="k">pub</i> <i class="k">fn</i> <i class="f">crc32</i>(data: <i class="t">Bytes</i>) -&gt; <i class="t">UInt32</i> =&gt; <i class="t">UInt32</i>(<i class="f">crc32_z</i>(<i class="n">0</i>, data));</code></pre></figure><h2 id="src-gz-gz_test-tsr">src/gz/gz_test.tsr</h2><figure class="code"><pre tabindex="0"><code><i class="k">import</i> std/fs;
+<i class="k">export</i>(<i class="k">package</i>) <i class="k">fn</i> <i class="f">crc32</i>(data: <i class="t">Bytes</i>) -&gt; <i class="t">UInt32</i> =&gt; <i class="t">UInt32</i>(<i class="f">crc32_z</i>(<i class="n">0</i>, data));</code></pre></figure><h2 id="src-gz-gz_test-tsr">src/gz/gz_test.tsr</h2><figure class="code"><pre tabindex="0"><code><i class="k">import</i> std/fs;
 <i class="k">import</i> std/fs.{<i class="t">FsError</i>, <i class="t">Path</i>};
 <i class="k">import</i> std/interop.{<i class="t">ZeroInside</i>};
 

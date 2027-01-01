@@ -19,50 +19,78 @@
 <p>The exact rules of this chapter are in the reference: <a href="../reference/index.html#types">types</a>. Error codes are explained in <a href="../reference/errors/index.html">diagnostics</a>.</p>
 </blockquote>
 <h2 id="structs">Structs</h2>
-<figure class="code"><pre tabindex="0"><code><i class="k">pub</i> <i class="k">struct</i> <i class="t">User</i> {
+<figure class="code"><pre tabindex="0"><code><i class="k">export</i> <i class="k">readonly</i> <i class="k">struct</i> <i class="t">User</i> {
     id: <i class="t">UserId</i>,
     email: <i class="t">Str</i>,
     name: <i class="t">Str</i>,
-    roles: <i class="t">List</i>&lt;<i class="t">Role</i>&gt; = [],        <i class="c">// default value</i>
-    <i class="k">pub</i> created_at: <i class="t">Time</i>,          <i class="c">// `pub`: visible outside the module</i>
+    roles: <i class="t">List</i>&lt;<i class="t">Role</i>&gt; = [],    <i class="c">// default value</i>
+    created_at: <i class="t">Time</i>,
 }</code></pre></figure>
-<p>Fields are separated by commas, with an optional trailing comma (<code>struct Point { x: Float, y: Float }</code>). The same rule applies to enum variants. Fields are private to their module by default: only code in the same module can read or set them. A <code>pub</code> field can be used from other modules only if its struct is <code>pub</code> too. A struct without <code>pub</code> can't be named outside its module at all. Visibility is covered in <a href="10-modules-and-packages.html#visibility">10</a>.</p>
+<p>Fields are separated by commas, with an optional trailing comma (<code>struct Point { x: Float, y: Float }</code>). The same rule applies to enum variants. A field has no visibility of its own: whoever can see the struct can use its fields. A struct without <code>export</code> can't be named outside its module at all. The word <code>readonly</code> limits what other packages can do, as <a href="#field-visibility">below</a>. Visibility is covered in <a href="10-modules-and-packages.html#visibility">10</a>.</p>
 <h3 id="construction">Construction</h3>
 <p>A struct is created with a <strong>literal</strong>, and every field without a default must be given:</p>
 <figure class="code"><pre tabindex="0"><code><i class="k">val</i> u = <i class="t">User</i> { id: <i class="t">UserId</i>(<i class="n">1</i>), email: <i class="s">&quot;a@b.c&quot;</i>, name: <i class="s">&quot;Ada&quot;</i>, created_at: <i class="t">Time</i>.<i class="f">now</i>() };</code></pre></figure>
 <ul>
 <li>Shorthand: <code>User { id, email, name, created_at }</code> when local variables have the same names.</li>
 <li>Update syntax: <code>User { name: &quot;Grace&quot;, ..u }</code> (moves or copies the remaining fields from <code>u</code>, using the usual rules).</li>
-<li>Outside its module, a struct with private fields can't be built with a literal. Its module provides a constructor function (by convention <code>new</code> or <code>from_…</code>) that can validate:</li>
+<li>Another package can't build a <code>readonly</code> or <code>opaque</code> struct with a literal. The package of the struct provides a constructor function (by convention <code>new</code> or <code>from_…</code>) that can validate:</li>
 </ul>
 <figure class="code"><pre tabindex="0"><code><i class="k">impl</i> <i class="t">User</i> {
-    <i class="k">pub</i> <i class="k">fn</i> <i class="f">new</i>(<i class="k">own</i> email: <i class="t">Str</i>, <i class="k">own</i> name: <i class="t">Str</i>, now: <i class="t">Time</i>) -&gt; <i class="t">Option</i>&lt;<i class="t">User</i>&gt; {
+    <i class="k">fn</i> <i class="f">new</i>(<i class="k">own</i> email: <i class="t">Str</i>, <i class="k">own</i> name: <i class="t">Str</i>, now: <i class="t">Time</i>) -&gt; <i class="t">Option</i>&lt;<i class="t">User</i>&gt; {
         <i class="k">guard</i> email.<i class="f">contains</i>(<i class="s">&#x27;@&#x27;</i>) <i class="k">else</i> { <i class="k">return</i> <i class="k">none</i>; }      <i class="c">// invalid: no user</i>
         <i class="t">User</i> { id: <i class="t">UserId</i>.<i class="f">generate</i>(), email, name, created_at: now }
     }
 }</code></pre></figure>
 <p>There are no constructors with special syntax and no destructors except <code>Drop</code> (<a href="06-memory.html#raii-and-drop">06</a>).</p>
 <h3 id="field-visibility">Field visibility</h3>
-<p>The fields of <code>User</code> are private, except <code>created_at</code>, and that is on purpose. Code in another module can't build a <code>User</code> with a literal, so every <code>User</code> it gets went through <code>User.new</code> and has an email that contains <code>@</code>. It can read <code>u.created_at</code>, but it can't read or change <code>u.email</code>.</p>
-<p>Some structs are only data: there is nothing to check, and every field is meant to be read. Writing <code>pub</code> on each field would be noise. Instead, put <code>@open</code> above the struct: every field then has the visibility of the struct. (<code>@open</code> is an <em>attribute</em>, explained in <a href="#attributes">Attributes</a> below.)</p>
-<figure class="code"><pre tabindex="0"><code><i class="k">@open</i>
-<i class="k">pub</i> <i class="k">struct</i> <i class="t">Point</i> {
+<p>Inside a package, a struct has no secrets: every module that can see it can read and change its fields. For other packages, the struct says once what they can do:</p>
+<div class="tw"><table><thead>
+<tr>
+<th>Written</th>
+<th>Read fields</th>
+<th>Change fields</th>
+<th>Build with a literal</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>export struct</code></td>
+<td>yes</td>
+<td>yes</td>
+<td>yes</td>
+</tr>
+<tr>
+<td><code>export readonly struct</code></td>
+<td>yes</td>
+<td>no</td>
+<td>no</td>
+</tr>
+<tr>
+<td><code>export opaque struct</code></td>
+<td>no</td>
+<td>no</td>
+<td>no</td>
+</tr>
+</tbody>
+</table></div><p><code>User</code> is <code>readonly</code>, and that is on purpose. Another package can't build a <code>User</code> with a literal, so every <code>User</code> it gets went through <code>User.new</code> and has an email that contains <code>@</code>. It can read <code>u.email</code>, but it can't change it.</p>
+<p>Some structs are only data, such as coordinates, settings or a parsed record. There is nothing to check, so a plain <code>export</code> is right:</p>
+<figure class="code"><pre tabindex="0"><code><i class="k">export</i> <i class="k">struct</i> <i class="t">Point</i> {
     x: <i class="t">Float</i>,
     y: <i class="t">Float</i>,
 }
 
-<i class="k">val</i> p = <i class="t">Point</i> { x: <i class="n">1.0</i>, y: <i class="n">2.0</i> };   <i class="c">// allowed in any module</i></code></pre></figure>
-<p>Use <code>@open</code> for plain data such as coordinates, settings or a parsed record. Don't use it for a type whose constructor checks something, like <code>User</code>: any module could set an open field to any value.</p>
+<i class="k">val</i> p = <i class="t">Point</i> { x: <i class="n">1.0</i>, y: <i class="n">2.0</i> };   <i class="c">// allowed in any package</i></code></pre></figure>
+<p>Use <code>opaque</code> when other packages shouldn't even know which fields there are, so that you can change them later.</p>
 <p>Rules:</p>
 <ul>
-<li><code>@open</code> only applies to a struct marked <code>pub</code> (or <code>pub(pkg)</code>, <a href="10-modules-and-packages.html#visibility">10</a>). On a private struct it would change nothing, so it is an error.</li>
-<li>The fields of an <code>@open</code> struct can't have their own <code>pub</code>. Mixing public and private fields is written without <code>@open</code>.</li>
-<li>An <code>@open</code> struct can't declare a type invariant (<a href="16-contracts.html#type-invariants">16</a>), because code in other modules could break it.</li>
+<li><code>readonly</code> and <code>opaque</code> stand only on a struct with plain <code>export</code>. Elsewhere they would change nothing, so they are an error.</li>
+<li>A struct with a type invariant (<a href="16-contracts.html#type-invariants">16</a>) and <code>export</code> is <code>readonly</code> or <code>opaque</code>, because other packages could break the invariant.</li>
+<li><code>readonly</code> is about the fields themselves. Another package can replace the whole value, and call methods with <code>mut self</code> on it.</li>
 </ul>
-<figure class="code"><figcaption class="bad">Does not compile: <a href="../reference/errors/E1203.html">E1203</a></figcaption><pre tabindex="0"><code><i class="k">@open</i>
-<i class="k">pub</i> <i class="k">struct</i> <i class="t">Point</i> {
-    <i class="k">pub</i> x: <i class="t">Float</i>,      <i class="c">// error[E1203]: field `x` of `@open` struct `Point` has its own visibility</i>
-    y: <i class="t">Float</i>,          <i class="c">//   help: remove `pub`; `@open` already makes every field `pub`</i>
+<figure class="code"><figcaption class="bad">Does not compile: <a href="../reference/errors/E1203.html">E1203</a></figcaption><pre tabindex="0"><code><i class="k">export</i> <i class="k">struct</i> <i class="t">Range</i> {           <i class="c">// error[E1203]: other packages can change the fields of `Range`, so its invariant can&#x27;t be kept</i>
+    from: <i class="t">Int</i>,                  <i class="c">//   help: write `export readonly struct Range` or `export opaque struct Range`</i>
+    to: <i class="t">Int</i>,
+    <i class="k">invariant</i> from &lt;= to,
 }</code></pre></figure>
 <p>The exact rules are in the reference: <a href="../reference/L0024.html">types</a>.</p>
 <h3 id="field-access-and-mutation">Field access and mutation</h3>
@@ -72,7 +100,7 @@ u.name = <i class="s">&quot;Ada Lovelace&quot;</i>;           <i class="c">// u 
 <i class="c">// Output: ada@example.com</i></code></pre></figure>
 <h3 id="newtypes">Newtypes</h3>
 <p>A one-field tuple struct creates a distinct type at zero cost. It is the main tool for avoiding &quot;stringly typed&quot; APIs:</p>
-<figure class="code"><pre tabindex="0"><code><i class="k">struct</i> <i class="t">UserId</i>(<i class="t">Int</i>);
+<figure class="code"><pre tabindex="0"><code><i class="k">export</i> <i class="k">struct</i> <i class="t">UserId</i>(<i class="t">Int</i>);
 
 <i class="k">fn</i> <i class="f">find</i>(id: <i class="t">UserId</i>) -&gt; <i class="t">Option</i>&lt;<i class="t">User</i>&gt; { <i class="k">none</i> }
 
@@ -81,29 +109,28 @@ _ = <i class="f">find</i>(<i class="t">UserId</i>(<i class="n">42</i>));       <
 <i class="k">val</i> raw: <i class="t">Int</i> = id.<i class="n">0</i>;        <i class="c">// the wrapped value</i></code></pre></figure>
 <p>A plain <code>Int</code> is not a <code>UserId</code>, so mixing them up is a compile error:</p>
 <figure class="code"><figcaption class="bad">Does not compile: <a href="../reference/errors/E0201.html">E0201</a></figcaption><pre tabindex="0"><code>_ = <i class="f">find</i>(<i class="n">42</i>);               <i class="c">// error[E0201]: expected `UserId`, found `Int`</i></code></pre></figure>
-<p>The field of a newtype is private to its module, like any field (<a href="#field-visibility">field visibility</a>). Positional fields can't be marked <code>pub</code>, so there are two kinds of newtype:</p>
+<p>The field of a newtype is as visible as the newtype, like any field (<a href="#field-visibility">field visibility</a>). So there are two kinds of newtype:</p>
 <ul>
 <li>
-<p><strong>A plain label</strong>, which any module may build and unwrap, is <code>@open</code>:</p>
-<figure class="code"><pre tabindex="0"><code><i class="k">@open</i>
-<i class="k">pub</i> <i class="k">struct</i> <i class="t">UserId</i>(<i class="t">Int</i>);     <i class="c">// other modules can write UserId(42) and id.0</i></code></pre></figure>
+<p><strong>A plain label</strong>, which any package may build and unwrap, has a plain <code>export</code>:</p>
+<figure class="code"><pre tabindex="0"><code><i class="k">export</i> <i class="k">struct</i> <i class="t">UserId</i>(<i class="t">Int</i>);     <i class="c">// other packages can write UserId(42) and id.0</i></code></pre></figure>
 </li>
 <li>
-<p><strong>A checked value</strong>, such as an email address, stays closed. Its module offers a function that checks the input, so every <code>Email</code> in the program is valid:</p>
-<figure class="code"><pre tabindex="0"><code><i class="k">pub</i> <i class="k">struct</i> <i class="t">Email</i>(<i class="t">Str</i>);
+<p><strong>A checked value</strong>, such as an email address, is <code>opaque</code>. Its package offers a function that checks the input, so other packages have only valid values:</p>
+<figure class="code"><pre tabindex="0"><code><i class="k">export</i> <i class="k">opaque</i> <i class="k">struct</i> <i class="t">Email</i>(<i class="t">Str</i>);
 
 <i class="k">impl</i> <i class="t">Email</i> {
-    <i class="k">pub</i> <i class="k">fn</i> <i class="f">parse</i>(s: <i class="t">Str</i>) -&gt; <i class="t">Option</i>&lt;<i class="t">Email</i>&gt; {
+    <i class="k">fn</i> <i class="f">parse</i>(s: <i class="t">Str</i>) -&gt; <i class="t">Option</i>&lt;<i class="t">Email</i>&gt; {
         <i class="k">guard</i> s.<i class="f">contains</i>(<i class="s">&#x27;@&#x27;</i>) <i class="k">else</i> { <i class="k">return</i> <i class="k">none</i>; }
         <i class="t">Email</i>(s)
     }
-    <i class="k">pub</i> <i class="k">fn</i> <i class="f">as_str</i>(<i class="k">self</i>) -&gt; <i class="t">Str</i> { <i class="k">self</i>.<i class="n">0</i> }
+    <i class="k">fn</i> <i class="f">as_str</i>(<i class="k">self</i>) -&gt; <i class="t">Str</i> { <i class="k">self</i>.<i class="n">0</i> }
 }</code></pre></figure>
 </li>
 </ul>
-<p>Another module can't skip the check:</p>
-<figure class="code"><figcaption class="bad">Does not compile: <a href="../reference/errors/E1202.html">E1202</a></figcaption><pre tabindex="0"><code><i class="k">val</i> e = <i class="t">Email</i>(<i class="s">&quot;junk&quot;</i>);      <i class="c">// error[E1202]: the field of `Email` is private to module `~/users`</i>
-                            <i class="c">//   help: add `@open` to the struct `Email`, or use a function of `~/users` such as `Email.parse`</i></code></pre></figure>
+<p>Another package can't skip the check:</p>
+<figure class="code"><pre tabindex="0"><code>val e = Email(&quot;junk&quot;);      // error[E1202]: field `0` of `Email` can&#x27;t be given here: `Email` is `opaque` outside its package
+                            //   help: use a function of `Email`, such as `Email.parse`</code></pre></figure>
 <p>A newtype can reuse the behaviour of the type it wraps with <code>@derive(Eq, Ord, Hash, Data)</code>: an <code>Email</code> compares and hashes like the <code>Str</code> inside it. A newtype over a <a href="06-memory.html#plain-types">plain</a> value, such as <code>UserId(Int)</code>, can add <code>Plain</code>, and is then copied implicitly. <code>Show</code>, the text for users, is written by hand. <code>@derive</code> is explained in <a href="#attributes-and-derive">attributes and <code>derive</code></a> below.</p>
 <h3 id="unit-and-tuple-structs">Unit and tuple structs</h3>
 <figure class="code"><pre tabindex="0"><code><i class="k">struct</i> <i class="t">Marker</i>;
@@ -326,8 +353,8 @@ _ = <i class="f">find</i>(<i class="t">UserId</i>(<i class="n">42</i>));       <
 <h2 id="design-rationale">Design rationale</h2>
 <ul>
 <li><strong>Literal construction + validating functions</strong> instead of constructors: one obvious way to create a value. Invariants live in a normal function that can fail with a typed error.</li>
-<li><strong>Private fields by default, <code>@open</code> for plain data</strong>: forgetting <code>pub</code> is a compile error that names the fix. Forgetting to hide a field would raise no error at all, and once other code reads the field it can't be hidden without breaking that code. The safe default costs one word per field, and <code>@open</code> removes even that for structs that are only data.</li>
-<li><strong>No <code>pub</code> on positional fields</strong>: a tuple whose <code>.0</code> is public and <code>.1</code> private is hard to read; that struct should name its fields. Tuple structs have one switch, <code>@open</code>, and a one-field newtype has one way to be written.</li>
+<li><strong>The package is the border</strong>: the modules of one package are written by the same people, who can change both sides at once. Hiding a field from them costs words and protects little. Another package can't be changed in this way, so that is where <code>readonly</code> and <code>opaque</code> count.</li>
+<li><strong>One word for the whole struct</strong>: a struct with public and private fields side by side is hard to read, and its users have to look at each field. <code>readonly</code> and <code>opaque</code> say it once, for named and positional fields alike.</li>
 <li><strong>Explicit derives</strong>: whether a type can be compared, hashed, serialised or copied is visible in its declaration, which matters for API stability.</li>
 <li><strong>No inheritance</strong>: shared behaviour goes in traits, shared data in embedded fields (composition).</li>
 </ul>

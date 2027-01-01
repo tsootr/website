@@ -138,7 +138,7 @@ count += <i class="t">U8x32</i>.<i class="f">load</i>(chunk, <i class="n">0</i>)
 <i class="k">val</i> <i class="t">TABLES</i>: [[<i class="t">UInt32</i>; <i class="n">256</i>]; <i class="n">4</i>] = <i class="k">comptime</i> <i class="f">make_tables</i>();
 
 <i class="c">/// Continues a CRC with more data: `update(crc32c(a), b) == crc32c(a + b)`.</i>
-<i class="k">pub</i> <i class="k">fn</i> <i class="f">update</i>(crc: <i class="t">UInt32</i>, data: <i class="t">Bytes</i>) -&gt; <i class="t">UInt32</i> {
+<i class="k">export</i> <i class="k">fn</i> <i class="f">update</i>(crc: <i class="t">UInt32</i>, data: <i class="t">Bytes</i>) -&gt; <i class="t">UInt32</i> {
     <i class="k">mut</i> c = ~crc;
     <i class="k">val</i> full = data.<i class="f">len</i>() - data.<i class="f">len</i>() % <i class="n">4</i>;
     <i class="k">for</i> block <i class="k">in</i> data.<i class="f">slice</i>(<i class="n">0..full</i>).<i class="f">chunks_exact</i>(<i class="n">4</i>) {        <i class="c">// no bounds checks: rule 1</i>

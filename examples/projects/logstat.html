@@ -33,7 +33,7 @@ main = &quot;src/main.tsr&quot;</code></pre></figure><h2 id="src-main-tsr">src/m
 <i class="c">/// logstat: summaries of the access logs of a Tsootr web service.</i>
 <i class="k">@derive</i>(<i class="t">Cli</i>, <i class="t">Eq</i>, <i class="t">Debug</i>)
 <i class="k">@cli</i>(version: <i class="s">&quot;0.1.0&quot;</i>)
-<i class="k">pub</i> <i class="k">enum</i> <i class="t">Command</i> {
+<i class="k">export</i>(<i class="k">package</i>) <i class="k">enum</i> <i class="t">Command</i> {
     <i class="c">/// Requests, errors and response times.</i>
     <i class="t">Summary</i>(<i class="t">Input</i>),
     <i class="c">/// The paths with the most requests.</i>
@@ -44,7 +44,7 @@ main = &quot;src/main.tsr&quot;</code></pre></figure><h2 id="src-main-tsr">src/m
 
 <i class="c">/// The options every command takes.</i>
 <i class="k">@derive</i>(<i class="t">Cli</i>, <i class="t">Eq</i>, <i class="t">Debug</i>)
-<i class="k">pub</i> <i class="k">struct</i> <i class="t">Input</i> {
+<i class="k">export</i>(<i class="k">package</i>) <i class="k">struct</i> <i class="t">Input</i> {
     <i class="c">/// Log files to read; standard input when none is given.</i>
     <i class="k">@cli</i>(positional) files: <i class="t">List</i>&lt;<i class="t">Path</i>&gt; = [],
     <i class="c">/// Only requests whose path starts with this.</i>
@@ -54,24 +54,24 @@ main = &quot;src/main.tsr&quot;</code></pre></figure><h2 id="src-main-tsr">src/m
 }
 
 <i class="k">@derive</i>(<i class="t">Eq</i>, <i class="t">Debug</i>)
-<i class="k">pub</i> <i class="k">enum</i> <i class="t">Format</i> { <i class="t">Table</i>, <i class="t">Json</i> }
+<i class="k">export</i>(<i class="k">package</i>) <i class="k">enum</i> <i class="t">Format</i> { <i class="t">Table</i>, <i class="t">Json</i> }
 
 <i class="k">@derive</i>(<i class="t">Cli</i>, <i class="t">Eq</i>, <i class="t">Debug</i>)
-<i class="k">pub</i> <i class="k">struct</i> <i class="t">TopArgs</i> {
+<i class="k">export</i>(<i class="k">package</i>) <i class="k">struct</i> <i class="t">TopArgs</i> {
     <i class="k">@cli</i>(flatten) input: <i class="t">Input</i>,
     <i class="c">/// How many paths to show.</i>
     <i class="k">@cli</i>(short: <i class="s">&#x27;n&#x27;</i>) limit: <i class="t">Int</i> = <i class="n">10</i>,
 }
 
 <i class="k">@derive</i>(<i class="t">Cli</i>, <i class="t">Eq</i>, <i class="t">Debug</i>)
-<i class="k">pub</i> <i class="k">struct</i> <i class="t">CheckArgs</i> {
+<i class="k">export</i>(<i class="k">package</i>) <i class="k">struct</i> <i class="t">CheckArgs</i> {
     <i class="k">@cli</i>(flatten) input: <i class="t">Input</i>,
     <i class="c">/// The largest share of failed (5xx) requests accepted, in percent.</i>
     max_errors: <i class="t">Float</i> = <i class="n">1.0</i>,
 }
 
 <i class="k">@derive</i>(<i class="t">Error</i>, <i class="t">Eq</i>, <i class="t">Debug</i>)
-<i class="k">pub</i> <i class="k">enum</i> <i class="t">ReportError</i> {
+<i class="k">export</i>(<i class="k">package</i>) <i class="k">enum</i> <i class="t">ReportError</i> {
     @{ msg: <i class="s">&quot;no requests found in the input&quot;</i> }
     <i class="t">NoRequests</i>,
 
@@ -85,7 +85,7 @@ main = &quot;src/main.tsr&quot;</code></pre></figure><h2 id="src-main-tsr">src/m
 
 <i class="c">/// Runs one command. `main` only parses the command line, so tests can</i>
 <i class="c">/// call `run` with the capabilities they choose.</i>
-<i class="k">pub</i> <i class="k">fn</i> <i class="f">run</i>(cmd: <i class="t">Command</i>) -&gt; () <i class="k">fails</i> <i class="t">Error</i> <i class="k">with</i> <i class="t">Fs</i>, <i class="t">Stdio</i> {
+<i class="k">export</i>(<i class="k">package</i>) <i class="k">fn</i> <i class="f">run</i>(cmd: <i class="t">Command</i>) -&gt; () <i class="k">fails</i> <i class="t">Error</i> <i class="k">with</i> <i class="t">Fs</i>, <i class="t">Stdio</i> {
     <i class="k">match</i> cmd {
         .<i class="t">Summary</i>(input) =&gt; {
             <i class="k">val</i> reqs = <i class="k">try</i> <i class="f">load</i>(input);
@@ -124,7 +124,7 @@ main = &quot;src/main.tsr&quot;</code></pre></figure><h2 id="src-main-tsr">src/m
 }
 
 <i class="c">/// The summary, or an error when more than `max_errors` percent of the requests failed.</i>
-<i class="k">pub</i> <i class="k">fn</i> <i class="f">check</i>(reqs: <i class="t">Requests</i>, max_errors: <i class="t">Float</i>) -&gt; <i class="t">Summary</i> <i class="k">fails</i> <i class="t">ReportError</i> {
+<i class="k">export</i>(<i class="k">package</i>) <i class="k">fn</i> <i class="f">check</i>(reqs: <i class="t">Requests</i>, max_errors: <i class="t">Float</i>) -&gt; <i class="t">Summary</i> <i class="k">fails</i> <i class="t">ReportError</i> {
     <i class="k">val</i> summary = <i class="k">try</i> <i class="f">summarize</i>(reqs);
     <i class="k">guard</i> summary.<i class="f">error_rate</i>() &lt;= max_errors <i class="k">else</i> {
         <i class="k">fail</i> .<i class="t">TooManyErrors</i>(rate: summary.<i class="f">error_rate</i>(), max: max_errors);
@@ -176,8 +176,7 @@ main = &quot;src/main.tsr&quot;</code></pre></figure><h2 id="src-main-tsr">src/m
 
 <i class="c">/// One request, read from one line of an access log.</i>
 <i class="k">@derive</i>(<i class="t">Copy</i>, <i class="t">Eq</i>, <i class="t">Debug</i>)
-<i class="k">@open</i>
-<i class="k">pub</i> <i class="k">struct</i> <i class="t">Request</i> {
+<i class="k">export</i>(<i class="k">package</i>) <i class="k">struct</i> <i class="t">Request</i> {
     method: <i class="t">Str</i>,
     path: <i class="t">Str</i>,
     status: <i class="t">Int</i>,
@@ -197,15 +196,14 @@ main = &quot;src/main.tsr&quot;</code></pre></figure><h2 id="src-main-tsr">src/m
 }
 
 <i class="c">/// The request a log line records, or `none` for any other line.</i>
-<i class="k">pub</i> <i class="k">fn</i> <i class="f">parse_line</i>(line: <i class="t">Str</i>) -&gt; <i class="t">Option</i>&lt;<i class="t">Request</i>&gt; {
+<i class="k">export</i>(<i class="k">package</i>) <i class="k">fn</i> <i class="f">parse_line</i>(line: <i class="t">Str</i>) -&gt; <i class="t">Option</i>&lt;<i class="t">Request</i>&gt; {
     <i class="k">val</i> l = json.decode&lt;<i class="t">Line</i>&gt;(line) <i class="k">catch</i> { _ =&gt; <i class="k">return</i> <i class="k">none</i> };
     <i class="k">guard</i> l.msg == <i class="s">&quot;request&quot;</i> <i class="k">else</i> { <i class="k">return</i> <i class="k">none</i>; }
     <i class="t">Request</i> { method: l.method, path: l.path, status: l.status, duration_ms: l.duration_ms }
 }
 
 <i class="c">/// The requests found in the inputs, and how many lines weren&#x27;t requests.</i>
-<i class="k">@open</i>
-<i class="k">pub</i> <i class="k">struct</i> <i class="t">Requests</i> {
+<i class="k">export</i>(<i class="k">package</i>) <i class="k">struct</i> <i class="t">Requests</i> {
     items: <i class="t">List</i>&lt;<i class="t">Request</i>&gt;,
     skipped: <i class="t">Int</i>,
 }
@@ -222,7 +220,7 @@ main = &quot;src/main.tsr&quot;</code></pre></figure><h2 id="src-main-tsr">src/m
 
 <i class="c">/// Reads every file in order, or standard input when `files` is empty.</i>
 <i class="c">/// Lines are read one at a time, so a file never has to fit in memory as text.</i>
-<i class="k">pub</i> <i class="k">fn</i> <i class="f">read</i>(files: <i class="t">List</i>&lt;<i class="t">Path</i>&gt;) -&gt; <i class="t">Requests</i> <i class="k">fails</i> <i class="t">FsError</i>, <i class="t">IoError</i>, <i class="t">Utf8Error</i> <i class="k">with</i> <i class="t">Fs</i>, <i class="t">Stdio</i> {
+<i class="k">export</i>(<i class="k">package</i>) <i class="k">fn</i> <i class="f">read</i>(files: <i class="t">List</i>&lt;<i class="t">Path</i>&gt;) -&gt; <i class="t">Requests</i> <i class="k">fails</i> <i class="t">FsError</i>, <i class="t">IoError</i>, <i class="t">Utf8Error</i> <i class="k">with</i> <i class="t">Fs</i>, <i class="t">Stdio</i> {
     <i class="k">mut</i> out = <i class="t">Requests</i> { items: [], skipped: <i class="n">0</i> };
     <i class="k">if</i> files.<i class="f">is_empty</i>() {
         <i class="k">mut</i> input = io.<i class="f">stdin</i>();
@@ -317,7 +315,7 @@ main = &quot;src/main.tsr&quot;</code></pre></figure><h2 id="src-main-tsr">src/m
 }</code></pre></figure><h2 id="src-report-print-tsr">src/report/print.tsr</h2><figure class="code"><pre tabindex="0"><code><i class="k">import</i> std/term;
 <i class="k">import</i> std/term.{<i class="t">Table</i>};
 
-<i class="k">pub</i> <i class="k">fn</i> <i class="f">print_summary</i>(s: <i class="t">Summary</i>, skipped: <i class="t">Int</i>) -&gt; () <i class="k">with</i> <i class="t">Stdio</i> {
+<i class="k">export</i>(<i class="k">package</i>) <i class="k">fn</i> <i class="f">print_summary</i>(s: <i class="t">Summary</i>, skipped: <i class="t">Int</i>) -&gt; () <i class="k">with</i> <i class="t">Stdio</i> {
     <i class="k">val</i> errors = <i class="s">&quot;</i>{s.errors}<i class="s"> (</i>{s.<i class="f">error_rate</i>():.<i class="n">1</i>}<i class="s"> %)&quot;</i>;
     term.<i class="f">println</i>(<i class="s">term&quot;requests  </i>{s.requests}<i class="s">&quot;</i>);
     term.<i class="f">println</i>(<i class="s">term&quot;errors    </i>{<i class="k">if</i> s.errors == <i class="n">0</i> { errors.<i class="f">green</i>() } <i class="k">else</i> { errors.<i class="f">red</i>() }}<i class="s">&quot;</i>);
@@ -328,7 +326,7 @@ main = &quot;src/main.tsr&quot;</code></pre></figure><h2 id="src-main-tsr">src/m
     }
 }
 
-<i class="k">pub</i> <i class="k">fn</i> <i class="f">print_top</i>(rows: <i class="t">List</i>&lt;<i class="t">PathStats</i>&gt;) -&gt; () <i class="k">with</i> <i class="t">Stdio</i> {
+<i class="k">export</i>(<i class="k">package</i>) <i class="k">fn</i> <i class="f">print_top</i>(rows: <i class="t">List</i>&lt;<i class="t">PathStats</i>&gt;) -&gt; () <i class="k">with</i> <i class="t">Stdio</i> {
     <i class="k">mut</i> t = <i class="t">Table</i>.<i class="f">new</i>([<i class="s">&quot;Path&quot;</i>, <i class="s">&quot;Requests&quot;</i>, <i class="s">&quot;Errors&quot;</i>, <i class="s">&quot;p95 ms&quot;</i>])
         .<i class="f">align</i>(<i class="n">1</i>, .<i class="t">Right</i>).<i class="f">align</i>(<i class="n">2</i>, .<i class="t">Right</i>).<i class="f">align</i>(<i class="n">3</i>, .<i class="t">Right</i>)
         .<i class="f">max_width</i>(<i class="n">0</i>, <i class="n">60</i>);
@@ -341,8 +339,7 @@ main = &quot;src/main.tsr&quot;</code></pre></figure><h2 id="src-main-tsr">src/m
 
 <i class="c">/// The numbers `logstat summary` prints.</i>
 <i class="k">@derive</i>(<i class="t">Data</i>, <i class="t">Eq</i>, <i class="t">Debug</i>)
-<i class="k">@open</i>
-<i class="k">pub</i> <i class="k">struct</i> <i class="t">Summary</i> {
+<i class="k">export</i>(<i class="k">package</i>) <i class="k">struct</i> <i class="t">Summary</i> {
     requests: <i class="t">Int</i>,
     <i class="c">/// Requests answered with a `5xx` status: the service failed.</i>
     errors: <i class="t">Int</i>,
@@ -355,10 +352,10 @@ main = &quot;src/main.tsr&quot;</code></pre></figure><h2 id="src-main-tsr">src/m
 
 <i class="k">impl</i> <i class="t">Summary</i> {
     <i class="c">/// The share of failed requests, in percent.</i>
-    <i class="k">pub</i> <i class="k">fn</i> <i class="f">error_rate</i>(<i class="k">self</i>) -&gt; <i class="t">Float</i> =&gt; <i class="n">100.0</i> * <i class="t">Float</i>(<i class="k">self</i>.errors) / <i class="t">Float</i>(<i class="k">self</i>.requests);
+    <i class="k">fn</i> <i class="f">error_rate</i>(<i class="k">self</i>) -&gt; <i class="t">Float</i> =&gt; <i class="n">100.0</i> * <i class="t">Float</i>(<i class="k">self</i>.errors) / <i class="t">Float</i>(<i class="k">self</i>.requests);
 }
 
-<i class="k">pub</i> <i class="k">fn</i> <i class="f">summarize</i>(reqs: <i class="t">List</i>&lt;<i class="t">Request</i>&gt;) -&gt; <i class="t">Summary</i> <i class="k">fails</i> stats.<i class="t">EmptyInput</i> {
+<i class="k">export</i>(<i class="k">package</i>) <i class="k">fn</i> <i class="f">summarize</i>(reqs: <i class="t">List</i>&lt;<i class="t">Request</i>&gt;) -&gt; <i class="t">Summary</i> <i class="k">fails</i> stats.<i class="t">EmptyInput</i> {
     <i class="k">val</i> times = reqs.<i class="f">map</i>(<i class="k">fn</i>(r) =&gt; r.duration_ms);
     <i class="k">mut</i> by_class: <i class="t">Map</i>&lt;<i class="t">Str</i>, <i class="t">Int</i>&gt; = [<i class="s">&quot;2xx&quot;</i>: <i class="n">0</i>, <i class="s">&quot;3xx&quot;</i>: <i class="n">0</i>, <i class="s">&quot;4xx&quot;</i>: <i class="n">0</i>, <i class="s">&quot;5xx&quot;</i>: <i class="n">0</i>];
     <i class="k">for</i> r <i class="k">in</i> reqs {
@@ -377,8 +374,7 @@ main = &quot;src/main.tsr&quot;</code></pre></figure><h2 id="src-main-tsr">src/m
 
 <i class="c">/// One row of `logstat top`.</i>
 <i class="k">@derive</i>(<i class="t">Data</i>, <i class="t">Eq</i>, <i class="t">Debug</i>)
-<i class="k">@open</i>
-<i class="k">pub</i> <i class="k">struct</i> <i class="t">PathStats</i> {
+<i class="k">export</i>(<i class="k">package</i>) <i class="k">struct</i> <i class="t">PathStats</i> {
     path: <i class="t">Str</i>,
     requests: <i class="t">Int</i>,
     errors: <i class="t">Int</i>,
@@ -386,7 +382,7 @@ main = &quot;src/main.tsr&quot;</code></pre></figure><h2 id="src-main-tsr">src/m
 }
 
 <i class="c">/// The `limit` paths with the most requests, the busiest first.</i>
-<i class="k">pub</i> <i class="k">fn</i> <i class="f">top_paths</i>(reqs: <i class="t">List</i>&lt;<i class="t">Request</i>&gt;, limit: <i class="t">Int</i>) -&gt; <i class="t">List</i>&lt;<i class="t">PathStats</i>&gt; {
+<i class="k">export</i>(<i class="k">package</i>) <i class="k">fn</i> <i class="f">top_paths</i>(reqs: <i class="t">List</i>&lt;<i class="t">Request</i>&gt;, limit: <i class="t">Int</i>) -&gt; <i class="t">List</i>&lt;<i class="t">PathStats</i>&gt; {
     <i class="k">mut</i> rows: <i class="t">List</i>&lt;<i class="t">PathStats</i>&gt; = [];
     <i class="k">for</i> (path, group) <i class="k">in</i> reqs.<i class="f">group_by</i>(<i class="k">fn</i>(r) =&gt; r.path) {
         rows.<i class="f">push</i>(<i class="t">PathStats</i> {

@@ -42,125 +42,125 @@ code = true</code></pre></figure><h2 id="src-device-device-tsr">src/device/devic
 }
 
 <i class="k">@repr</i>(<i class="t">C</i>)
-<i class="k">pub</i> <i class="k">struct</i> <i class="t">Register8</i> { raw: <i class="t">UInt8</i> }
+<i class="k">export</i> <i class="k">opaque</i> <i class="k">struct</i> <i class="t">Register8</i> { raw: <i class="t">UInt8</i> }
 
 <i class="k">impl</i> <i class="t">Register8</i> {
-    <i class="k">pub</i> <i class="k">fn</i> <i class="f">get</i>(<i class="k">mut</i> <i class="k">self</i>) -&gt; <i class="t">UInt8</i> =&gt; <i class="f">read</i>(&amp;<i class="k">self</i>.raw);
+    <i class="k">fn</i> <i class="f">get</i>(<i class="k">mut</i> <i class="k">self</i>) -&gt; <i class="t">UInt8</i> =&gt; <i class="f">read</i>(&amp;<i class="k">self</i>.raw);
 
-    <i class="k">pub</i> <i class="k">fn</i> <i class="f">set</i>(<i class="k">mut</i> <i class="k">self</i>, x: <i class="t">UInt8</i>) -&gt; () {
+    <i class="k">fn</i> <i class="f">set</i>(<i class="k">mut</i> <i class="k">self</i>, x: <i class="t">UInt8</i>) -&gt; () {
         <i class="f">write</i>(&amp;<i class="k">self</i>.raw, x);
     }
 }
 
 <i class="k">@repr</i>(<i class="t">C</i>)
-<i class="k">pub</i> <i class="k">struct</i> <i class="t">ReadOnly8</i> { raw: <i class="t">UInt8</i> }
+<i class="k">export</i> <i class="k">opaque</i> <i class="k">struct</i> <i class="t">ReadOnly8</i> { raw: <i class="t">UInt8</i> }
 
 <i class="k">impl</i> <i class="t">ReadOnly8</i> {
-    <i class="k">pub</i> <i class="k">fn</i> <i class="f">get</i>(<i class="k">mut</i> <i class="k">self</i>) -&gt; <i class="t">UInt8</i> =&gt; <i class="f">read</i>(&amp;<i class="k">self</i>.raw);
+    <i class="k">fn</i> <i class="f">get</i>(<i class="k">mut</i> <i class="k">self</i>) -&gt; <i class="t">UInt8</i> =&gt; <i class="f">read</i>(&amp;<i class="k">self</i>.raw);
 }
 
 <i class="k">@repr</i>(<i class="t">C</i>)
-<i class="k">pub</i> <i class="k">struct</i> <i class="t">WriteOnly8</i> { raw: <i class="t">UInt8</i> }
+<i class="k">export</i> <i class="k">opaque</i> <i class="k">struct</i> <i class="t">WriteOnly8</i> { raw: <i class="t">UInt8</i> }
 
 <i class="k">impl</i> <i class="t">WriteOnly8</i> {
-    <i class="k">pub</i> <i class="k">fn</i> <i class="f">set</i>(<i class="k">mut</i> <i class="k">self</i>, x: <i class="t">UInt8</i>) -&gt; () {
+    <i class="k">fn</i> <i class="f">set</i>(<i class="k">mut</i> <i class="k">self</i>, x: <i class="t">UInt8</i>) -&gt; () {
         <i class="f">write</i>(&amp;<i class="k">self</i>.raw, x);
     }
 }
 
 <i class="k">@repr</i>(<i class="t">C</i>)
-<i class="k">pub</i> <i class="k">struct</i> <i class="t">Register16</i> { raw: <i class="t">UInt16</i> }
+<i class="k">export</i> <i class="k">opaque</i> <i class="k">struct</i> <i class="t">Register16</i> { raw: <i class="t">UInt16</i> }
 
 <i class="k">impl</i> <i class="t">Register16</i> {
-    <i class="k">pub</i> <i class="k">fn</i> <i class="f">get</i>(<i class="k">mut</i> <i class="k">self</i>) -&gt; <i class="t">UInt16</i> =&gt; <i class="f">read</i>(&amp;<i class="k">self</i>.raw);
+    <i class="k">fn</i> <i class="f">get</i>(<i class="k">mut</i> <i class="k">self</i>) -&gt; <i class="t">UInt16</i> =&gt; <i class="f">read</i>(&amp;<i class="k">self</i>.raw);
 
-    <i class="k">pub</i> <i class="k">fn</i> <i class="f">set</i>(<i class="k">mut</i> <i class="k">self</i>, x: <i class="t">UInt16</i>) -&gt; () {
+    <i class="k">fn</i> <i class="f">set</i>(<i class="k">mut</i> <i class="k">self</i>, x: <i class="t">UInt16</i>) -&gt; () {
         <i class="f">write</i>(&amp;<i class="k">self</i>.raw, x);
     }
 }
 
 <i class="k">@repr</i>(<i class="t">C</i>)
-<i class="k">pub</i> <i class="k">struct</i> <i class="t">ReadOnly16</i> { raw: <i class="t">UInt16</i> }
+<i class="k">export</i> <i class="k">opaque</i> <i class="k">struct</i> <i class="t">ReadOnly16</i> { raw: <i class="t">UInt16</i> }
 
 <i class="k">impl</i> <i class="t">ReadOnly16</i> {
-    <i class="k">pub</i> <i class="k">fn</i> <i class="f">get</i>(<i class="k">mut</i> <i class="k">self</i>) -&gt; <i class="t">UInt16</i> =&gt; <i class="f">read</i>(&amp;<i class="k">self</i>.raw);
+    <i class="k">fn</i> <i class="f">get</i>(<i class="k">mut</i> <i class="k">self</i>) -&gt; <i class="t">UInt16</i> =&gt; <i class="f">read</i>(&amp;<i class="k">self</i>.raw);
 }
 
 <i class="k">@repr</i>(<i class="t">C</i>)
-<i class="k">pub</i> <i class="k">struct</i> <i class="t">WriteOnly16</i> { raw: <i class="t">UInt16</i> }
+<i class="k">export</i> <i class="k">opaque</i> <i class="k">struct</i> <i class="t">WriteOnly16</i> { raw: <i class="t">UInt16</i> }
 
 <i class="k">impl</i> <i class="t">WriteOnly16</i> {
-    <i class="k">pub</i> <i class="k">fn</i> <i class="f">set</i>(<i class="k">mut</i> <i class="k">self</i>, x: <i class="t">UInt16</i>) -&gt; () {
+    <i class="k">fn</i> <i class="f">set</i>(<i class="k">mut</i> <i class="k">self</i>, x: <i class="t">UInt16</i>) -&gt; () {
         <i class="f">write</i>(&amp;<i class="k">self</i>.raw, x);
     }
 }
 
 <i class="k">@repr</i>(<i class="t">C</i>)
-<i class="k">pub</i> <i class="k">struct</i> <i class="t">Register32</i> { raw: <i class="t">UInt32</i> }
+<i class="k">export</i> <i class="k">opaque</i> <i class="k">struct</i> <i class="t">Register32</i> { raw: <i class="t">UInt32</i> }
 
 <i class="k">impl</i> <i class="t">Register32</i> {
-    <i class="k">pub</i> <i class="k">fn</i> <i class="f">get</i>(<i class="k">mut</i> <i class="k">self</i>) -&gt; <i class="t">UInt32</i> =&gt; <i class="f">read</i>(&amp;<i class="k">self</i>.raw);
+    <i class="k">fn</i> <i class="f">get</i>(<i class="k">mut</i> <i class="k">self</i>) -&gt; <i class="t">UInt32</i> =&gt; <i class="f">read</i>(&amp;<i class="k">self</i>.raw);
 
-    <i class="k">pub</i> <i class="k">fn</i> <i class="f">set</i>(<i class="k">mut</i> <i class="k">self</i>, x: <i class="t">UInt32</i>) -&gt; () {
+    <i class="k">fn</i> <i class="f">set</i>(<i class="k">mut</i> <i class="k">self</i>, x: <i class="t">UInt32</i>) -&gt; () {
         <i class="f">write</i>(&amp;<i class="k">self</i>.raw, x);
     }
 }
 
 <i class="k">@repr</i>(<i class="t">C</i>)
-<i class="k">pub</i> <i class="k">struct</i> <i class="t">ReadOnly32</i> { raw: <i class="t">UInt32</i> }
+<i class="k">export</i> <i class="k">opaque</i> <i class="k">struct</i> <i class="t">ReadOnly32</i> { raw: <i class="t">UInt32</i> }
 
 <i class="k">impl</i> <i class="t">ReadOnly32</i> {
-    <i class="k">pub</i> <i class="k">fn</i> <i class="f">get</i>(<i class="k">mut</i> <i class="k">self</i>) -&gt; <i class="t">UInt32</i> =&gt; <i class="f">read</i>(&amp;<i class="k">self</i>.raw);
+    <i class="k">fn</i> <i class="f">get</i>(<i class="k">mut</i> <i class="k">self</i>) -&gt; <i class="t">UInt32</i> =&gt; <i class="f">read</i>(&amp;<i class="k">self</i>.raw);
 }
 
 <i class="k">@repr</i>(<i class="t">C</i>)
-<i class="k">pub</i> <i class="k">struct</i> <i class="t">WriteOnly32</i> { raw: <i class="t">UInt32</i> }
+<i class="k">export</i> <i class="k">opaque</i> <i class="k">struct</i> <i class="t">WriteOnly32</i> { raw: <i class="t">UInt32</i> }
 
 <i class="k">impl</i> <i class="t">WriteOnly32</i> {
-    <i class="k">pub</i> <i class="k">fn</i> <i class="f">set</i>(<i class="k">mut</i> <i class="k">self</i>, x: <i class="t">UInt32</i>) -&gt; () {
+    <i class="k">fn</i> <i class="f">set</i>(<i class="k">mut</i> <i class="k">self</i>, x: <i class="t">UInt32</i>) -&gt; () {
         <i class="f">write</i>(&amp;<i class="k">self</i>.raw, x);
     }
 }
 
 <i class="k">@repr</i>(<i class="t">C</i>)
-<i class="k">pub</i> <i class="k">struct</i> <i class="t">Register64</i> { raw: <i class="t">UInt</i> }
+<i class="k">export</i> <i class="k">opaque</i> <i class="k">struct</i> <i class="t">Register64</i> { raw: <i class="t">UInt</i> }
 
 <i class="k">impl</i> <i class="t">Register64</i> {
-    <i class="k">pub</i> <i class="k">fn</i> <i class="f">get</i>(<i class="k">mut</i> <i class="k">self</i>) -&gt; <i class="t">UInt</i> =&gt; <i class="f">read</i>(&amp;<i class="k">self</i>.raw);
+    <i class="k">fn</i> <i class="f">get</i>(<i class="k">mut</i> <i class="k">self</i>) -&gt; <i class="t">UInt</i> =&gt; <i class="f">read</i>(&amp;<i class="k">self</i>.raw);
 
-    <i class="k">pub</i> <i class="k">fn</i> <i class="f">set</i>(<i class="k">mut</i> <i class="k">self</i>, x: <i class="t">UInt</i>) -&gt; () {
+    <i class="k">fn</i> <i class="f">set</i>(<i class="k">mut</i> <i class="k">self</i>, x: <i class="t">UInt</i>) -&gt; () {
         <i class="f">write</i>(&amp;<i class="k">self</i>.raw, x);
     }
 }
 
 <i class="k">@repr</i>(<i class="t">C</i>)
-<i class="k">pub</i> <i class="k">struct</i> <i class="t">ReadOnly64</i> { raw: <i class="t">UInt</i> }
+<i class="k">export</i> <i class="k">opaque</i> <i class="k">struct</i> <i class="t">ReadOnly64</i> { raw: <i class="t">UInt</i> }
 
 <i class="k">impl</i> <i class="t">ReadOnly64</i> {
-    <i class="k">pub</i> <i class="k">fn</i> <i class="f">get</i>(<i class="k">mut</i> <i class="k">self</i>) -&gt; <i class="t">UInt</i> =&gt; <i class="f">read</i>(&amp;<i class="k">self</i>.raw);
+    <i class="k">fn</i> <i class="f">get</i>(<i class="k">mut</i> <i class="k">self</i>) -&gt; <i class="t">UInt</i> =&gt; <i class="f">read</i>(&amp;<i class="k">self</i>.raw);
 }
 
 <i class="k">@repr</i>(<i class="t">C</i>)
-<i class="k">pub</i> <i class="k">struct</i> <i class="t">WriteOnly64</i> { raw: <i class="t">UInt</i> }
+<i class="k">export</i> <i class="k">opaque</i> <i class="k">struct</i> <i class="t">WriteOnly64</i> { raw: <i class="t">UInt</i> }
 
 <i class="k">impl</i> <i class="t">WriteOnly64</i> {
-    <i class="k">pub</i> <i class="k">fn</i> <i class="f">set</i>(<i class="k">mut</i> <i class="k">self</i>, x: <i class="t">UInt</i>) -&gt; () {
+    <i class="k">fn</i> <i class="f">set</i>(<i class="k">mut</i> <i class="k">self</i>, x: <i class="t">UInt</i>) -&gt; () {
         <i class="f">write</i>(&amp;<i class="k">self</i>.raw, x);
     }
 }
 
 <i class="c">/// Where a device is. The registers of a `D` are lent from here.</i>
-<i class="k">pub</i> <i class="k">struct</i> <i class="t">Device</i>&lt;<i class="t">D</i>&gt; { at: <i class="t">UInt</i> }
+<i class="k">export</i> <i class="k">opaque</i> <i class="k">struct</i> <i class="t">Device</i>&lt;<i class="t">D</i>&gt; { at: <i class="t">UInt</i> }
 
 <i class="k">impl</i>&lt;<i class="t">D</i>&gt; <i class="t">Device</i>&lt;<i class="t">D</i>&gt; {
     <i class="c">/// Safety: a device with the registers of `D` is at this address as long as</i>
     <i class="c">/// the program runs, without a cache, and no other `Device` is there. What it</i>
     <i class="c">/// can be told to do changes no memory that belongs to something else.</i>
     <i class="k">@system</i>
-    <i class="k">pub</i> <i class="k">fn</i> <i class="f">at</i>(address: <i class="t">UInt</i>) -&gt; <i class="t">Device</i>&lt;<i class="t">D</i>&gt; =&gt; <i class="t">Device</i> { at: address };
+    <i class="k">fn</i> <i class="f">at</i>(address: <i class="t">UInt</i>) -&gt; <i class="t">Device</i>&lt;<i class="t">D</i>&gt; =&gt; <i class="t">Device</i> { at: address };
 
     <i class="k">@no_alloc</i>
-    <i class="k">pub</i> <i class="k">fn</i> lend&lt;<i class="t">R</i>, <i class="t">E</i>: <i class="t">Error</i>&gt;(<i class="k">mut</i> <i class="k">self</i>, f: <i class="k">fn</i>(<i class="k">mut</i> <i class="t">D</i>) -&gt; <i class="t">R</i> <i class="k">fails</i> <i class="t">E</i>) -&gt; <i class="t">R</i> <i class="k">fails</i> <i class="t">E</i> {
+    <i class="k">fn</i> lend&lt;<i class="t">R</i>, <i class="t">E</i>: <i class="t">Error</i>&gt;(<i class="k">mut</i> <i class="k">self</i>, f: <i class="k">fn</i>(<i class="k">mut</i> <i class="t">D</i>) -&gt; <i class="t">R</i> <i class="k">fails</i> <i class="t">E</i>) -&gt; <i class="t">R</i> <i class="k">fails</i> <i class="t">E</i> {
         <i class="c">// Safety: whoever made this value answers for the address, and `self` is</i>
         <i class="c">// lent as long as the registers are.</i>
         <i class="k">@system</i> { <i class="k">try</i> sys.<i class="f">lend_at</i>(sys.<i class="t">PtrMut</i>&lt;<i class="t">D</i>&gt;.<i class="f">at</i>(<i class="k">self</i>.at), f) }
@@ -168,54 +168,54 @@ code = true</code></pre></figure><h2 id="src-device-device-tsr">src/device/devic
 }
 
 <i class="c">/// A port of the processor with 8 bits.</i>
-<i class="k">pub</i> <i class="k">struct</i> <i class="t">Port8</i> { number: <i class="t">UInt16</i> }
+<i class="k">export</i> <i class="k">opaque</i> <i class="k">struct</i> <i class="t">Port8</i> { number: <i class="t">UInt16</i> }
 
 <i class="k">impl</i> <i class="t">Port8</i> {
     <i class="c">/// Safety: a device has this port, and allows every read and write. None of</i>
     <i class="c">/// them changes memory that belongs to something else.</i>
     <i class="k">@system</i>
-    <i class="k">pub</i> <i class="k">fn</i> <i class="f">at</i>(number: <i class="t">UInt16</i>) -&gt; <i class="t">Port8</i> =&gt; <i class="t">Port8</i> { number };
+    <i class="k">fn</i> <i class="f">at</i>(number: <i class="t">UInt16</i>) -&gt; <i class="t">Port8</i> =&gt; <i class="t">Port8</i> { number };
 
     <i class="c">// Safety: whoever made this value answers for the port.</i>
-    <i class="k">pub</i> <i class="k">fn</i> <i class="f">get</i>(<i class="k">mut</i> <i class="k">self</i>) -&gt; <i class="t">UInt8</i> =&gt; <i class="k">@system</i> { sys.port_read&lt;<i class="t">UInt8</i>&gt;(<i class="k">self</i>.number) };
+    <i class="k">fn</i> <i class="f">get</i>(<i class="k">mut</i> <i class="k">self</i>) -&gt; <i class="t">UInt8</i> =&gt; <i class="k">@system</i> { sys.port_read&lt;<i class="t">UInt8</i>&gt;(<i class="k">self</i>.number) };
 
-    <i class="k">pub</i> <i class="k">fn</i> <i class="f">set</i>(<i class="k">mut</i> <i class="k">self</i>, x: <i class="t">UInt8</i>) -&gt; () {
+    <i class="k">fn</i> <i class="f">set</i>(<i class="k">mut</i> <i class="k">self</i>, x: <i class="t">UInt8</i>) -&gt; () {
         <i class="c">// Safety: as for `get`.</i>
         <i class="k">@system</i> { sys.port_write&lt;<i class="t">UInt8</i>&gt;(<i class="k">self</i>.number, x); }
     }
 }
 
 <i class="c">/// A port of the processor with 16 bits.</i>
-<i class="k">pub</i> <i class="k">struct</i> <i class="t">Port16</i> { number: <i class="t">UInt16</i> }
+<i class="k">export</i> <i class="k">opaque</i> <i class="k">struct</i> <i class="t">Port16</i> { number: <i class="t">UInt16</i> }
 
 <i class="k">impl</i> <i class="t">Port16</i> {
     <i class="c">/// Safety: a device has this port, and allows every read and write. None of</i>
     <i class="c">/// them changes memory that belongs to something else.</i>
     <i class="k">@system</i>
-    <i class="k">pub</i> <i class="k">fn</i> <i class="f">at</i>(number: <i class="t">UInt16</i>) -&gt; <i class="t">Port16</i> =&gt; <i class="t">Port16</i> { number };
+    <i class="k">fn</i> <i class="f">at</i>(number: <i class="t">UInt16</i>) -&gt; <i class="t">Port16</i> =&gt; <i class="t">Port16</i> { number };
 
     <i class="c">// Safety: whoever made this value answers for the port.</i>
-    <i class="k">pub</i> <i class="k">fn</i> <i class="f">get</i>(<i class="k">mut</i> <i class="k">self</i>) -&gt; <i class="t">UInt16</i> =&gt; <i class="k">@system</i> { sys.port_read&lt;<i class="t">UInt16</i>&gt;(<i class="k">self</i>.number) };
+    <i class="k">fn</i> <i class="f">get</i>(<i class="k">mut</i> <i class="k">self</i>) -&gt; <i class="t">UInt16</i> =&gt; <i class="k">@system</i> { sys.port_read&lt;<i class="t">UInt16</i>&gt;(<i class="k">self</i>.number) };
 
-    <i class="k">pub</i> <i class="k">fn</i> <i class="f">set</i>(<i class="k">mut</i> <i class="k">self</i>, x: <i class="t">UInt16</i>) -&gt; () {
+    <i class="k">fn</i> <i class="f">set</i>(<i class="k">mut</i> <i class="k">self</i>, x: <i class="t">UInt16</i>) -&gt; () {
         <i class="c">// Safety: as for `get`.</i>
         <i class="k">@system</i> { sys.port_write&lt;<i class="t">UInt16</i>&gt;(<i class="k">self</i>.number, x); }
     }
 }
 
 <i class="c">/// A port of the processor with 32 bits.</i>
-<i class="k">pub</i> <i class="k">struct</i> <i class="t">Port32</i> { number: <i class="t">UInt16</i> }
+<i class="k">export</i> <i class="k">opaque</i> <i class="k">struct</i> <i class="t">Port32</i> { number: <i class="t">UInt16</i> }
 
 <i class="k">impl</i> <i class="t">Port32</i> {
     <i class="c">/// Safety: a device has this port, and allows every read and write. None of</i>
     <i class="c">/// them changes memory that belongs to something else.</i>
     <i class="k">@system</i>
-    <i class="k">pub</i> <i class="k">fn</i> <i class="f">at</i>(number: <i class="t">UInt16</i>) -&gt; <i class="t">Port32</i> =&gt; <i class="t">Port32</i> { number };
+    <i class="k">fn</i> <i class="f">at</i>(number: <i class="t">UInt16</i>) -&gt; <i class="t">Port32</i> =&gt; <i class="t">Port32</i> { number };
 
     <i class="c">// Safety: whoever made this value answers for the port.</i>
-    <i class="k">pub</i> <i class="k">fn</i> <i class="f">get</i>(<i class="k">mut</i> <i class="k">self</i>) -&gt; <i class="t">UInt32</i> =&gt; <i class="k">@system</i> { sys.port_read&lt;<i class="t">UInt32</i>&gt;(<i class="k">self</i>.number) };
+    <i class="k">fn</i> <i class="f">get</i>(<i class="k">mut</i> <i class="k">self</i>) -&gt; <i class="t">UInt32</i> =&gt; <i class="k">@system</i> { sys.port_read&lt;<i class="t">UInt32</i>&gt;(<i class="k">self</i>.number) };
 
-    <i class="k">pub</i> <i class="k">fn</i> <i class="f">set</i>(<i class="k">mut</i> <i class="k">self</i>, x: <i class="t">UInt32</i>) -&gt; () {
+    <i class="k">fn</i> <i class="f">set</i>(<i class="k">mut</i> <i class="k">self</i>, x: <i class="t">UInt32</i>) -&gt; () {
         <i class="c">// Safety: as for `get`.</i>
         <i class="k">@system</i> { sys.port_write&lt;<i class="t">UInt32</i>&gt;(<i class="k">self</i>.number, x); }
     }
@@ -260,13 +260,13 @@ code = true</code></pre></figure><h2 id="src-device-device-tsr">src/device/devic
 <i class="k">import</i> ~/once.{<i class="t">Held</i>, <i class="t">Locks</i>, locks, <i class="t">Single</i>};
 
 <i class="c">/// How many flows a program can have besides the first one, for each `T`.</i>
-<i class="k">pub</i> <i class="k">val</i> <i class="t">MOST</i>: <i class="t">Int</i> = <i class="n">16</i>;
+<i class="k">export</i> <i class="k">val</i> <i class="t">MOST</i>: <i class="t">Int</i> = <i class="n">16</i>;
 
 <i class="c">/// With the first one.</i>
 <i class="k">val</i> <i class="t">PLACES</i>: <i class="t">Int</i> = <i class="t">MOST</i> + <i class="n">1</i>;
 
 <i class="c">/// The size of each stack.</i>
-<i class="k">pub</i> <i class="k">val</i> <i class="t">STACK</i>: <i class="t">Int</i> = <i class="n">32768</i>;
+<i class="k">export</i> <i class="k">val</i> <i class="t">STACK</i>: <i class="t">Int</i> = <i class="n">32768</i>;
 
 <i class="c">/// The part of a stack below its limit, which the runtime uses.</i>
 <i class="k">val</i> <i class="t">REST</i>: <i class="t">Int</i> = <i class="n">8192</i>;
@@ -274,7 +274,7 @@ code = true</code></pre></figure><h2 id="src-device-device-tsr">src/device/devic
 <i class="c">/// The number of a flow whose lock is that of `T`. 0 is the one that started</i>
 <i class="c">/// the program.</i>
 <i class="k">@derive</i>(<i class="t">Plain</i>)
-<i class="k">pub</i> <i class="k">struct</i> <i class="t">Flow</i>&lt;<i class="t">T</i>&gt; { at: <i class="t">Int</i>, age: <i class="t">Int</i> }
+<i class="k">export</i> <i class="k">opaque</i> <i class="k">struct</i> <i class="t">Flow</i>&lt;<i class="t">T</i>&gt; { at: <i class="t">Int</i>, age: <i class="t">Int</i> }
 
 <i class="k">impl</i>&lt;<i class="t">T</i>&gt; <i class="t">Eq</i> <i class="k">for</i> <i class="t">Flow</i>&lt;<i class="t">T</i>&gt; {
     <i class="k">fn</i> <i class="f">eq</i>(<i class="k">self</i>, other: <i class="t">Flow</i>&lt;<i class="t">T</i>&gt;) -&gt; <i class="t">Bool</i> =&gt; <i class="k">self</i>.at == other.at &amp;&amp; <i class="k">self</i>.age == other.age;
@@ -335,7 +335,7 @@ code = true</code></pre></figure><h2 id="src-device-device-tsr">src/device/devic
 <i class="k">impl</i>&lt;<i class="t">T</i>: <i class="t">Single</i>&gt; <i class="t">Flow</i>&lt;<i class="t">T</i>&gt; {
     <i class="c">/// The one that runs. Its lock shows that no switch happens meanwhile.</i>
     <i class="k">@no_alloc</i>
-    <i class="k">pub</i> <i class="k">fn</i> <i class="f">running</i>(lock: <i class="t">Held</i>&lt;<i class="t">T</i>&gt;) -&gt; <i class="t">Flow</i>&lt;<i class="t">T</i>&gt; {
+    <i class="k">fn</i> <i class="f">running</i>(lock: <i class="t">Held</i>&lt;<i class="t">T</i>&gt;) -&gt; <i class="t">Flow</i>&lt;<i class="t">T</i>&gt; {
         _ = lock;
         <i class="c">// Safety: the caller has the lock.</i>
         <i class="k">@system</i> {
@@ -352,7 +352,7 @@ code = true</code></pre></figure><h2 id="src-device-device-tsr">src/device/devic
     <i class="c">/// ready. Panics when there are `MOST` already, or when the program</i>
     <i class="c">/// has flows of another value: neither would know which stack runs.</i>
     <i class="k">@no_alloc</i>
-    <i class="k">pub</i> <i class="k">fn</i> <i class="f">add</i>(lock: <i class="t">Held</i>&lt;<i class="t">T</i>&gt;, <i class="k">own</i> f: <i class="k">fn</i>(<i class="k">own</i> <i class="t">Held</i>&lt;<i class="t">T</i>&gt;) -&gt; <i class="t">Never</i>) -&gt; <i class="t">Flow</i>&lt;<i class="t">T</i>&gt; {
+    <i class="k">fn</i> <i class="f">add</i>(lock: <i class="t">Held</i>&lt;<i class="t">T</i>&gt;, <i class="k">own</i> f: <i class="k">fn</i>(<i class="k">own</i> <i class="t">Held</i>&lt;<i class="t">T</i>&gt;) -&gt; <i class="t">Never</i>) -&gt; <i class="t">Flow</i>&lt;<i class="t">T</i>&gt; {
         _ = lock;
         <i class="c">// Safety: the caller has the lock, and nobody uses the stack of a free</i>
         <i class="c">// place. `first` never returns, so nobody has to be its caller.</i>
@@ -387,7 +387,7 @@ code = true</code></pre></figure><h2 id="src-device-device-tsr">src/device/devic
     <i class="c">/// nobody could give that one back. A `drop` or `defer` that runs because of</i>
     <i class="c">/// a panic must not switch.</i>
     <i class="k">@no_alloc</i>
-    <i class="k">pub</i> <i class="k">fn</i> <i class="f">switch</i>(<i class="k">self</i>, <i class="k">own</i> lock: <i class="t">Held</i>&lt;<i class="t">T</i>&gt;) -&gt; <i class="t">Held</i>&lt;<i class="t">T</i>&gt; {
+    <i class="k">fn</i> <i class="f">switch</i>(<i class="k">self</i>, <i class="k">own</i> lock: <i class="t">Held</i>&lt;<i class="t">T</i>&gt;) -&gt; <i class="t">Held</i>&lt;<i class="t">T</i>&gt; {
         <i class="c">// Safety: the caller has the lock.</i>
         <i class="k">@system</i> {
             <i class="k">val</i> from = sys.<i class="f">lend_at</i>(flows&lt;<i class="t">T</i>&gt;(), <i class="k">fn</i>(<i class="k">mut</i> all) =&gt; all.running);
@@ -399,7 +399,7 @@ code = true</code></pre></figure><h2 id="src-device-device-tsr">src/device/devic
     <i class="c">/// Ends the running flow, and goes on with this one, which gets the lock.</i>
     <i class="c">/// What the ended flow still owns isn&#x27;t destroyed.</i>
     <i class="k">@no_alloc</i>
-    <i class="k">pub</i> <i class="k">fn</i> <i class="f">finish</i>(<i class="k">self</i>, <i class="k">own</i> lock: <i class="t">Held</i>&lt;<i class="t">T</i>&gt;) -&gt; <i class="t">Never</i> {
+    <i class="k">fn</i> <i class="f">finish</i>(<i class="k">self</i>, <i class="k">own</i> lock: <i class="t">Held</i>&lt;<i class="t">T</i>&gt;) -&gt; <i class="t">Never</i> {
         <i class="c">// The next flow gives it back.</i>
         <i class="c">// Safety: the caller has the lock. The stack is in use until the switch,</i>
         <i class="c">// but nothing else runs before.</i>
@@ -478,7 +478,7 @@ code = true</code></pre></figure><h2 id="src-device-device-tsr">src/device/devic
 
 <i class="c">/// How a processor keeps interrupts away. A test has one of its own, because</i>
 <i class="c">/// only a kernel can use the real one.</i>
-<i class="k">pub</i> <i class="k">trait</i> <i class="t">Cpu</i> {
+<i class="k">export</i> <i class="k">trait</i> <i class="t">Cpu</i> {
     <i class="c">/// Says whether they were on.</i>
     <i class="k">@no_alloc</i>
     <i class="k">fn</i> <i class="f">interrupts_off</i>() -&gt; <i class="t">Bool</i>;
@@ -488,7 +488,7 @@ code = true</code></pre></figure><h2 id="src-device-device-tsr">src/device/devic
 }
 
 <i class="c">/// The processor that runs the program.</i>
-<i class="k">pub</i> <i class="k">struct</i> <i class="t">Processor</i> {}
+<i class="k">export</i> <i class="k">struct</i> <i class="t">Processor</i> {}
 
 <i class="k">impl</i> <i class="t">Cpu</i> <i class="k">for</i> <i class="t">Processor</i> {
     <i class="k">fn</i> <i class="f">interrupts_off</i>() -&gt; <i class="t">Bool</i> =&gt; sys.<i class="f">interrupts_off</i>();
@@ -502,7 +502,7 @@ code = true</code></pre></figure><h2 id="src-device-device-tsr">src/device/devic
 <i class="c">/// A type with one value: `impl Single for ReadyQueue {}`. It is `Send`, because</i>
 <i class="c">/// interrupts and every flow use the value: a `SharedPtr` that is copied out of it</i>
 <i class="c">/// could be counted wrongly.</i>
-<i class="k">pub</i> <i class="k">trait</i> <i class="t">Single</i>: <i class="t">Send</i> {
+<i class="k">export</i> <i class="k">trait</i> <i class="t">Single</i>: <i class="t">Send</i> {
     <i class="k">type</i> <i class="t">On</i>: <i class="t">Cpu</i> = <i class="t">Processor</i>;
 }
 
@@ -515,7 +515,7 @@ code = true</code></pre></figure><h2 id="src-device-device-tsr">src/device/devic
 
 <i class="c">/// How many locks of the processor are held, and whether interrupts were on</i>
 <i class="c">/// before the first.</i>
-<i class="k">pub</i>(<i class="k">pkg</i>) <i class="k">struct</i> <i class="t">Locks</i>&lt;<i class="t">C</i>&gt; { <i class="k">pub</i> held: <i class="t">Int</i>, <i class="k">pub</i> were_on: <i class="t">Bool</i> }
+<i class="k">export</i>(<i class="k">package</i>) <i class="k">struct</i> <i class="t">Locks</i>&lt;<i class="t">C</i>&gt; { held: <i class="t">Int</i>, were_on: <i class="t">Bool</i> }
 
 <i class="c">/// Where the value is. Nothing may look at it before `start` wrote it, and then</i>
 <i class="c">/// only who has the lock.</i>
@@ -526,7 +526,7 @@ code = true</code></pre></figure><h2 id="src-device-device-tsr">src/device/devic
 
 <i class="c">/// Safety: interrupts are off.</i>
 <i class="k">@system</i>
-<i class="k">pub</i>(<i class="k">pkg</i>) <i class="k">fn</i> locks&lt;<i class="t">C</i>&gt;() -&gt; sys.<i class="t">PtrMut</i>&lt;<i class="t">Locks</i>&lt;<i class="t">C</i>&gt;&gt; {
+<i class="k">export</i>(<i class="k">package</i>) <i class="k">fn</i> locks&lt;<i class="t">C</i>&gt;() -&gt; sys.<i class="t">PtrMut</i>&lt;<i class="t">Locks</i>&lt;<i class="t">C</i>&gt;&gt; {
     <i class="c">// Safety: zeros mean that no lock is held.</i>
     <i class="k">@system</i> { sys.<i class="t">PtrMut</i>.<i class="f">at</i>(sys.static_of&lt;<i class="t">Locks</i>&lt;<i class="t">C</i>&gt;&gt;()) }
 }
@@ -555,12 +555,12 @@ code = true</code></pre></figure><h2 id="src-device-device-tsr">src/device/devic
 }
 
 <i class="c">/// The one value of the type `T`.</i>
-<i class="k">pub</i> <i class="k">struct</i> <i class="t">Once</i>&lt;<i class="t">T</i>&gt; {}
+<i class="k">export</i> <i class="k">struct</i> <i class="t">Once</i>&lt;<i class="t">T</i>&gt; {}
 
 <i class="k">impl</i>&lt;<i class="t">T</i>: <i class="t">Single</i>&gt; <i class="t">Once</i>&lt;<i class="t">T</i>&gt; {
     <i class="c">/// Puts the value in. Panics when there is one already.</i>
     <i class="k">@no_alloc</i>
-    <i class="k">pub</i> <i class="k">fn</i> <i class="f">start</i>(<i class="k">own</i> x: <i class="t">T</i>) -&gt; () {
+    <i class="k">fn</i> <i class="f">start</i>(<i class="k">own</i> x: <i class="t">T</i>) -&gt; () {
         <i class="c">// Safety: nothing else uses the place while its state is `IN_USE`.</i>
         <i class="k">@system</i> {
             <i class="k">val</i> before = sys.atomic_compare_swap&lt;<i class="t">UInt</i>&gt;(state_of&lt;<i class="t">T</i>&gt;(), expected: <i class="t">EMPTY</i>, new: <i class="t">IN_USE</i>);
@@ -572,7 +572,7 @@ code = true</code></pre></figure><h2 id="src-device-device-tsr">src/device/devic
 
     <i class="c">/// Lends the value to `f`. No interrupt comes until `f` ends.</i>
     <i class="k">@no_alloc</i>
-    <i class="k">pub</i> <i class="k">fn</i> lend&lt;<i class="t">R</i>, <i class="t">E</i>: <i class="t">Error</i>&gt;(f: <i class="k">fn</i>(<i class="k">mut</i> <i class="t">T</i>) -&gt; <i class="t">R</i> <i class="k">fails</i> <i class="t">E</i>) -&gt; <i class="t">R</i> <i class="k">fails</i> <i class="t">E</i> {
+    <i class="k">fn</i> lend&lt;<i class="t">R</i>, <i class="t">E</i>: <i class="t">Error</i>&gt;(f: <i class="k">fn</i>(<i class="k">mut</i> <i class="t">T</i>) -&gt; <i class="t">R</i> <i class="k">fails</i> <i class="t">E</i>) -&gt; <i class="t">R</i> <i class="k">fails</i> <i class="t">E</i> {
         <i class="k">mut</i> held = <i class="t">Once</i>&lt;<i class="t">T</i>&gt;.<i class="f">hold</i>();
         <i class="k">try</i> held.<i class="f">lend</i>(f)
     }
@@ -580,7 +580,7 @@ code = true</code></pre></figure><h2 id="src-device-device-tsr">src/device/devic
     <i class="c">/// Takes the lock until the result is destroyed. Panics when it is held</i>
     <i class="c">/// already: on one processor, waiting for it would never end.</i>
     <i class="k">@no_alloc</i>
-    <i class="k">pub</i> <i class="k">fn</i> <i class="f">hold</i>() -&gt; <i class="t">Held</i>&lt;<i class="t">T</i>&gt; {
+    <i class="k">fn</i> <i class="f">hold</i>() -&gt; <i class="t">Held</i>&lt;<i class="t">T</i>&gt; {
         enter&lt;<i class="t">T</i>.<i class="t">On</i>&gt;();
         <i class="c">// Safety: the state is only used in one step.</i>
         <i class="k">val</i> before = <i class="k">@system</i> {
@@ -602,14 +602,14 @@ code = true</code></pre></figure><h2 id="src-device-device-tsr">src/device/devic
 
 <i class="c">/// The lock of the one `T`. It can be moved to another function, or kept while</i>
 <i class="c">/// the processor goes to another task.</i>
-<i class="k">pub</i> <i class="k">struct</i> <i class="t">Held</i>&lt;<i class="t">T</i>: <i class="t">Single</i>&gt; {
+<i class="k">export</i> <i class="k">opaque</i> <i class="k">struct</i> <i class="t">Held</i>&lt;<i class="t">T</i>: <i class="t">Single</i>&gt; {
     <i class="c">/// Only this module can make one.</i>
     taken: (),
 }
 
 <i class="k">impl</i>&lt;<i class="t">T</i>: <i class="t">Single</i>&gt; <i class="t">Held</i>&lt;<i class="t">T</i>&gt; {
     <i class="k">@no_alloc</i>
-    <i class="k">pub</i> <i class="k">fn</i> lend&lt;<i class="t">R</i>, <i class="t">E</i>: <i class="t">Error</i>&gt;(<i class="k">mut</i> <i class="k">self</i>, f: <i class="k">fn</i>(<i class="k">mut</i> <i class="t">T</i>) -&gt; <i class="t">R</i> <i class="k">fails</i> <i class="t">E</i>) -&gt; <i class="t">R</i> <i class="k">fails</i> <i class="t">E</i> {
+    <i class="k">fn</i> lend&lt;<i class="t">R</i>, <i class="t">E</i>: <i class="t">Error</i>&gt;(<i class="k">mut</i> <i class="k">self</i>, f: <i class="k">fn</i>(<i class="k">mut</i> <i class="t">T</i>) -&gt; <i class="t">R</i> <i class="k">fails</i> <i class="t">E</i>) -&gt; <i class="t">R</i> <i class="k">fails</i> <i class="t">E</i> {
         <i class="c">// Safety: who has the lock is the only one that uses the value, and</i>
         <i class="c">// `self` is lent as long as the value is.</i>
         <i class="k">@system</i> { <i class="k">try</i> sys.<i class="f">lend_at</i>(place&lt;<i class="t">T</i>&gt;(), f) }
@@ -756,10 +756,10 @@ code = true</code></pre></figure><h2 id="src-device-device-tsr">src/device/devic
 
 <i class="k">import</i> ~/once.{<i class="t">Cpu</i>, <i class="t">Once</i>, <i class="t">Processor</i>, <i class="t">Single</i>};
 
-<i class="k">pub</i> <i class="k">val</i> <i class="t">PAGE</i>: <i class="t">UInt</i> = <i class="n">4096</i>;
+<i class="k">export</i> <i class="k">val</i> <i class="t">PAGE</i>: <i class="t">UInt</i> = <i class="n">4096</i>;
 
 <i class="c">/// What the processor does with tables of pages. A test has one of its own.</i>
-<i class="k">pub</i> <i class="k">trait</i> <i class="t">Machine</i>: <i class="t">Cpu</i> {
+<i class="k">export</i> <i class="k">trait</i> <i class="t">Machine</i>: <i class="t">Cpu</i> {
     <i class="c">/// Looks up this page again.</i>
     <i class="k">@no_alloc</i>
     <i class="k">fn</i> <i class="f">forget_page</i>(at: <i class="t">UInt</i>) -&gt; ();
@@ -796,7 +796,7 @@ code = true</code></pre></figure><h2 id="src-device-device-tsr">src/device/devic
 
 <i class="c">/// The free pages. The first number of each is the physical address of the next</i>
 <i class="c">/// one, or 0.</i>
-<i class="k">pub</i> <i class="k">struct</i> <i class="t">Frames</i>&lt;<i class="t">M</i>&gt; { first: <i class="t">UInt</i>, free: <i class="t">Int</i>, window: <i class="t">UInt</i>, root: <i class="t">UInt</i> }
+<i class="k">export</i> <i class="k">opaque</i> <i class="k">struct</i> <i class="t">Frames</i>&lt;<i class="t">M</i>&gt; { first: <i class="t">UInt</i>, free: <i class="t">Int</i>, window: <i class="t">UInt</i>, root: <i class="t">UInt</i> }
 
 <i class="k">impl</i>&lt;<i class="t">M</i>: <i class="t">Machine</i>&gt; <i class="t">Single</i> <i class="k">for</i> <i class="t">Frames</i>&lt;<i class="t">M</i>&gt; {
     <i class="k">type</i> <i class="t">On</i> = <i class="t">M</i>;
@@ -804,7 +804,7 @@ code = true</code></pre></figure><h2 id="src-device-device-tsr">src/device/devic
 
 <i class="c">/// A page of the physical memory, which belongs to whoever has this value. When</i>
 <i class="c">/// it is destroyed, the page is free.</i>
-<i class="k">pub</i> <i class="k">struct</i> <i class="t">Frame</i>&lt;<i class="t">M</i>: <i class="t">Machine</i>&gt; { at: <i class="t">UInt</i> }
+<i class="k">export</i> <i class="k">opaque</i> <i class="k">struct</i> <i class="t">Frame</i>&lt;<i class="t">M</i>: <i class="t">Machine</i>&gt; { at: <i class="t">UInt</i> }
 
 <i class="c">/// Starts the memory of a kernel, without pages.</i>
 <i class="c">///</i>
@@ -813,7 +813,7 @@ code = true</code></pre></figure><h2 id="src-device-device-tsr">src/device/devic
 <i class="c">/// program and its stacks in the upper half of the addresses, and stays as it is.</i>
 <i class="c">/// The processor knows pages that can&#x27;t be run.</i>
 <i class="k">@system</i>
-<i class="k">pub</i> <i class="k">fn</i> start_frames&lt;<i class="t">M</i>: <i class="t">Machine</i>&gt;(window: <i class="t">UInt</i>) -&gt; () {
+<i class="k">export</i> <i class="k">fn</i> start_frames&lt;<i class="t">M</i>: <i class="t">Machine</i>&gt;(window: <i class="t">UInt</i>) -&gt; () {
     <i class="t">Once</i>&lt;<i class="t">Frames</i>&lt;<i class="t">M</i>&gt;&gt;.<i class="f">start</i>(<i class="t">Frames</i> { first: <i class="n">0</i>, free: <i class="n">0</i>, window, root: <i class="t">M</i>.<i class="f">root</i>() });
 }
 
@@ -821,20 +821,20 @@ code = true</code></pre></figure><h2 id="src-device-device-tsr">src/device/devic
 <i class="c">///</i>
 <i class="c">/// Safety: nothing else uses them, and `at` is a multiple of 4096 above 0.</i>
 <i class="k">@system</i>
-<i class="k">pub</i> <i class="k">fn</i> add_frames&lt;<i class="t">M</i>: <i class="t">Machine</i>&gt;(at: <i class="t">UInt</i>, count: <i class="t">Int</i>) -&gt; () {
+<i class="k">export</i> <i class="k">fn</i> add_frames&lt;<i class="t">M</i>: <i class="t">Machine</i>&gt;(at: <i class="t">UInt</i>, count: <i class="t">Int</i>) -&gt; () {
     <i class="k">for</i> i <i class="k">in</i> <i class="n">0..count</i> { _ = <i class="t">Frame</i>&lt;<i class="t">M</i>&gt; { at: at + <i class="t">UInt</i>(i) * <i class="t">PAGE</i> }; }
 }
 
 <i class="c">/// How many pages are free.</i>
 <i class="k">@no_alloc</i>
-<i class="k">pub</i> <i class="k">fn</i> free_frames&lt;<i class="t">M</i>: <i class="t">Machine</i>&gt;() -&gt; <i class="t">Int</i> =&gt; <i class="t">Once</i>&lt;<i class="t">Frames</i>&lt;<i class="t">M</i>&gt;&gt;.<i class="f">lend</i>(<i class="k">fn</i>(<i class="k">mut</i> f) =&gt; f.free);
+<i class="k">export</i> <i class="k">fn</i> free_frames&lt;<i class="t">M</i>: <i class="t">Machine</i>&gt;() -&gt; <i class="t">Int</i> =&gt; <i class="t">Once</i>&lt;<i class="t">Frames</i>&lt;<i class="t">M</i>&gt;&gt;.<i class="f">lend</i>(<i class="k">fn</i>(<i class="k">mut</i> f) =&gt; f.free);
 
 <i class="k">fn</i> window&lt;<i class="t">M</i>: <i class="t">Machine</i>&gt;() -&gt; <i class="t">UInt</i> =&gt; <i class="t">Once</i>&lt;<i class="t">Frames</i>&lt;<i class="t">M</i>&gt;&gt;.<i class="f">lend</i>(<i class="k">fn</i>(<i class="k">mut</i> f) =&gt; f.window);
 
 <i class="k">impl</i>&lt;<i class="t">M</i>: <i class="t">Machine</i>&gt; <i class="t">Frame</i>&lt;<i class="t">M</i>&gt; {
     <i class="c">/// A free page, filled with zeros.</i>
     <i class="k">@no_alloc</i>
-    <i class="k">pub</i> <i class="k">fn</i> <i class="f">new</i>() -&gt; <i class="t">Option</i>&lt;<i class="t">Frame</i>&lt;<i class="t">M</i>&gt;&gt; {
+    <i class="k">fn</i> <i class="f">new</i>() -&gt; <i class="t">Option</i>&lt;<i class="t">Frame</i>&lt;<i class="t">M</i>&gt;&gt; {
         <i class="k">val</i> at = <i class="t">Once</i>&lt;<i class="t">Frames</i>&lt;<i class="t">M</i>&gt;&gt;.<i class="f">lend</i>(<i class="k">fn</i>(<i class="k">mut</i> f) {
             <i class="k">val</i> at = f.first;
             <i class="k">if</i> at != <i class="n">0</i> {
@@ -851,11 +851,11 @@ code = true</code></pre></figure><h2 id="src-device-device-tsr">src/device/devic
     }
 
     <i class="c">/// Its physical address, such as for a device.</i>
-    <i class="k">pub</i> <i class="k">fn</i> <i class="f">address</i>(<i class="k">self</i>) -&gt; <i class="t">UInt</i> =&gt; <i class="k">self</i>.at;
+    <i class="k">fn</i> <i class="f">address</i>(<i class="k">self</i>) -&gt; <i class="t">UInt</i> =&gt; <i class="k">self</i>.at;
 
     <i class="c">/// Lends the content.</i>
     <i class="k">@no_alloc</i>
-    <i class="k">pub</i> <i class="k">fn</i> lend&lt;<i class="t">R</i>, <i class="t">E</i>: <i class="t">Error</i>&gt;(<i class="k">mut</i> <i class="k">self</i>, f: <i class="k">fn</i>(<i class="k">mut</i> [<i class="t">UInt</i>; <i class="n">512</i>]) -&gt; <i class="t">R</i> <i class="k">fails</i> <i class="t">E</i>) -&gt; <i class="t">R</i> <i class="k">fails</i> <i class="t">E</i> {
+    <i class="k">fn</i> lend&lt;<i class="t">R</i>, <i class="t">E</i>: <i class="t">Error</i>&gt;(<i class="k">mut</i> <i class="k">self</i>, f: <i class="k">fn</i>(<i class="k">mut</i> [<i class="t">UInt</i>; <i class="n">512</i>]) -&gt; <i class="t">R</i> <i class="k">fails</i> <i class="t">E</i>) -&gt; <i class="t">R</i> <i class="k">fails</i> <i class="t">E</i> {
         <i class="c">// Safety: the page belongs to `self`, and every number is right.</i>
         <i class="k">@system</i> { <i class="k">try</i> sys.<i class="f">lend_at</i>(sys.<i class="t">PtrMut</i>&lt;[<i class="t">UInt</i>; <i class="n">512</i>]&gt;.<i class="f">at</i>(<i class="k">self</i>.at + window&lt;<i class="t">M</i>&gt;()), f) }
     }
@@ -877,10 +877,10 @@ code = true</code></pre></figure><h2 id="src-device-device-tsr">src/device/devic
 
 <i class="c">/// What a program can do with a page. It can always read it.</i>
 <i class="k">@derive</i>(<i class="t">Plain</i>, <i class="t">Eq</i>, <i class="t">Debug</i>)
-<i class="k">pub</i> <i class="k">struct</i> <i class="t">Rights</i> { <i class="k">pub</i> write: <i class="t">Bool</i>, <i class="k">pub</i> run: <i class="t">Bool</i> }
+<i class="k">export</i> <i class="k">struct</i> <i class="t">Rights</i> { write: <i class="t">Bool</i>, run: <i class="t">Bool</i> }
 
 <i class="k">@derive</i>(<i class="t">Error</i>, <i class="t">Eq</i>, <i class="t">Debug</i>)
-<i class="k">pub</i> <i class="k">enum</i> <i class="t">MapError</i> {
+<i class="k">export</i> <i class="k">enum</i> <i class="t">MapError</i> {
     <i class="c">/// The address isn&#x27;t that of a page in the lower half.</i>
     @{ msg: <i class="s">&quot;no page of a program has this address&quot;</i> }
     <i class="t">NoPage</i>,
@@ -892,7 +892,7 @@ code = true</code></pre></figure><h2 id="src-device-device-tsr">src/device/devic
 
 <i class="c">/// The addresses of one program: which page is at which address in the lower</i>
 <i class="c">/// half. The upper half is that of the kernel, the same in every space.</i>
-<i class="k">pub</i> <i class="k">struct</i> <i class="t">Space</i>&lt;<i class="t">M</i>: <i class="t">Machine</i>&gt; { root: <i class="t">Frame</i>&lt;<i class="t">M</i>&gt; }
+<i class="k">export</i> <i class="k">opaque</i> <i class="k">struct</i> <i class="t">Space</i>&lt;<i class="t">M</i>: <i class="t">Machine</i>&gt; { root: <i class="t">Frame</i>&lt;<i class="t">M</i>&gt; }
 
 <i class="k">val</i> <i class="t">PRESENT</i>: <i class="t">UInt</i> = <i class="n">1</i>;
 <i class="k">val</i> <i class="t">WRITE</i>: <i class="t">UInt</i> = <i class="n">2</i>;
@@ -916,7 +916,7 @@ code = true</code></pre></figure><h2 id="src-device-device-tsr">src/device/devic
 <i class="k">impl</i>&lt;<i class="t">M</i>: <i class="t">Machine</i>&gt; <i class="t">Space</i>&lt;<i class="t">M</i>&gt; {
     <i class="c">/// An empty one, or `none` when no page is free.</i>
     <i class="k">@no_alloc</i>
-    <i class="k">pub</i> <i class="k">fn</i> <i class="f">new</i>() -&gt; <i class="t">Option</i>&lt;<i class="t">Space</i>&lt;<i class="t">M</i>&gt;&gt; {
+    <i class="k">fn</i> <i class="f">new</i>() -&gt; <i class="t">Option</i>&lt;<i class="t">Space</i>&lt;<i class="t">M</i>&gt;&gt; {
         <i class="k">mut</i> root = <i class="k">try</i> <i class="t">Frame</i>&lt;<i class="t">M</i>&gt;.<i class="f">new</i>();
         <i class="k">val</i> kernel = <i class="t">Once</i>&lt;<i class="t">Frames</i>&lt;<i class="t">M</i>&gt;&gt;.<i class="f">lend</i>(<i class="k">fn</i>(<i class="k">mut</i> f) =&gt; f.root + f.window);
         root.<i class="f">lend</i>(<i class="k">fn</i>(<i class="k">mut</i> all) {
@@ -929,7 +929,7 @@ code = true</code></pre></figure><h2 id="src-device-device-tsr">src/device/devic
     <i class="c">/// Lets a program see `frame` at the address `at`. When that fails, the page</i>
     <i class="c">/// is free again.</i>
     <i class="k">@no_alloc</i>
-    <i class="k">pub</i> <i class="k">fn</i> <i class="f">map</i>(<i class="k">mut</i> <i class="k">self</i>, at: <i class="t">UInt</i>, <i class="k">own</i> frame: <i class="t">Frame</i>&lt;<i class="t">M</i>&gt;, rights: <i class="t">Rights</i>) -&gt; () <i class="k">fails</i> <i class="t">MapError</i> {
+    <i class="k">fn</i> <i class="f">map</i>(<i class="k">mut</i> <i class="k">self</i>, at: <i class="t">UInt</i>, <i class="k">own</i> frame: <i class="t">Frame</i>&lt;<i class="t">M</i>&gt;, rights: <i class="t">Rights</i>) -&gt; () <i class="k">fails</i> <i class="t">MapError</i> {
         <i class="k">if</i> at % <i class="t">PAGE</i> != <i class="n">0</i> || at &gt;= <i class="n">1</i> &lt;&lt; <i class="n">47</i> { <i class="k">fail</i> .<i class="t">NoPage</i>; }
         <i class="c">// Safety: every table belongs to this space, and the new page moves into</i>
         <i class="c">// it. The processor keeps nothing about an address without a page.</i>
@@ -957,7 +957,7 @@ code = true</code></pre></figure><h2 id="src-device-device-tsr">src/device/devic
     <i class="c">/// Takes the page at `at` away and gives it back, or `none` when there is</i>
     <i class="c">/// none.</i>
     <i class="k">@no_alloc</i>
-    <i class="k">pub</i> <i class="k">fn</i> <i class="f">unmap</i>(<i class="k">mut</i> <i class="k">self</i>, at: <i class="t">UInt</i>) -&gt; <i class="t">Option</i>&lt;<i class="t">Frame</i>&lt;<i class="t">M</i>&gt;&gt; {
+    <i class="k">fn</i> <i class="f">unmap</i>(<i class="k">mut</i> <i class="k">self</i>, at: <i class="t">UInt</i>) -&gt; <i class="t">Option</i>&lt;<i class="t">Frame</i>&lt;<i class="t">M</i>&gt;&gt; {
         <i class="k">if</i> at % <i class="t">PAGE</i> != <i class="n">0</i> || at &gt;= <i class="n">1</i> &lt;&lt; <i class="n">47</i> { <i class="k">return</i> <i class="k">none</i>; }
         <i class="c">// Safety: every table belongs to this space. The page leaves it, and the</i>
         <i class="c">// processor forgets it before anybody else gets it.</i>
@@ -981,7 +981,7 @@ code = true</code></pre></figure><h2 id="src-device-device-tsr">src/device/devic
     <i class="c">/// The processor uses these addresses from now on, until another space is</i>
     <i class="c">/// used or this one is destroyed.</i>
     <i class="k">@no_alloc</i>
-    <i class="k">pub</i> <i class="k">fn</i> <i class="f">start</i>(<i class="k">mut</i> <i class="k">self</i>) -&gt; () {
+    <i class="k">fn</i> <i class="f">start</i>(<i class="k">mut</i> <i class="k">self</i>) -&gt; () {
         <i class="c">// Safety: the upper half has the kernel, as in every space.</i>
         <i class="k">@system</i> { <i class="t">M</i>.<i class="f">use_root</i>(<i class="k">self</i>.root.at); }
     }
@@ -1173,7 +1173,7 @@ code = true</code></pre></figure><h2 id="src-device-device-tsr">src/device/devic
 <i class="c">/// The number of an entry of a `Table&lt;T, N&gt;`. An `Id&lt;Task&gt;` can&#x27;t be used for a</i>
 <i class="c">/// table of pages.</i>
 <i class="k">@derive</i>(<i class="t">Plain</i>)
-<i class="k">pub</i> <i class="k">struct</i> <i class="t">Id</i>&lt;<i class="t">T</i>&gt; { at: <i class="t">Int</i>, age: <i class="t">Int</i> }
+<i class="k">export</i> <i class="k">opaque</i> <i class="k">struct</i> <i class="t">Id</i>&lt;<i class="t">T</i>&gt; { at: <i class="t">Int</i>, age: <i class="t">Int</i> }
 
 <i class="c">// A derive would ask for a `T` that can be compared and shown.</i>
 <i class="k">impl</i>&lt;<i class="t">T</i>&gt; <i class="t">Eq</i> <i class="k">for</i> <i class="t">Id</i>&lt;<i class="t">T</i>&gt; {
@@ -1184,7 +1184,7 @@ code = true</code></pre></figure><h2 id="src-device-device-tsr">src/device/devic
 }
 
 <i class="c">/// Up to `N` values.</i>
-<i class="k">pub</i> <i class="k">struct</i> <i class="t">Table</i>&lt;<i class="t">T</i>, <i class="k">comptime</i> <i class="t">N</i>: <i class="t">Int</i>&gt; {
+<i class="k">export</i> <i class="k">opaque</i> <i class="k">struct</i> <i class="t">Table</i>&lt;<i class="t">T</i>, <i class="k">comptime</i> <i class="t">N</i>: <i class="t">Int</i>&gt; {
     places: [<i class="t">Option</i>&lt;<i class="t">T</i>&gt;; <i class="t">N</i>],
     <i class="c">/// How many entries each place had before. No other entry gets the same `Id`.</i>
     ages: [<i class="t">Int</i>; <i class="t">N</i>],
@@ -1198,22 +1198,22 @@ code = true</code></pre></figure><h2 id="src-device-device-tsr">src/device/devic
 <i class="k">impl</i>&lt;<i class="t">T</i>, <i class="k">comptime</i> <i class="t">N</i>: <i class="t">Int</i>&gt; <i class="t">Table</i>&lt;<i class="t">T</i>, <i class="t">N</i>&gt; {
     <i class="c">/// A table without entries.</i>
     <i class="k">@no_alloc</i>
-    <i class="k">pub</i> <i class="k">fn</i> <i class="f">new</i>() -&gt; <i class="t">Table</i>&lt;<i class="t">T</i>, <i class="t">N</i>&gt; {
+    <i class="k">fn</i> <i class="f">new</i>() -&gt; <i class="t">Table</i>&lt;<i class="t">T</i>, <i class="t">N</i>&gt; {
         <i class="k">mut</i> next = [-<i class="n">1</i>; <i class="t">N</i>];
         <i class="k">for</i> i <i class="k">in</i> <i class="n">1..N</i> { next[i - <i class="n">1</i>] = i; }
         <i class="t">Table</i> { places: [<i class="k">none</i>; <i class="t">N</i>], ages: [<i class="n">0</i>; <i class="t">N</i>], next, free: <i class="k">if</i> <i class="t">N</i> &gt; <i class="n">0</i> { <i class="n">0</i> } <i class="k">else</i> { -<i class="n">1</i> }, len: <i class="n">0</i> }
     }
 
-    <i class="k">pub</i> <i class="k">fn</i> <i class="f">len</i>(<i class="k">self</i>) -&gt; <i class="t">Int</i> =&gt; <i class="k">self</i>.len;
+    <i class="k">fn</i> <i class="f">len</i>(<i class="k">self</i>) -&gt; <i class="t">Int</i> =&gt; <i class="k">self</i>.len;
 
-    <i class="k">pub</i> <i class="k">fn</i> <i class="f">is_empty</i>(<i class="k">self</i>) -&gt; <i class="t">Bool</i> =&gt; <i class="k">self</i>.len == <i class="n">0</i>;
+    <i class="k">fn</i> <i class="f">is_empty</i>(<i class="k">self</i>) -&gt; <i class="t">Bool</i> =&gt; <i class="k">self</i>.len == <i class="n">0</i>;
 
-    <i class="k">pub</i> <i class="k">fn</i> <i class="f">is_full</i>(<i class="k">self</i>) -&gt; <i class="t">Bool</i> =&gt; <i class="k">self</i>.free &lt; <i class="n">0</i>;
+    <i class="k">fn</i> <i class="f">is_full</i>(<i class="k">self</i>) -&gt; <i class="t">Bool</i> =&gt; <i class="k">self</i>.free &lt; <i class="n">0</i>;
 
     <i class="c">/// Puts `x` into a free place. Panics when there is none: look at `is_full`</i>
     <i class="c">/// first when that can happen.</i>
     <i class="k">@no_alloc</i>
-    <i class="k">pub</i> <i class="k">fn</i> <i class="f">add</i>(<i class="k">mut</i> <i class="k">self</i>, <i class="k">own</i> x: <i class="t">T</i>) -&gt; <i class="t">Id</i>&lt;<i class="t">T</i>&gt; {
+    <i class="k">fn</i> <i class="f">add</i>(<i class="k">mut</i> <i class="k">self</i>, <i class="k">own</i> x: <i class="t">T</i>) -&gt; <i class="t">Id</i>&lt;<i class="t">T</i>&gt; {
         <i class="k">val</i> at = <i class="k">self</i>.free;
         <i class="f">assert</i>(at &gt;= <i class="n">0</i>, <i class="s">&quot;the table is full&quot;</i>);
         <i class="k">self</i>.free = <i class="k">self</i>.next[at];
@@ -1224,7 +1224,7 @@ code = true</code></pre></figure><h2 id="src-device-device-tsr">src/device/devic
 
     <i class="c">/// Takes the entry out, or gives `none` when it isn&#x27;t there any more.</i>
     <i class="k">@no_alloc</i>
-    <i class="k">pub</i> <i class="k">fn</i> <i class="f">remove</i>(<i class="k">mut</i> <i class="k">self</i>, id: <i class="t">Id</i>&lt;<i class="t">T</i>&gt;) -&gt; <i class="t">Option</i>&lt;<i class="t">T</i>&gt; {
+    <i class="k">fn</i> <i class="f">remove</i>(<i class="k">mut</i> <i class="k">self</i>, id: <i class="t">Id</i>&lt;<i class="t">T</i>&gt;) -&gt; <i class="t">Option</i>&lt;<i class="t">T</i>&gt; {
         <i class="k">if</i> !<i class="k">self</i>.<i class="f">has</i>(id) { <i class="k">return</i> <i class="k">none</i>; }
         <i class="k">self</i>.ages[id.at] += <i class="n">1</i>;
         <i class="k">self</i>.next[id.at] = <i class="k">self</i>.free;
@@ -1235,12 +1235,12 @@ code = true</code></pre></figure><h2 id="src-device-device-tsr">src/device/devic
 
     <i class="c">/// Whether the entry is still there.</i>
     <i class="k">@no_alloc</i>
-    <i class="k">pub</i> <i class="k">fn</i> <i class="f">has</i>(<i class="k">self</i>, id: <i class="t">Id</i>&lt;<i class="t">T</i>&gt;) -&gt; <i class="t">Bool</i> {
+    <i class="k">fn</i> <i class="f">has</i>(<i class="k">self</i>, id: <i class="t">Id</i>&lt;<i class="t">T</i>&gt;) -&gt; <i class="t">Bool</i> {
         id.at &lt; <i class="t">N</i> &amp;&amp; <i class="k">self</i>.ages[id.at] == id.age &amp;&amp; <i class="k">self</i>.places[id.at].<i class="f">is_some</i>()
     }
 
     <i class="c">/// Lends the entry. Panics when it isn&#x27;t there any more.</i>
-    <i class="k">pub</i> <i class="k">subscript</i> (<i class="k">self</i>, id: <i class="t">Id</i>&lt;<i class="t">T</i>&gt;) -&gt; <i class="t">T</i> {
+    <i class="k">subscript</i> (<i class="k">self</i>, id: <i class="t">Id</i>&lt;<i class="t">T</i>&gt;) -&gt; <i class="t">T</i> {
         <i class="f">assert</i>(id.at &lt; <i class="t">N</i> &amp;&amp; <i class="k">self</i>.ages[id.at] == id.age, <i class="s">&quot;the entry was removed&quot;</i>);
         <i class="k">match</i> <i class="k">self</i>.places[id.at] {
             <i class="f">some</i>(x) =&gt; { <i class="k">yield</i> x; }
@@ -1250,14 +1250,14 @@ code = true</code></pre></figure><h2 id="src-device-device-tsr">src/device/devic
 
     <i class="c">/// The entry in the first place that is in use.</i>
     <i class="k">@no_alloc</i>
-    <i class="k">pub</i> <i class="k">fn</i> <i class="f">first</i>(<i class="k">self</i>) -&gt; <i class="t">Option</i>&lt;<i class="t">Id</i>&lt;<i class="t">T</i>&gt;&gt; =&gt; <i class="k">self</i>.<i class="f">used_from</i>(<i class="n">0</i>);
+    <i class="k">fn</i> <i class="f">first</i>(<i class="k">self</i>) -&gt; <i class="t">Option</i>&lt;<i class="t">Id</i>&lt;<i class="t">T</i>&gt;&gt; =&gt; <i class="k">self</i>.<i class="f">used_from</i>(<i class="n">0</i>);
 
     <i class="c">/// The one in the next place that is in use. It works while entries are</i>
     <i class="c">/// added and removed, also for an `id` that was removed.</i>
     <i class="k">@no_alloc</i>
-    <i class="k">pub</i> <i class="k">fn</i> <i class="f">after</i>(<i class="k">self</i>, id: <i class="t">Id</i>&lt;<i class="t">T</i>&gt;) -&gt; <i class="t">Option</i>&lt;<i class="t">Id</i>&lt;<i class="t">T</i>&gt;&gt; =&gt; <i class="k">self</i>.<i class="f">used_from</i>(id.at + <i class="n">1</i>);
+    <i class="k">fn</i> <i class="f">after</i>(<i class="k">self</i>, id: <i class="t">Id</i>&lt;<i class="t">T</i>&gt;) -&gt; <i class="t">Option</i>&lt;<i class="t">Id</i>&lt;<i class="t">T</i>&gt;&gt; =&gt; <i class="k">self</i>.<i class="f">used_from</i>(id.at + <i class="n">1</i>);
 
-    <i class="k">fn</i> <i class="f">used_from</i>(<i class="k">self</i>, start: <i class="t">Int</i>) -&gt; <i class="t">Option</i>&lt;<i class="t">Id</i>&lt;<i class="t">T</i>&gt;&gt; {
+    <i class="k">helper</i> <i class="k">fn</i> <i class="f">used_from</i>(<i class="k">self</i>, start: <i class="t">Int</i>) -&gt; <i class="t">Option</i>&lt;<i class="t">Id</i>&lt;<i class="t">T</i>&gt;&gt; {
         <i class="k">for</i> at <i class="k">in</i> start..<i class="t">N</i> {
             <i class="k">if</i> <i class="k">self</i>.places[at].<i class="f">is_some</i>() { <i class="k">return</i> <i class="f">some</i>(<i class="t">Id</i> { at, age: <i class="k">self</i>.ages[at] }); }
         }
@@ -1271,7 +1271,7 @@ code = true</code></pre></figure><h2 id="src-device-device-tsr">src/device/devic
 <i class="c">///</i>
 <i class="c">/// An entry is in a queue at most once. An entry that leaves the table has to</i>
 <i class="c">/// leave its queue first: `has` and `take` still name it.</i>
-<i class="k">pub</i> <i class="k">struct</i> <i class="t">Queue</i>&lt;<i class="t">T</i>, <i class="k">comptime</i> <i class="t">N</i>: <i class="t">Int</i>&gt; {
+<i class="k">export</i> <i class="k">opaque</i> <i class="k">struct</i> <i class="t">Queue</i>&lt;<i class="t">T</i>, <i class="k">comptime</i> <i class="t">N</i>: <i class="t">Int</i>&gt; {
     ids: [<i class="t">Option</i>&lt;<i class="t">Id</i>&lt;<i class="t">T</i>&gt;&gt;; <i class="t">N</i>],
     <i class="c">/// The places before and behind each one, or -1.</i>
     before: [<i class="t">Int</i>; <i class="t">N</i>],
@@ -1282,7 +1282,7 @@ code = true</code></pre></figure><h2 id="src-device-device-tsr">src/device/devic
 
 <i class="k">impl</i>&lt;<i class="t">T</i>, <i class="k">comptime</i> <i class="t">N</i>: <i class="t">Int</i>&gt; <i class="t">Queue</i>&lt;<i class="t">T</i>, <i class="t">N</i>&gt; {
     <i class="k">@no_alloc</i>
-    <i class="k">pub</i> <i class="k">fn</i> <i class="f">new</i>() -&gt; <i class="t">Queue</i>&lt;<i class="t">T</i>, <i class="t">N</i>&gt; =&gt; <i class="t">Queue</i> {
+    <i class="k">fn</i> <i class="f">new</i>() -&gt; <i class="t">Queue</i>&lt;<i class="t">T</i>, <i class="t">N</i>&gt; =&gt; <i class="t">Queue</i> {
         ids: [<i class="k">none</i>; <i class="t">N</i>],
         before: [-<i class="n">1</i>; <i class="t">N</i>],
         behind: [-<i class="n">1</i>; <i class="t">N</i>],
@@ -1290,18 +1290,18 @@ code = true</code></pre></figure><h2 id="src-device-device-tsr">src/device/devic
         last: -<i class="n">1</i>,
     };
 
-    <i class="k">pub</i> <i class="k">fn</i> <i class="f">is_empty</i>(<i class="k">self</i>) -&gt; <i class="t">Bool</i> =&gt; <i class="k">self</i>.first &lt; <i class="n">0</i>;
+    <i class="k">fn</i> <i class="f">is_empty</i>(<i class="k">self</i>) -&gt; <i class="t">Bool</i> =&gt; <i class="k">self</i>.first &lt; <i class="n">0</i>;
 
     <i class="c">/// The entry that `take` gives next.</i>
     <i class="k">@no_alloc</i>
-    <i class="k">pub</i> <i class="k">fn</i> <i class="f">first</i>(<i class="k">self</i>) -&gt; <i class="t">Option</i>&lt;<i class="t">Id</i>&lt;<i class="t">T</i>&gt;&gt; =&gt; <i class="k">if</i> <i class="k">self</i>.first &lt; <i class="n">0</i> { <i class="k">none</i> } <i class="k">else</i> { <i class="k">self</i>.ids[<i class="k">self</i>.first] };
+    <i class="k">fn</i> <i class="f">first</i>(<i class="k">self</i>) -&gt; <i class="t">Option</i>&lt;<i class="t">Id</i>&lt;<i class="t">T</i>&gt;&gt; =&gt; <i class="k">if</i> <i class="k">self</i>.first &lt; <i class="n">0</i> { <i class="k">none</i> } <i class="k">else</i> { <i class="k">self</i>.ids[<i class="k">self</i>.first] };
 
     <i class="k">@no_alloc</i>
-    <i class="k">pub</i> <i class="k">fn</i> <i class="f">has</i>(<i class="k">self</i>, id: <i class="t">Id</i>&lt;<i class="t">T</i>&gt;) -&gt; <i class="t">Bool</i> =&gt; <i class="k">self</i>.ids[id.at] == <i class="f">some</i>(id);
+    <i class="k">fn</i> <i class="f">has</i>(<i class="k">self</i>, id: <i class="t">Id</i>&lt;<i class="t">T</i>&gt;) -&gt; <i class="t">Bool</i> =&gt; <i class="k">self</i>.ids[id.at] == <i class="f">some</i>(id);
 
     <i class="c">/// Adds an entry at the end. Panics when it is in the queue already.</i>
     <i class="k">@no_alloc</i>
-    <i class="k">pub</i> <i class="k">fn</i> <i class="f">add</i>(<i class="k">mut</i> <i class="k">self</i>, id: <i class="t">Id</i>&lt;<i class="t">T</i>&gt;) -&gt; () {
+    <i class="k">fn</i> <i class="f">add</i>(<i class="k">mut</i> <i class="k">self</i>, id: <i class="t">Id</i>&lt;<i class="t">T</i>&gt;) -&gt; () {
         <i class="f">assert</i>(<i class="k">self</i>.ids[id.at].<i class="f">is_none</i>(), <i class="s">&quot;the entry is in the queue already&quot;</i>);
         <i class="k">self</i>.ids[id.at] = <i class="f">some</i>(id);
         <i class="k">self</i>.before[id.at] = <i class="k">self</i>.last;
@@ -1312,7 +1312,7 @@ code = true</code></pre></figure><h2 id="src-device-device-tsr">src/device/devic
 
     <i class="c">/// Takes the first entry out.</i>
     <i class="k">@no_alloc</i>
-    <i class="k">pub</i> <i class="k">fn</i> <i class="f">take</i>(<i class="k">mut</i> <i class="k">self</i>) -&gt; <i class="t">Option</i>&lt;<i class="t">Id</i>&lt;<i class="t">T</i>&gt;&gt; {
+    <i class="k">fn</i> <i class="f">take</i>(<i class="k">mut</i> <i class="k">self</i>) -&gt; <i class="t">Option</i>&lt;<i class="t">Id</i>&lt;<i class="t">T</i>&gt;&gt; {
         <i class="k">val</i> id = <i class="k">self</i>.<i class="f">first</i>() ?? { <i class="k">return</i> <i class="k">none</i>; };
         <i class="k">self</i>.<i class="f">remove</i>(id);
         <i class="f">some</i>(id)
@@ -1320,7 +1320,7 @@ code = true</code></pre></figure><h2 id="src-device-device-tsr">src/device/devic
 
     <i class="c">/// Takes an entry out, wherever it is, and says whether it was there.</i>
     <i class="k">@no_alloc</i>
-    <i class="k">pub</i> <i class="k">fn</i> <i class="f">remove</i>(<i class="k">mut</i> <i class="k">self</i>, id: <i class="t">Id</i>&lt;<i class="t">T</i>&gt;) -&gt; <i class="t">Bool</i> {
+    <i class="k">fn</i> <i class="f">remove</i>(<i class="k">mut</i> <i class="k">self</i>, id: <i class="t">Id</i>&lt;<i class="t">T</i>&gt;) -&gt; <i class="t">Bool</i> {
         <i class="k">if</i> !<i class="k">self</i>.<i class="f">has</i>(id) { <i class="k">return</i> <i class="k">false</i>; }
         <i class="k">val</i> (a, b) = (<i class="k">self</i>.before[id.at], <i class="k">self</i>.behind[id.at]);
         <i class="k">if</i> a &lt; <i class="n">0</i> { <i class="k">self</i>.first = b; } <i class="k">else</i> { <i class="k">self</i>.behind[a] = b; }
@@ -1474,18 +1474,18 @@ code = true</code></pre></figure><h2 id="src-device-device-tsr">src/device/devic
 <i class="k">import</i> ~/table.{<i class="t">Id</i>, <i class="t">Table</i>};
 
 <i class="c">/// A device that uses pages by itself, as the name of its transfers.</i>
-<i class="k">pub</i> <i class="k">trait</i> <i class="t">Dma</i>: <i class="t">Send</i> {
+<i class="k">export</i> <i class="k">trait</i> <i class="t">Dma</i>: <i class="t">Send</i> {
     <i class="k">type</i> <i class="t">Of</i>: <i class="t">Machine</i>;
 }
 
 <i class="c">/// How many transfers a device can have at the same time.</i>
-<i class="k">pub</i> <i class="k">val</i> <i class="t">MOST</i>: <i class="t">Int</i> = <i class="n">32</i>;
+<i class="k">export</i> <i class="k">val</i> <i class="t">MOST</i>: <i class="t">Int</i> = <i class="n">32</i>;
 
 <i class="c">/// A page that the device has. The program can wait for the end, or not.</i>
-<i class="k">pub</i> <i class="k">struct</i> <i class="t">Work</i>&lt;<i class="t">D</i>: <i class="t">Dma</i>&gt; { page: <i class="t">Frame</i>&lt;<i class="t">D</i>.<i class="t">Of</i>&gt;, is_done: <i class="t">Bool</i>, is_left: <i class="t">Bool</i> }
+<i class="k">export</i> <i class="k">opaque</i> <i class="k">struct</i> <i class="t">Work</i>&lt;<i class="t">D</i>: <i class="t">Dma</i>&gt; { page: <i class="t">Frame</i>&lt;<i class="t">D</i>.<i class="t">Of</i>&gt;, is_done: <i class="t">Bool</i>, is_left: <i class="t">Bool</i> }
 
 <i class="c">/// All transfers of a device. A kernel starts it once.</i>
-<i class="k">pub</i> <i class="k">struct</i> <i class="t">Transfers</i>&lt;<i class="t">D</i>: <i class="t">Dma</i>&gt; { all: <i class="t">Table</i>&lt;<i class="t">Work</i>&lt;<i class="t">D</i>&gt;, <i class="n">32</i>&gt; }
+<i class="k">export</i> <i class="k">opaque</i> <i class="k">struct</i> <i class="t">Transfers</i>&lt;<i class="t">D</i>: <i class="t">Dma</i>&gt; { all: <i class="t">Table</i>&lt;<i class="t">Work</i>&lt;<i class="t">D</i>&gt;, <i class="n">32</i>&gt; }
 
 <i class="k">impl</i>&lt;<i class="t">D</i>: <i class="t">Dma</i>&gt; <i class="t">Single</i> <i class="k">for</i> <i class="t">Transfers</i>&lt;<i class="t">D</i>&gt; {
     <i class="k">type</i> <i class="t">On</i> = <i class="t">D</i>.<i class="t">Of</i>;
@@ -1493,15 +1493,15 @@ code = true</code></pre></figure><h2 id="src-device-device-tsr">src/device/devic
 
 <i class="k">impl</i>&lt;<i class="t">D</i>: <i class="t">Dma</i>&gt; <i class="t">Transfers</i>&lt;<i class="t">D</i>&gt; {
     <i class="k">@no_alloc</i>
-    <i class="k">pub</i> <i class="k">fn</i> <i class="f">new</i>() -&gt; <i class="t">Transfers</i>&lt;<i class="t">D</i>&gt; =&gt; <i class="t">Transfers</i> { all: <i class="t">Table</i>&lt;<i class="t">Work</i>&lt;<i class="t">D</i>&gt;, <i class="n">32</i>&gt;.<i class="f">new</i>() };
+    <i class="k">fn</i> <i class="f">new</i>() -&gt; <i class="t">Transfers</i>&lt;<i class="t">D</i>&gt; =&gt; <i class="t">Transfers</i> { all: <i class="t">Table</i>&lt;<i class="t">Work</i>&lt;<i class="t">D</i>&gt;, <i class="n">32</i>&gt;.<i class="f">new</i>() };
 
     <i class="c">/// How many pages the device has.</i>
     <i class="k">@no_alloc</i>
-    <i class="k">pub</i> <i class="k">fn</i> <i class="f">running</i>() -&gt; <i class="t">Int</i> =&gt; <i class="t">Once</i>&lt;<i class="t">Transfers</i>&lt;<i class="t">D</i>&gt;&gt;.<i class="f">lend</i>(<i class="k">fn</i>(<i class="k">mut</i> t) =&gt; t.all.<i class="f">len</i>());
+    <i class="k">fn</i> <i class="f">running</i>() -&gt; <i class="t">Int</i> =&gt; <i class="t">Once</i>&lt;<i class="t">Transfers</i>&lt;<i class="t">D</i>&gt;&gt;.<i class="f">lend</i>(<i class="k">fn</i>(<i class="k">mut</i> t) =&gt; t.all.<i class="f">len</i>());
 }
 
 <i class="c">/// An operation of the device `D`.</i>
-<i class="k">pub</i> <i class="k">struct</i> <i class="t">Transfer</i>&lt;<i class="t">D</i>: <i class="t">Dma</i>&gt; { id: <i class="t">Id</i>&lt;<i class="t">Work</i>&lt;<i class="t">D</i>&gt;&gt; }
+<i class="k">export</i> <i class="k">opaque</i> <i class="k">struct</i> <i class="t">Transfer</i>&lt;<i class="t">D</i>: <i class="t">Dma</i>&gt; { id: <i class="t">Id</i>&lt;<i class="t">Work</i>&lt;<i class="t">D</i>&gt;&gt; }
 
 <i class="k">impl</i>&lt;<i class="t">D</i>: <i class="t">Dma</i>&gt; <i class="t">Transfer</i>&lt;<i class="t">D</i>&gt; {
     <i class="c">/// Gives a page to the device. `tell` gets its physical address and the</i>
@@ -1511,7 +1511,7 @@ code = true</code></pre></figure><h2 id="src-device-device-tsr">src/device/devic
     <i class="c">/// Safety: until `confirm`, the device uses only this page.</i>
     <i class="k">@no_alloc</i>
     <i class="k">@system</i>
-    <i class="k">pub</i> <i class="k">fn</i> <i class="f">start</i>(<i class="k">own</i> page: <i class="t">Frame</i>&lt;<i class="t">D</i>.<i class="t">Of</i>&gt;, tell: <i class="k">fn</i>(<i class="t">UInt</i>, <i class="t">Id</i>&lt;<i class="t">Work</i>&lt;<i class="t">D</i>&gt;&gt;) -&gt; ()) -&gt; <i class="t">Transfer</i>&lt;<i class="t">D</i>&gt; {
+    <i class="k">fn</i> <i class="f">start</i>(<i class="k">own</i> page: <i class="t">Frame</i>&lt;<i class="t">D</i>.<i class="t">Of</i>&gt;, tell: <i class="k">fn</i>(<i class="t">UInt</i>, <i class="t">Id</i>&lt;<i class="t">Work</i>&lt;<i class="t">D</i>&gt;&gt;) -&gt; ()) -&gt; <i class="t">Transfer</i>&lt;<i class="t">D</i>&gt; {
         <i class="k">val</i> address = page.<i class="f">address</i>();
         <i class="k">mut</i> given = <i class="f">some</i>(page);
         <i class="k">val</i> id = <i class="t">Once</i>&lt;<i class="t">Transfers</i>&lt;<i class="t">D</i>&gt;&gt;.<i class="f">lend</i>(<i class="k">fn</i>(<i class="k">mut</i> t) {
@@ -1525,11 +1525,11 @@ code = true</code></pre></figure><h2 id="src-device-device-tsr">src/device/devic
     }
 
     <i class="k">@no_alloc</i>
-    <i class="k">pub</i> <i class="k">fn</i> <i class="f">is_done</i>(<i class="k">self</i>) -&gt; <i class="t">Bool</i> =&gt; <i class="t">Once</i>&lt;<i class="t">Transfers</i>&lt;<i class="t">D</i>&gt;&gt;.<i class="f">lend</i>(<i class="k">fn</i>(<i class="k">mut</i> t) =&gt; t.all[<i class="k">self</i>.id].is_done);
+    <i class="k">fn</i> <i class="f">is_done</i>(<i class="k">self</i>) -&gt; <i class="t">Bool</i> =&gt; <i class="t">Once</i>&lt;<i class="t">Transfers</i>&lt;<i class="t">D</i>&gt;&gt;.<i class="f">lend</i>(<i class="k">fn</i>(<i class="k">mut</i> t) =&gt; t.all[<i class="k">self</i>.id].is_done);
 
     <i class="c">/// The page, or the transfer again when the device still has it.</i>
     <i class="k">@no_alloc</i>
-    <i class="k">pub</i> <i class="k">fn</i> <i class="f">finish</i>(<i class="k">own</i> <i class="k">self</i>) -&gt; <i class="t">Result</i>&lt;<i class="t">Frame</i>&lt;<i class="t">D</i>.<i class="t">Of</i>&gt;, <i class="t">Transfer</i>&lt;<i class="t">D</i>&gt;&gt; {
+    <i class="k">fn</i> <i class="f">finish</i>(<i class="k">own</i> <i class="k">self</i>) -&gt; <i class="t">Result</i>&lt;<i class="t">Frame</i>&lt;<i class="t">D</i>.<i class="t">Of</i>&gt;, <i class="t">Transfer</i>&lt;<i class="t">D</i>&gt;&gt; {
         <i class="k">if</i> !<i class="k">self</i>.<i class="f">is_done</i>() { <i class="k">return</i> <i class="f">err</i>(<i class="k">self</i>); }
         <i class="k">val</i> work = <i class="t">Once</i>&lt;<i class="t">Transfers</i>&lt;<i class="t">D</i>&gt;&gt;.<i class="f">lend</i>(<i class="k">fn</i>(<i class="k">mut</i> t) =&gt; t.all.<i class="f">remove</i>(<i class="k">self</i>.id));
         <i class="f">ok</i>((work ?? <i class="f">panic</i>(<i class="s">&quot;the page is gone&quot;</i>)).page)
@@ -1554,7 +1554,7 @@ code = true</code></pre></figure><h2 id="src-device-device-tsr">src/device/devic
 <i class="c">/// Safety: it really has: it doesn&#x27;t use the page any more.</i>
 <i class="k">@no_alloc</i>
 <i class="k">@system</i>
-<i class="k">pub</i> <i class="k">fn</i> confirm&lt;<i class="t">D</i>: <i class="t">Dma</i>&gt;(id: <i class="t">Id</i>&lt;<i class="t">Work</i>&lt;<i class="t">D</i>&gt;&gt;) -&gt; () {
+<i class="k">export</i> <i class="k">fn</i> confirm&lt;<i class="t">D</i>: <i class="t">Dma</i>&gt;(id: <i class="t">Id</i>&lt;<i class="t">Work</i>&lt;<i class="t">D</i>&gt;&gt;) -&gt; () {
     _ = <i class="t">Once</i>&lt;<i class="t">Transfers</i>&lt;<i class="t">D</i>&gt;&gt;.<i class="f">lend</i>(<i class="k">fn</i>(<i class="k">mut</i> t) {
         <i class="k">if</i> !t.all.<i class="f">has</i>(id) { <i class="k">return</i> <i class="k">none</i>; }
         <i class="k">if</i> t.all[id].is_left { <i class="k">return</i> t.all.<i class="f">remove</i>(id); }

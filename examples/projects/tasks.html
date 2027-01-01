@@ -61,7 +61,7 @@ main = &quot;src/main.tsr&quot;</code></pre></figure><h2 id="src-main-tsr">src/m
 }</code></pre></figure><h2 id="src-store-store-tsr">src/store/store.tsr</h2><figure class="code"><pre tabindex="0"><code><i class="k">import</i> std/sync.{<i class="t">Mutex</i>};
 
 <i class="c">/// Where the tasks are kept.</i>
-<i class="k">pub</i> <i class="k">capability</i> <i class="k">trait</i> <i class="t">TaskStore</i> {
+<i class="k">export</i>(<i class="k">package</i>) <i class="k">capability</i> <i class="k">trait</i> <i class="t">TaskStore</i> {
     <i class="k">fn</i> <i class="f">create</i>(<i class="k">self</i>, title: <i class="t">Str</i>, tags: <i class="t">List</i>&lt;<i class="t">Str</i>&gt;) -&gt; <i class="t">Task</i> <i class="k">fails</i> <i class="t">StoreError</i>;
     <i class="k">fn</i> <i class="f">get</i>(<i class="k">self</i>, id: <i class="t">TaskId</i>) -&gt; <i class="t">Task</i> <i class="k">fails</i> <i class="t">StoreError</i>;
     <i class="k">fn</i> <i class="f">update</i>(<i class="k">self</i>, id: <i class="t">TaskId</i>, changes: <i class="t">Changes</i>) -&gt; <i class="t">Task</i> <i class="k">fails</i> <i class="t">StoreError</i>;
@@ -77,10 +77,10 @@ main = &quot;src/main.tsr&quot;</code></pre></figure><h2 id="src-main-tsr">src/m
 <i class="k">struct</i> <i class="t">TagIndex</i> { ids: <i class="t">Map</i>&lt;<i class="t">Str</i>, <i class="t">List</i>&lt;<i class="t">TaskId</i>&gt;&gt; }
 
 <i class="c">/// Tasks in memory, which several clients can use at the same time.</i>
-<i class="k">pub</i> <i class="k">struct</i> <i class="t">MemStore</i> { tables: <i class="t">Mutex</i>&lt;<i class="t">Tables</i>&gt;, limit: <i class="t">Int</i> }
+<i class="k">export</i>(<i class="k">package</i>) <i class="k">struct</i> <i class="t">MemStore</i> { tables: <i class="t">Mutex</i>&lt;<i class="t">Tables</i>&gt;, limit: <i class="t">Int</i> }
 
 <i class="k">impl</i> <i class="t">MemStore</i> {
-    <i class="k">pub</i> <i class="k">fn</i> <i class="f">new</i>(limit: <i class="t">Int</i> = <i class="n">1000</i>) -&gt; <i class="t">MemStore</i> {
+    <i class="k">fn</i> <i class="f">new</i>(limit: <i class="t">Int</i> = <i class="n">1000</i>) -&gt; <i class="t">MemStore</i> {
         <i class="t">MemStore</i> {
             tables: <i class="t">Mutex</i>.<i class="f">new</i>(<i class="t">Tables</i> { tasks: [:], tags: <i class="t">TagIndex</i> { ids: [:] }, next: <i class="n">1</i> }),
             limit,
@@ -88,7 +88,7 @@ main = &quot;src/main.tsr&quot;</code></pre></figure><h2 id="src-main-tsr">src/m
     }
 
     <i class="c">/// The tasks with a tag, the oldest first.</i>
-    <i class="k">pub</i> <i class="k">fn</i> <i class="f">tagged</i>(<i class="k">self</i>, tag: <i class="t">Str</i>) -&gt; <i class="t">List</i>&lt;<i class="t">TaskId</i>&gt; =&gt; <i class="k">self</i>.tables.<i class="f">lock</i>(
+    <i class="k">fn</i> <i class="f">tagged</i>(<i class="k">self</i>, tag: <i class="t">Str</i>) -&gt; <i class="t">List</i>&lt;<i class="t">TaskId</i>&gt; =&gt; <i class="k">self</i>.tables.<i class="f">lock</i>(
         <i class="k">fn</i>(t) =&gt; t.tags.ids[tag] ?? [],
     );
 }
@@ -219,15 +219,14 @@ main = &quot;src/main.tsr&quot;</code></pre></figure><h2 id="src-main-tsr">src/m
     <i class="k">val</i> changes = <i class="t">Changes</i> { title: <i class="s">&quot;Paint it </i>{color}<i class="s">&quot;</i>, version };
     <i class="t">Result</i>.<i class="f">of</i>(<i class="k">fn</i>() =&gt; store.<i class="f">update</i>(<i class="n">1</i>, changes)).<i class="f">is_ok</i>()
 }</code></pre></figure><h2 id="src-store-task-tsr">src/store/task.tsr</h2><figure class="code"><pre tabindex="0"><code><i class="c">/// The number of a task.</i>
-<i class="k">pub</i> <i class="k">type</i> <i class="t">TaskId</i> = <i class="t">Int</i>;
+<i class="k">export</i>(<i class="k">package</i>) <i class="k">type</i> <i class="t">TaskId</i> = <i class="t">Int</i>;
 
 <i class="k">@derive</i>(<i class="t">Plain</i>, <i class="t">Eq</i>, <i class="t">Debug</i>)
-<i class="k">pub</i> <i class="k">enum</i> <i class="t">State</i> { <i class="t">Open</i>, <i class="t">Done</i> }
+<i class="k">export</i>(<i class="k">package</i>) <i class="k">enum</i> <i class="t">State</i> { <i class="t">Open</i>, <i class="t">Done</i> }
 
 <i class="c">/// One thing to do.</i>
 <i class="k">@derive</i>(<i class="t">Copy</i>, <i class="t">Eq</i>, <i class="t">Debug</i>)
-<i class="k">@open</i>
-<i class="k">pub</i> <i class="k">struct</i> <i class="t">Task</i> {
+<i class="k">export</i>(<i class="k">package</i>) <i class="k">struct</i> <i class="t">Task</i> {
     id: <i class="t">TaskId</i>,
     title: <i class="t">Str</i>,
     state: <i class="t">State</i> = .<i class="t">Open</i>,
@@ -239,8 +238,7 @@ main = &quot;src/main.tsr&quot;</code></pre></figure><h2 id="src-main-tsr">src/m
 
 <i class="c">/// The changes to a task. What is `none` stays as it is.</i>
 <i class="k">@derive</i>(<i class="t">Copy</i>, <i class="t">Eq</i>, <i class="t">Debug</i>)
-<i class="k">@open</i>
-<i class="k">pub</i> <i class="k">struct</i> <i class="t">Changes</i> {
+<i class="k">export</i>(<i class="k">package</i>) <i class="k">struct</i> <i class="t">Changes</i> {
     title: <i class="t">Option</i>&lt;<i class="t">Str</i>&gt; = <i class="k">none</i>,
     state: <i class="t">Option</i>&lt;<i class="t">State</i>&gt; = <i class="k">none</i>,
     tags: <i class="t">Option</i>&lt;<i class="t">List</i>&lt;<i class="t">Str</i>&gt;&gt; = <i class="k">none</i>,
@@ -249,7 +247,7 @@ main = &quot;src/main.tsr&quot;</code></pre></figure><h2 id="src-main-tsr">src/m
 }
 
 <i class="k">@derive</i>(<i class="t">Error</i>, <i class="t">Copy</i>, <i class="t">Eq</i>, <i class="t">Debug</i>)
-<i class="k">pub</i> <i class="k">enum</i> <i class="t">StoreError</i> {
+<i class="k">export</i>(<i class="k">package</i>) <i class="k">enum</i> <i class="t">StoreError</i> {
     @{ msg: <i class="s">&quot;no task </i>{id}<i class="s">&quot;</i> }
     <i class="t">NotFound</i>(id: <i class="t">TaskId</i>),
     @{ msg: <i class="s">&quot;task </i>{id}<i class="s"> has version </i>{current}<i class="s">, not </i>{seen}<i class="s">&quot;</i> }
@@ -259,7 +257,7 @@ main = &quot;src/main.tsr&quot;</code></pre></figure><h2 id="src-main-tsr">src/m
     @{ msg: <i class="s">&quot;there is room for </i>{limit}<i class="s"> tasks only&quot;</i> }
     <i class="t">Full</i>(limit: <i class="t">Int</i>),
 }</code></pre></figure><h2 id="src-web-message-tsr">src/web/message.tsr</h2><figure class="code"><pre tabindex="0"><code><i class="k">@derive</i>(<i class="t">Plain</i>, <i class="t">Eq</i>, <i class="t">Debug</i>)
-<i class="k">pub</i> <i class="k">enum</i> <i class="t">Method</i> { <i class="t">Get</i>, <i class="t">Post</i>, <i class="t">Patch</i>, <i class="t">Delete</i> }
+<i class="k">export</i>(<i class="k">package</i>) <i class="k">enum</i> <i class="t">Method</i> { <i class="t">Get</i>, <i class="t">Post</i>, <i class="t">Patch</i>, <i class="t">Delete</i> }
 
 <i class="k">impl</i> <i class="t">Method</i> {
     <i class="k">fn</i> <i class="f">parse</i>(s: <i class="t">Str</i>) -&gt; <i class="t">Option</i>&lt;<i class="t">Method</i>&gt; =&gt; <i class="k">match</i> s {
@@ -273,20 +271,18 @@ main = &quot;src/main.tsr&quot;</code></pre></figure><h2 id="src-main-tsr">src/m
 
 <i class="c">/// A request, such as `PATCH /tasks/3?state=done`.</i>
 <i class="k">@derive</i>(<i class="t">Copy</i>, <i class="t">Eq</i>, <i class="t">Debug</i>)
-<i class="k">@open</i>
-<i class="k">pub</i> <i class="k">struct</i> <i class="t">Request</i> { method: <i class="t">Method</i>, path: <i class="t">List</i>&lt;<i class="t">Str</i>&gt;, query: <i class="t">Map</i>&lt;<i class="t">Str</i>, <i class="t">Str</i>&gt; }
+<i class="k">export</i>(<i class="k">package</i>) <i class="k">struct</i> <i class="t">Request</i> { method: <i class="t">Method</i>, path: <i class="t">List</i>&lt;<i class="t">Str</i>&gt;, query: <i class="t">Map</i>&lt;<i class="t">Str</i>, <i class="t">Str</i>&gt; }
 
 <i class="c">/// An answer: a status and lines of text.</i>
 <i class="k">@derive</i>(<i class="t">Copy</i>, <i class="t">Eq</i>, <i class="t">Debug</i>)
-<i class="k">@open</i>
-<i class="k">pub</i> <i class="k">struct</i> <i class="t">Response</i> { status: <i class="t">Int</i>, body: <i class="t">Str</i> }
+<i class="k">export</i>(<i class="k">package</i>) <i class="k">struct</i> <i class="t">Response</i> { status: <i class="t">Int</i>, body: <i class="t">Str</i> }
 
 <i class="k">impl</i> <i class="t">Show</i> <i class="k">for</i> <i class="t">Response</i> {
     <i class="k">fn</i> <i class="f">show</i>(<i class="k">self</i>) -&gt; <i class="t">Str</i> =&gt; <i class="s">&quot;</i>{<i class="k">self</i>.status}<i class="s"> </i>{<i class="k">self</i>.body}<i class="s">&quot;</i>;
 }
 
 <i class="k">@derive</i>(<i class="t">Error</i>, <i class="t">Copy</i>, <i class="t">Eq</i>, <i class="t">Debug</i>)
-<i class="k">pub</i> <i class="k">enum</i> <i class="t">RequestError</i> {
+<i class="k">export</i>(<i class="k">package</i>) <i class="k">enum</i> <i class="t">RequestError</i> {
     @{ msg: <i class="s">&quot;`</i>{line}<i class="s">` isn&#x27;t a request&quot;</i> }
     <i class="t">Malformed</i>(line: <i class="t">Str</i>),
     @{ msg: <i class="s">&quot;nothing at </i>{path}<i class="s">&quot;</i> }
@@ -296,7 +292,7 @@ main = &quot;src/main.tsr&quot;</code></pre></figure><h2 id="src-main-tsr">src/m
 }
 
 <i class="k">impl</i> <i class="t">Request</i> {
-    <i class="k">pub</i> <i class="k">fn</i> <i class="f">parse</i>(line: <i class="t">Str</i>) -&gt; <i class="t">Request</i> <i class="k">fails</i> <i class="t">RequestError</i> {
+    <i class="k">fn</i> <i class="f">parse</i>(line: <i class="t">Str</i>) -&gt; <i class="t">Request</i> <i class="k">fails</i> <i class="t">RequestError</i> {
         <i class="k">guard</i> line.<i class="f">split_once</i>(<i class="s">&quot; &quot;</i>) <i class="k">is</i> <i class="f">some</i>((word, target)) <i class="k">else</i> { <i class="k">fail</i> .<i class="t">Malformed</i>(line: line); }
         <i class="k">val</i> method = <i class="t">Method</i>.<i class="f">parse</i>(word) ?? <i class="k">fail</i> .<i class="t">Malformed</i>(line: line);
         <i class="k">val</i> (path, query) = target.<i class="f">split_once</i>(<i class="s">&quot;?&quot;</i>) ?? (target, <i class="s">&quot;&quot;</i>);
@@ -310,7 +306,7 @@ main = &quot;src/main.tsr&quot;</code></pre></figure><h2 id="src-main-tsr">src/m
     }
 
     <i class="c">/// The value of a parameter, read as a `T`.</i>
-    <i class="k">pub</i> <i class="k">fn</i> value&lt;<i class="t">T</i>: <i class="t">Parse</i>&gt;(<i class="k">self</i>, name: <i class="t">Str</i>) -&gt; <i class="t">Option</i>&lt;<i class="t">T</i>&gt; <i class="k">fails</i> <i class="t">RequestError</i> {
+    <i class="k">fn</i> value&lt;<i class="t">T</i>: <i class="t">Parse</i>&gt;(<i class="k">self</i>, name: <i class="t">Str</i>) -&gt; <i class="t">Option</i>&lt;<i class="t">T</i>&gt; <i class="k">fails</i> <i class="t">RequestError</i> {
         <i class="k">val</i> text = <i class="k">try</i> <i class="k">self</i>.query[name];
         text.parse&lt;<i class="t">T</i>&gt;() <i class="k">catch</i> { _ =&gt; <i class="k">fail</i> .<i class="t">BadValue</i>(name: name, text: text) }
     }
@@ -318,7 +314,7 @@ main = &quot;src/main.tsr&quot;</code></pre></figure><h2 id="src-main-tsr">src/m
 
 <i class="c">/// Answers one kind of request. The parts of the path that a route leaves</i>
 <i class="c">/// open are in `args`.</i>
-<i class="k">pub</i> <i class="k">type</i> <i class="t">Handler</i> = <i class="k">fn</i>(<i class="t">Request</i>, <i class="t">List</i>&lt;<i class="t">Str</i>&gt;) -&gt; <i class="t">Response</i> <i class="k">fails</i> <i class="t">RequestError</i>, <i class="t">StoreError</i>;
+<i class="k">export</i>(<i class="k">package</i>) <i class="k">type</i> <i class="t">Handler</i> = <i class="k">fn</i>(<i class="t">Request</i>, <i class="t">List</i>&lt;<i class="t">Str</i>&gt;) -&gt; <i class="t">Response</i> <i class="k">fails</i> <i class="t">RequestError</i>, <i class="t">StoreError</i>;
 
 <i class="k">struct</i> <i class="t">Route</i> {
     method: <i class="t">Method</i>,
@@ -328,13 +324,13 @@ main = &quot;src/main.tsr&quot;</code></pre></figure><h2 id="src-main-tsr">src/m
 }
 
 <i class="c">/// Finds the handler of a request.</i>
-<i class="k">pub</i> <i class="k">struct</i> <i class="t">Router</i> { routes: <i class="t">List</i>&lt;<i class="t">Route</i>&gt; }
+<i class="k">export</i>(<i class="k">package</i>) <i class="k">struct</i> <i class="t">Router</i> { routes: <i class="t">List</i>&lt;<i class="t">Route</i>&gt; }
 
 <i class="k">impl</i> <i class="t">Router</i> {
-    <i class="k">pub</i> <i class="k">fn</i> <i class="f">new</i>() -&gt; <i class="t">Router</i> =&gt; <i class="t">Router</i> { routes: [] };
+    <i class="k">fn</i> <i class="f">new</i>() -&gt; <i class="t">Router</i> =&gt; <i class="t">Router</i> { routes: [] };
 
     <i class="c">/// The router with one more route.</i>
-    <i class="k">pub</i> <i class="k">fn</i> <i class="f">on</i>(<i class="k">own</i> <i class="k">self</i>, method: <i class="t">Method</i>, path: <i class="t">Str</i>, <i class="k">own</i> handler: <i class="t">Handler</i>) -&gt; <i class="t">Router</i> {
+    <i class="k">fn</i> <i class="f">on</i>(<i class="k">own</i> <i class="k">self</i>, method: <i class="t">Method</i>, path: <i class="t">Str</i>, <i class="k">own</i> handler: <i class="t">Handler</i>) -&gt; <i class="t">Router</i> {
         <i class="k">self</i>.routes.<i class="f">push</i>(<i class="t">Route</i> {
             method,
             path: path.<i class="f">split</i>(<i class="s">&quot;/&quot;</i>).<i class="f">filter</i>(<i class="k">fn</i>(p) =&gt; !p.<i class="f">is_empty</i>()),
@@ -343,7 +339,7 @@ main = &quot;src/main.tsr&quot;</code></pre></figure><h2 id="src-main-tsr">src/m
         <i class="k">self</i>
     }
 
-    <i class="k">pub</i> <i class="k">fn</i> <i class="f">answer</i>(<i class="k">self</i>, req: <i class="t">Request</i>) -&gt; <i class="t">Response</i> <i class="k">fails</i> <i class="t">RequestError</i>, <i class="t">StoreError</i> {
+    <i class="k">fn</i> <i class="f">answer</i>(<i class="k">self</i>, req: <i class="t">Request</i>) -&gt; <i class="t">Response</i> <i class="k">fails</i> <i class="t">RequestError</i>, <i class="t">StoreError</i> {
         <i class="k">for</i> route <i class="k">in</i> <i class="k">self</i>.routes {
             <i class="k">if</i> route.method != req.method { continue; }
             <i class="k">if</i> route.<i class="f">matches</i>(req.path) <i class="k">is</i> <i class="f">some</i>(args) { <i class="k">return</i> <i class="k">try</i> route.<i class="f">handler</i>(req, args); }
@@ -365,7 +361,7 @@ main = &quot;src/main.tsr&quot;</code></pre></figure><h2 id="src-main-tsr">src/m
 }</code></pre></figure><h2 id="src-web-routes-tsr">src/web/routes.tsr</h2><figure class="code"><pre tabindex="0"><code><i class="k">import</i> ~/store.{<i class="t">Changes</i>, <i class="t">State</i>, <i class="t">StoreError</i>, <i class="t">Task</i>, <i class="t">TaskId</i>, <i class="t">TaskStore</i>};
 
 <i class="c">/// Every route of the service.</i>
-<i class="k">pub</i> <i class="k">fn</i> <i class="f">routes</i>() -&gt; <i class="t">Router</i> <i class="k">with</i> <i class="t">TaskStore</i> {
+<i class="k">export</i>(<i class="k">package</i>) <i class="k">fn</i> <i class="f">routes</i>() -&gt; <i class="t">Router</i> <i class="k">with</i> <i class="t">TaskStore</i> {
     <i class="t">Router</i>.<i class="f">new</i>()
         .<i class="f">on</i>(.<i class="t">Get</i>, <i class="s">&quot;/tasks&quot;</i>, list)
         .<i class="f">on</i>(.<i class="t">Post</i>, <i class="s">&quot;/tasks&quot;</i>, create)
@@ -378,7 +374,7 @@ main = &quot;src/main.tsr&quot;</code></pre></figure><h2 id="src-main-tsr">src/m
 }
 
 <i class="c">/// Answers a line of text. Every failure becomes a response.</i>
-<i class="k">pub</i> <i class="k">fn</i> <i class="f">handle</i>(router: <i class="t">Router</i>, line: <i class="t">Str</i>) -&gt; <i class="t">Response</i> {
+<i class="k">export</i>(<i class="k">package</i>) <i class="k">fn</i> <i class="f">handle</i>(router: <i class="t">Router</i>, line: <i class="t">Str</i>) -&gt; <i class="t">Response</i> {
     <i class="f">respond</i>(router, line) <i class="k">catch</i> {
         e @ .<i class="t">NoRoute</i>(..) =&gt; <i class="t">Response</i> { status: <i class="n">404</i>, body: <i class="s">&quot;</i>{e}<i class="s">&quot;</i> },
         e @ .<i class="t">NotFound</i>(..) =&gt; <i class="t">Response</i> { status: <i class="n">404</i>, body: <i class="s">&quot;</i>{e}<i class="s">&quot;</i> },

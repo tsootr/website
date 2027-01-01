@@ -31,7 +31,7 @@ Name { field: value, ..other }</code></pre></figure>
 <i class="k">val</i> wide = <i class="t">Window</i> { width: <i class="n">200</i>, ..small };
 <i class="f">println</i>(<i class="s">&quot;</i>{wide:?}<i class="s">&quot;</i>);
 <i class="c">// Output: Window { title: &quot;log&quot;, width: 200, height: 24 }</i></code></pre></figure>
-<p>Fields are private to the module (<a href="rules/R0504.html">R0504</a>). When a struct has a private field, only its module can make a value of it (<a href="rules/R0508.html">R0508</a>), so the module decides which values exist. <code>@open</code> makes every field as visible as the struct (<a href="rules/R0513.html">R0513</a>).</p>
+<p>Fields are as visible as the struct (<a href="rules/R0504.html">R0504</a>). <code>export readonly struct</code> lets other packages only read them (<a href="rules/R3149.html">R3149</a>), and <code>export opaque struct</code> hides them (<a href="rules/R3150.html">R3150</a>). Other packages can then make no value with a literal (<a href="rules/R0508.html">R0508</a>), so the package decides which values exist.</p>
 <h2 id="see-also">See also</h2>
 <ul>
 <li><a href="../book/05-structs-and-enums.html">Chapter 5</a></li>

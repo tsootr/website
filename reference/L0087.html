@@ -27,9 +27,10 @@ path         = &#x27;~&#x27; (&#x27;/&#x27; segment)* | segment (&#x27;/&#x27; s
 segment      = name ((&#x27;.&#x27; | &#x27;-&#x27;) name)* ;      (* no whitespace inside a segment: `github.com`, `my-lib` *)
 name         = ident | keyword ;               (* a directory may be named like a keyword *)
 
-item         = attribute* visibility? ( fn_decl | struct_decl | enum_decl | trait_decl
+item         = attribute* visibility? ( fn_decl | limit? struct_decl | enum_decl | trait_decl
              | impl_decl | type_alias | const_decl | contract_decl | derive_decl | test_decl | bench_decl | fuzz_decl ) ;
-visibility   = &#x27;pub&#x27; (&#x27;(&#x27; &#x27;pkg&#x27; &#x27;)&#x27;)? ;
+visibility   = &#x27;export&#x27; (&#x27;(&#x27; &#x27;package&#x27; &#x27;)&#x27;)? ;
+limit        = &#x27;readonly&#x27; | &#x27;opaque&#x27; ;        (* before `struct`, and only after `export`: R3152 *)
 attribute    = &#x27;@&#x27; ident (&#x27;(&#x27; sep(attr_arg, &#x27;,&#x27;) &#x27;)&#x27;)?          (* one attribute *)
              | &#x27;@&#x27; &#x27;{&#x27; sep(attr_entry, &#x27;,&#x27;) &#x27;}&#x27; ;              (* block: several attributes *)
 attr_entry   = ident (&#x27;:&#x27; ( &#x27;(&#x27; sep(attr_arg, &#x27;,&#x27;) &#x27;)&#x27; | expr ))? ;   (* name / name: value / name: (args) *)
@@ -53,7 +54,7 @@ where_clause = &#x27;where&#x27; sep(type &#x27;:&#x27; bounds, &#x27;,&#x27;) ;
 
 struct_decl  = &#x27;struct&#x27; ident generics? where_clause? ( &#x27;{&#x27; field_list &#x27;}&#x27; | &#x27;(&#x27; sep(type, &#x27;,&#x27;) &#x27;)&#x27; &#x27;;&#x27; | &#x27;;&#x27; ) ;
 field_list   = sep(field | invariant, &#x27;,&#x27;) ;
-field        = attribute* visibility? name &#x27;:&#x27; type (&#x27;=&#x27; expr)? ;
+field        = attribute* name &#x27;:&#x27; type (&#x27;=&#x27; expr)? ;
 invariant    = &#x27;invariant&#x27; clause ;
 
 enum_decl    = &#x27;enum&#x27; ident generics? &#x27;{&#x27; sep(variant, &#x27;,&#x27;)? &#x27;}&#x27; ;
@@ -65,7 +66,7 @@ trait_item   = fn_sig contract* (fn_body | &#x27;;&#x27;) | &#x27;type&#x27; ide
              | &#x27;val&#x27; ident &#x27;:&#x27; type (&#x27;=&#x27; expr)? &#x27;;&#x27; | contract_decl ;
 
 impl_decl    = &#x27;impl&#x27; generics? (type &#x27;for&#x27;)? type effects? where_clause? &#x27;{&#x27; impl_item* &#x27;}&#x27; ;
-impl_item    = attribute* visibility? (fn_decl | subscript_decl | &#x27;val&#x27; ident &#x27;:&#x27; type &#x27;=&#x27; expr &#x27;;&#x27; | contract_decl | &#x27;type&#x27; ident &#x27;=&#x27; type &#x27;;&#x27;) ;
+impl_item    = attribute* &#x27;helper&#x27;? (fn_decl | subscript_decl | &#x27;val&#x27; ident &#x27;:&#x27; type &#x27;=&#x27; expr &#x27;;&#x27; | contract_decl | &#x27;type&#x27; ident &#x27;=&#x27; type &#x27;;&#x27;) ;
 subscript_decl = &#x27;subscript&#x27; &#x27;(&#x27; self_param (&#x27;,&#x27; param)+ &#x27;)&#x27; &#x27;-&gt;&#x27; type block ;
 
 type_alias   = &#x27;type&#x27; ident generics? &#x27;=&#x27; type &#x27;;&#x27; ;
