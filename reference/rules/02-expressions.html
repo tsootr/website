@@ -42,7 +42,7 @@
 <a id="r0225"></a><h3 id="r0225-an-arm-that-can-never-run-is-an-error"><a href="R0225.html">R0225 An arm that can never run is an error</a></h3><p>This is an arm whose values are all matched by the arms before it. For a literal or a range, the ranges of the earlier arms are taken together. The same holds within one pattern, for an alternative (<code>p1 | p2</code>) whose values are all matched by the ones before it, and for a range without values, such as <code>5..1</code>.</p>
 <p>An arm <code>_</code> at the end is allowed when the arms before it match all numbers or characters of the type.</p>
 <a id="r0226"></a><h3 id="r0226-the-first-arm-that-matches-runs"><a href="R0226.html">R0226 The first arm that matches runs</a></h3><p>Arms are tried in order, and only one of them runs.</p>
-<a id="r0227"></a><h3 id="r0227-variants-in-patterns-need-no-enum-name"><a href="R0227.html">R0227 Variants in patterns need no enum name</a></h3><p>They are looked up in the type of the value that is matched.</p>
+<a id="r0227"></a><a id="r0227-variants-in-patterns-need-no-enum-name"></a><h3 id="r0227-cases-in-patterns-need-no-variant-name"><a href="R0227.html">R0227 Cases in patterns need no variant name</a></h3><p>They are looked up in the type of the value that is matched.</p>
 <a id="r0228"></a><h3 id="r0228-an-arm-has-an-expression-or-a-block"><a href="R0228.html">R0228 An arm has an expression or a block</a></h3><p>An arm has an expression or a block.</p>
 <a id="r0229"></a><h3 id="r0229-the-arms-of-a-match-have-one-type"><a href="R0229.html">R0229 The arms of a <code>match</code> have one type</a></h3><p>This holds when the <code>match</code> is used as a value.</p>
 <h2 id="patterns">Patterns</h2><a id="r0230"></a><h3 id="r0230-what-a-pattern-matches"><a href="R0230.html">R0230 What a pattern matches</a></h3><div class="tw"><table><thead>
@@ -69,8 +69,8 @@
 <td>any value</td>
 </tr>
 <tr>
-<td>variant: <code>Card(last4, _)</code>, <code>Card(brand: .Visa, ..)</code></td>
-<td>this variant, when its fields match</td>
+<td>case: <code>Card(last4, _)</code>, <code>Card(brand: .Visa, ..)</code></td>
+<td>this case, when its fields match</td>
 </tr>
 <tr>
 <td>struct with positional fields: <code>Rgb(r, _, 0)</code></td>
@@ -109,8 +109,8 @@
 <td>what <code>p</code> matches, and <code>name</code> stands for the whole value</td>
 </tr>
 </tbody>
-</table></div><p>The pattern of a list has at most one <code>..</code>. A variant without fields is written without parentheses: <code>Cash</code>, not <code>Cash()</code>.</p>
-<a id="r0231"></a><h3 id="r0231-a-pattern-names-every-field-or-ends-with-"><a href="R0231.html">R0231 A pattern names every field or ends with <code>..</code></a></h3><p><code>..</code> skips the other fields of a struct or a variant, and stands after the fields that the pattern names. Without it, every field has a pattern. No field has two patterns.</p>
+</table></div><p>The pattern of a list has at most one <code>..</code>. A case without fields is written without parentheses: <code>Cash</code>, not <code>Cash()</code>.</p>
+<a id="r0231"></a><h3 id="r0231-a-pattern-names-every-field-or-ends-with-"><a href="R0231.html">R0231 A pattern names every field or ends with <code>..</code></a></h3><p><code>..</code> skips the other fields of a struct or a case, and stands after the fields that the pattern names. Without it, every field has a pattern. No field has two patterns.</p>
 <a id="r0232"></a><h3 id="r0232-the-fields-in-a-pattern-are-visible"><a href="R0232.html">R0232 The fields in a pattern are visible</a></h3><p>The fields in a pattern are visible.</p>
 <a id="r0233"></a><h3 id="r0233-a-struct-without-fields-is-matched-through-its-module"><a href="R0233.html">R0233 A struct without fields is matched through its module</a></h3><p><code>stats.EmptyInput</code> matches the struct. <code>EmptyInput</code> alone is a new variable.</p>
 <a id="r0234"></a><h3 id="r0234-a-pattern-can-leave-out-type-arguments"><a href="R0234.html">R0234 A pattern can leave out type arguments</a></h3><p><code>Pair { a, b }</code> matches a <code>Pair&lt;Int&gt;</code>.</p>

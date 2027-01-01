@@ -311,7 +311,7 @@
 <h2 id="other-commands">Other commands</h2>
 <p><code>fn command(self, args: List&lt;Str&gt;) -&gt; Value fails redis.Error</code> sends any command, for those without a method: <code>r.command([&quot;OBJECT&quot;, &quot;FREQ&quot;, &quot;product:1&quot;])</code>.</p>
 <figure class="code"><pre tabindex="0"><code><i class="c">// declared in std/redis</i>
-<i class="k">enum</i> <i class="t">Value</i> { <i class="t">Nil</i>, <i class="t">Int</i>(<i class="t">Int</i>), <i class="t">Float</i>(<i class="t">Float</i>), <i class="t">Bool</i>(<i class="t">Bool</i>), <i class="t">Str</i>(<i class="t">Str</i>), <i class="t">Bytes</i>(<i class="t">Bytes</i>), <i class="t">List</i>(<i class="t">List</i>&lt;<i class="t">Value</i>&gt;), <i class="t">Map</i>(<i class="t">Map</i>&lt;<i class="t">Str</i>, <i class="t">Value</i>&gt;), <i class="t">Error</i>(<i class="t">Str</i>) }</code></pre></figure>
+<i class="k">variant</i> <i class="t">Value</i> { <i class="t">Nil</i>, <i class="t">Int</i>(<i class="t">Int</i>), <i class="t">Float</i>(<i class="t">Float</i>), <i class="t">Bool</i>(<i class="t">Bool</i>), <i class="t">Str</i>(<i class="t">Str</i>), <i class="t">Bytes</i>(<i class="t">Bytes</i>), <i class="t">List</i>(<i class="t">List</i>&lt;<i class="t">Value</i>&gt;), <i class="t">Map</i>(<i class="t">Map</i>&lt;<i class="t">Str</i>, <i class="t">Value</i>&gt;), <i class="t">Error</i>(<i class="t">Str</i>) }</code></pre></figure>
 <h2 id="pipelines-atomic-blocks-and-scripts">Pipelines, atomic blocks and scripts</h2>
 <div class="tw"><table><thead>
 <tr>
@@ -427,7 +427,7 @@ _ = <i class="k">try</i> r.<i class="f">publish</i>(<i class="s">&quot;invalidat
 <h2 id="errors">Errors</h2>
 <figure class="code"><pre tabindex="0"><code><i class="c">// declared in std/redis</i>
 <i class="k">@derive</i>(<i class="t">Error</i>, <i class="t">Debug</i>)
-<i class="k">enum</i> <i class="t">Error</i> {                                         <i class="c">// redis.Error</i>
+<i class="k">variant</i> <i class="t">Error</i> {                                         <i class="c">// redis.Error</i>
     @{ msg: <i class="s">&quot;cannot connect to Redis at </i>{addr}<i class="s">: </i>{cause}<i class="s">&quot;</i>, source: cause }
     <i class="t">Connection</i>(addr: <i class="t">Str</i>, cause: <i class="t">NetError</i>),
 

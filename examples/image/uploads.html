@@ -36,7 +36,7 @@
 <i class="k">val</i> <i class="t">WIDTHS</i> = [<i class="n">64</i>, <i class="n">256</i>, <i class="n">512</i>];
 
 <i class="k">@derive</i>(<i class="t">Error</i>, <i class="t">Problem</i>, <i class="t">Debug</i>)
-<i class="k">enum</i> <i class="t">UploadError</i> {
+<i class="k">variant</i> <i class="t">UploadError</i> {
     @{ status: <i class="n">400</i>, msg: <i class="s">&quot;no file in the `avatar` field&quot;</i> }
     <i class="t">NoFile</i>,
 
@@ -58,7 +58,7 @@
 
 <i class="c">// ---- Image processing: pure, no capability ------------------------------------</i>
 
-<i class="k">struct</i> <i class="t">Variant</i> {
+<i class="k">struct</i> <i class="t">Version</i> {
     file_name: <i class="t">Str</i>,
     bytes: <i class="t">Bytes</i>,
 }
@@ -73,13 +73,13 @@
     }
 }
 
-<i class="k">fn</i> <i class="f">variants</i>(upload: <i class="t">Bytes</i>) -&gt; <i class="t">List</i>&lt;<i class="t">Variant</i>&gt; <i class="k">fails</i> <i class="t">ImageError</i> {
+<i class="k">fn</i> <i class="f">versions</i>(upload: <i class="t">Bytes</i>) -&gt; <i class="t">List</i>&lt;<i class="t">Version</i>&gt; <i class="k">fails</i> <i class="t">ImageError</i> {
     <i class="k">val</i> img = (<i class="k">try</i> image.<i class="f">decode</i>(upload)).<i class="f">auto_orient</i>();
-    <i class="k">mut</i> out = <i class="t">WIDTHS</i>.<i class="f">map</i>(<i class="k">fn</i>(w) =&gt; <i class="t">Variant</i> {
+    <i class="k">mut</i> out = <i class="t">WIDTHS</i>.<i class="f">map</i>(<i class="k">fn</i>(w) =&gt; <i class="t">Version</i> {
         file_name: <i class="s">&quot;</i>{w}<i class="s">.webp&quot;</i>,
         bytes: img.<i class="f">resize</i>(.<i class="t">Cover</i>(w, w)).<i class="f">encode</i>(.<i class="t">WebP</i>(quality: <i class="n">80</i>)),
     });
-    out.<i class="f">push</i>(<i class="t">Variant</i> {                            <i class="c">// for clients without WebP support</i>
+    out.<i class="f">push</i>(<i class="t">Version</i> {                         <i class="c">// for clients without WebP support</i>
         file_name: <i class="s">&quot;256.jpg&quot;</i>,
         bytes: img.<i class="f">resize</i>(.<i class="t">Cover</i>(<i class="n">256</i>, <i class="n">256</i>)).<i class="f">encode</i>(.<i class="t">Jpeg</i>(quality: <i class="n">82</i>)),
     });
@@ -99,7 +99,7 @@
     <i class="k">val</i> bytes = upload ?? <i class="k">fail</i> .<i class="t">NoFile</i>;
 
     <i class="k">try</i> <i class="f">check</i>(bytes);
-    <i class="k">val</i> files = <i class="k">try</i> work.<i class="f">acquire</i>(<i class="k">fn</i>() =&gt; <i class="k">try</i> <i class="f">variants</i>(bytes));   <i class="c">// at most N images decoded at once</i>
+    <i class="k">val</i> files = <i class="k">try</i> work.<i class="f">acquire</i>(<i class="k">fn</i>() =&gt; <i class="k">try</i> <i class="f">versions</i>(bytes));   <i class="c">// at most N images decoded at once</i>
 
     <i class="k">val</i> dir = <i class="t">Path</i>.<i class="f">new</i>(<i class="s">&quot;data/avatars/</i>{user_id}<i class="s">&quot;</i>);
     <i class="k">try</i> fs.<i class="f">create_dir_all</i>(dir);
@@ -125,7 +125,7 @@
     <i class="t">Image</i>.<i class="f">new</i>(width, height, <i class="t">Color</i>.<i class="f">hex</i>(<i class="s">&quot;#3366cc&quot;</i>) ?? <i class="t">Color</i>.<i class="t">BLACK</i>).<i class="f">encode</i>(.<i class="t">Jpeg</i>());
 
 <i class="k">test</i> <i class="s">&quot;every size is produced, square&quot;</i> {
-    <i class="k">val</i> files = <i class="f">expect_ok</i>(<i class="f">variants</i>(<i class="f">photo</i>(<i class="n">1200</i>, <i class="n">800</i>)));
+    <i class="k">val</i> files = <i class="f">expect_ok</i>(<i class="f">versions</i>(<i class="f">photo</i>(<i class="n">1200</i>, <i class="n">800</i>)));
     <i class="f">expect_eq</i>(files.<i class="f">map</i>(<i class="k">fn</i>(v) =&gt; v.file_name), [<i class="s">&quot;64.webp&quot;</i>, <i class="s">&quot;256.webp&quot;</i>, <i class="s">&quot;512.webp&quot;</i>, <i class="s">&quot;256.jpg&quot;</i>]);
     <i class="k">for</i> v <i class="k">in</i> files {
         <i class="k">val</i> info = <i class="f">expect_ok</i>(image.<i class="f">probe</i>(v.bytes));
@@ -134,13 +134,13 @@
 }
 
 <i class="k">test</i> <i class="s">&quot;small images are not enlarged&quot;</i> {
-    <i class="k">val</i> files = <i class="f">expect_ok</i>(<i class="f">variants</i>(<i class="f">photo</i>(<i class="n">100</i>, <i class="n">100</i>)));
+    <i class="k">val</i> files = <i class="f">expect_ok</i>(<i class="f">versions</i>(<i class="f">photo</i>(<i class="n">100</i>, <i class="n">100</i>)));
     <i class="k">val</i> largest = <i class="f">expect_ok</i>(image.<i class="f">probe</i>(files[<i class="n">2</i>].bytes));
     <i class="f">expect_eq</i>(largest.width, <i class="n">100</i>);
 }
 
 <i class="k">test</i> <i class="s">&quot;colours survive the conversion&quot;</i> {
-    <i class="k">val</i> files = <i class="f">expect_ok</i>(<i class="f">variants</i>(<i class="f">photo</i>(<i class="n">600</i>, <i class="n">600</i>)));
+    <i class="k">val</i> files = <i class="f">expect_ok</i>(<i class="f">versions</i>(<i class="f">photo</i>(<i class="n">600</i>, <i class="n">600</i>)));
     <i class="k">val</i> small = <i class="f">expect_ok</i>(image.<i class="f">decode</i>(files[<i class="n">0</i>].bytes));
     <i class="k">val</i> expected = <i class="t">Image</i>.<i class="f">new</i>(<i class="n">64</i>, <i class="n">64</i>, <i class="t">Color</i>.<i class="f">hex</i>(<i class="s">&quot;#3366cc&quot;</i>) ?? <i class="t">Color</i>.<i class="t">BLACK</i>);
     <i class="f">expect_image_eq</i>(small, expected, tolerance: <i class="n">0.02</i>);
@@ -152,7 +152,7 @@
 }
 
 <i class="k">test</i> <i class="s">&quot;location data is removed&quot;</i> {
-    <i class="k">val</i> files = <i class="f">expect_ok</i>(<i class="f">variants</i>(<i class="f">photo</i>(<i class="n">300</i>, <i class="n">300</i>)));
+    <i class="k">val</i> files = <i class="f">expect_ok</i>(<i class="f">versions</i>(<i class="f">photo</i>(<i class="n">300</i>, <i class="n">300</i>)));
     <i class="k">for</i> v <i class="k">in</i> files {
         <i class="f">expect_none</i>(<i class="f">expect_ok</i>(image.<i class="f">metadata</i>(v.bytes)).gps);
     }

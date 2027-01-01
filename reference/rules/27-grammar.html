@@ -57,7 +57,7 @@
 <a id="r2733"></a><h3 id="r2733-the-clauses-of-a-function-have-a-fixed-order"><a href="R2733.html">R2733 The clauses of a function have a fixed order</a></h3><p><code>fails</code>, <code>with</code>, <code>where</code>, then <code>requires</code> and <code>ensures</code>.</p>
 <a id="r2734"></a><h3 id="r2734--stands-before-a-value-or-in-"><a href="R2734.html">R2734 <code>!</code> stands before a value or in <code>!=</code></a></h3><p>No operator stands after a value, and there is no <code>T?</code> or <code>T!</code>.</p>
 <a id="r2740"></a><h3 id="r2740-the-parts-of-an-import-path"><a href="R2740.html">R2740 The parts of an import path</a></h3><p>A part can join words with <code>.</code> and <code>-</code>, without spaces: <code>import github.com/acme/my-lib as lib;</code>. A word there can be a reserved one.</p>
-<h2 id="words">Words</h2><a id="r2735"></a><h3 id="r2735-the-reserved-words"><a href="R2735.html">R2735 The reserved words</a></h3><p><code>as</code> <code>bench</code> <code>break</code> <code>capability</code> <code>catch</code> <code>comptime</code> <code>continue</code> <code>contract</code> <code>defer</code> <code>derive</code> <code>else</code> <code>enum</code> <code>errdefer</code> <code>export</code> <code>fail</code> <code>fails</code> <code>false</code> <code>fn</code> <code>for</code> <code>fuzz</code> <code>guard</code> <code>if</code> <code>impl</code> <code>import</code> <code>in</code> <code>is</code> <code>loop</code> <code>match</code> <code>mut</code> <code>none</code> <code>own</code> <code>parallel</code> <code>quote</code> <code>return</code> <code>scope</code> <code>select</code> <code>self</code> <code>Self</code> <code>spawn</code> <code>struct</code> <code>subscript</code> <code>test</code> <code>trait</code> <code>true</code> <code>try</code> <code>type</code> <code>using</code> <code>val</code> <code>where</code> <code>while</code> <code>with</code> <code>yield</code></p>
+<h2 id="words">Words</h2><a id="r2735"></a><h3 id="r2735-the-reserved-words"><a href="R2735.html">R2735 The reserved words</a></h3><p><code>as</code> <code>bench</code> <code>break</code> <code>capability</code> <code>catch</code> <code>comptime</code> <code>continue</code> <code>contract</code> <code>defer</code> <code>derive</code> <code>else</code> <code>errdefer</code> <code>export</code> <code>fail</code> <code>fails</code> <code>false</code> <code>fn</code> <code>for</code> <code>fuzz</code> <code>guard</code> <code>if</code> <code>impl</code> <code>import</code> <code>in</code> <code>is</code> <code>loop</code> <code>match</code> <code>mut</code> <code>none</code> <code>own</code> <code>parallel</code> <code>quote</code> <code>return</code> <code>scope</code> <code>select</code> <code>self</code> <code>Self</code> <code>spawn</code> <code>struct</code> <code>subscript</code> <code>test</code> <code>trait</code> <code>true</code> <code>try</code> <code>type</code> <code>using</code> <code>val</code> <code>variant</code> <code>where</code> <code>while</code> <code>with</code> <code>yield</code></p>
 <a id="r2736"></a><h3 id="r2736-some-words-are-special-in-one-place-only"><a href="R2736.html">R2736 Some words are special in one place only</a></h3><p>Elsewhere, they are ordinary names.</p>
 <div class="tw"><table><thead>
 <tr>
@@ -190,6 +190,10 @@
 <tr>
 <td><code>pub</code>, <code>pub(crate)</code></td>
 <td><code>export</code>, <code>export(package)</code>; nothing before a field or a member</td>
+</tr>
+<tr>
+<td><code>enum A { … }</code></td>
+<td><code>variant A { … }</code></td>
 </tr>
 <tr>
 <td><code>a and b</code>, <code>a or b</code>, <code>not a</code></td>

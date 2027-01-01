@@ -29,12 +29,12 @@
 <li>the number types, <code>Bool</code>, <code>Char</code>, <code>Duration</code>, <code>Time</code> and <code>()</code>;</li>
 <li>tuples and arrays of a fixed size whose parts are plain;</li>
 <li><code>Option&lt;T&gt;</code> when <code>T</code> is plain;</li>
-<li>structs and enums declared with <code>@derive(Plain)</code>.</li>
+<li>structs and variants declared with <code>@derive(Plain)</code>.</li>
 </ol>
 <a id="r0305"></a><h3 id="r0305-a-plain-type-has-only-plain-fields"><a href="R0305.html">R0305 A plain type has only plain fields</a></h3><p><code>@derive(Plain)</code> requires that every field is plain.</p>
 <a id="r0306"></a><h3 id="r0306-a-plain-type-keeps-no-capability"><a href="R0306.html">R0306 A plain type keeps no capability</a></h3><p>No <code>impl</code> block of a type with <code>@derive(Plain)</code> may have a <code>with</code> clause.</p>
 <a id="r0307"></a><h3 id="r0307-a-generic-type-is-plain-when-its-fields-are"><a href="R0307.html">R0307 A generic type is plain when its fields are</a></h3><p>A generic type with <code>@derive(Plain)</code> is plain for the type arguments that make all its fields plain.</p>
-<a id="r0308"></a><h3 id="r0308-plain-cant-be-implemented-by-hand"><a href="R0308.html">R0308 <code>Plain</code> can't be implemented by hand</a></h3><p>Only <code>@derive(Plain)</code> makes a struct or an enum plain.</p>
+<a id="r0308"></a><h3 id="r0308-plain-cant-be-implemented-by-hand"><a href="R0308.html">R0308 <code>Plain</code> can't be implemented by hand</a></h3><p>Only <code>@derive(Plain)</code> makes a struct or a variant plain.</p>
 <a id="r0309"></a><h3 id="r0309-a-plain-value-is-copied-wherever-it-is-used"><a href="R0309.html">R0309 A plain value is copied wherever it is used</a></h3><p>The copy is implicit, and the variable stays usable.</p>
 <a id="r0310"></a><h3 id="r0310-what-is-copied-implicitly-is-copied-before-a-call-changes-its-origin"><a href="R0310.html">R0310 What is copied implicitly is copied before a call changes its origin</a></h3><p>In the arguments of a call that changes a variable, a value that comes from this variable is copied first, when it is copied implicitly: <code>self.set(self.n)</code> is allowed when <code>set</code> changes <code>self</code>.</p>
 <a id="r0311"></a><h3 id="r0311-a-plain-type-implements-copy"><a href="R0311.html">R0311 A plain type implements <code>Copy</code></a></h3><p>So <code>x.copy()</code> works for it, and it satisfies the bound <code>T: Copy</code>.</p>

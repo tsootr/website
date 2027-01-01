@@ -21,10 +21,10 @@
 <li>Rules: <a href="../rules/R2226.html">R2226</a></li>
 </ul>
 <h2 id="message">Message</h2>
-<figure class="code"><pre tabindex="0"><code><b class="e">error[E0603]</b>: `Show` can only be derived for an enum whose variants have no data
+<figure class="code"><pre tabindex="0"><code><b class="e">error[E0603]</b>: `Show` can only be derived for a variant whose cases have no data
   help: write `impl Show for Money { fn show(self) -&gt; Str =&gt; … }`, or derive `Debug` for developer output</code></pre></figure>
 <h2 id="description">Description</h2>
-<p><code>@derive(Show)</code> on a struct, or on an enum with a variant that carries data.</p>
+<p><code>@derive(Show)</code> on a struct, or on a variant with a case that carries data.</p>
 <p>Text for users needs choices a derive can't make.</p>
 <h2 id="wrong">Wrong</h2>
 <figure class="code"><figcaption class="bad">Does not compile: <a href="E0603.html">E0603</a></figcaption><pre tabindex="0"><code><i class="k">@derive</i>(<i class="t">Show</i>) <i class="k">struct</i> <i class="t">Money</i> { cents: <i class="t">Int</i> }</code></pre></figure>

@@ -48,7 +48,7 @@
 }
 
 <i class="k">@derive</i>(<i class="t">Error</i>, <i class="t">Problem</i>, <i class="t">Debug</i>)
-<i class="k">enum</i> <i class="t">ApiError</i> {
+<i class="k">variant</i> <i class="t">ApiError</i> {
     @{ status: <i class="n">404</i>, msg: <i class="s">&quot;product </i>{id}<i class="s"> not found&quot;</i> }
     <i class="t">NotFound</i>(id: <i class="t">Int</i>),
 

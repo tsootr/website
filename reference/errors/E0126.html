@@ -24,7 +24,7 @@
 <figure class="code"><pre tabindex="0"><code><b class="e">error[E0126]</b>: `maxSize` isn&#x27;t in the style of a variable, which is `snake_case`
   help: call it `max_size`</code></pre></figure>
 <h2 id="description">Description</h2>
-<p>A name isn't in the style of what it names: <code>UpperCamel</code> for types, traits, variants and type parameters, <code>snake_case</code> for functions, variables, parameters, fields and modules, and <code>SCREAMING_SNAKE</code> for constants.</p>
+<p>A name isn't in the style of what it names: <code>UpperCamel</code> for types, traits, cases and type parameters, <code>snake_case</code> for functions, variables, parameters, fields and modules, and <code>SCREAMING_SNAKE</code> for constants.</p>
 <p>A <code>_</code> at the start doesn't count. A <code>val</code> inside a function is a variable, and only one outside functions is a constant.</p>
 <h2 id="wrong">Wrong</h2>
 <figure class="code"><figcaption class="bad">Does not compile: <a href="E0126.html">E0126</a></figcaption><pre tabindex="0"><code><i class="k">val</i> maxSize = <i class="n">1</i>;

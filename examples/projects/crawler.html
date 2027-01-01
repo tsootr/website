@@ -390,7 +390,7 @@ main = &quot;src/main.tsr&quot;</code></pre></figure><h2 id="src-main-tsr">src/m
 <i class="k">import</i> ~/page.{<i class="t">Url</i>};
 
 <i class="c">/// What a page of a `FakeSite` does.</i>
-<i class="k">export</i>(<i class="k">package</i>) <i class="k">enum</i> <i class="t">Answer</i> {
+<i class="k">export</i>(<i class="k">package</i>) <i class="k">variant</i> <i class="t">Answer</i> {
     <i class="t">Html</i>(<i class="t">Str</i>),
     <i class="c">/// Is busy the first `times` times.</i>
     <i class="t">Flaky</i>(times: <i class="t">Int</i>, html: <i class="t">Str</i>),
@@ -440,7 +440,7 @@ main = &quot;src/main.tsr&quot;</code></pre></figure><h2 id="src-main-tsr">src/m
 }
 
 <i class="k">@derive</i>(<i class="t">Error</i>, <i class="t">Copy</i>, <i class="t">Eq</i>, <i class="t">Debug</i>)
-<i class="k">export</i>(<i class="k">package</i>) <i class="k">enum</i> <i class="t">FetchError</i> {
+<i class="k">export</i>(<i class="k">package</i>) <i class="k">variant</i> <i class="t">FetchError</i> {
     @{ msg: <i class="s">&quot;not found&quot;</i> }
     <i class="t">NotFound</i>,
     <i class="c">/// It may work the next time.</i>

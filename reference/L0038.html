@@ -54,7 +54,7 @@ value.copy()</code></pre></figure>
 <td><a href="rules/R0314.html">R0314</a></td>
 </tr>
 </tbody>
-</table></div><p>A struct or an enum becomes plain with <code>@derive(Plain)</code>. All its fields have to be plain, and it has at most 64 bytes (<a href="rules/R0305.html">R0305</a>, <a href="rules/R0312.html">R0312</a>).</p>
+</table></div><p>A struct or a variant becomes plain with <code>@derive(Plain)</code>. All its fields have to be plain, and it has at most 64 bytes (<a href="rules/R0305.html">R0305</a>, <a href="rules/R0312.html">R0312</a>).</p>
 <h2 id="examples">Examples</h2>
 <figure class="code"><pre tabindex="0"><code><i class="k">@derive</i>(<i class="t">Plain</i>) <i class="k">struct</i> <i class="t">Point</i> { x: <i class="t">Int</i>, y: <i class="t">Int</i> }
 <i class="k">val</i> p = <i class="t">Point</i> { x: <i class="n">1</i>, y: <i class="n">2</i> };

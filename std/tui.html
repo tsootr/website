@@ -148,7 +148,7 @@ t.<i class="f">key</i>(<i class="s">&quot;j&quot;</i>);
 <p>Long work in response to a key (a database query, a retry of 10 000 jobs) belongs in the background task, not in <code>update</code>, which should return quickly so the interface stays responsive. Send a request to the task over a channel of your own, and let it send the result back as a message.</p>
 <h3 id="events">Events</h3>
 <figure class="code"><pre tabindex="0"><code><i class="c">// declared in std/tui</i>
-<i class="k">enum</i> <i class="t">Event</i>&lt;<i class="t">M</i>&gt; {
+<i class="k">variant</i> <i class="t">Event</i>&lt;<i class="t">M</i>&gt; {
     <i class="t">Key</i>(<i class="t">Key</i>),
     <i class="t">Mouse</i>(<i class="t">MouseEvent</i>),
     <i class="t">Resize</i>(cols: <i class="t">Int</i>, rows: <i class="t">Int</i>),
@@ -157,7 +157,7 @@ t.<i class="f">key</i>(<i class="s">&quot;j&quot;</i>);
     <i class="t">Msg</i>(<i class="t">M</i>),
 }
 
-<i class="k">enum</i> <i class="t">Key</i> { <i class="t">Char</i>(<i class="t">Char</i>), <i class="t">Ctrl</i>(<i class="t">Char</i>), <i class="t">Alt</i>(<i class="t">Char</i>), <i class="t">Enter</i>, <i class="t">Esc</i>, <i class="t">Backspace</i>, <i class="t">Delete</i>, <i class="t">Tab</i>, <i class="t">BackTab</i>,
+<i class="k">variant</i> <i class="t">Key</i> { <i class="t">Char</i>(<i class="t">Char</i>), <i class="t">Ctrl</i>(<i class="t">Char</i>), <i class="t">Alt</i>(<i class="t">Char</i>), <i class="t">Enter</i>, <i class="t">Esc</i>, <i class="t">Backspace</i>, <i class="t">Delete</i>, <i class="t">Tab</i>, <i class="t">BackTab</i>,
            <i class="t">Up</i>, <i class="t">Down</i>, <i class="t">Left</i>, <i class="t">Right</i>, <i class="t">Home</i>, <i class="t">End</i>, <i class="t">PageUp</i>, <i class="t">PageDown</i>, <i class="t">Insert</i>, <i class="t">F</i>(<i class="t">Int</i>) }</code></pre></figure>
 <p><code>MouseEvent</code> has <code>kind</code> (<code>.Down</code>, <code>.Up</code>, <code>.Drag</code>, <code>.ScrollUp</code>, <code>.ScrollDown</code>), <code>button</code>, <code>col</code> and <code>row</code>.</p>
 <h2 id="layout">Layout</h2>
@@ -294,7 +294,7 @@ t.<i class="f">key</i>(<i class="s">&quot;j&quot;</i>);
 <h2 id="errors">Errors</h2>
 <figure class="code"><pre tabindex="0"><code><i class="c">// declared in std/tui</i>
 <i class="k">@derive</i>(<i class="t">Error</i>, <i class="t">Debug</i>)
-<i class="k">enum</i> <i class="t">TuiError</i> {
+<i class="k">variant</i> <i class="t">TuiError</i> {
     @{ msg: <i class="s">&quot;a full-screen interface needs a terminal: standard input or output is redirected&quot;</i> }
     <i class="t">NotATerminal</i>,
 

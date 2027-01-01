@@ -105,7 +105,7 @@
 <h2 id="errors">Errors</h2>
 <figure class="code"><pre tabindex="0"><code><i class="c">// declared in std/tls</i>
 <i class="k">@derive</i>(<i class="t">Error</i>, <i class="t">Debug</i>)
-<i class="k">enum</i> <i class="t">TlsError</i> {
+<i class="k">variant</i> <i class="t">TlsError</i> {
     @{ msg: <i class="s">&quot;certificate for </i>{host}<i class="s"> is not trusted: </i>{reason}<i class="s">&quot;</i> }
     <i class="t">Untrusted</i>(host: <i class="t">Str</i>, reason: <i class="t">Str</i>),
 

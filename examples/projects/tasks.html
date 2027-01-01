@@ -222,7 +222,7 @@ main = &quot;src/main.tsr&quot;</code></pre></figure><h2 id="src-main-tsr">src/m
 <i class="k">export</i>(<i class="k">package</i>) <i class="k">type</i> <i class="t">TaskId</i> = <i class="t">Int</i>;
 
 <i class="k">@derive</i>(<i class="t">Plain</i>, <i class="t">Eq</i>, <i class="t">Debug</i>)
-<i class="k">export</i>(<i class="k">package</i>) <i class="k">enum</i> <i class="t">State</i> { <i class="t">Open</i>, <i class="t">Done</i> }
+<i class="k">export</i>(<i class="k">package</i>) <i class="k">variant</i> <i class="t">State</i> { <i class="t">Open</i>, <i class="t">Done</i> }
 
 <i class="c">/// One thing to do.</i>
 <i class="k">@derive</i>(<i class="t">Copy</i>, <i class="t">Eq</i>, <i class="t">Debug</i>)
@@ -247,7 +247,7 @@ main = &quot;src/main.tsr&quot;</code></pre></figure><h2 id="src-main-tsr">src/m
 }
 
 <i class="k">@derive</i>(<i class="t">Error</i>, <i class="t">Copy</i>, <i class="t">Eq</i>, <i class="t">Debug</i>)
-<i class="k">export</i>(<i class="k">package</i>) <i class="k">enum</i> <i class="t">StoreError</i> {
+<i class="k">export</i>(<i class="k">package</i>) <i class="k">variant</i> <i class="t">StoreError</i> {
     @{ msg: <i class="s">&quot;no task </i>{id}<i class="s">&quot;</i> }
     <i class="t">NotFound</i>(id: <i class="t">TaskId</i>),
     @{ msg: <i class="s">&quot;task </i>{id}<i class="s"> has version </i>{current}<i class="s">, not </i>{seen}<i class="s">&quot;</i> }
@@ -257,7 +257,7 @@ main = &quot;src/main.tsr&quot;</code></pre></figure><h2 id="src-main-tsr">src/m
     @{ msg: <i class="s">&quot;there is room for </i>{limit}<i class="s"> tasks only&quot;</i> }
     <i class="t">Full</i>(limit: <i class="t">Int</i>),
 }</code></pre></figure><h2 id="src-web-message-tsr">src/web/message.tsr</h2><figure class="code"><pre tabindex="0"><code><i class="k">@derive</i>(<i class="t">Plain</i>, <i class="t">Eq</i>, <i class="t">Debug</i>)
-<i class="k">export</i>(<i class="k">package</i>) <i class="k">enum</i> <i class="t">Method</i> { <i class="t">Get</i>, <i class="t">Post</i>, <i class="t">Patch</i>, <i class="t">Delete</i> }
+<i class="k">export</i>(<i class="k">package</i>) <i class="k">variant</i> <i class="t">Method</i> { <i class="t">Get</i>, <i class="t">Post</i>, <i class="t">Patch</i>, <i class="t">Delete</i> }
 
 <i class="k">impl</i> <i class="t">Method</i> {
     <i class="k">fn</i> <i class="f">parse</i>(s: <i class="t">Str</i>) -&gt; <i class="t">Option</i>&lt;<i class="t">Method</i>&gt; =&gt; <i class="k">match</i> s {
@@ -282,7 +282,7 @@ main = &quot;src/main.tsr&quot;</code></pre></figure><h2 id="src-main-tsr">src/m
 }
 
 <i class="k">@derive</i>(<i class="t">Error</i>, <i class="t">Copy</i>, <i class="t">Eq</i>, <i class="t">Debug</i>)
-<i class="k">export</i>(<i class="k">package</i>) <i class="k">enum</i> <i class="t">RequestError</i> {
+<i class="k">export</i>(<i class="k">package</i>) <i class="k">variant</i> <i class="t">RequestError</i> {
     @{ msg: <i class="s">&quot;`</i>{line}<i class="s">` isn&#x27;t a request&quot;</i> }
     <i class="t">Malformed</i>(line: <i class="t">Str</i>),
     @{ msg: <i class="s">&quot;nothing at </i>{path}<i class="s">&quot;</i> }

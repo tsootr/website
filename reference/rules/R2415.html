@@ -29,7 +29,7 @@
 <figure class="code"><figcaption class="bad">Does not compile: <a href="../errors/E0123.html">E0123</a></figcaption><pre tabindex="0"><code><i class="k">test</i> <i class="s">&quot;names&quot;</i> { <i class="k">val</i> n = <i class="n">1</i>; <i class="f">expect_match</i>(<i class="f">some</i>(<i class="n">2</i>), <i class="f">some</i>(n)); }</code></pre></figure>
 <p>Accepted:</p>
 <figure class="code"><pre tabindex="0"><code><i class="k">@derive</i>(<i class="t">Error</i>, <i class="t">Debug</i>)
-<i class="k">enum</i> <i class="t">Problem</i> {
+<i class="k">variant</i> <i class="t">Problem</i> {
     <i class="k">@msg</i>(<i class="s">&quot;taken&quot;</i>)
     <i class="t">Taken</i>(<i class="t">Int</i>, <i class="t">Str</i>),
     <i class="k">@msg</i>(<i class="s">&quot;gone&quot;</i>)

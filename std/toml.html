@@ -117,11 +117,11 @@ concurrency = 2</code></pre></figure>
 <td>the key is left out for <code>none</code>, and a missing key decodes as <code>none</code>: TOML has no <code>null</code></td>
 </tr>
 <tr>
-<td>enum without data</td>
-<td>its variant name as a string</td>
+<td>variant without data</td>
+<td>its case name as a string</td>
 </tr>
 <tr>
-<td>enum with data</td>
+<td>variant with data</td>
 <td>a table with the tag key, as in JSON</td>
 </tr>
 <tr>
@@ -136,7 +136,7 @@ concurrency = 2</code></pre></figure>
 </table></div><p>All <code>data: (…)</code> attributes apply as described in <a href="json.html#attributes">json</a>.</p>
 <h2 id="tomlvalue"><code>toml.Value</code></h2>
 <figure class="code"><pre tabindex="0"><code><i class="c">// declared in std/toml</i>
-<i class="k">enum</i> <i class="t">Value</i> {
+<i class="k">variant</i> <i class="t">Value</i> {
     <i class="t">Str</i>(<i class="t">Str</i>), <i class="t">Int</i>(<i class="t">Int</i>), <i class="t">Float</i>(<i class="t">Float</i>), <i class="t">Bool</i>(<i class="t">Bool</i>),
     <i class="c">// The text that is written: `2026-03-01T09:00:00Z`, `2026-03-01`.</i>
     <i class="t">Time</i>(<i class="t">Str</i>), <i class="t">Date</i>(<i class="t">Str</i>), <i class="t">LocalDateTime</i>(<i class="t">Str</i>), <i class="t">LocalTime</i>(<i class="t">Str</i>),
@@ -185,10 +185,10 @@ concurrency = 2</code></pre></figure>
 <i class="k">struct</i> <i class="t">Placed</i> { content: <i class="t">Content</i>, at: <i class="t">Place</i> }
 <i class="k">struct</i> <i class="t">Place</i> { start: <i class="t">Int</i>, end: <i class="t">Int</i> }       <i class="c">// bytes of the text</i>
 <i class="k">struct</i> <i class="t">NotToml</i> { at: <i class="t">Place</i>, reason: <i class="t">Str</i> }   <i class="c">// the error</i></code></pre></figure>
-<p><code>Content</code> has the variants of <code>Value</code>, with <code>List&lt;Placed&gt;</code> for an array and <code>List&lt;Entry&gt;</code> for a table. The place of a <code>[table]</code> is its name, and that of a <code>[[table]]</code> its line.</p>
+<p><code>Content</code> has the cases of <code>Value</code>, with <code>List&lt;Placed&gt;</code> for an array and <code>List&lt;Entry&gt;</code> for a table. The place of a <code>[table]</code> is its name, and that of a <code>[[table]]</code> its line.</p>
 <h2 id="errors">Errors</h2>
 <figure class="code"><pre tabindex="0"><code><i class="c">// declared in std/toml</i>
-<i class="k">enum</i> <i class="t">TomlError</i> {                                     <i class="c">// toml.TomlError</i>
+<i class="k">variant</i> <i class="t">TomlError</i> {                                     <i class="c">// toml.TomlError</i>
     <i class="c">// invalid TOML at line 3, column 5: the key `pool` is defined twice</i>
     <i class="t">Syntax</i>(line: <i class="t">Int</i>, column: <i class="t">Int</i>, reason: <i class="t">Str</i>),
 
@@ -201,8 +201,8 @@ concurrency = 2</code></pre></figure>
     <i class="c">// unknown key `pol`</i>
     <i class="t">UnknownKey</i>(path: <i class="t">Str</i>),
 
-    <i class="c">// line 3: unknown variant &quot;loud&quot; for `level`</i>
-    <i class="t">UnknownVariant</i>(path: <i class="t">Str</i>, line: <i class="t">Int</i>, value: <i class="t">Str</i>),
+    <i class="c">// line 3: unknown case &quot;loud&quot; for `level`</i>
+    <i class="t">UnknownCase</i>(path: <i class="t">Str</i>, line: <i class="t">Int</i>, value: <i class="t">Str</i>),
 }</code></pre></figure>
 <p><code>path</code> uses the TOML key names, such as <code>worker[1].concurrency</code>. <code>line</code> is 0 for <code>Value.decode</code>, whose value has no text.</p>
 <h2 id="testing">Testing</h2>

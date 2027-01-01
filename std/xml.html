@@ -28,7 +28,7 @@
 }
 
 <i class="k">@derive</i>(<i class="t">Xml</i>, <i class="t">Debug</i>)
-<i class="k">enum</i> <i class="t">PaymentStatus</i> { <i class="t">Accepted</i>, <i class="t">Declined</i>, <i class="t">Pending</i> }
+<i class="k">variant</i> <i class="t">PaymentStatus</i> { <i class="t">Accepted</i>, <i class="t">Declined</i>, <i class="t">Pending</i> }
 
 <i class="k">val</i> body = <i class="s">&quot;&quot;&quot;
     &lt;PaymentResponse id=&quot;p-81&quot;&gt;&lt;status&gt;Accepted&lt;/status&gt;&lt;Amount&gt;12.50&lt;/Amount&gt;&lt;/PaymentResponse&gt;
@@ -181,12 +181,12 @@
 <td>the element repeated once per item; <code>wrapper: &quot;items&quot;</code> puts them inside an <code>&lt;items&gt;</code> container</td>
 </tr>
 <tr>
-<td>enum without data</td>
-<td>its variant name as text</td>
+<td>variant without data</td>
+<td>its case name as text</td>
 </tr>
 <tr>
-<td>enum with data</td>
-<td>an element named after the variant</td>
+<td>variant with data</td>
+<td>an element named after the case</td>
 </tr>
 <tr>
 <td><code>Time</code>, <code>Date</code>, <code>Duration</code></td>
@@ -208,7 +208,7 @@
 <tbody>
 <tr>
 <td><code>rename: &quot;x&quot;</code></td>
-<td>type, field, variant</td>
+<td>type, field, case</td>
 <td>the element or attribute name</td>
 </tr>
 <tr>
@@ -332,7 +332,7 @@
 <h2 id="errors">Errors</h2>
 <figure class="code"><pre tabindex="0"><code><i class="c">// declared in std/xml</i>
 <i class="k">@derive</i>(<i class="t">Error</i>, <i class="t">Debug</i>)
-<i class="k">enum</i> <i class="t">DecodeError</i> {                                   <i class="c">// xml.DecodeError</i>
+<i class="k">variant</i> <i class="t">DecodeError</i> {                                   <i class="c">// xml.DecodeError</i>
     @{ msg: <i class="s">&quot;invalid XML at line </i>{line}<i class="s">, column </i>{column}<i class="s">: </i>{reason}<i class="s">&quot;</i> }
     <i class="t">Syntax</i>(line: <i class="t">Int</i>, column: <i class="t">Int</i>, reason: <i class="t">Str</i>),
 

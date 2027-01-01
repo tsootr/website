@@ -362,7 +362,7 @@
 </table></div><h2 id="rounding-modes">Rounding modes</h2>
 <p>Rounding throws away digits, and a rule must say which way to go. Laws, tax authorities and accounting standards each prescribe one, so <code>Decimal</code> and <code>Float.round_with</code> take the rule as a value:</p>
 <figure class="code"><pre tabindex="0"><code><i class="c">// declared in std/math</i>
-<i class="k">enum</i> <i class="t">Rounding</i> { <i class="t">HalfEven</i>, <i class="t">HalfUp</i>, <i class="t">HalfDown</i>, <i class="t">Up</i>, <i class="t">Down</i>, <i class="t">Ceiling</i>, <i class="t">Floor</i> }</code></pre></figure>
+<i class="k">variant</i> <i class="t">Rounding</i> { <i class="t">HalfEven</i>, <i class="t">HalfUp</i>, <i class="t">HalfDown</i>, <i class="t">Up</i>, <i class="t">Down</i>, <i class="t">Ceiling</i>, <i class="t">Floor</i> }</code></pre></figure>
 <div class="tw"><table><thead>
 <tr>
 <th>Mode</th>
@@ -716,11 +716,11 @@
 <h2 id="errors">Errors</h2>
 <figure class="code"><pre tabindex="0"><code><i class="c">// declared in std/math</i>
 <i class="k">@derive</i>(<i class="t">Error</i>, <i class="t">Debug</i>)
-<i class="k">enum</i> <i class="t">ParseDecimalError</i> {
+<i class="k">variant</i> <i class="t">ParseDecimalError</i> {
     @{ msg: <i class="s">&quot;invalid decimal at position </i>{pos}<i class="s">&quot;</i> }      <i class="t">Invalid</i>(pos: <i class="t">Int</i>),
     @{ msg: <i class="s">&quot;decimal has more than </i>{max}<i class="s"> digits&quot;</i> }     <i class="t">TooLong</i>(max: <i class="t">Int</i>),
 }</code></pre></figure>
-<p><code>ParseBigIntError</code> has the same variants, plus <code>BadRadix(radix: Int)</code>. <code>stats.EmptyInput</code> is a struct with no fields (&quot;no values&quot;). Overflow, division by zero and a <code>NAN</code> given to <code>stats</code> are bugs and panic (<a href="../book/08-errors.html">08</a>).</p>
+<p><code>ParseBigIntError</code> has the same cases, plus <code>BadRadix(radix: Int)</code>. <code>stats.EmptyInput</code> is a struct with no fields (&quot;no values&quot;). Overflow, division by zero and a <code>NAN</code> given to <code>stats</code> are bugs and panic (<a href="../book/08-errors.html">08</a>).</p>
 <h2 id="testing">Testing</h2>
 <p>Floats are compared with a tolerance, decimals exactly:</p>
 <figure class="code"><pre tabindex="0"><code><i class="k">import</i> std/testing/gen;

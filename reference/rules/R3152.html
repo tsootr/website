@@ -29,7 +29,7 @@
 <figure class="code"><figcaption class="bad">Does not compile: <a href="../errors/E1203.html">E1203</a></figcaption><pre tabindex="0"><code><i class="k">struct</i> <i class="t">P</i> { x: <i class="t">Int</i> }
 <i class="k">impl</i> <i class="t">P</i> { <i class="k">helper</i> <i class="k">fn</i> <i class="f">x</i>(<i class="k">self</i>) -&gt; <i class="t">Int</i> =&gt; <i class="k">self</i>.x; }</code></pre></figure>
 <p>Rejected (<a href="../errors/E0002.html">E0002</a>):</p>
-<figure class="code"><figcaption class="bad">Does not compile: <a href="../errors/E0002.html">E0002</a></figcaption><pre tabindex="0"><code><i class="k">export</i> <i class="k">opaque</i> <i class="k">enum</i> <i class="t">Side</i> { <i class="t">Left</i>, <i class="t">Right</i> }</code></pre></figure>
+<figure class="code"><figcaption class="bad">Does not compile: <a href="../errors/E0002.html">E0002</a></figcaption><pre tabindex="0"><code><i class="k">export</i> <i class="k">opaque</i> <i class="k">variant</i> <i class="t">Side</i> { <i class="t">Left</i>, <i class="t">Right</i> }</code></pre></figure>
 <h2 id="history">History</h2>
 <ul>
 <li>0.0.2: added.</li>

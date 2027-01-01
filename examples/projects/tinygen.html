@@ -49,7 +49,7 @@ targets = [&quot;cuda:sm_80&quot;, &quot;rocm:gfx1100&quot;, &quot;metal&quot;, 
 }
 
 <i class="k">@derive</i>(<i class="t">Error</i>, <i class="t">Debug</i>)
-<i class="k">enum</i> <i class="t">StartError</i> {
+<i class="k">variant</i> <i class="t">StartError</i> {
     @{ msg: <i class="s">&quot;cache_tokens (</i>{cache}<i class="s">) must hold at least one full request: max_prompt + max_tokens = </i>{need}<i class="s">&quot;</i> }
     <i class="t">CacheTooSmall</i>(cache: <i class="t">Int</i>, need: <i class="t">Int</i>),
 }
@@ -208,7 +208,7 @@ targets = [&quot;cuda:sm_80&quot;, &quot;rocm:gfx1100&quot;, &quot;metal&quot;, 
 
 <i class="c">/// What a job sends back: pieces of text, then one `Done`.</i>
 <i class="k">@derive</i>(<i class="t">Eq</i>, <i class="t">Debug</i>)
-<i class="k">export</i>(<i class="k">package</i>) <i class="k">enum</i> <i class="t">Piece</i> {
+<i class="k">export</i>(<i class="k">package</i>) <i class="k">variant</i> <i class="t">Piece</i> {
     <i class="t">Text</i>(<i class="t">Str</i>),
     <i class="t">Done</i>(<i class="t">Finish</i>),
 }
@@ -222,7 +222,7 @@ targets = [&quot;cuda:sm_80&quot;, &quot;rocm:gfx1100&quot;, &quot;metal&quot;, 
 
 <i class="k">@derive</i>(<i class="t">Data</i>, <i class="t">Eq</i>, <i class="t">Debug</i>)
 <i class="k">@data</i>(rename_all: <i class="s">&quot;snake_case&quot;</i>)
-<i class="k">export</i>(<i class="k">package</i>) <i class="k">enum</i> <i class="t">StopReason</i> {
+<i class="k">export</i>(<i class="k">package</i>) <i class="k">variant</i> <i class="t">StopReason</i> {
     <i class="c">/// The job&#x27;s `max_tokens` were generated.</i>
     <i class="t">Length</i>,
     <i class="c">/// The model chose to end the text.</i>
@@ -538,7 +538,7 @@ targets = [&quot;cuda:sm_80&quot;, &quot;rocm:gfx1100&quot;, &quot;metal&quot;, 
 }
 
 <i class="k">@derive</i>(<i class="t">Error</i>, <i class="t">Debug</i>)
-<i class="k">export</i>(<i class="k">package</i>) <i class="k">enum</i> <i class="t">LoadError</i> {
+<i class="k">export</i>(<i class="k">package</i>) <i class="k">variant</i> <i class="t">LoadError</i> {
     @{ msg: <i class="s">&quot;the model has no tensor named </i>{name}<i class="s">&quot;</i> }
     <i class="t">Missing</i>(name: <i class="t">Str</i>),
 
@@ -720,7 +720,7 @@ targets = [&quot;cuda:sm_80&quot;, &quot;rocm:gfx1100&quot;, &quot;metal&quot;, 
 }
 
 <i class="k">@derive</i>(<i class="t">Error</i>, <i class="t">Problem</i>, <i class="t">Debug</i>)
-<i class="k">export</i>(<i class="k">package</i>) <i class="k">enum</i> <i class="t">ApiError</i> {
+<i class="k">export</i>(<i class="k">package</i>) <i class="k">variant</i> <i class="t">ApiError</i> {
     @{ status: <i class="n">422</i>, msg: <i class="s">&quot;</i>{reason}<i class="s">&quot;</i> }
     <i class="t">Invalid</i>(reason: <i class="t">Str</i>),
 

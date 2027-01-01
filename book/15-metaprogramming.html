@@ -13,7 +13,7 @@
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="bar g" style="background:#f3d559"><a class="brand" href="../index.html"><svg class="word" viewBox="281 863 684 127" role="img" aria-label="Tsootr" fill="currentColor" fill-rule="evenodd"><path d="M281 865.3H421.1L403.5 886.9H359.5V988.7H331.9V886.9H281Z"/><path d="M508.4 891.4H437C421 891.4 404.9 900 404.9 921C404.9 937 415 946.3 434 948.6L470 953.2C478 954.2 482 956.5 482 961C482 966 478 968.8 470 968.8H405.2V988.7H474C492 988.7 512.1 979 512.1 961C512.1 946.5 497 937.6 484 935.9L443 930.4C436 929.4 432.9 926 432.9 921C432.9 915 437 911 446 911H498.1Z"/><path d="M558.6 889.9H608.3a36 36 0 0 1 36 36V952.9a36 36 0 0 1-36 36H558.6a36 36 0 0 1-36-36V925.9a36 36 0 0 1 36-36ZM565.9 910.7a16 16 0 0 0-16 16V952.9a16 16 0 0 0 16 16H601.5a16 16 0 0 0 16-16V926.7a16 16 0 0 0-16-16Z"/><path d="M695.4 889.9H745.1a36 36 0 0 1 36 36V952.9a36 36 0 0 1-36 36H695.4a36 36 0 0 1-36-36V925.9a36 36 0 0 1 36-36ZM702.7 910.7a16 16 0 0 0-16 16V952.9a16 16 0 0 0 16 16H738.3a16 16 0 0 0 16-16V926.7a16 16 0 0 0-16-16Z"/><path d="M803.1 863.7H830.8V890.4H876V911H830.8V952.5a16 16 0 0 0 16 16H876V988.7H837.1a34 34 0 0 1-34-34Z"/><path d="M964.2 889.9V910.7H937.5a16 16 0 0 0-16 16V988.7H893.9V925.9a36 36 0 0 1 36-36Z"/></svg></a><nav aria-label="Main"><a href="index.html" class=in>Book</a><a href="../reference/index.html">Reference</a><a href="../std/index.html">Standard library</a><a href="../examples/index.html">Examples</a><a href="https://github.com/tsootr/">GitHub</a></nav></header><div class="title" style="background:#f3d559"><div class="g"><a class="up" href="index.html">Book</a><h1>15. Metaprogramming: <code>comptime</code>, derives and attributes</h1></div><svg preserveAspectRatio="xMidYMid slice" viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" fill="#3a9bc8"/><path d="M52 52H90V90H52Z" fill="#f3d559"/><path d="M10 52H48V90H10Z" fill="#ef4430"/><path d="M31 10H69V48H31Z" fill="#f4813e"/><path d="M50 10V24M29 52V66M71 52V66" stroke="#3a9bc8" stroke-width="8"/></svg></div>
-<div class="doc"><div class="side"><button class="menu" aria-expanded="false" aria-controls="side">All of the book</button><nav id="side" aria-label="Book"><h2>Learning the language</h2><ul><li><a href="01-getting-started.html"><b>1</b>Getting started</a></li><li><a href="02-basics.html"><b>2</b>Basics</a></li><li><a href="03-control-flow.html"><b>3</b>Control flow</a></li><li><a href="04-functions.html"><b>4</b>Functions</a></li><li><a href="05-structs-and-enums.html"><b>5</b>Structs, enums and tuples</a></li><li><a href="06-memory.html"><b>6</b>Memory</a></li><li><a href="07-strings-and-collections.html"><b>7</b>Strings and collections</a></li><li><a href="08-errors.html"><b>8</b>Errors and optional values</a></li><li><a href="09-traits-and-generics.html"><b>9</b>Traits and generics</a></li></ul><h2>Building programs</h2><ul><li><a href="10-modules-and-packages.html"><b>10</b>Modules and packages</a></li><li><a href="11-testing.html"><b>11</b>Testing</a></li><li><a href="12-capabilities.html"><b>12</b>Capabilities</a></li><li><a href="13-concurrency.html"><b>13</b>Concurrency and parallelism</a></li><li><a href="14-building-a-web-service.html"><b>14</b>Building a web service</a></li></ul><h2>Advanced topics</h2><ul><li><a href="15-metaprogramming.html" aria-current=page><b>15</b>Metaprogramming</a></li><li><a href="16-contracts.html"><b>16</b>Contracts</a></li><li><a href="17-tooling-and-ai.html"><b>17</b>Tooling and AI-assisted development</a></li><li><a href="18-writing-libraries.html"><b>18</b>Writing libraries</a></li><li><a href="19-gpu-programming.html"><b>19</b>GPU programming</a></li></ul><h2>Projects</h2><ul><li><a href="20-project-link-shortener.html"><b>20</b>A link shortener</a></li><li><a href="21-project-log-analyzer.html"><b>21</b>A command-line log analyzer</a></li><li><a href="22-project-text-generation.html"><b>22</b>A text generation service</a></li></ul></nav></div>
+<div class="doc"><div class="side"><button class="menu" aria-expanded="false" aria-controls="side">All of the book</button><nav id="side" aria-label="Book"><h2>Learning the language</h2><ul><li><a href="01-getting-started.html"><b>1</b>Getting started</a></li><li><a href="02-basics.html"><b>2</b>Basics</a></li><li><a href="03-control-flow.html"><b>3</b>Control flow</a></li><li><a href="04-functions.html"><b>4</b>Functions</a></li><li><a href="05-structs-and-variants.html"><b>5</b>Structs, variants and tuples</a></li><li><a href="06-memory.html"><b>6</b>Memory</a></li><li><a href="07-strings-and-collections.html"><b>7</b>Strings and collections</a></li><li><a href="08-errors.html"><b>8</b>Errors and optional values</a></li><li><a href="09-traits-and-generics.html"><b>9</b>Traits and generics</a></li></ul><h2>Building programs</h2><ul><li><a href="10-modules-and-packages.html"><b>10</b>Modules and packages</a></li><li><a href="11-testing.html"><b>11</b>Testing</a></li><li><a href="12-capabilities.html"><b>12</b>Capabilities</a></li><li><a href="13-concurrency.html"><b>13</b>Concurrency and parallelism</a></li><li><a href="14-building-a-web-service.html"><b>14</b>Building a web service</a></li></ul><h2>Advanced topics</h2><ul><li><a href="15-metaprogramming.html" aria-current=page><b>15</b>Metaprogramming</a></li><li><a href="16-contracts.html"><b>16</b>Contracts</a></li><li><a href="17-tooling-and-ai.html"><b>17</b>Tooling and AI-assisted development</a></li><li><a href="18-writing-libraries.html"><b>18</b>Writing libraries</a></li><li><a href="19-gpu-programming.html"><b>19</b>GPU programming</a></li></ul><h2>Projects</h2><ul><li><a href="20-project-link-shortener.html"><b>20</b>A link shortener</a></li><li><a href="21-project-log-analyzer.html"><b>21</b>A command-line log analyzer</a></li><li><a href="22-project-text-generation.html"><b>22</b>A text generation service</a></li></ul></nav></div>
 <main id="main" class="text"><p class="intro">Service code needs a lot of generated code: JSON and SQL mapping, validation, routing, OpenAPI schemas. Tsootr provides <strong>one</strong> metaprogramming mechanism: ordinary Tsootr code that runs at compile time, with typed reflection. There are no text macros, no token macros and no external code generators.</p><blockquote>
 <p>The exact rules of this chapter are in the reference: <a href="../reference/index.html#compile-time">compile-time code and attributes</a>. Error codes are explained in <a href="../reference/errors/index.html">diagnostics</a>.</p>
 </blockquote>
@@ -64,15 +64,15 @@
 </tr>
 <tr>
 <td><code>ty.kind()</code></td>
-<td><code>.Struct</code>, <code>.Enum</code>, <code>.Primitive</code>, …</td>
+<td><code>.Struct</code>, <code>.Variant</code>, <code>.Primitive</code>, …</td>
 </tr>
 <tr>
 <td><code>ty.fields()</code></td>
 <td>the fields of a struct: <code>f.name</code>, <code>f.ty</code>, <code>f.is_open</code>, <code>f.has_default</code>, and <code>f.default()</code> for the code of its default value</td>
 </tr>
 <tr>
-<td><code>ty.variants()</code></td>
-<td>the variants of an enum: <code>v.name</code>, <code>v.fields</code>, and <code>v.pattern()</code> for the pattern that matches it</td>
+<td><code>ty.cases()</code></td>
+<td>the cases of a variant: <code>v.name</code>, <code>v.fields</code>, and <code>v.pattern()</code> for the pattern that matches it</td>
 </tr>
 <tr>
 <td><code>ty.implements(Trait)</code></td>
@@ -121,7 +121,7 @@
 <li>Derives can only <em>add</em> <code>impl</code> blocks and associated items. They cannot rewrite or delete the code they are attached to. What you read is what runs.</li>
 </ul>
 <h2 id="attributes">Attributes</h2>
-<p>An attribute is written on the line above the declaration it annotates (an item, an enum variant, or a field of a struct or a variant). There are two equivalent spellings:</p>
+<p>An attribute is written on the line above the declaration it annotates (an item, a variant case, or a field of a struct or a case). There are two equivalent spellings:</p>
 <ul>
 <li><strong>one attribute</strong>: <code>@name</code>, <code>@name(value)</code> or <code>@name(a, b: c)</code>;</li>
 <li><strong>an attribute block</strong>, several attributes at once: <code>@{ name, name: value, name: (a, b: c) }</code>.</li>
@@ -141,7 +141,7 @@
 </tr>
 <tr>
 <td><code>@repr(Int)</code>, <code>@repr(C)</code>, <code>@repr(packed)</code></td>
-<td>memory representation (<a href="05-structs-and-enums.html#memory-layout">05</a>)</td>
+<td>memory representation (<a href="05-structs-and-variants.html#memory-layout">05</a>)</td>
 </tr>
 <tr>
 <td><code>@inline</code>, <code>@inline(never)</code>, <code>@cold</code></td>
@@ -197,7 +197,7 @@
 </tr>
 </tbody>
 </table></div><h3 id="attributes-read-by-derives">Attributes read by derives</h3>
-<p>All other attributes are declared by derives. They are only valid on a type that lists that derive in <code>@derive(…)</code>, or on the variants and fields of such a type:</p>
+<p>All other attributes are declared by derives. They are only valid on a type that lists that derive in <code>@derive(…)</code>, or on the cases and fields of such a type:</p>
 <div class="tw"><table><thead>
 <tr>
 <th>Derive</th>
@@ -215,7 +215,7 @@
 </tr>
 <tr>
 <td><code>Wire</code></td>
-<td>on fields and variants: <code>wire: n</code> (the field number, required); on the type: <code>wire: (reserved: [n, …], unknown: Variant)</code></td>
+<td>on fields and cases: <code>wire: n</code> (the field number, required); on the type: <code>wire: (reserved: [n, …], unknown: Case)</code></td>
 </tr>
 <tr>
 <td><code>Row</code> (SQL)</td>
@@ -227,15 +227,15 @@
 </tr>
 <tr>
 <td><code>Error</code></td>
-<td>on variants or the struct: <code>msg: Str</code> (required; a template using field names), <code>code: Str</code>, <code>source: Field</code></td>
+<td>on cases or the struct: <code>msg: Str</code> (required; a template using field names), <code>code: Str</code>, <code>source: Field</code></td>
 </tr>
 <tr>
 <td><code>Problem</code></td>
-<td>on variants or the struct: <code>status: Int = 500</code>, <code>private: List&lt;Field&gt; = []</code></td>
+<td>on cases or the struct: <code>status: Int = 500</code>, <code>private: List&lt;Field&gt; = []</code></td>
 </tr>
 </tbody>
 </table></div><figure class="code"><pre tabindex="0"><code><i class="k">@derive</i>(<i class="t">Error</i>, <i class="t">Problem</i>, <i class="t">Debug</i>)
-<i class="k">enum</i> <i class="t">ApiError</i> {
+<i class="k">variant</i> <i class="t">ApiError</i> {
     @{ status: <i class="n">404</i>, msg: <i class="s">&quot;item </i>{id}<i class="s"> not found&quot;</i> }
     <i class="t">NotFound</i>(id: <i class="t">Int</i>),
 
@@ -246,7 +246,7 @@
 <figure class="code"><pre tabindex="0"><code><i class="k">export</i> <i class="k">derive</i> <i class="t">Problem</i>(ty: <i class="t">Type</i>) -&gt; <i class="t">Impl</i>
     attrs { status: <i class="t">Int</i> = <i class="n">500</i>, private: <i class="t">List</i>&lt;<i class="t">Field</i>&gt; = [] }
 {
-    <i class="k">val</i> arms = ty.<i class="f">variants</i>().<i class="f">map</i>(<i class="k">fn</i>(v) =&gt; quote {
+    <i class="k">val</i> arms = ty.<i class="f">cases</i>().<i class="f">map</i>(<i class="k">fn</i>(v) =&gt; quote {
         {v.<i class="f">pattern</i>()} =&gt; {v.<i class="f">attr</i>(<i class="s">&quot;status&quot;</i>)},
     });
     quote {
@@ -256,9 +256,9 @@
     }
 }</code></pre></figure>
 <ul>
-<li><code>attrs { name: Type = default, … }</code> declares each attribute. An attribute without a default is required on every variant (or on the struct).</li>
-<li><code>v.attr(&quot;status&quot;)</code> reads a variant's value at compile time, <code>ty.attr(&quot;…&quot;)</code> a type's, and <code>f.attr(&quot;…&quot;)</code> a field's (as in the <code>Columns</code> example above). The value has the type that the clause declares, so <code>v.attr(&quot;status&quot;)</code> is an <code>Int</code>, and 500 where the attribute isn't written. A name that the clause doesn't declare is a compile error.</li>
-<li>An attribute of type <code>Field</code> (or <code>List&lt;Field&gt;</code>) names fields of the same variant, as in <code>source: cause</code> or <code>private: [since]</code>. The compiler checks that those fields exist.</li>
+<li><code>attrs { name: Type = default, … }</code> declares each attribute. An attribute without a default is required on every case (or on the struct).</li>
+<li><code>v.attr(&quot;status&quot;)</code> reads a case's value at compile time, <code>ty.attr(&quot;…&quot;)</code> a type's, and <code>f.attr(&quot;…&quot;)</code> a field's (as in the <code>Columns</code> example above). The value has the type that the clause declares, so <code>v.attr(&quot;status&quot;)</code> is an <code>Int</code>, and 500 where the attribute isn't written. A name that the clause doesn't declare is a compile error.</li>
+<li>An attribute of type <code>Field</code> (or <code>List&lt;Field&gt;</code>) names fields of the same case, as in <code>source: cause</code> or <code>private: [since]</code>. The compiler checks that those fields exist.</li>
 <li>A <code>Bool</code> attribute written without a value is <code>true</code>, as <code>@skip</code> above. An attribute of type <code>Option&lt;T&gt;</code> is written with a value of type <code>T</code>, as <code>@column(&quot;email_address&quot;)</code>.</li>
 <li>An attribute with several values has the type of a struct, whose fields are the names:</li>
 </ul>
@@ -286,7 +286,7 @@
 <i class="f">print</i>(<i class="t">Server</i>.<i class="f">options</i>());
 <i class="c">// Output: --port some(&#x27;p&#x27;) some(&quot;PORT&quot;) Port to listen on.</i></code></pre></figure>
 <p>An attribute that neither the compiler nor any listed derive reads is an error (<code>unused-attribute</code>), so typos never pass silently:</p>
-<figure class="code"><pre tabindex="0"><code><b class="e">error[E1301]</b>: unknown attribute `staus` on variant `NotFound`
+<figure class="code"><pre tabindex="0"><code><b class="e">error[E1301]</b>: unknown attribute `staus` on case `NotFound`
   --&gt; src/api.tsr:3:8
    |
  3 |     @{ staus: 404, msg: &quot;item {id} not found&quot; }

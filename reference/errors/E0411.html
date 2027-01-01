@@ -22,9 +22,9 @@
 </ul>
 <h2 id="message">Message</h2>
 <figure class="code"><pre tabindex="0"><code><b class="e">error[E0411]</b>: a `comptime` parameter can&#x27;t have type `Str`
-  help: use `Int`, `Bool`, an enum without data, or a fixed-size array of those</code></pre></figure>
+  help: use `Int`, `Bool`, a variant without data, or a fixed-size array of those</code></pre></figure>
 <h2 id="description">Description</h2>
-<p>A <code>comptime</code> parameter has a type other than <code>Int</code>, <code>Bool</code>, an enum without data or a fixed-size array of those. Or a <code>comptime</code> parameter in a list of type parameters, a length, has another type than <code>Int</code>.</p>
+<p>A <code>comptime</code> parameter has a type other than <code>Int</code>, <code>Bool</code>, a variant without data or a fixed-size array of those. Or a <code>comptime</code> parameter in a list of type parameters, a length, has another type than <code>Int</code>.</p>
 <h2 id="wrong">Wrong</h2>
 <figure class="code"><figcaption class="bad">Does not compile: <a href="E0411.html">E0411</a></figcaption><pre tabindex="0"><code><i class="k">fn</i> <i class="f">f</i>(<i class="k">comptime</i> s: <i class="t">Str</i>) -&gt; <i class="t">Int</i> =&gt; <i class="n">1</i>;</code></pre></figure>
 <h2 id="corrected">Corrected</h2>

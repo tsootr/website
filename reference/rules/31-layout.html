@@ -41,7 +41,7 @@
     name: <i class="s">&quot;Ada&quot;</i>,
     email: <i class="s">&quot;ada@example.com&quot;</i>,
 );</code></pre></figure>
-<p>This holds for arguments, parameters, type arguments, tuples, lists, maps, fields, variants and patterns.</p>
+<p>This holds for arguments, parameters, type arguments, tuples, lists, maps, fields, cases and patterns.</p>
 <a id="r3123"></a><h3 id="r3123-a-broken-list-of-numbers-fills-its-lines"><a href="R3123.html">R3123 A broken list of numbers fills its lines</a></h3><p>It is a list of numbers and bytes only. A line ends where the next one doesn't fit, or behind a comment.</p>
 <a id="r3124"></a><h3 id="r3124-a-blank-line-between-two-parts-breaks-a-list"><a href="R3124.html">R3124 A blank line between two parts breaks a list</a></h3><p>A blank line between two parts breaks a list.</p>
 <a id="r3125"></a><h3 id="r3125-the-last-argument-can-have-the-ends-of-the-lines"><a href="R3125.html">R3125 The last argument can have the ends of the lines</a></h3><p>If it is a closure with a block or a text with several lines, the arguments stay on the line, and only the last one is broken. This also holds for a struct literal, a list, a map or a call that is the only argument:</p>
@@ -49,7 +49,7 @@
     <i class="f">println</i>(item.name);
 });</code></pre></figure>
 <a id="r3126"></a><h3 id="r3126-a-tuple-with-one-part-keeps-its-comma"><a href="R3126.html">R3126 A tuple with one part keeps its comma</a></h3><p><code>(a,)</code> is a tuple, and <code>(a)</code> is not.</p>
-<a id="r3127"></a><h3 id="r3127-attributes-and-invariants-break-a-struct-or-an-enum"><a href="R3127.html">R3127 Attributes and invariants break a struct or an enum</a></h3><p>This means attributes of a field or a variant, and <code>invariant</code>.</p>
+<a id="r3127"></a><a id="r3127-attributes-and-invariants-break-a-struct-or-an-enum"></a><h3 id="r3127-attributes-and-invariants-break-a-struct-or-a-variant"><a href="R3127.html">R3127 Attributes and invariants break a struct or a variant</a></h3><p>This means attributes of a field or a case, and <code>invariant</code>.</p>
 <a id="r3128"></a><h3 id="r3128-the-body-of-a-declaration-is-always-broken"><a href="R3128.html">R3128 The body of a declaration is always broken</a></h3><p>This holds for functions with a block, <code>subscript</code>, <code>derive</code>, tests, <code>bench</code> and <code>fuzz</code>. A body without anything is <code>{}</code>.</p>
 <a id="r3129"></a><h3 id="r3129-another-block-is-on-one-line-if-one-statement-is-in-it"><a href="R3129.html">R3129 Another block is on one line if one statement is in it</a></h3><p>It has to fit: <code>if done { return; }</code>.</p>
 <a id="r3130"></a><h3 id="r3130-the-branches-of-an-if-are-all-on-one-line-or-none-is"><a href="R3130.html">R3130 The branches of an <code>if</code> are all on one line, or none is</a></h3><p>The branches of an <code>if</code> are all on one line, or none is.</p>
@@ -75,7 +75,7 @@
     <i class="k">requires</i> amount &gt; <i class="n">0</i>
 {</code></pre></figure>
 <a id="r3140"></a><h3 id="r3140--value-follows-the-function-on-its-line"><a href="R3140.html">R3140 <code>=&gt; value;</code> follows the function on its line</a></h3><p><code>=&gt; value;</code> follows the function on its line.</p>
-<a id="r3141"></a><h3 id="r3141-each-attribute-of-a-declaration-has-a-line"><a href="R3141.html">R3141 Each attribute of a declaration has a line</a></h3><p>It stands above the declaration, behind its documentation. The attributes of a field, a parameter or a variant stand before it on the same line. <code>@{ … }</code> always has a line of its own.</p>
+<a id="r3141"></a><h3 id="r3141-each-attribute-of-a-declaration-has-a-line"><a href="R3141.html">R3141 Each attribute of a declaration has a line</a></h3><p>It stands above the declaration, behind its documentation. The attributes of a field, a parameter or a case stand before it on the same line. <code>@{ … }</code> always has a line of its own.</p>
 <h2 id="imports">Imports</h2><a id="r3142"></a><h3 id="r3142-imports-stand-in-three-groups"><a href="R3142.html">R3142 Imports stand in three groups</a></h3><p>First come those of the standard library, then those of other packages, and then those of the package itself, which begin with <code>~</code>.</p>
 <a id="r3143"></a><h3 id="r3143-a-group-is-sorted-by-path"><a href="R3143.html">R3143 A group is sorted by path</a></h3><p>A module comes before those in it, and an import without a list before one with a list.</p>
 <a id="r3144"></a><h3 id="r3144-the-names-in-an-import-are-sorted"><a href="R3144.html">R3144 The names in an import are sorted</a></h3><p>Capital letters count only between names that are otherwise the same.</p>

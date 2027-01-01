@@ -21,7 +21,7 @@
 <i class="k">val</i> <i class="t">CHECKOUT_TIME</i> = <i class="t">Histogram</i>.<i class="f">def</i>(<i class="s">&quot;checkout_seconds&quot;</i>, <i class="s">&quot;Time to place an order&quot;</i>);
 
 <i class="k">@derive</i>(<i class="t">Show</i>)
-<i class="k">enum</i> <i class="t">Plan</i> { <i class="t">Free</i>, <i class="t">Pro</i> }
+<i class="k">variant</i> <i class="t">Plan</i> { <i class="t">Free</i>, <i class="t">Pro</i> }
 
 <i class="k">struct</i> <i class="t">Cart</i> { plan: <i class="t">Plan</i>, items: <i class="t">List</i>&lt;<i class="t">Str</i>&gt; }
 

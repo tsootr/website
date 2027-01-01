@@ -210,7 +210,7 @@
 <td>delivers the listed signals on a channel</td>
 </tr>
 <tr>
-<td><code>enum Signal { Interrupt, Terminate, Hangup, User1, User2 }</code></td>
+<td><code>variant Signal { Interrupt, Terminate, Hangup, User1, User2 }</code></td>
 <td>the signals a program can listen for: Ctrl-C, a request to stop, a lost terminal (often used for &quot;reload&quot;), two left to the program</td>
 </tr>
 </tbody>
@@ -261,7 +261,7 @@
 <h2 id="errors">Errors</h2>
 <figure class="code"><pre tabindex="0"><code><i class="c">// declared in std/os</i>
 <i class="k">@derive</i>(<i class="t">Error</i>, <i class="t">Debug</i>)
-<i class="k">enum</i> <i class="t">ProcessError</i> {
+<i class="k">variant</i> <i class="t">ProcessError</i> {
     @{ msg: <i class="s">&quot;program </i>{program:?}<i class="s"> not found&quot;</i> }
     <i class="t">NotFound</i>(program: <i class="t">Str</i>),
 

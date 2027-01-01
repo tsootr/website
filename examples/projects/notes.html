@@ -43,7 +43,7 @@ main = &quot;src/main.tsr&quot;</code></pre></figure><h2 id="src-main-tsr">src/m
 <i class="c">/// notes: short notes, kept by a web service.</i>
 <i class="k">@derive</i>(<i class="t">Cli</i>, <i class="t">Eq</i>, <i class="t">Debug</i>)
 <i class="k">@cli</i>(version: <i class="s">&quot;0.1.0&quot;</i>)
-<i class="k">enum</i> <i class="t">Command</i> {
+<i class="k">variant</i> <i class="t">Command</i> {
     <i class="c">/// Runs the service until Ctrl+C.</i>
     <i class="t">Serve</i>(<i class="t">ServeArgs</i>),
     <i class="c">/// Adds a note.</i>
@@ -230,7 +230,7 @@ main = &quot;src/main.tsr&quot;</code></pre></figure><h2 id="src-main-tsr">src/m
 
 <i class="c">/// Why the service refuses a request. `status` is the one of the response.</i>
 <i class="k">@derive</i>(<i class="t">Error</i>, <i class="t">Problem</i>, <i class="t">Eq</i>, <i class="t">Debug</i>)
-<i class="k">export</i>(<i class="k">package</i>) <i class="k">enum</i> <i class="t">NoteError</i> {
+<i class="k">export</i>(<i class="k">package</i>) <i class="k">variant</i> <i class="t">NoteError</i> {
     @{ status: <i class="n">404</i>, msg: <i class="s">&quot;there is no note </i>{id}<i class="s">&quot;</i> }
     <i class="t">NotFound</i>(id: <i class="t">Int</i>),
 

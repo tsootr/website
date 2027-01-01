@@ -93,11 +93,11 @@ ports: [8080, 9090]</code></pre></figure>
 <td>the value, or <code>null</code>; a missing key decodes as <code>none</code></td>
 </tr>
 <tr>
-<td>enum without data</td>
-<td>its variant name as a string</td>
+<td>variant without data</td>
+<td>its case name as a string</td>
 </tr>
 <tr>
-<td>enum with data</td>
+<td>variant with data</td>
 <td>a mapping with the tag key, as in JSON</td>
 </tr>
 <tr>
@@ -148,7 +148,7 @@ ports: [8080, 9090]</code></pre></figure>
 </tbody>
 </table></div><h2 id="yamlvalue"><code>yaml.Value</code></h2>
 <figure class="code"><pre tabindex="0"><code><i class="c">// declared in std/yaml</i>
-<i class="k">enum</i> <i class="t">Value</i> { <i class="t">Null</i>, <i class="t">Bool</i>(<i class="t">Bool</i>), <i class="t">Int</i>(<i class="t">Int</i>), <i class="t">Float</i>(<i class="t">Float</i>), <i class="t">Str</i>(<i class="t">Str</i>), <i class="t">Seq</i>(<i class="t">List</i>&lt;<i class="t">Value</i>&gt;), <i class="t">Map</i>(<i class="t">Map</i>&lt;<i class="t">Str</i>, <i class="t">Value</i>&gt;) }</code></pre></figure>
+<i class="k">variant</i> <i class="t">Value</i> { <i class="t">Null</i>, <i class="t">Bool</i>(<i class="t">Bool</i>), <i class="t">Int</i>(<i class="t">Int</i>), <i class="t">Float</i>(<i class="t">Float</i>), <i class="t">Str</i>(<i class="t">Str</i>), <i class="t">Seq</i>(<i class="t">List</i>&lt;<i class="t">Value</i>&gt;), <i class="t">Map</i>(<i class="t">Map</i>&lt;<i class="t">Str</i>, <i class="t">Value</i>&gt;) }</code></pre></figure>
 <div class="tw"><table><thead>
 <tr>
 <th>Signature</th>
@@ -177,7 +177,7 @@ ports: [8080, 9090]</code></pre></figure>
 <h2 id="errors">Errors</h2>
 <figure class="code"><pre tabindex="0"><code><i class="c">// declared in std/yaml</i>
 <i class="k">@derive</i>(<i class="t">Error</i>, <i class="t">Debug</i>)
-<i class="k">enum</i> <i class="t">YamlError</i> {                                     <i class="c">// yaml.YamlError</i>
+<i class="k">variant</i> <i class="t">YamlError</i> {                                     <i class="c">// yaml.YamlError</i>
     @{ msg: <i class="s">&quot;invalid YAML at line </i>{line}<i class="s">, column </i>{column}<i class="s">: </i>{reason}<i class="s">&quot;</i> }
     <i class="t">Syntax</i>(line: <i class="t">Int</i>, column: <i class="t">Int</i>, reason: <i class="t">Str</i>),
 

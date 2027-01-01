@@ -33,7 +33,7 @@ main = &quot;src/main.tsr&quot;</code></pre></figure><h2 id="src-main-tsr">src/m
 <i class="c">/// logstat: summaries of the access logs of a Tsootr web service.</i>
 <i class="k">@derive</i>(<i class="t">Cli</i>, <i class="t">Eq</i>, <i class="t">Debug</i>)
 <i class="k">@cli</i>(version: <i class="s">&quot;0.1.0&quot;</i>)
-<i class="k">export</i>(<i class="k">package</i>) <i class="k">enum</i> <i class="t">Command</i> {
+<i class="k">export</i>(<i class="k">package</i>) <i class="k">variant</i> <i class="t">Command</i> {
     <i class="c">/// Requests, errors and response times.</i>
     <i class="t">Summary</i>(<i class="t">Input</i>),
     <i class="c">/// The paths with the most requests.</i>
@@ -54,7 +54,7 @@ main = &quot;src/main.tsr&quot;</code></pre></figure><h2 id="src-main-tsr">src/m
 }
 
 <i class="k">@derive</i>(<i class="t">Eq</i>, <i class="t">Debug</i>)
-<i class="k">export</i>(<i class="k">package</i>) <i class="k">enum</i> <i class="t">Format</i> { <i class="t">Table</i>, <i class="t">Json</i> }
+<i class="k">export</i>(<i class="k">package</i>) <i class="k">variant</i> <i class="t">Format</i> { <i class="t">Table</i>, <i class="t">Json</i> }
 
 <i class="k">@derive</i>(<i class="t">Cli</i>, <i class="t">Eq</i>, <i class="t">Debug</i>)
 <i class="k">export</i>(<i class="k">package</i>) <i class="k">struct</i> <i class="t">TopArgs</i> {
@@ -71,7 +71,7 @@ main = &quot;src/main.tsr&quot;</code></pre></figure><h2 id="src-main-tsr">src/m
 }
 
 <i class="k">@derive</i>(<i class="t">Error</i>, <i class="t">Eq</i>, <i class="t">Debug</i>)
-<i class="k">export</i>(<i class="k">package</i>) <i class="k">enum</i> <i class="t">ReportError</i> {
+<i class="k">export</i>(<i class="k">package</i>) <i class="k">variant</i> <i class="t">ReportError</i> {
     @{ msg: <i class="s">&quot;no requests found in the input&quot;</i> }
     <i class="t">NoRequests</i>,
 
@@ -261,7 +261,7 @@ main = &quot;src/main.tsr&quot;</code></pre></figure><h2 id="src-main-tsr">src/m
     io.<i class="f">stdout</i>()
 }
 
-<i class="k">test</i> <i class="s">&quot;the command line maps to the command enum&quot;</i> {
+<i class="k">test</i> <i class="s">&quot;the command line maps to the command variant&quot;</i> {
     <i class="f">expect_eq</i>(cli.parse_from&lt;<i class="t">Command</i>&gt;([<i class="s">&quot;top&quot;</i>, <i class="s">&quot;-n&quot;</i>, <i class="s">&quot;3&quot;</i>, <i class="s">&quot;access.log&quot;</i>]),
         <i class="f">ok</i>(<i class="t">Command</i>.<i class="t">Top</i>(<i class="t">TopArgs</i> { input: <i class="t">Input</i> { files: [<i class="s">&quot;access.log&quot;</i>], prefix: <i class="k">none</i>, format: .<i class="t">Table</i> }, limit: <i class="n">3</i> })));
     <i class="f">expect_eq</i>(cli.parse_from&lt;<i class="t">Command</i>&gt;([<i class="s">&quot;summary&quot;</i>, <i class="s">&quot;--format&quot;</i>, <i class="s">&quot;json&quot;</i>, <i class="s">&quot;a.log&quot;</i>, <i class="s">&quot;b.log&quot;</i>]),

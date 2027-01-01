@@ -241,7 +241,7 @@
 </table></div><p><code>Image</code> implements <code>Eq</code> (same size and pixels) and <code>Debug</code> (format and size, not the pixels).</p>
 <h2 id="resizing">Resizing</h2>
 <figure class="code"><pre tabindex="0"><code><i class="c">// declared in std/image</i>
-<i class="k">enum</i> <i class="t">Fit</i> {
+<i class="k">variant</i> <i class="t">Fit</i> {
     <i class="t">Exact</i>(width: <i class="t">Int</i>, height: <i class="t">Int</i>),                              <i class="c">// stretched to exactly this size</i>
     <i class="t">Contain</i>(width: <i class="t">Int</i>, height: <i class="t">Int</i>),                            <i class="c">// fits inside, keeping its proportions</i>
     <i class="t">Cover</i>(width: <i class="t">Int</i>, height: <i class="t">Int</i>, gravity: <i class="t">Gravity</i> = .<i class="t">Center</i>),  <i class="c">// fills the box, the excess is cropped</i>
@@ -260,7 +260,7 @@
 <i class="c">// [160, 320, 640]</i></code></pre></figure>
 <h2 id="encoding">Encoding</h2>
 <figure class="code"><pre tabindex="0"><code><i class="c">// declared in std/image</i>
-<i class="k">enum</i> <i class="t">Output</i> {
+<i class="k">variant</i> <i class="t">Output</i> {
     <i class="t">Jpeg</i>(quality: <i class="t">Int</i> = <i class="n">85</i>, progressive: <i class="t">Bool</i> = <i class="k">true</i>),
     <i class="t">Png</i>(compression: <i class="t">Int</i> = <i class="n">6</i>),                         <i class="c">// 0 (fastest) to 9 (smallest); always lossless</i>
     <i class="t">WebP</i>(quality: <i class="t">Int</i> = <i class="n">80</i>, lossless: <i class="t">Bool</i> = <i class="k">false</i>),
@@ -376,7 +376,7 @@
 <h2 id="errors">Errors</h2>
 <figure class="code"><pre tabindex="0"><code><i class="c">// declared in std/image</i>
 <i class="k">@derive</i>(<i class="t">Error</i>, <i class="t">Debug</i>)
-<i class="k">enum</i> <i class="t">ImageError</i> {
+<i class="k">variant</i> <i class="t">ImageError</i> {
     @{ msg: <i class="s">&quot;not a recognised image format&quot;</i> }
     <i class="t">UnknownFormat</i>,
 

@@ -35,7 +35,7 @@
 <i class="k">import</i> std/toml;
 
 <i class="k">@derive</i>(<i class="t">Data</i>, <i class="t">Eq</i>, <i class="t">Debug</i>)
-<i class="k">enum</i> <i class="t">Plan</i> { <i class="t">Free</i>, <i class="t">Pro</i> }                         <i class="c">// variants without data encode as their name: &quot;Pro&quot;</i>
+<i class="k">variant</i> <i class="t">Plan</i> { <i class="t">Free</i>, <i class="t">Pro</i> }                         <i class="c">// cases without data encode as their name: &quot;Pro&quot;</i>
 
 <i class="k">@derive</i>(<i class="t">Data</i>, <i class="t">Eq</i>, <i class="t">Debug</i>)
 <i class="k">struct</i> <i class="t">Customer</i> {

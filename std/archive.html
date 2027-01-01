@@ -241,7 +241,7 @@
 <h2 id="errors">Errors</h2>
 <figure class="code"><pre tabindex="0"><code><i class="c">// declared in std/archive</i>
 <i class="k">@derive</i>(<i class="t">Error</i>, <i class="t">Debug</i>)
-<i class="k">enum</i> <i class="t">ArchiveError</i> {
+<i class="k">variant</i> <i class="t">ArchiveError</i> {
     @{ msg: <i class="s">&quot;not a recognised archive format&quot;</i> }
     <i class="t">UnknownFormat</i>,
 

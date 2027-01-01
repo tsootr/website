@@ -39,7 +39,7 @@ args         = sep((ident &#x27;:&#x27;)? expr, &#x27;,&#x27;)
              | expr &#x27;,&#x27; pattern &#x27;,&#x27;? ;                (* after `expect_err` and `expect_match` *)
 
 primary      = literal | ident | &#x27;self&#x27; | &#x27;Self&#x27; | path
-             | &#x27;.&#x27; ident (&#x27;(&#x27; args? &#x27;)&#x27;)?                 (* contextual variant .Foo(..) *)
+             | &#x27;.&#x27; ident (&#x27;(&#x27; args? &#x27;)&#x27;)?                 (* contextual case .Foo(..) *)
              | struct_lit | list_lit | map_lit | tuple | closure
              | if_expr | match_expr | loop_expr | for_stmt | while_stmt
              | scope_expr | timeout_expr | race_expr | select_expr | using_expr | quote_expr

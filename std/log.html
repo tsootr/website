@@ -81,9 +81,9 @@
 <h3 id="level-and-field"><code>Level</code> and <code>Field</code></h3>
 <figure class="code"><pre tabindex="0"><code><i class="c">// declared in std/log</i>
 <i class="k">@derive</i>(<i class="t">Show</i>, <i class="t">Debug</i>, <i class="t">Eq</i>, <i class="t">Ord</i>)
-<i class="k">enum</i> <i class="t">Level</i> { <i class="t">Trace</i>, <i class="t">Debug</i>, <i class="t">Info</i>, <i class="t">Warn</i>, <i class="t">Error</i> }      <i class="c">// ordered: Trace &lt; Debug &lt; … &lt; Error; `Show` gives the variant name</i>
+<i class="k">variant</i> <i class="t">Level</i> { <i class="t">Trace</i>, <i class="t">Debug</i>, <i class="t">Info</i>, <i class="t">Warn</i>, <i class="t">Error</i> }      <i class="c">// ordered: Trace &lt; Debug &lt; … &lt; Error; `Show` gives the case name</i>
 
-<i class="k">enum</i> <i class="t">Field</i> {
+<i class="k">variant</i> <i class="t">Field</i> {
     <i class="t">Null</i>,
     <i class="t">Bool</i>(<i class="t">Bool</i>),
     <i class="t">Int</i>(<i class="t">Int</i>),
@@ -94,7 +94,7 @@
     <i class="t">Json</i>(<i class="t">Json</i>),                 <i class="c">// a `Data` value, kept as a structure</i>
     <i class="t">Error</i>(<i class="t">ErrorInfo</i>),           <i class="c">// message, error type name and the chain of sources</i>
 }</code></pre></figure>
-<p>You rarely write <code>Field</code> by hand: the map literal in a logging call converts each value. <code>Bool</code>, the integer and float types, <code>Str</code>, <code>Time</code> and <code>Duration</code> become the matching variant; an <code>Error</code> becomes <code>Field.Error</code>; another <code>Data</code> value becomes <code>Field.Json</code>; any other <code>Show</code> value becomes <code>Field.Str</code> with its text.</p>
+<p>You rarely write <code>Field</code> by hand: the map literal in a logging call converts each value. <code>Bool</code>, the integer and float types, <code>Str</code>, <code>Time</code> and <code>Duration</code> become the matching case; an <code>Error</code> becomes <code>Field.Error</code>; another <code>Data</code> value becomes <code>Field.Json</code>; any other <code>Show</code> value becomes <code>Field.Str</code> with its text.</p>
 <h2 id="context-fields">Context fields</h2>
 <div class="tw"><table><thead>
 <tr>
@@ -274,7 +274,7 @@
 <li><code>rotate</code> starts a new file when the current one gets too old or too large. The full file is renamed with a suffix (<code>app.log</code> becomes <code>app.2026-03-01.log</code> for <code>.Daily</code>, <code>app.1.log</code>, <code>app.2.log</code>… for <code>.Size</code>), and only the <code>keep</code> most recent renamed files are kept.</li>
 </ul>
 <figure class="code"><pre tabindex="0"><code><i class="c">// declared in std/log</i>
-<i class="k">enum</i> <i class="t">Rotation</i> {
+<i class="k">variant</i> <i class="t">Rotation</i> {
     <i class="t">Daily</i>,                  <i class="c">// at midnight UTC, by the `Clock` of the sink</i>
     <i class="t">Size</i>(bytes: <i class="t">Int</i>),       <i class="c">// before a write would make the file larger than `bytes`</i>
 }</code></pre></figure>
@@ -310,7 +310,7 @@
 </table></div><h3 id="logerror"><code>LogError</code></h3>
 <figure class="code"><pre tabindex="0"><code><i class="c">// declared in std/log</i>
 <i class="k">@derive</i>(<i class="t">Error</i>, <i class="t">Debug</i>)
-<i class="k">enum</i> <i class="t">LogError</i> {
+<i class="k">variant</i> <i class="t">LogError</i> {
     @{ msg: <i class="s">&quot;</i>{source}<i class="s">&quot;</i> }
     <i class="t">Fs</i>(source: <i class="t">FsError</i>),
 
@@ -320,7 +320,7 @@
     @{ msg: <i class="s">&quot;</i>{source}<i class="s">&quot;</i> }
     <i class="t">Other</i>(source: <i class="t">Error</i>),
 }</code></pre></figure>
-<p><code>try</code> converts <code>FsError</code> and <code>IoError</code> to the matching variant and any other error to <code>Other</code>, so a custom sink can call <code>try</code> on whatever it uses.</p>
+<p><code>try</code> converts <code>FsError</code> and <code>IoError</code> to the matching case and any other error to <code>Other</code>, so a custom sink can call <code>try</code> on whatever it uses.</p>
 <h2 id="formatters">Formatters</h2>
 <p>A formatter turns a record into the bytes a sink writes.</p>
 <figure class="code"><pre tabindex="0"><code><i class="c">// declared in std/log</i>
@@ -380,7 +380,7 @@
 }
 
 <i class="k">@derive</i>(<i class="t">Eq</i>, <i class="t">Debug</i>)
-<i class="k">enum</i> <i class="t">Keep</i> { <i class="t">Keep</i>, <i class="t">Drop</i> }</code></pre></figure>
+<i class="k">variant</i> <i class="t">Keep</i> { <i class="t">Keep</i>, <i class="t">Drop</i> }</code></pre></figure>
 <p>Processors run in the order they were added, and a dropped record goes to no processor or sink after that. There are no built-in processors yet: the context fields of <code>with_fields</code> and the span name already cover the most common needs.</p>
 <h2 id="writing-your-own">Writing your own</h2>
 <p>Any type can be a processor, a formatter or a sink by implementing the trait. Three short examples.</p>

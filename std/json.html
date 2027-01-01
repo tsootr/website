@@ -134,11 +134,11 @@ json.decode&lt;<i class="t">Order</i>&gt;(json.<i class="f">encode</i>(wrong)) <
 <td>as that field; with several fields, an array</td>
 </tr>
 <tr>
-<td>enum whose variants carry no data</td>
-<td>the variant name: <code>&quot;Pro&quot;</code></td>
+<td>variant whose cases carry no data</td>
+<td>the case name: <code>&quot;Pro&quot;</code></td>
 </tr>
 <tr>
-<td>other enums</td>
+<td>other variants</td>
 <td>tagged object: <code>{&quot;type&quot;: &quot;Card&quot;, &quot;last4&quot;: &quot;4242&quot;}</code>. A positional field has its number as key: <code>&quot;0&quot;</code></td>
 </tr>
 <tr>
@@ -165,7 +165,7 @@ json.decode&lt;<i class="t">Order</i>&gt;(json.<i class="f">encode</i>(wrong)) <
 <tbody>
 <tr>
 <td><code>rename: &quot;x&quot;</code></td>
-<td>field, variant</td>
+<td>field, case</td>
 <td>use <code>&quot;x&quot;</code> as the key or tag value</td>
 </tr>
 <tr>
@@ -190,13 +190,13 @@ json.decode&lt;<i class="t">Order</i>&gt;(json.<i class="f">encode</i>(wrong)) <
 </tr>
 <tr>
 <td><code>tag: &quot;kind&quot;</code></td>
-<td>enum</td>
+<td>variant</td>
 <td>the tag key (default <code>&quot;type&quot;</code>)</td>
 </tr>
 <tr>
 <td><code>untagged</code></td>
-<td>enum</td>
-<td>no tag: a variant without fields is <code>null</code>, one with a positional field is its value, several are an array, and named fields are an object. Decoding tries each variant in order</td>
+<td>variant</td>
+<td>no tag: a case without fields is <code>null</code>, one with a positional field is its value, several are an array, and named fields are an object. Decoding tries each case in order</td>
 </tr>
 <tr>
 <td><code>deny_unknown</code></td>
@@ -221,13 +221,13 @@ json.decode&lt;<i class="t">Order</i>&gt;(json.<i class="f">encode</i>(wrong)) <
 <i class="f">println</i>(<i class="s">&quot;</i>{settings.port}<i class="s"> </i>{settings.hosts}<i class="s">&quot;</i>);
 <i class="c">// Output: 8080 [a.example, b.example]</i></code></pre></figure>
 <figure class="code"><pre tabindex="0"><code><i class="c">// declared in std/json</i>
-<i class="k">enum</i> <i class="t">Dialect</i> { <i class="t">Strict</i>, <i class="t">Json5</i> }</code></pre></figure>
+<i class="k">variant</i> <i class="t">Dialect</i> { <i class="t">Strict</i>, <i class="t">Json5</i> }</code></pre></figure>
 <p><code>.Json5</code> also accepts comments (<code>//</code> and <code>/* */</code>), trailing commas, unquoted keys, single-quoted strings, hexadecimal numbers, a leading <code>+</code>, and <code>Infinity</code> and <code>NaN</code> (decoded only into <code>Float</code>). Encoding always writes strict JSON, which every JSON5 reader also accepts. Errors are the same <code>DecodeError</code>, with line and column. <code>config.load</code> reads <code>.json5</code> files this way (<a href="config.html">config</a>).</p>
 <p>JSON5 is part of <code>std/json</code> rather than a separate module because it is the same data, read by the same derive, with the same errors: only the parser is more lenient.</p>
 <h2 id="json-the-dynamic-value"><code>Json</code>: the dynamic value</h2>
 <p>For JSON whose shape isn't known in advance.</p>
 <figure class="code"><pre tabindex="0"><code><i class="c">// declared in std/json</i>
-<i class="k">enum</i> <i class="t">Json</i> { <i class="t">Null</i>, <i class="t">Bool</i>(<i class="t">Bool</i>), <i class="t">Num</i>(<i class="t">Float</i>), <i class="t">Str</i>(<i class="t">Str</i>), <i class="t">Array</i>(<i class="t">List</i>&lt;<i class="t">Json</i>&gt;), <i class="t">Object</i>(<i class="t">Map</i>&lt;<i class="t">Str</i>, <i class="t">Json</i>&gt;) }</code></pre></figure>
+<i class="k">variant</i> <i class="t">Json</i> { <i class="t">Null</i>, <i class="t">Bool</i>(<i class="t">Bool</i>), <i class="t">Num</i>(<i class="t">Float</i>), <i class="t">Str</i>(<i class="t">Str</i>), <i class="t">Array</i>(<i class="t">List</i>&lt;<i class="t">Json</i>&gt;), <i class="t">Object</i>(<i class="t">Map</i>&lt;<i class="t">Str</i>, <i class="t">Json</i>&gt;) }</code></pre></figure>
 <p><code>Num</code> holds a <code>Float</code>, so a number with more than about 16 significant digits loses precision in the dynamic value. Decode such data into a type with <code>Decimal</code> or <code>BigInt</code> fields instead, which reads the exact digits (<a href="math.html#decimal">math</a>).</p>
 <div class="tw"><table><thead>
 <tr>
@@ -276,7 +276,7 @@ json.decode&lt;<i class="t">Order</i>&gt;(json.<i class="f">encode</i>(wrong)) <
 <h2 id="errors">Errors</h2>
 <figure class="code"><pre tabindex="0"><code><i class="c">// declared in std/data; json.DecodeError is the same type</i>
 <i class="k">@derive</i>(<i class="t">Error</i>, <i class="t">Eq</i>, <i class="t">Debug</i>)
-<i class="k">enum</i> <i class="t">DecodeError</i> {
+<i class="k">variant</i> <i class="t">DecodeError</i> {
     @{ msg: <i class="s">&quot;invalid </i>{format}<i class="s"> at line </i>{line}<i class="s">, column </i>{column}<i class="s">: </i>{reason}<i class="s">&quot;</i> }
     <i class="t">Syntax</i>(format: <i class="t">Str</i>, line: <i class="t">Int</i>, column: <i class="t">Int</i>, reason: <i class="t">Str</i>),
 
@@ -289,8 +289,8 @@ json.decode&lt;<i class="t">Order</i>&gt;(json.<i class="f">encode</i>(wrong)) <
     @{ msg: <i class="s">&quot;unknown key `</i>{path}<i class="s">`&quot;</i> }
     <i class="t">UnknownKey</i>(path: <i class="t">Str</i>),
 
-    @{ msg: <i class="s">&quot;unknown variant </i>{value:?}<i class="s"> at `</i>{path}<i class="s">`&quot;</i> }
-    <i class="t">UnknownVariant</i>(path: <i class="t">Str</i>, value: <i class="t">Str</i>),
+    @{ msg: <i class="s">&quot;unknown case </i>{value:?}<i class="s"> at `</i>{path}<i class="s">`&quot;</i> }
+    <i class="t">UnknownCase</i>(path: <i class="t">Str</i>, value: <i class="t">Str</i>),
 }</code></pre></figure>
 <p><code>path</code> uses the JSON names, such as <code>items[2].qty</code>, so it can be shown to API clients as is. <code>$</code> is the whole text. An HTTP handler that decodes a body with <code>req.json&lt;T&gt;()</code> turns a <code>DecodeError</code> into a <code>400</code> problem response (<a href="http.html">http</a>).</p>
 <h2 id="another-format">Another format</h2>

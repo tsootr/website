@@ -880,7 +880,7 @@ code = true</code></pre></figure><h2 id="src-device-device-tsr">src/device/devic
 <i class="k">export</i> <i class="k">struct</i> <i class="t">Rights</i> { write: <i class="t">Bool</i>, run: <i class="t">Bool</i> }
 
 <i class="k">@derive</i>(<i class="t">Error</i>, <i class="t">Eq</i>, <i class="t">Debug</i>)
-<i class="k">export</i> <i class="k">enum</i> <i class="t">MapError</i> {
+<i class="k">export</i> <i class="k">variant</i> <i class="t">MapError</i> {
     <i class="c">/// The address isn&#x27;t that of a page in the lower half.</i>
     @{ msg: <i class="s">&quot;no page of a program has this address&quot;</i> }
     <i class="t">NoPage</i>,

@@ -51,7 +51,7 @@
 <i class="k">struct</i> <i class="t">Shown</i>&lt;<i class="t">T</i>: <i class="t">Show</i>&gt; { x: <i class="t">T</i> }
 <i class="k">val</i> s = <i class="t">Shown</i> { x: <i class="t">A</i> };</code></pre></figure>
 <figure class="code"><figcaption class="bad">Does not compile: <a href="../errors/E0604.html">E0604</a></figcaption><pre tabindex="0"><code><i class="k">struct</i> <i class="t">A</i>;
-<i class="k">enum</i> <i class="t">Maybe</i>&lt;<i class="t">T</i>: <i class="t">Show</i>&gt; { <i class="t">No</i>, <i class="t">Yes</i>(<i class="t">T</i>) }
+<i class="k">variant</i> <i class="t">Maybe</i>&lt;<i class="t">T</i>: <i class="t">Show</i>&gt; { <i class="t">No</i>, <i class="t">Yes</i>(<i class="t">T</i>) }
 <i class="k">val</i> s = <i class="t">Maybe</i>.<i class="t">Yes</i>(<i class="t">A</i>);</code></pre></figure>
 <figure class="code"><figcaption class="bad">Does not compile: <a href="../errors/E0604.html">E0604</a></figcaption><pre tabindex="0"><code><i class="k">struct</i> <i class="t">A</i>;
 <i class="k">struct</i> <i class="t">Tup</i>&lt;<i class="t">T</i>: <i class="t">Show</i>&gt;(<i class="t">T</i>);

@@ -385,7 +385,7 @@
 <figure class="code"><pre tabindex="0"><code><i class="k">import</i> std/http.{<i class="t">Problem</i>, <i class="t">Request</i>, <i class="t">Response</i>, <i class="t">Router</i>, <i class="t">TestClient</i>};
 
 <i class="k">@derive</i>(<i class="t">Error</i>, <i class="t">Problem</i>, <i class="t">Debug</i>)
-<i class="k">enum</i> <i class="t">OrderError</i> {
+<i class="k">variant</i> <i class="t">OrderError</i> {
     @{ msg: <i class="s">&quot;no order </i>{id}<i class="s">&quot;</i>, status: <i class="n">404</i> } <i class="t">Missing</i>(id: <i class="t">Int</i>),
     @{ msg: <i class="s">&quot;the disk is full&quot;</i> } <i class="t">NoSpace</i>,
 }
@@ -404,7 +404,7 @@
 <i class="c">// {&quot;type&quot;:&quot;https://example.com/errors#missing&quot;,&quot;title&quot;:&quot;no order 7&quot;,&quot;status&quot;:404,&quot;code&quot;:&quot;missing&quot;,&quot;id&quot;:7}</i>
 <i class="c">// {&quot;type&quot;:&quot;https://example.com/errors#no_space&quot;,&quot;title&quot;:&quot;internal error&quot;,&quot;status&quot;:500,&quot;code&quot;:&quot;no_space&quot;,&quot;request_id&quot;:&quot;7f3a&quot;}</i></code></pre></figure>
 <h2 id="status-and-method"><code>Status</code> and <code>Method</code></h2>
-<p><code>Status</code> is an enum of every registered code (<code>Status.Ok</code>, <code>Status.Created</code>, <code>Status.NoContent</code>, <code>Status.BadRequest</code>, <code>Status.Unauthorized</code>, <code>Status.Forbidden</code>, <code>Status.NotFound</code>, <code>Status.Conflict</code>, <code>Status.UnprocessableEntity</code>, <code>Status.TooManyRequests</code>, <code>Status.InternalServerError</code>, <code>Status.ServiceUnavailable</code>, <code>Status.GatewayTimeout</code>, …) with <code>fn code(self) -&gt; Int</code>, <code>Status.from_int(n: Int) -&gt; Option&lt;Status&gt;</code>, <code>fn is_success(self) -&gt; Bool</code>, <code>is_client_error</code>, <code>is_server_error</code>. <code>Method</code> is <code>Get</code>, <code>Head</code>, <code>Post</code>, <code>Put</code>, <code>Patch</code>, <code>Delete</code>, <code>Options</code>.</p>
+<p><code>Status</code> is a variant of every registered code (<code>Status.Ok</code>, <code>Status.Created</code>, <code>Status.NoContent</code>, <code>Status.BadRequest</code>, <code>Status.Unauthorized</code>, <code>Status.Forbidden</code>, <code>Status.NotFound</code>, <code>Status.Conflict</code>, <code>Status.UnprocessableEntity</code>, <code>Status.TooManyRequests</code>, <code>Status.InternalServerError</code>, <code>Status.ServiceUnavailable</code>, <code>Status.GatewayTimeout</code>, …) with <code>fn code(self) -&gt; Int</code>, <code>Status.from_int(n: Int) -&gt; Option&lt;Status&gt;</code>, <code>fn is_success(self) -&gt; Bool</code>, <code>is_client_error</code>, <code>is_server_error</code>. <code>Method</code> is <code>Get</code>, <code>Head</code>, <code>Post</code>, <code>Put</code>, <code>Patch</code>, <code>Delete</code>, <code>Options</code>.</p>
 <h2 id="middleware">Middleware</h2>
 <p>A middleware is a function <code>fn(Request, Next) -&gt; Response with C</code>. It can inspect or change the request, call <code>next.run(req)</code> to continue, and inspect or change the response:</p>
 <figure class="code"><pre tabindex="0"><code><i class="k">fn</i> <i class="f">require_api_key</i>(req: <i class="t">Request</i>, next: <i class="t">Next</i>) -&gt; <i class="t">Response</i> <i class="k">with</i> <i class="t">Secrets</i> {
@@ -777,7 +777,7 @@
 </tbody>
 </table></div><p><code>WsReceiver</code> has <code>recv</code> and is iterable. <code>WsSender</code> has the <code>send…</code> methods and <code>close</code>, and it is <code>Copy</code>: several tasks can send on the same connection, and messages are never interleaved.</p>
 <figure class="code"><pre tabindex="0"><code><i class="c">// declared in std/http</i>
-<i class="k">enum</i> <i class="t">Message</i> { <i class="t">Text</i>(<i class="t">Str</i>), <i class="t">Binary</i>(<i class="t">Bytes</i>) }</code></pre></figure>
+<i class="k">variant</i> <i class="t">Message</i> { <i class="t">Text</i>(<i class="t">Str</i>), <i class="t">Binary</i>(<i class="t">Bytes</i>) }</code></pre></figure>
 <p><code>fn text(self) -&gt; Option&lt;Str&gt;</code> and <code>fn json&lt;T: Data&gt;(self) -&gt; T fails WsError</code> read a message. Pings and pongs are answered automatically, and messages split into fragments are reassembled before <code>recv</code> returns them.</p>
 <p><code>CloseCode</code> is <code>Normal</code>, <code>GoingAway</code>, <code>ProtocolError</code>, <code>Unsupported</code>, <code>InvalidData</code>, <code>PolicyViolation</code>, <code>MessageTooBig</code>, <code>InternalError</code>, or <code>Custom(Int)</code> for application codes 4000–4999.</p>
 <h3 id="lifecycle">Lifecycle</h3>
@@ -1068,7 +1068,7 @@
 <h2 id="errors">Errors</h2>
 <figure class="code"><pre tabindex="0"><code><i class="c">// declared in std/http</i>
 <i class="k">@derive</i>(<i class="t">Error</i>, <i class="t">Problem</i>, <i class="t">Debug</i>)
-<i class="k">enum</i> <i class="t">BadRequest</i> {
+<i class="k">variant</i> <i class="t">BadRequest</i> {
     @{ status: <i class="n">400</i>, msg: <i class="s">&quot;missing path parameter </i>{name}<i class="s">&quot;</i> }
     <i class="t">MissingParam</i>(name: <i class="t">Str</i>),
 
@@ -1086,7 +1086,7 @@
 }
 
 <i class="k">@derive</i>(<i class="t">Error</i>, <i class="t">Debug</i>)
-<i class="k">enum</i> <i class="t">WsError</i> {
+<i class="k">variant</i> <i class="t">WsError</i> {
     @{ msg: <i class="s">&quot;connection closed (</i>{code}<i class="s">): </i>{reason}<i class="s">&quot;</i> }
     <i class="t">Closed</i>(code: <i class="t">CloseCode</i>, reason: <i class="t">Str</i>),
 
@@ -1104,7 +1104,7 @@
 }
 
 <i class="k">@derive</i>(<i class="t">Error</i>, <i class="t">Debug</i>)
-<i class="k">enum</i> <i class="t">Error</i> {                                   <i class="c">// http.Error, for the client</i>
+<i class="k">variant</i> <i class="t">Error</i> {                                   <i class="c">// http.Error, for the client</i>
     @{ msg: <i class="s">&quot;request to </i>{url}<i class="s"> failed: </i>{cause}<i class="s">&quot;</i>, source: cause }
     <i class="t">Connect</i>(url: <i class="t">Str</i>, cause: <i class="t">NetError</i>),
 
@@ -1190,7 +1190,7 @@
 <h2 id="design-rationale">Design rationale</h2>
 <ul>
 <li><strong>A handler is a function.</strong> No base class, no registration beyond the router: a handler takes a <code>Request</code> (or typed extractors) and returns a value or fails. Tests call it like any function, or call the whole router through <code>TestClient</code>.</li>
-<li><strong>Errors become responses by derive.</strong> Writing a status code by hand in every handler drifts from the error it describes. <code>@derive(Problem)</code> keeps the status next to the error variant, and <code>try</code> carries it to the router.</li>
+<li><strong>Errors become responses by derive.</strong> Writing a status code by hand in every handler drifts from the error it describes. <code>@derive(Problem)</code> keeps the status next to the error case, and <code>try</code> carries it to the router.</li>
 <li><strong>One task per request, cancelled with the client.</strong> Work the handler starts lives in the request's scope, so a client that disconnects or a deadline that passes stops the work instead of leaving it running.</li>
 <li><strong>Safe defaults.</strong> Body limits, timeouts, panic isolation, graceful shutdown and same-origin WebSockets are on without configuration; turning one off is a visible line of code.</li>
 <li><strong>Each client has its own connections.</strong> A pool that all clients share would be hidden global state: under <code>using Net = fake</code>, a request could get a connection that was opened with the real network.</li>

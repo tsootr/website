@@ -28,7 +28,7 @@ main = &quot;src/main.tsr&quot;</code></pre></figure><h2 id="src-main-tsr">src/m
 <i class="k">import</i> ~/report;
 
 <i class="k">@derive</i>(<i class="t">Copy</i>, <i class="t">Eq</i>, <i class="t">Debug</i>)
-<i class="k">export</i>(<i class="k">package</i>) <i class="k">enum</i> <i class="t">Command</i> {
+<i class="k">export</i>(<i class="k">package</i>) <i class="k">variant</i> <i class="t">Command</i> {
     <i class="c">/// The total of every account.</i>
     <i class="t">Balance</i>(file: <i class="t">Str</i>),
     <i class="c">/// The postings to one account.</i>
@@ -38,7 +38,7 @@ main = &quot;src/main.tsr&quot;</code></pre></figure><h2 id="src-main-tsr">src/m
 }
 
 <i class="k">@derive</i>(<i class="t">Error</i>, <i class="t">Eq</i>, <i class="t">Debug</i>)
-<i class="k">export</i>(<i class="k">package</i>) <i class="k">enum</i> <i class="t">UsageError</i> {
+<i class="k">export</i>(<i class="k">package</i>) <i class="k">variant</i> <i class="t">UsageError</i> {
     @{ msg: <i class="s">&quot;usage: ledger balance|register|check &lt;file&gt; [account]&quot;</i> }
     <i class="t">Usage</i>,
     @{ msg: <i class="s">&quot;no command `</i>{name}<i class="s">`&quot;</i> }
@@ -267,7 +267,7 @@ main = &quot;src/main.tsr&quot;</code></pre></figure><h2 id="src-main-tsr">src/m
 <i class="k">export</i>(<i class="k">package</i>) <i class="k">struct</i> <i class="t">Transaction</i> { line: <i class="t">Int</i>, date: <i class="t">Str</i>, payee: <i class="t">Str</i>, postings: <i class="t">List</i>&lt;<i class="t">Posting</i>&gt; }
 
 <i class="k">@derive</i>(<i class="t">Copy</i>, <i class="t">Eq</i>, <i class="t">Debug</i>)
-<i class="k">export</i>(<i class="k">package</i>) <i class="k">enum</i> <i class="t">Problem</i> {
+<i class="k">export</i>(<i class="k">package</i>) <i class="k">variant</i> <i class="t">Problem</i> {
     <i class="t">BadDate</i>(text: <i class="t">Str</i>),
     <i class="t">MissingPayee</i>,
     <i class="t">BadAmount</i>(text: <i class="t">Str</i>),

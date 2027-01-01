@@ -17,7 +17,7 @@
 <main id="main" class="text"><p class="warn"><b>This module is planned.</b> The compiler doesn’t include it yet. The page describes how it will work.</p><p class="intro">Operations that depend on how people read text rather than on bytes: user-perceived characters, normalisation, case-insensitive comparison and display width.</p><figure class="code"><pre tabindex="0"><code><i class="k">import</i> std/unicode;</code></pre></figure>
 <p><strong>Why it matters.</strong> A single visible character can be several Unicode scalar values: <code>&quot;é&quot;</code> can be stored as one value (<code>U+00E9</code>) or as <code>e</code> followed by a combining accent (<code>U+0065 U+0301</code>). Both look the same and should usually be treated as equal, but their bytes differ. Emoji such as 👍🏽 or family emoji are also several values. Counting, truncating or comparing user text needs the functions below.</p>
 <figure class="code"><pre tabindex="0"><code><i class="k">@derive</i>(<i class="t">Error</i>, <i class="t">Debug</i>)
-<i class="k">enum</i> <i class="t">NameError</i> {
+<i class="k">variant</i> <i class="t">NameError</i> {
     @{ msg: <i class="s">&quot;a name has at most </i>{max}<i class="s"> characters&quot;</i> }
     <i class="t">TooLong</i>(max: <i class="t">Int</i>),
 }

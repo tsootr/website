@@ -23,7 +23,7 @@
 <p>After a named argument, <code>most</code> means <code>most: most</code>: <code>f(size: 2, most)</code>.</p>
 <h2 id="examples">Examples</h2>
 <p>Accepted:</p>
-<figure class="code"><pre tabindex="0"><code><i class="k">enum</i> <i class="t">E</i> { <i class="t">Big</i>(size: <i class="t">Int</i>, most: <i class="t">Int</i>) }
+<figure class="code"><pre tabindex="0"><code><i class="k">variant</i> <i class="t">E</i> { <i class="t">Big</i>(size: <i class="t">Int</i>, most: <i class="t">Int</i>) }
 <i class="k">fn</i> <i class="f">g</i>(a: <i class="t">Int</i>, b: <i class="t">Int</i>, c: <i class="t">Int</i> = <i class="n">9</i>) -&gt; <i class="t">Int</i> =&gt; a * <i class="n">100</i> + b * <i class="n">10</i> + c;
 <i class="k">val</i> most = <i class="n">3</i>;
 <i class="k">if</i> <i class="t">E</i>.<i class="t">Big</i>(size: <i class="n">2</i>, most) <i class="k">is</i> <i class="t">E</i>.<i class="t">Big</i>(x, y) { <i class="f">println</i>(<i class="s">&quot;</i>{x}<i class="s"> </i>{y}<i class="s">&quot;</i>); }

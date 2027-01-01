@@ -20,8 +20,8 @@
 <i class="c">// the people reading your output: an amount as &quot;12.50 EUR&quot;, not as the raw fields.</i>
 <i class="c">// For the developer view with every field, see `Debug` (debug.tsr).</i>
 <i class="c">//</i>
-<i class="c">// Derivable: only for an enum whose variants have no data, where it shows the</i>
-<i class="c">// variant name. Every other type writes it by hand, because text for users</i>
+<i class="c">// Derivable: only for a variant whose cases have no data, where it shows the</i>
+<i class="c">// case name. Every other type writes it by hand, because text for users</i>
 <i class="c">// needs choices a derive can&#x27;t make.   Required method: fn show(self) -&gt; Str</i>
 <i class="c">// Reference: https://github.com/tsootr/book/blob/main/02-basics.md (string interpolation), https://github.com/tsootr/book/blob/main/09-traits-and-generics.md</i>
 
@@ -39,8 +39,8 @@
     }
 }
 
-<i class="c">// An enum usually shows a word per variant.</i>
-<i class="k">enum</i> <i class="t">OrderStatus</i> { <i class="t">Pending</i>, <i class="t">Shipped</i>, <i class="t">Delivered</i> }
+<i class="c">// A variant usually shows a word per case.</i>
+<i class="k">variant</i> <i class="t">OrderStatus</i> { <i class="t">Pending</i>, <i class="t">Shipped</i>, <i class="t">Delivered</i> }
 
 <i class="k">impl</i> <i class="t">Show</i> <i class="k">for</i> <i class="t">OrderStatus</i> {
     <i class="k">fn</i> <i class="f">show</i>(<i class="k">self</i>) -&gt; <i class="t">Str</i> =&gt; <i class="k">match</i> <i class="k">self</i> {

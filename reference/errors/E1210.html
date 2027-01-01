@@ -26,7 +26,7 @@
   --&gt; src/users/admin.tsr:3:12
   note: the other declaration is at src/users/user.tsr:5:12</code></pre></figure>
 <h2 id="description">Description</h2>
-<p>A name is declared twice: two items of one module have the same name, two fields, variants, methods, constants or associated types of one type or trait do, two type parameters of one item do, a method has a type parameter with the name of one of its trait or <code>impl</code> block, an import binds a name that another import or an item of the module already binds in the file, two <code>subscript</code>s of one type have the same number of parameters, or two tests of one module have the same full name. A derive and an item that isn't a derive may share a name (<a href="../rules/R1204.html">R1204</a>).</p>
+<p>A name is declared twice: two items of one module have the same name, two fields, cases, methods, constants or associated types of one type or trait do, two type parameters of one item do, a method has a type parameter with the name of one of its trait or <code>impl</code> block, an import binds a name that another import or an item of the module already binds in the file, two <code>subscript</code>s of one type have the same number of parameters, or two tests of one module have the same full name. A derive and an item that isn't a derive may share a name (<a href="../rules/R1204.html">R1204</a>).</p>
 <h2 id="wrong">Wrong</h2>
 <figure class="code"><figcaption class="bad">Does not compile: <a href="E1210.html">E1210</a></figcaption><pre tabindex="0"><code><i class="k">struct</i> <i class="t">P</i> { x: <i class="t">Int</i>, x: <i class="t">Str</i> }</code></pre></figure>
 <h2 id="corrected">Corrected</h2>

@@ -18,7 +18,7 @@
 <figure class="code"><pre tabindex="0"><code><i class="k">import</i> std/testing.{<i class="t">MapEnv</i>};
 
 <i class="k">@derive</i>(<i class="t">Show</i>, <i class="t">Debug</i>)
-<i class="k">enum</i> <i class="t">LogLevel</i> { <i class="t">Debug</i>, <i class="t">Info</i>, <i class="t">Warn</i> }
+<i class="k">variant</i> <i class="t">LogLevel</i> { <i class="t">Debug</i>, <i class="t">Info</i>, <i class="t">Warn</i> }
 
 <i class="k">@derive</i>(<i class="t">Config</i>, <i class="t">Debug</i>)
 <i class="k">struct</i> <i class="t">DbSettings</i> {
@@ -80,7 +80,7 @@
 </tr>
 <tr>
 <td><code>config.from_str&lt;T: Config&gt;(text: Str, format: Format) -&gt; T fails ConfigError</code></td>
-<td>parse given text; useful in tests. <code>enum Format { Toml, Yaml, Json, Json5 }</code></td>
+<td>parse given text; useful in tests. <code>variant Format { Toml, Yaml, Json, Json5 }</code></td>
 </tr>
 <tr>
 <td><code>config.help&lt;T: Config&gt;() -&gt; Str</code></td>
@@ -88,7 +88,7 @@
 </tr>
 </tbody>
 </table></div><h2 id="the-config-derive">The <code>Config</code> derive</h2>
-<p>Field types can be any type that implements <code>Parse</code> (numbers, <code>Bool</code>, <code>Str</code>, <code>Duration</code>, <code>Path</code>, <code>IpAddr</code>, enums without data), <code>List&lt;T&gt;</code> (comma-separated in the environment), <code>Option&lt;T&gt;</code>, or another <code>@derive(Config)</code> struct for a section.</p>
+<p>Field types can be any type that implements <code>Parse</code> (numbers, <code>Bool</code>, <code>Str</code>, <code>Duration</code>, <code>Path</code>, <code>IpAddr</code>, variants without data), <code>List&lt;T&gt;</code> (comma-separated in the environment), <code>Option&lt;T&gt;</code>, or another <code>@derive(Config)</code> struct for a section.</p>
 <div class="tw"><table><thead>
 <tr>
 <th>Attribute (on a field)</th>
@@ -126,7 +126,7 @@
 <p>All problems are collected and reported together, not one at a time:</p>
 <figure class="code"><pre tabindex="0"><code><i class="c">// declared in std/config</i>
 <i class="k">@derive</i>(<i class="t">Error</i>, <i class="t">Debug</i>)
-<i class="k">enum</i> <i class="t">ConfigError</i> {
+<i class="k">variant</i> <i class="t">ConfigError</i> {
     @{ msg: <i class="s">&quot;missing required setting </i>{name}<i class="s"> (set </i>{env}<i class="s"> or --</i>{flag}<i class="s">)&quot;</i> }
     <i class="t">Missing</i>(name: <i class="t">Str</i>, env: <i class="t">Str</i>, flag: <i class="t">Str</i>),
 

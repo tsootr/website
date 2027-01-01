@@ -67,7 +67,7 @@ libs = [&quot;libz.so.1&quot;]</code></pre></figure><h2 id="src-main-tsr">src/ma
 <i class="k">import</i> std/interop.{<i class="t">CStr</i>, <i class="t">Handle</i>, <i class="t">ZeroInside</i>};
 
 <i class="k">@derive</i>(<i class="t">Error</i>, <i class="t">Eq</i>, <i class="t">Debug</i>)
-<i class="k">export</i>(<i class="k">package</i>) <i class="k">enum</i> <i class="t">GzError</i> {
+<i class="k">export</i>(<i class="k">package</i>) <i class="k">variant</i> <i class="t">GzError</i> {
     @{ msg: <i class="s">&quot;cannot open `</i>{path}<i class="s">`&quot;</i> }
     <i class="t">Open</i>(path: <i class="t">Path</i>),
     @{ msg: <i class="s">&quot;</i>{text}<i class="s">&quot;</i> }

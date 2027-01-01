@@ -20,7 +20,7 @@
 <figure class="code"><pre tabindex="0"><code><i class="k">struct</i> <i class="t">Sku</i> { family: <i class="t">Str</i>, number: <i class="t">Int</i> }
 
 <i class="k">@derive</i>(<i class="t">Error</i>, <i class="t">Debug</i>)
-<i class="k">enum</i> <i class="t">SkuError</i> {
+<i class="k">variant</i> <i class="t">SkuError</i> {
     @{ msg: <i class="s">&quot;malformed SKU </i>{input:?}<i class="s">&quot;</i> }
     <i class="t">Malformed</i>(input: <i class="t">Str</i>),
 }
@@ -249,7 +249,7 @@
 <h2 id="errors">Errors</h2>
 <figure class="code"><pre tabindex="0"><code><i class="c">// declared in std/regex</i>
 <i class="k">@derive</i>(<i class="t">Error</i>, <i class="t">Eq</i>, <i class="t">Debug</i>)
-<i class="k">enum</i> <i class="t">RegexError</i> {
+<i class="k">variant</i> <i class="t">RegexError</i> {
     @{ msg: <i class="s">&quot;invalid pattern at position </i>{at}<i class="s">: </i>{reason}<i class="s">&quot;</i> }
     <i class="t">Syntax</i>(at: <i class="t">Int</i>, reason: <i class="t">Str</i>),
 

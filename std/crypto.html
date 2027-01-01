@@ -21,7 +21,7 @@
 <i class="k">struct</i> <i class="t">User</i> { email: <i class="t">Str</i>, password_hash: <i class="t">PasswordHash</i> }
 
 <i class="k">@derive</i>(<i class="t">Error</i>, <i class="t">Debug</i>)
-<i class="k">enum</i> <i class="t">AuthError</i> {
+<i class="k">variant</i> <i class="t">AuthError</i> {
     @{ msg: <i class="s">&quot;wrong email or password&quot;</i> }
     <i class="t">WrongPassword</i>,
 }
@@ -412,7 +412,7 @@
 <h2 id="errors">Errors</h2>
 <figure class="code"><pre tabindex="0"><code><i class="c">// declared in std/crypto</i>
 <i class="k">@derive</i>(<i class="t">Error</i>, <i class="t">Debug</i>)
-<i class="k">enum</i> <i class="t">CryptoError</i> {
+<i class="k">variant</i> <i class="t">CryptoError</i> {
     @{ msg: <i class="s">&quot;decryption failed: the data was changed or the key is wrong&quot;</i> }
     <i class="t">DecryptFailed</i>,
 
@@ -424,7 +424,7 @@
 }
 
 <i class="k">@derive</i>(<i class="t">Error</i>, <i class="t">Problem</i>, <i class="t">Debug</i>)
-<i class="k">enum</i> <i class="t">Error</i> {                                   <i class="c">// oidc.Error</i>
+<i class="k">variant</i> <i class="t">Error</i> {                                   <i class="c">// oidc.Error</i>
     @{ status: <i class="n">400</i>, msg: <i class="s">&quot;no sign-in in progress for this session&quot;</i> }
     <i class="t">NoPendingLogin</i>,
 
@@ -442,7 +442,7 @@
 }
 
 <i class="k">@derive</i>(<i class="t">Error</i>, <i class="t">Problem</i>, <i class="t">Debug</i>)
-<i class="k">enum</i> <i class="t">JwtError</i> {
+<i class="k">variant</i> <i class="t">JwtError</i> {
     @{ status: <i class="n">401</i>, msg: <i class="s">&quot;malformed token&quot;</i> }
     <i class="t">Malformed</i>,
 

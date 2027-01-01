@@ -26,7 +26,7 @@ match &amp;value { … }</code></pre></figure>
 <h2 id="description">Description</h2>
 <p>A <code>match</code> handles every value (<a href="rules/R0223.html">R0223</a>). An arm with a guard doesn't count for that, because its condition may be false (<a href="rules/R0224.html">R0224</a>). An arm that can never run is an error as well (<a href="rules/R0225.html">R0225</a>). The first arm that matches runs, and no other (<a href="rules/R0226.html">R0226</a>).</p>
 <h2 id="examples">Examples</h2>
-<figure class="code"><figcaption class="bad">Does not compile: <a href="errors/E0202.html">E0202</a></figcaption><pre tabindex="0"><code><i class="k">enum</i> <i class="t">Light</i> { <i class="t">Red</i>, <i class="t">Green</i>, <i class="t">Blinking</i> }
+<figure class="code"><figcaption class="bad">Does not compile: <a href="errors/E0202.html">E0202</a></figcaption><pre tabindex="0"><code><i class="k">variant</i> <i class="t">Light</i> { <i class="t">Red</i>, <i class="t">Green</i>, <i class="t">Blinking</i> }
 <i class="k">fn</i> <i class="f">go</i>(light: <i class="t">Light</i>) -&gt; <i class="t">Bool</i> =&gt; <i class="k">match</i> light { <i class="t">Red</i> =&gt; <i class="k">false</i>, <i class="t">Green</i> =&gt; <i class="k">true</i> };</code></pre></figure>
 <h2 id="see-also">See also</h2>
 <ul>

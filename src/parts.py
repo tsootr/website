@@ -12,7 +12,7 @@ def svg(f,p,cls,crop=None,ring=True,label=''):
     return re.sub(r'>\s+<','><',s.strip())
 _w=open(D+'logo-with-text.svg').read().split('id="wordmark"')[1]
 WORD='<svg class="word" viewBox="281 863 684 127" role="img" aria-label="Tsootr" fill="currentColor" fill-rule="evenodd">'+''.join(re.findall(r'<path[^>]+/>',_w))+'</svg>'
-KW=set('import fn fails try catch fail with using val mut struct impl for capability trait test if else scope spawn return in enum match export readonly opaque helper self none true false as bench break comptime contract defer derive fuzz guard is own parallel select subscript type where while loop yield requires ensures invariant package const'.split())
+KW=set('import fn fails try catch fail with using val mut struct impl for capability trait test if else scope spawn return in variant match export readonly opaque helper self none true false as bench break comptime contract defer derive fuzz guard is own parallel select subscript type where while loop yield requires ensures invariant package const'.split())
 STR=re.compile(r'([A-Za-z_]\w*)?("""|")')
 def hl(c,interp=True):
     """Highlight Tsootr source. The text itself never changes."""

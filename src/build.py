@@ -242,6 +242,8 @@ def book():
 def finder(what,extra=''): return f'<div class="find g"><label for="q">Find {what}</label><input id="q" type="search" autocomplete="off" spellcheck="false">{extra}<p id="count" role="status"></p></div>'
 # The headings that these pages had as sections, where the title is another one now.
 OLD={'L0001': 'Statements', 'L0007': 'Values', 'L0008': 'Order', 'L0013': 'Labels', 'L0016': 'Declarations', 'L0025': 'Structs without names, or without fields', 'L0028': 'Layout', 'L0029': 'Declaring and implementing', 'L0030': 'One implementation', 'L0037': 'Values', 'L0064': 'The signature says it', 'L0078': 'Three clauses', 'L0081': 'Traits', 'L0082': 'When they are checked', 'L0084': 'Many inputs', 'L0087': 'Items', 'L0088': 'Types', 'L0089': 'Statements', 'L0090': 'Expressions', 'L0091': 'Patterns', 'L0092': 'Words', 'L0094': 'Two meanings', 'L0103': 'Overview', 'L0106': 'Derives', 'L0108': 'Tasks', 'L0109': 'Panics', 'L0111': 'Commands', 'L0112': 'Flags', 'L0118': 'Declaring a function', 'L0119': 'When it runs', 'L0124': 'Testing it', 'L0126': 'What works'}
+# The titles from before `enum` became `variant`: links to their places still work.
+BEFORE={'R0115': 'Four variants and the tags of templates are in lower case', 'R0227': 'Variants in patterns need no enum name', 'R0516': 'An enum has variants', 'R0517': 'How a variant is written', 'R0518': 'Only variants that exist can be named', 'R0519': 'Variants have different names', 'R0520': '`@repr(Int)` stores each variant as a number', 'R0521': 'The number of a variant', 'R0522': 'Variants have different numbers', 'R0524': 'A number can become a variant again', 'R0538': "A variant's name isn't used again", 'R0539': 'A method can have the name of a field or a variant', 'R0548': 'An enum has no fixed layout', 'R0712': '`fail .Variant` finds the enum in the error set', 'R0747': 'The attributes of an error stand on the struct or the variant', 'R1323': 'What a `Variant` can tell', 'R2060': 'A variant is destroyed before its fields', 'R2224': 'The derived `Debug` of an enum', 'R2226': '`Show` is derived only for an enum without data', 'R2229': 'A derived `Default` of an enum', 'R3127': 'Attributes and invariants break a struct or an enum', 'E0204': 'The type has no such field, variant or method', 'E0703': 'No single error type has this variant'}
 def fields(body):
     """The fields at the start of a page with a number."""
     return re.sub(r'^\s*<ul>',r'<ul class="facts">',body,count=1)
@@ -255,13 +257,15 @@ def numbered(kind,letter,folder,name,main):
     for n,(topic,text,gs) in enumerate(topics):
         out=topic_page(kind,topic); env={'repo':'lang','src':readme,'out':out}; body=''; heads=[]
         for h,es in gs:
-            if h: body+=f'<h2 id="{slug(h)}">{inline(h,env)}</h2>'; heads.append((2,slug(h),h))
+            if h: body+=('<a id="enums"></a>' if h=='Variants' else '')+f'<h2 id="{slug(h)}">{inline(h,env)}</h2>'; heads.append((2,slug(h),h))
             for i,t in es:
                 src=f'docs/{kind}/{i}.md'; whole=(REPOS/'lang'/src).read_text()
                 part=document(section(whole,main),{**env,'src':src})[2]
                 # the address that this had among others
                 old=slug(f'{i} {t}') if kind!='reference' else slug(OLD.get(i,t))
                 also=f'<a id="{i.lower()}"></a>'
+                if i in BEFORE: also+=f'<a id="{slug(f"{i} {BEFORE[i]}")}"></a>'
+                if i=='L0026': also+='<a id="enums"></a>'
                 body+=f'{also}<h3 id="{old}"><a href="{rel(out,codes[i])}">{title(i,t)}</a></h3>{part}'
                 if not h: heads.append((2,old,plain_text(t)))
         lead=document(text,env)[2] if text else ''
@@ -310,8 +314,12 @@ def moved():
         find=''; to=new if ':' in new else new+'.html'
         if old=='diagnostics': # diagnostics.html#e0302 was the place of an error
             find=f"const pages={json.dumps({c.lower():rel('reference/',o) for c,o in codes.items()})},code=location.hash.slice(1);if(pages[code])location.replace(pages[code]+location.hash);else "
-        out=f'reference/{old}.html'
-        (SITE/out).write_text(f'''<!DOCTYPE html>
+        redirect(f'reference/{old}.html',to,find)
+    redirect('book/05-structs-and-enums.html','05-structs-and-variants.html')
+
+def redirect(out,to,find=''):
+    """A page that leads to another one."""
+    (SITE/out).write_text(f'''<!DOCTYPE html>
 <html lang="en">
 <meta charset="utf-8">
 <title>Moved · Tsootr</title>

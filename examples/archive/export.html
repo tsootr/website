@@ -29,7 +29,7 @@
 <i class="k">import</i> std/fs;
 
 <i class="k">@derive</i>(<i class="t">Error</i>, <i class="t">Problem</i>, <i class="t">Debug</i>)
-<i class="k">enum</i> <i class="t">ApiError</i> {
+<i class="k">variant</i> <i class="t">ApiError</i> {
     @{ status: <i class="n">400</i>, msg: <i class="s">&quot;invalid request&quot;</i>, source: cause }
     <i class="t">Request</i>(cause: <i class="t">BadRequest</i>),
 

@@ -57,7 +57,7 @@
 <i class="c">/// Shop: the web shop and its admin commands.</i>
 <i class="k">@derive</i>(<i class="t">Cli</i>, <i class="t">Eq</i>, <i class="t">Debug</i>)
 <i class="k">@cli</i>(version: <i class="s">&quot;1.4.0&quot;</i>)
-<i class="k">enum</i> <i class="t">Command</i> {
+<i class="k">variant</i> <i class="t">Command</i> {
     <i class="c">/// Run the HTTP server.</i>
     <i class="t">Serve</i>(<i class="t">ServeArgs</i>),
     <i class="c">/// Manage user accounts.</i>
@@ -73,7 +73,7 @@
 }
 
 <i class="k">@derive</i>(<i class="t">Cli</i>, <i class="t">Eq</i>, <i class="t">Debug</i>)
-<i class="k">enum</i> <i class="t">UserCommand</i> {
+<i class="k">variant</i> <i class="t">UserCommand</i> {
     <i class="c">/// Create an account.</i>
     <i class="t">Create</i>(<i class="t">CreateUser</i>),
     <i class="c">/// List every account.</i>
@@ -118,7 +118,7 @@
 }
 
 <i class="k">@derive</i>(<i class="t">Error</i>, <i class="t">Debug</i>)
-<i class="k">enum</i> <i class="t">AdminError</i> {
+<i class="k">variant</i> <i class="t">AdminError</i> {
     @{ msg: <i class="s">&quot;no user with email </i>{email}<i class="s">&quot;</i> }
     <i class="t">UnknownUser</i>(email: <i class="t">Str</i>),
 
@@ -236,7 +236,7 @@
 
 <i class="c">// ---- Tests --------------------------------------------------------------------</i>
 
-<i class="k">test</i> <i class="s">&quot;the command line maps to the command enum&quot;</i> {
+<i class="k">test</i> <i class="s">&quot;the command line maps to the command variant&quot;</i> {
     <i class="f">expect_eq</i>(cli.parse_from&lt;<i class="t">Command</i>&gt;([<i class="s">&quot;user&quot;</i>, <i class="s">&quot;create&quot;</i>, <i class="s">&quot;ada@example.com&quot;</i>, <i class="s">&quot;--admin&quot;</i>, <i class="s">&quot;-y&quot;</i>]),
         <i class="f">ok</i>(<i class="t">Command</i>.<i class="t">User</i>(.<i class="t">Create</i>(<i class="t">CreateUser</i> { email: <i class="s">&quot;ada@example.com&quot;</i>, admin: <i class="k">true</i>, yes: <i class="k">true</i> }))));
     <i class="f">expect_eq</i>(cli.parse_from&lt;<i class="t">Command</i>&gt;([<i class="s">&quot;serve&quot;</i>]), <i class="f">ok</i>(<i class="t">Command</i>.<i class="t">Serve</i>(<i class="t">ServeArgs</i> { port: <i class="n">8080</i> })));

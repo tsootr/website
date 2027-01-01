@@ -16,11 +16,11 @@
 <div class="doc"><div class="side"><button class="menu" aria-expanded="false" aria-controls="side">All of examples</button><nav id="side" aria-label="Examples"><h2>Projects</h2><ul><li><a href="../projects/shorty.html">shorty</a></li><li><a href="../projects/logstat.html">logstat</a></li><li><a href="../projects/tinygen.html">tinygen</a></li><li><a href="../projects/ledger.html">ledger</a></li><li><a href="../projects/tasks.html">tasks</a></li><li><a href="../projects/crawler.html">crawler</a></li><li><a href="../projects/chip8.html">chip8</a></li><li><a href="../projects/notes.html">notes</a></li><li><a href="../projects/gzip.html">gzip</a></li><li><a href="../projects/kernel.html">kernel</a></li></ul><h2>Standard traits</h2><ul><li><a href="eq.html">eq.tsr</a></li><li><a href="ord.html">ord.tsr</a></li><li><a href="hash.html">hash.tsr</a></li><li><a href="show.html">show.tsr</a></li><li><a href="debug.html">debug.tsr</a></li><li><a href="copy.html">copy.tsr</a></li><li><a href="plain.html">plain.tsr</a></li><li><a href="default.html">default.tsr</a></li><li><a href="drop.html">drop.tsr</a></li><li><a href="send.html">send.tsr</a></li><li><a href="error.html" aria-current=page>error.tsr</a></li><li><a href="iterator.html">iterator.tsr</a></li><li><a href="from.html">from.tsr</a></li><li><a href="operators.html">operators.tsr</a></li><li><a href="index.html">index.tsr</a></li><li><a href="contains.html">contains.tsr</a></li><li><a href="data.html">data.tsr</a></li></ul><h2>Templates</h2><ul><li><a href="../templates/page.html">page.tsr</a></li></ul><h2>Real-time</h2><ul><li><a href="../realtime/chat.html">chat.tsr</a></li></ul><h2>Images</h2><ul><li><a href="../image/uploads.html">uploads.tsr</a></li></ul><h2>Redis</h2><ul><li><a href="../redis/cache.html">cache.tsr</a></li></ul><h2>Archives</h2><ul><li><a href="../archive/export.html">export.tsr</a></li></ul><h2>Binary data</h2><ul><li><a href="../wire/events.html">events.tsr</a></li></ul><h2>Command-line tools</h2><ul><li><a href="../cli/admin.html">admin.tsr</a></li></ul><h2>Logging</h2><ul><li><a href="../log/pipeline.html">pipeline.tsr</a></li></ul><h2>Math</h2><ul><li><a href="../math/invoice.html">invoice.tsr</a></li></ul><h2>Writing libraries</h2><ul><li><a href="../libs/crc32c.html">crc32c.tsr</a></li></ul><h2>GPU</h2><ul><li><a href="../gpu/rmsnorm.html">rmsnorm.tsr</a></li><li><a href="../gpu/tiles.html">tiles.tsr</a></li></ul></nav></div>
 <main id="main" class="text"><p class="intro">Can be returned with <code>fail</code></p><figure class="code"><figcaption>traits/error.tsr</figcaption><pre tabindex="0"><code><i class="c">// Error: a type that a function can fail with, using `fails` and `fail`.</i>
 <i class="c">//</i>
-<i class="c">// An error type is ordinary data: an enum (one variant per kind of failure) or</i>
-<i class="c">// a struct. `@derive(Error)` makes it an error. Each variant gets a message</i>
+<i class="c">// An error type is ordinary data: a variant (one case per kind of failure) or</i>
+<i class="c">// a struct. `@derive(Error)` makes it an error. Each case gets a message</i>
 <i class="c">// template in its attribute block `@{ msg: &quot;…&quot; }`, where `{field}` inserts a</i>
 <i class="c">// field&#x27;s value. Optional attributes:</i>
-<i class="c">//   - `code: &quot;…&quot;`    a stable machine-readable code (default: the variant name in snake_case);</i>
+<i class="c">//   - `code: &quot;…&quot;`    a stable machine-readable code (default: the case name in snake_case);</i>
 <i class="c">//   - `source: f`    field `f` holds the underlying error; this also generates</i>
 <i class="c">//                    `From&lt;ThatError&gt;`, so `try` converts it automatically.</i>
 <i class="c">//</i>
@@ -38,7 +38,7 @@
 
 <i class="c">// The error type of the account module.</i>
 <i class="k">@derive</i>(<i class="t">Error</i>, <i class="t">Debug</i>, <i class="t">Eq</i>)
-<i class="k">enum</i> <i class="t">AccountError</i> {
+<i class="k">variant</i> <i class="t">AccountError</i> {
     @{ msg: <i class="s">&quot;account </i>{id}<i class="s"> not found&quot;</i> }
     <i class="t">NotFound</i>(id: <i class="t">Int</i>),
 

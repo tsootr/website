@@ -24,7 +24,7 @@
 alt_pat      = sub_pat (&#x27;|&#x27; sub_pat)* ;
 sub_pat      = (ident &#x27;@&#x27;)? atom_pat ;
 atom_pat     = literal | range_pat | &#x27;_&#x27; | ident
-             | ident &#x27;(&#x27; sep(field_pat, &#x27;,&#x27;) &#x27;)&#x27;       (* Variant(a, b) / some(x) / ok(v) / Rgb(r, g, b) *)
+             | ident &#x27;(&#x27; sep(field_pat, &#x27;,&#x27;) &#x27;)&#x27;       (* Case(a, b) / some(x) / ok(v) / Rgb(r, g, b) *)
              | &#x27;.&#x27; ident (&#x27;(&#x27; sep(field_pat, &#x27;,&#x27;) &#x27;)&#x27;)?
              | path &#x27;{&#x27; sep(ident (&#x27;:&#x27; pattern)?, &#x27;,&#x27;) (&#x27;,&#x27; &#x27;..&#x27;)? &#x27;}&#x27;
              | ident (&#x27;.&#x27; ident)+                       (* a struct without fields, through its module *)

@@ -23,7 +23,7 @@
 <p><code>.Name</code> after an arm with a block is a new arm.</p>
 <h2 id="examples">Examples</h2>
 <p>Accepted:</p>
-<figure class="code"><pre tabindex="0"><code><i class="k">enum</i> <i class="t">E</i> { <i class="t">A</i>, <i class="t">B</i> }
+<figure class="code"><pre tabindex="0"><code><i class="k">variant</i> <i class="t">E</i> { <i class="t">A</i>, <i class="t">B</i> }
 <i class="k">match</i> <i class="t">E</i>.<i class="t">B</i> {
     .<i class="t">A</i> =&gt; { <i class="f">println</i>(<i class="s">&quot;a&quot;</i>); }
     .<i class="t">B</i> =&gt; { <i class="f">println</i>(<i class="s">&quot;b&quot;</i>); }

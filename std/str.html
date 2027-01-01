@@ -593,7 +593,7 @@ out.<i class="f">put_u32_be</i>(<i class="n">0x0000_0010</i>);
 <i class="k">struct</i> <i class="t">Utf8Error</i> { at: <i class="t">Int</i> }
 
 <i class="k">@derive</i>(<i class="t">Error</i>, <i class="t">Eq</i>, <i class="t">Debug</i>)
-<i class="k">enum</i> <i class="t">ParseIntError</i> {
+<i class="k">variant</i> <i class="t">ParseIntError</i> {
     @{ msg: <i class="s">&quot;empty string&quot;</i> }
     <i class="t">Empty</i>,
 
@@ -603,7 +603,7 @@ out.<i class="f">put_u32_be</i>(<i class="n">0x0000_0010</i>);
     @{ msg: <i class="s">&quot;number out of range&quot;</i> }
     <i class="t">Overflow</i>,
 }</code></pre></figure>
-<p><code>ParseFloatError</code> and <code>ParseBoolError</code> have the variants <code>Empty</code> and <code>Invalid</code>.</p>
+<p><code>ParseFloatError</code> and <code>ParseBoolError</code> have the cases <code>Empty</code> and <code>Invalid</code>.</p>
 <h2 id="see-also">See also</h2>
 <ul>
 <li><a href="unicode.html">unicode</a>: graphemes, normalisation, case folding.</li>

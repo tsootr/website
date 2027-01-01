@@ -23,7 +23,7 @@
 <a id="r0106"></a><h3 id="r0106-the-value-of-a-block-is-its-last-expression"><a href="R0106.html">R0106 The value of a block is its last expression</a></h3><p>The last expression of a block, written without <code>;</code>, is the value of the block.</p>
 <a id="r0107"></a><h3 id="r0107-a-block-that-ends-with--has-the-value-"><a href="R0107.html">R0107 A block that ends with <code>;</code> has the value <code>()</code></a></h3><p>A block that ends with <code>;</code> has the value <code>()</code>.</p>
 <a id="r0108"></a><h3 id="r0108-where--is-expected-the-last--may-be-left-out"><a href="R0108.html">R0108 Where <code>()</code> is expected, the last <code>;</code> may be left out</a></h3><p>When the expected type of a block is <code>()</code>, its last expression is treated as a statement, whatever its type is.</p>
-<a id="r0109"></a><h3 id="r0109-commas-separate-the-parts-of-a-list"><a href="R0109.html">R0109 Commas separate the parts of a list</a></h3><p>They stand between the fields of a struct, the variants of an enum, the arms of <code>match</code>, <code>select</code> and <code>catch</code>, arguments, the items of a list, and the fields of a struct literal.</p>
+<a id="r0109"></a><h3 id="r0109-commas-separate-the-parts-of-a-list"><a href="R0109.html">R0109 Commas separate the parts of a list</a></h3><p>They stand between the fields of a struct, the cases of a variant, the arms of <code>match</code>, <code>select</code> and <code>catch</code>, arguments, the items of a list, and the fields of a struct literal.</p>
 <a id="r0110"></a><h3 id="r0110-a-comma-may-follow-the-last-part"><a href="R0110.html">R0110 A comma may follow the last part</a></h3><p>This holds for every list of <a href="R0109.html">R0109</a>.</p>
 <a id="r0111"></a><h3 id="r0111-the-comma-after-an-arm-with-a-block-is-optional"><a href="R0111.html">R0111 The comma after an arm with a block is optional</a></h3><p>An arm whose body is a block <code>{ … }</code> needs no comma after it.</p>
 <h2 id="identifiers">Identifiers</h2><a id="r0112"></a><h3 id="r0112-an-identifier-has-letters-digits-and-_"><a href="R0112.html">R0112 An identifier has letters, digits and <code>_</code></a></h3><p>It matches <code>[A-Za-z_][A-Za-z0-9_]*</code>.</p>
@@ -35,7 +35,7 @@
 </thead>
 <tbody>
 <tr>
-<td>types, traits, enum variants</td>
+<td>types, traits, variant cases</td>
 <td><code>UpperCamel</code></td>
 </tr>
 <tr>
@@ -53,7 +53,7 @@
 </tbody>
 </table></div><p>A <code>_</code> at the start doesn't count.</p>
 <a id="r0114"></a><h3 id="r0114-what-a-function-declares-is-a-variable"><a href="R0114.html">R0114 What a function declares is a variable</a></h3><p>A <code>val</code> inside a function has the style of a variable, also when its value is known at compile time. So has a parameter that is <code>comptime</code> or has the type <code>Type</code>.</p>
-<a id="r0115"></a><h3 id="r0115-four-variants-and-the-tags-of-templates-are-in-lower-case"><a href="R0115.html">R0115 Four variants and the tags of templates are in lower case</a></h3><p>The variants <code>some</code>, <code>none</code>, <code>ok</code> and <code>err</code> of the standard library are in lower case. A type that implements <code>TemplateFormat</code> is the tag of a <a href="../../std/template.html">template literal</a>, and its name is in <code>snake_case</code>.</p>
+<a id="r0115"></a><a id="r0115-four-variants-and-the-tags-of-templates-are-in-lower-case"></a><h3 id="r0115-four-cases-and-the-tags-of-templates-are-in-lower-case"><a href="R0115.html">R0115 Four cases and the tags of templates are in lower case</a></h3><p>The cases <code>some</code>, <code>none</code>, <code>ok</code> and <code>err</code> of the standard library are in lower case. A type that implements <code>TemplateFormat</code> is the tag of a <a href="../../std/template.html">template literal</a>, and its name is in <code>snake_case</code>.</p>
 <a id="r0116"></a><h3 id="r0116-a-name-that-starts-with-_-is-unused-on-purpose"><a href="R0116.html">R0116 A name that starts with <code>_</code> is unused on purpose</a></h3><p>A name that starts with <code>_</code> is unused on purpose.</p>
 <a id="r0117"></a><h3 id="r0117-_-alone-discards-a-value"><a href="R0117.html">R0117 <code>_</code> alone discards a value</a></h3><p>It declares nothing, and it can't be read.</p>
 <a id="r0118"></a><h3 id="r0118-a-reserved-word-isnt-an-identifier"><a href="R0118.html">R0118 A reserved word isn't an identifier</a></h3><p>A reserved word isn't an identifier.</p>

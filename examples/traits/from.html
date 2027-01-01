@@ -22,7 +22,7 @@
 <i class="c">//</i>
 <i class="c">// `From` has one more use: when `try` propagates an error, it converts it with</i>
 <i class="c">// `From` into the caller&#x27;s error type. That is what `source:` on an error</i>
-<i class="c">// variant generates (see error.tsr).</i>
+<i class="c">// case generates (see error.tsr).</i>
 <i class="c">//</i>
 <i class="c">// Derivable: no.</i>
 <i class="c">//   From&lt;T&gt;:    fn from(own x: T) -&gt; Self</i>
@@ -48,7 +48,7 @@
 <i class="k">struct</i> <i class="t">Email</i>(<i class="t">Str</i>);
 
 <i class="k">@derive</i>(<i class="t">Error</i>, <i class="t">Debug</i>, <i class="t">Eq</i>)
-<i class="k">enum</i> <i class="t">EmailError</i> {
+<i class="k">variant</i> <i class="t">EmailError</i> {
     @{ msg: <i class="s">&quot;an email address must contain exactly one @&quot;</i> }
     <i class="t">MissingAt</i>,
 

@@ -108,10 +108,10 @@ main = &quot;src/main.tsr&quot;</code></pre></figure><h2 id="src-main-tsr">src/m
     code: <i class="t">Option</i>&lt;<i class="t">Str</i>&gt; = <i class="k">none</i>,
 }
 
-<i class="c">/// Everything that can go wrong with a link. `Problem` turns each variant</i>
+<i class="c">/// Everything that can go wrong with a link. `Problem` turns each case</i>
 <i class="c">/// into a JSON error response with its status.</i>
 <i class="k">@derive</i>(<i class="t">Error</i>, <i class="t">Problem</i>, <i class="t">Debug</i>)
-<i class="k">export</i>(<i class="k">package</i>) <i class="k">enum</i> <i class="t">LinkError</i> {
+<i class="k">export</i>(<i class="k">package</i>) <i class="k">variant</i> <i class="t">LinkError</i> {
     @{ status: <i class="n">404</i>, msg: <i class="s">&quot;no link with code </i>{code}<i class="s">&quot;</i> }
     <i class="t">NotFound</i>(code: <i class="t">Str</i>),
 

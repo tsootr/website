@@ -24,7 +24,7 @@
 <p>This is a literal, a constant or a field of one, a constant of a type such as <code>Int.MAX</code> or <code>T.LIMIT</code>, another <code>comptime</code> parameter, an array of those, or a <code>comptime</code> expression. The same holds for its default value.</p>
 <h2 id="examples">Examples</h2>
 <p>Accepted:</p>
-<figure class="code"><pre tabindex="0"><code><i class="k">enum</i> <i class="t">Mode</i> { <i class="t">Up</i>, <i class="t">Down</i> }
+<figure class="code"><pre tabindex="0"><code><i class="k">variant</i> <i class="t">Mode</i> { <i class="t">Up</i>, <i class="t">Down</i> }
 <i class="k">struct</i> <i class="t">Lim</i> { n: <i class="t">Int</i> }
 <i class="k">struct</i> <i class="t">Account</i> {}
 <i class="k">impl</i> <i class="t">Account</i> { <i class="k">val</i> <i class="t">LIMIT</i>: <i class="t">Int</i> = <i class="n">6</i>; }

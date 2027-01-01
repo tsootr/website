@@ -35,7 +35,7 @@
 }
 
 <i class="k">@derive</i>(<i class="t">Plain</i>, <i class="t">Eq</i>, <i class="t">Debug</i>)
-<i class="k">enum</i> <i class="t">Direction</i> { <i class="t">North</i>, <i class="t">East</i>, <i class="t">South</i>, <i class="t">West</i> }
+<i class="k">variant</i> <i class="t">Direction</i> { <i class="t">North</i>, <i class="t">East</i>, <i class="t">South</i>, <i class="t">West</i> }
 
 <i class="k">fn</i> <i class="f">moved</i>(p: <i class="t">Point</i>, d: <i class="t">Direction</i>) -&gt; <i class="t">Point</i> =&gt; <i class="k">match</i> d {
     .<i class="t">North</i> =&gt; <i class="t">Point</i> { x: p.x, y: p.y + <i class="n">1.0</i> },

@@ -24,7 +24,7 @@
 <figure class="code"><pre tabindex="0"><code><b class="e">error[E1002]</b>: `with` is written on an `impl` of a trait only
   help: write it on the functions that need it</code></pre></figure>
 <h2 id="description">Description</h2>
-<p>An <code>impl</code> block has a <code>with</code> clause but implements no trait, or its type isn't a struct or an enum of the same module.</p>
+<p>An <code>impl</code> block has a <code>with</code> clause but implements no trait, or its type isn't a struct or a variant of the same module.</p>
 <h2 id="wrong">Wrong</h2>
 <figure class="code"><figcaption class="bad">Does not compile: <a href="E1002.html">E1002</a></figcaption><pre tabindex="0"><code><i class="k">struct</i> <i class="t">Config</i> { path: <i class="t">Str</i> }
 <i class="k">impl</i> <i class="t">Config</i> <i class="k">with</i> <i class="t">Stdio</i> { <i class="k">fn</i> <i class="f">show_path</i>(<i class="k">self</i>) -&gt; () { <i class="f">println</i>(<i class="k">self</i>.path); } }</code></pre></figure>

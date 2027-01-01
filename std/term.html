@@ -263,7 +263,7 @@ disks.<i class="f">row</i>([<i class="s">&quot;/home&quot;</i>, <i class="s">&qu
 <h2 id="errors">Errors</h2>
 <figure class="code"><pre tabindex="0"><code><i class="c">// declared in std/term</i>
 <i class="k">@derive</i>(<i class="t">Error</i>, <i class="t">Eq</i>, <i class="t">Debug</i>)
-<i class="k">enum</i> <i class="t">PromptError</i> {
+<i class="k">variant</i> <i class="t">PromptError</i> {
     @{ msg: <i class="s">&quot;cannot ask </i>{question:?}<i class="s">: standard input is not a terminal (pass the value as an option)&quot;</i> }
     <i class="t">NotInteractive</i>(question: <i class="t">Str</i>),
 

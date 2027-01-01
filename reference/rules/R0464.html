@@ -25,7 +25,7 @@
 <h2 id="examples">Examples</h2>
 <p>Rejected (<a href="../errors/E0002.html">E0002</a>):</p>
 <figure class="code"><figcaption class="bad">Does not compile: <a href="../errors/E0002.html">E0002</a></figcaption><pre tabindex="0"><code><i class="k">fn</i> <i class="f">f</i>() -&gt; () { <i class="k">struct</i> <i class="t">A</i> { b: <i class="t">Int</i> } }</code></pre></figure>
-<figure class="code"><figcaption class="bad">Does not compile: <a href="../errors/E0002.html">E0002</a></figcaption><pre tabindex="0"><code><i class="k">fn</i> <i class="f">f</i>() -&gt; () { <i class="k">@derive</i>(<i class="t">Eq</i>) <i class="k">enum</i> <i class="t">E</i> { <i class="t">X</i> } }</code></pre></figure>
+<figure class="code"><figcaption class="bad">Does not compile: <a href="../errors/E0002.html">E0002</a></figcaption><pre tabindex="0"><code><i class="k">fn</i> <i class="f">f</i>() -&gt; () { <i class="k">@derive</i>(<i class="t">Eq</i>) <i class="k">variant</i> <i class="t">E</i> { <i class="t">X</i> } }</code></pre></figure>
 <figure class="code"><figcaption class="bad">Does not compile: <a href="../errors/E0002.html">E0002</a></figcaption><pre tabindex="0"><code><i class="k">fn</i> <i class="f">f</i>() -&gt; () { <i class="k">trait</i> <i class="t">T</i> {} }</code></pre></figure>
 <figure class="code"><figcaption class="bad">Does not compile: <a href="../errors/E0002.html">E0002</a></figcaption><pre tabindex="0"><code><i class="k">struct</i> <i class="t">A</i>;
 <i class="k">fn</i> <i class="f">f</i>() -&gt; () { <i class="k">impl</i> <i class="t">A</i> {} }</code></pre></figure>

@@ -21,10 +21,10 @@
 <i class="c">// in the declaration (`= 8080`), or else the field type&#x27;s own default</i>
 <i class="c">// (0, &quot;&quot;, false, empty list, empty map, none).</i>
 <i class="c">//</i>
-<i class="c">// Write it by hand when the default must be computed, or when an enum needs one.</i>
+<i class="c">// Write it by hand when the default must be computed, or when a variant needs one.</i>
 <i class="c">//</i>
 <i class="c">// Derivable: yes.   Required method: fn default() -&gt; Self</i>
-<i class="c">// Reference: https://github.com/tsootr/book/blob/main/05-structs-and-enums.md, https://github.com/tsootr/book/blob/main/09-traits-and-generics.md#standard-traits</i>
+<i class="c">// Reference: https://github.com/tsootr/book/blob/main/05-structs-and-variants.md, https://github.com/tsootr/book/blob/main/09-traits-and-generics.md#standard-traits</i>
 
 <i class="k">@derive</i>(<i class="t">Default</i>, <i class="t">Debug</i>)
 <i class="k">struct</i> <i class="t">ServerConfig</i> {
@@ -36,7 +36,7 @@
 }
 
 <i class="k">@derive</i>(<i class="t">Plain</i>, <i class="t">Eq</i>)
-<i class="k">enum</i> <i class="t">LogLevel</i> { <i class="t">Debug</i>, <i class="t">Info</i>, <i class="t">Warn</i>, <i class="t">Error</i> }
+<i class="k">variant</i> <i class="t">LogLevel</i> { <i class="t">Debug</i>, <i class="t">Info</i>, <i class="t">Warn</i>, <i class="t">Error</i> }
 
 <i class="k">impl</i> <i class="t">Default</i> <i class="k">for</i> <i class="t">LogLevel</i> {
     <i class="k">fn</i> <i class="f">default</i>() -&gt; <i class="t">LogLevel</i> =&gt; .<i class="t">Info</i>;

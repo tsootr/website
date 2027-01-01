@@ -249,13 +249,13 @@
     read_only: <i class="t">Bool</i>,
     executable: <i class="t">Bool</i> = <i class="k">false</i>,       <i class="c">// whether it can be started as a program</i>
 }
-<i class="k">enum</i> <i class="t">FileKind</i> { <i class="t">File</i>, <i class="t">Dir</i>, <i class="t">Symlink</i> }
+<i class="k">variant</i> <i class="t">FileKind</i> { <i class="t">File</i>, <i class="t">Dir</i>, <i class="t">Symlink</i> }
 <i class="k">struct</i> <i class="t">DirEntry</i> { path: <i class="t">Path</i>, kind: <i class="t">FileKind</i> }</code></pre></figure>
 <p>The size of a directory is 0. <code>created</code> is <code>none</code> where the system doesn't store it.</p>
 <h2 id="errors">Errors</h2>
 <figure class="code"><pre tabindex="0"><code><i class="c">// declared in std/fs</i>
 <i class="k">@derive</i>(<i class="t">Error</i>, <i class="t">Debug</i>)
-<i class="k">enum</i> <i class="t">FsError</i> {
+<i class="k">variant</i> <i class="t">FsError</i> {
     @{ msg: <i class="s">&quot;</i>{path}<i class="s">: no such file or directory&quot;</i> }
     <i class="t">NotFound</i>(path: <i class="t">Path</i>),
 

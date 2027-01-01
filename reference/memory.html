@@ -46,7 +46,7 @@
 <td><a href="rules/R0314.html">R0314</a></td>
 </tr>
 </tbody>
-</table></div><p>A struct or an enum becomes plain with <code>@derive(Plain)</code>. All its fields have to be plain, and it has at most 64 bytes (<a href="rules/R0305.html">R0305</a>, <a href="rules/R0312.html">R0312</a>).</p>
+</table></div><p>A struct or a variant becomes plain with <code>@derive(Plain)</code>. All its fields have to be plain, and it has at most 64 bytes (<a href="rules/R0305.html">R0305</a>, <a href="rules/R0312.html">R0312</a>).</p>
 <a id="l0039"></a><h3 id="moves"><a href="L0039.html">L0039 Moves</a></h3><p>The last use of a variable that needs ownership moves the value (<a href="rules/R0320.html">R0320</a>). Nothing is copied, and the variable has no value any more. When there is a later use, the error depends on the type:</p>
 <ul>
 <li>If it can be copied, the earlier use is the error, because <code>.copy()</code> repairs it (<a href="rules/R0322.html">R0322</a>).</li>

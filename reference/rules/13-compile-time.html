@@ -45,15 +45,15 @@
 </tr>
 <tr>
 <td><code>kind()</code></td>
-<td><code>.Struct</code>, <code>.Enum</code>, <code>.Trait</code>, <code>.Primitive</code>, <code>.Tuple</code>, <code>.Array</code> or <code>.Function</code></td>
+<td><code>.Struct</code>, <code>.Variant</code>, <code>.Trait</code>, <code>.Primitive</code>, <code>.Tuple</code>, <code>.Array</code> or <code>.Function</code></td>
 </tr>
 <tr>
 <td><code>fields()</code></td>
 <td>the fields of a struct, in order; empty for others</td>
 </tr>
 <tr>
-<td><code>variants()</code></td>
-<td>the variants of an enum, in order; empty for others</td>
+<td><code>cases()</code></td>
+<td>the cases of a variant, in order; empty for others</td>
 </tr>
 <tr>
 <td><code>args()</code></td>
@@ -76,12 +76,12 @@
 <a id="r1320"></a><h3 id="r1320-a-type-can-be-compared-and-shown"><a href="R1320.html">R1320 A <code>Type</code> can be compared and shown</a></h3><p>Two are equal when they are the same type with the same arguments. <code>Type</code> has <code>Eq</code>, <code>Copy</code>, <code>Show</code> and <code>Debug</code>, and is shown with its arguments: <code>List&lt;Int&gt;</code>.</p>
 <a id="r1321"></a><h3 id="r1321-what-a-field-can-tell"><a href="R1321.html">R1321 What a <code>Field</code> can tell</a></h3><p><code>name</code>, <code>ty</code>, <code>is_open</code> and <code>has_default</code>. A positional field is named <code>0</code>, <code>1</code> and so on. <code>is_open</code> says whether other packages can read the field.</p>
 <a id="r1322"></a><h3 id="r1322-fdefault-gives-the-code-of-a-default-value"><a href="R1322.html">R1322 <code>f.default()</code> gives the code of a default value</a></h3><p>It panics when the field has none.</p>
-<a id="r1323"></a><h3 id="r1323-what-a-variant-can-tell"><a href="R1323.html">R1323 What a <code>Variant</code> can tell</a></h3><p><code>name</code> and <code>fields</code>. <code>v.pattern()</code> gives the code of a pattern that binds each field to its name, and positional ones to <code>_0</code>, <code>_1</code> and so on.</p>
-<a id="r1324"></a><h3 id="r1324-doc-gives-the-text-of-the-documentation"><a href="R1324.html">R1324 <code>doc()</code> gives the text of the documentation</a></h3><p>A type, a field and a variant have it. It is the text of the <code>///</code> lines without the <code>///</code> and one space, and <code>&quot;&quot;</code> without any.</p>
+<a id="r1323"></a><a id="r1323-what-a-variant-can-tell"></a><h3 id="r1323-what-a-case-can-tell"><a href="R1323.html">R1323 What a <code>Case</code> can tell</a></h3><p><code>name</code> and <code>fields</code>. <code>v.pattern()</code> gives the code of a pattern that binds each field to its name, and positional ones to <code>_0</code>, <code>_1</code> and so on.</p>
+<a id="r1324"></a><h3 id="r1324-doc-gives-the-text-of-the-documentation"><a href="R1324.html">R1324 <code>doc()</code> gives the text of the documentation</a></h3><p>A type, a field and a case have it. It is the text of the <code>///</code> lines without the <code>///</code> and one space, and <code>&quot;&quot;</code> without any.</p>
 <h2 id="derives">Derives</h2><a id="r1325"></a><h3 id="r1325-derive-declares-a-derive"><a href="R1325.html">R1325 <code>derive</code> declares a derive</a></h3><p><code>derive Name(ty: Type) -&gt; Impl { … }</code>. Its body runs during compilation and gives the code of <code>impl</code> blocks.</p>
 <a id="r1326"></a><h3 id="r1326-the-names-of-derives-are-only-in-derive"><a href="R1326.html">R1326 The names of derives are only in <code>@derive</code></a></h3><p>A name there means a derive, and a name elsewhere never does.</p>
 <a id="r1327"></a><h3 id="r1327-the-derives-of-the-standard-library-need-no-import"><a href="R1327.html">R1327 The derives of the standard library need no import</a></h3><p>A derive of the module with the same name hides them.</p>
-<a id="r1328"></a><h3 id="r1328-derivea-b-runs-each-derive-for-a-type"><a href="R1328.html">R1328 <code>@derive(A, B)</code> runs each derive for a type</a></h3><p>It stands on a struct, an enum or a trait. The derive gets the type or trait as <code>ty</code>. Each is listed once.</p>
+<a id="r1328"></a><h3 id="r1328-derivea-b-runs-each-derive-for-a-type"><a href="R1328.html">R1328 <code>@derive(A, B)</code> runs each derive for a type</a></h3><p>It stands on a struct, a variant or a trait. The derive gets the type or trait as <code>ty</code>. Each is listed once.</p>
 <a id="r1329"></a><h3 id="r1329-a-derive-gives-only-impl-blocks"><a href="R1329.html">R1329 A derive gives only <code>impl</code> blocks</a></h3><p>It can't change the declaration, nor add others.</p>
 <a id="r1330"></a><h3 id="r1330-the-code-of-a-derive-is-checked-like-written-code"><a href="R1330.html">R1330 The code of a derive is checked like written code</a></h3><p>An error shows the derive and the type.</p>
 <a id="r1331"></a><h3 id="r1331-names-in-the-code-of-a-derive"><a href="R1331.html">R1331 Names in the code of a derive</a></h3><p>They are looked up in the module of the derive, and then in that of the type.</p>
@@ -115,14 +115,14 @@
 <td>a literal; a negative number is in parentheses</td>
 </tr>
 <tr>
-<td>tuple, array, <code>List</code>, <code>Option</code>, struct, enum</td>
+<td>tuple, array, <code>List</code>, <code>Option</code>, struct, variant</td>
 <td>an expression that makes the value</td>
 </tr>
 </tbody>
 </table></div><p>Another value, such as a closure or a <code>Map</code>, makes the derive panic.</p>
 <a id="r1339"></a><h3 id="r1339-identtext-makes-a-name"><a href="R1339.html">R1339 <code>ident(text)</code> makes a name</a></h3><p>It panics when the text isn't an identifier.</p>
 <a id="r1340"></a><h3 id="r1340-quote-runs-only-during-compilation"><a href="R1340.html">R1340 <code>quote</code> runs only during compilation</a></h3><p><code>quote</code> runs only during compilation.</p>
-<h2 id="attributes">Attributes</h2><a id="r1341"></a><h3 id="r1341-an-attribute-stands-before-what-it-describes"><a href="R1341.html">R1341 An attribute stands before what it describes</a></h3><p>That is an item, a variant, a field, a block or an <code>impl</code>, but not a parameter.</p>
+<h2 id="attributes">Attributes</h2><a id="r1341"></a><h3 id="r1341-an-attribute-stands-before-what-it-describes"><a href="R1341.html">R1341 An attribute stands before what it describes</a></h3><p>That is an item, a case, a field, a block or an <code>impl</code>, but not a parameter.</p>
 <a id="r1342"></a><h3 id="r1342-the-forms-of-an-attribute"><a href="R1342.html">R1342 The forms of an attribute</a></h3><p><code>@name</code>, <code>@name(value)</code> and <code>@name(a, b: c)</code>. A block holds several and means the same: <code>@{ name, name: value }</code>.</p>
 <a id="r1343"></a><h3 id="r1343-an-attribute-is-written-once-on-a-declaration"><a href="R1343.html">R1343 An attribute is written once on a declaration</a></h3><p>An attribute is written once on a declaration.</p>
 <a id="r1344"></a><h3 id="r1344-the-value-of-an-attribute-is-a-constant"><a href="R1344.html">R1344 The value of an attribute is a constant</a></h3><p>The value of an attribute is a constant.</p>
@@ -138,12 +138,12 @@
 <tbody>
 <tr>
 <td><code>@derive</code></td>
-<td>struct, enum, trait</td>
+<td>struct, variant, trait</td>
 <td><a href="R1328.html">R1328</a></td>
 </tr>
 <tr>
 <td><code>@repr</code></td>
-<td>enum, struct</td>
+<td>variant, struct</td>
 <td><a href="R0520.html">R0520</a>, <a href="R0541.html">R0541</a>, <a href="R1939.html">R1939</a></td>
 </tr>
 <tr>
@@ -204,8 +204,8 @@
 <a id="r1351"></a><h3 id="r1351-internal-stands-only-on-something-with-export"><a href="R1351.html">R1351 <code>@internal</code> stands only on something with <code>export</code></a></h3><p><code>@internal</code> stands only on something with <code>export</code>.</p>
 <a id="r1352"></a><h3 id="r1352-an-attribute-that-isnt-built-yet-is-an-error"><a href="R1352.html">R1352 An attribute that isn't built yet is an error</a></h3><p>An attribute that isn't built yet is an error.</p>
 <a id="r1364"></a><h3 id="r1364-a-function-for-a-gpu-has-a-mark"><a href="R1364.html">R1364 A function for a GPU has a mark</a></h3><p><code>@kernel</code> marks one that runs once for each thread of a launch, and <code>@tile_kernel</code> one that works on parts of a tensor.</p>
-<h2 id="attributes-of-derives">Attributes of derives</h2><a id="r1353"></a><h3 id="r1353-a-derive-names-its-attributes-in-attrs"><a href="R1353.html">R1353 A derive names its attributes in <code>attrs</code></a></h3><p><code>attrs { name: Type = default }</code>. One without a default is required on the struct, or on each variant.</p>
-<a id="r1354"></a><h3 id="r1354-the-attributes-of-a-derive-are-for-its-types"><a href="R1354.html">R1354 The attributes of a derive are for its types</a></h3><p>They stand on a type that lists the derive, and on its variants and fields.</p>
+<h2 id="attributes-of-derives">Attributes of derives</h2><a id="r1353"></a><h3 id="r1353-a-derive-names-its-attributes-in-attrs"><a href="R1353.html">R1353 A derive names its attributes in <code>attrs</code></a></h3><p><code>attrs { name: Type = default }</code>. One without a default is required on the struct, or on each case.</p>
+<a id="r1354"></a><h3 id="r1354-the-attributes-of-a-derive-are-for-its-types"><a href="R1354.html">R1354 The attributes of a derive are for its types</a></h3><p>They stand on a type that lists the derive, and on its cases and fields.</p>
 <a id="r1355"></a><h3 id="r1355-how-the-value-of-an-attribute-is-written"><a href="R1355.html">R1355 How the value of an attribute is written</a></h3><div class="tw"><table><thead>
 <tr>
 <th>Type</th>

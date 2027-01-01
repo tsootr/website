@@ -19,7 +19,7 @@
 <figure class="code"><pre tabindex="0"><code><i class="c">/// Shop: the web shop and its admin commands.</i>
 <i class="k">@derive</i>(<i class="t">Cli</i>, <i class="t">Eq</i>, <i class="t">Debug</i>)
 <i class="k">@cli</i>(version: <i class="s">&quot;1.4.0&quot;</i>)
-<i class="k">enum</i> <i class="t">Command</i> {
+<i class="k">variant</i> <i class="t">Command</i> {
     <i class="c">/// Run the HTTP server.</i>
     <i class="t">Serve</i>(<i class="t">ServeArgs</i>),
     <i class="c">/// Apply pending database migrations.</i>
@@ -35,7 +35,7 @@
 }
 
 <i class="k">@derive</i>(<i class="t">Cli</i>, <i class="t">Eq</i>, <i class="t">Debug</i>)
-<i class="k">enum</i> <i class="t">UserCommand</i> {
+<i class="k">variant</i> <i class="t">UserCommand</i> {
     <i class="c">/// Create an account.</i>
     <i class="t">Create</i>(<i class="t">CreateUser</i>),
     <i class="c">/// Disable an account; its data is kept.</i>
@@ -87,15 +87,15 @@ Options:
 </thead>
 <tbody>
 <tr>
-<td>an enum</td>
-<td>one subcommand per variant, in kebab case: <code>Serve</code> is <code>serve</code>, <code>ResetPassword</code> is <code>reset-password</code></td>
+<td>a variant</td>
+<td>one subcommand per case, in kebab case: <code>Serve</code> is <code>serve</code>, <code>ResetPassword</code> is <code>reset-password</code></td>
 </tr>
 <tr>
-<td>a variant with a <code>@derive(Cli)</code> struct or enum</td>
+<td>a case with a <code>@derive(Cli)</code> struct or variant</td>
 <td>its arguments, or a further level of subcommands (<code>shop user create</code>)</td>
 </tr>
 <tr>
-<td>a variant with no data</td>
+<td>a case with no data</td>
 <td>a subcommand without arguments (<code>shop migrate</code>)</td>
 </tr>
 <tr>
@@ -123,7 +123,7 @@ Options:
 <td>the help text of the command or option</td>
 </tr>
 </tbody>
-</table></div><p>Values are parsed with the field type's <code>Parse</code> implementation, like configuration (<a href="config.html#the-config-derive">config</a>): numbers, <code>Duration</code> (<code>--timeout 30s</code>), <code>Path</code>, <code>Uuid</code>. An enum without data needs no <code>Parse</code>: its values are the names of its variants in kebab case (<code>--format json</code>). The default of an option appears in the help text, so its type also implements <code>Show</code>, unless it is such an enum.</p>
+</table></div><p>Values are parsed with the field type's <code>Parse</code> implementation, like configuration (<a href="config.html#the-config-derive">config</a>): numbers, <code>Duration</code> (<code>--timeout 30s</code>), <code>Path</code>, <code>Uuid</code>. A variant without data needs no <code>Parse</code>: its values are the names of its cases in kebab case (<code>--format json</code>). The default of an option appears in the help text, so its type also implements <code>Show</code>, unless it is such a variant.</p>
 <div class="tw"><table><thead>
 <tr>
 <th>Attribute</th>
@@ -168,7 +168,7 @@ Options:
 <td>the program name in help; by default, the name it was invoked with, without the directory. <code>help</code> and <code>parse_from</code>, which don't read the environment, use the name of the package</td>
 </tr>
 </tbody>
-</table></div><p>On a variant, <code>@cli(name: &quot;…&quot;)</code> gives the subcommand another name, and <code>@cli(hidden)</code> leaves it out of the help text.</p>
+</table></div><p>On a case, <code>@cli(name: &quot;…&quot;)</code> gives the subcommand another name, and <code>@cli(hidden)</code> leaves it out of the help text.</p>
 <p>A value can also follow a <code>=</code>: <code>--port=9000</code>. An option given twice has the last value, except a <code>List</code>, which keeps all. An argument that starts with <code>-</code> is a value only when it is a negative number, or <code>-</code> alone; otherwise write <code>--log=-draft.txt</code>. The options of a command can be given before a subcommand or after it: <code>shop --verbose serve</code> and <code>shop serve --verbose</code> do the same. The help text of the subcommand lists them as global options.</p>
 <p><code>--</code> ends the options: everything after it is positional, even if it starts with <code>-</code>.</p>
 <h2 id="functions">Functions</h2>
@@ -229,7 +229,7 @@ Options:
 <h2 id="errors">Errors</h2>
 <figure class="code"><pre tabindex="0"><code><i class="c">// declared in std/cli</i>
 <i class="k">@derive</i>(<i class="t">Error</i>, <i class="t">Eq</i>, <i class="t">Debug</i>)
-<i class="k">enum</i> <i class="t">CliError</i> {
+<i class="k">variant</i> <i class="t">CliError</i> {
     @{ msg: <i class="s">&quot;unknown command </i>{name:?}{hint}<i class="s">&quot;</i> }
     <i class="t">UnknownCommand</i>(name: <i class="t">Str</i>, hint: <i class="t">Str</i>),
 
@@ -275,7 +275,7 @@ Options:
 </ul>
 <h2 id="design-rationale">Design rationale</h2>
 <ul>
-<li><strong>The command line is a type.</strong> Subcommands are enum variants and options are fields, so <code>match</code> checks that every command is handled, and a typo in an option name is a compile error in the program rather than an argument that is silently ignored.</li>
+<li><strong>The command line is a type.</strong> Subcommands are variant cases and options are fields, so <code>match</code> checks that every command is handled, and a typo in an option name is a compile error in the program rather than an argument that is silently ignored.</li>
 <li><strong>Doc comments become help.</strong> The text a reader sees in the code is the text a user sees in <code>--help</code>, so the two can't drift apart.</li>
 <li><strong>Admin commands in the service binary.</strong> Maintenance commands share the service's types, configuration and database code, so they can't fall out of date with it.</li>
 </ul>

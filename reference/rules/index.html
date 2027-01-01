@@ -40,7 +40,7 @@
 <li><a href="R0112.html">R0112</a> An identifier has letters, digits and <code>_</code></li>
 <li><a href="R0113.html">R0113</a> The style of a name says what it names</li>
 <li><a href="R0114.html">R0114</a> What a function declares is a variable</li>
-<li><a href="R0115.html">R0115</a> Four variants and the tags of templates are in lower case</li>
+<li><a href="R0115.html">R0115</a> Four cases and the tags of templates are in lower case</li>
 <li><a href="R0116.html">R0116</a> A name that starts with <code>_</code> is unused on purpose</li>
 <li><a href="R0117.html">R0117</a> <code>_</code> alone discards a value</li>
 <li><a href="R0118.html">R0118</a> A reserved word isn't an identifier</li>
@@ -134,7 +134,7 @@
 <li><a href="R0224.html">R0224</a> An arm with a guard may not match</li>
 <li><a href="R0225.html">R0225</a> An arm that can never run is an error</li>
 <li><a href="R0226.html">R0226</a> The first arm that matches runs</li>
-<li><a href="R0227.html">R0227</a> Variants in patterns need no enum name</li>
+<li><a href="R0227.html">R0227</a> Cases in patterns need no variant name</li>
 <li><a href="R0228.html">R0228</a> An arm has an expression or a block</li>
 <li><a href="R0229.html">R0229</a> The arms of a <code>match</code> have one type</li>
 </ul>
@@ -429,17 +429,17 @@
 <li><a href="R3149.html">R3149</a> <code>readonly</code>: other packages only read the fields</li>
 <li><a href="R3150.html">R3150</a> <code>opaque</code>: other packages don't see the fields</li>
 </ul>
-<h3 id="types--enums">Types / Enums</h3>
+<h3 id="types--variants">Types / Variants</h3>
 <ul>
-<li><a href="R0516.html">R0516</a> An enum has variants</li>
-<li><a href="R0517.html">R0517</a> How a variant is written</li>
-<li><a href="R0518.html">R0518</a> Only variants that exist can be named</li>
-<li><a href="R0519.html">R0519</a> Variants have different names</li>
-<li><a href="R0520.html">R0520</a> <code>@repr(Int)</code> stores each variant as a number</li>
-<li><a href="R0521.html">R0521</a> The number of a variant</li>
-<li><a href="R0522.html">R0522</a> Variants have different numbers</li>
+<li><a href="R0516.html">R0516</a> A variant has cases</li>
+<li><a href="R0517.html">R0517</a> How a case is written</li>
+<li><a href="R0518.html">R0518</a> Only cases that exist can be named</li>
+<li><a href="R0519.html">R0519</a> Cases have different names</li>
+<li><a href="R0520.html">R0520</a> <code>@repr(Int)</code> stores each case as a number</li>
+<li><a href="R0521.html">R0521</a> The number of a case</li>
+<li><a href="R0522.html">R0522</a> Cases have different numbers</li>
 <li><a href="R0523.html">R0523</a> Only <code>@repr(Int)</code> allows numbers</li>
-<li><a href="R0524.html">R0524</a> A number can become a variant again</li>
+<li><a href="R0524.html">R0524</a> A number can become a case again</li>
 <li><a href="R0525.html">R0525</a> A type can't contain itself</li>
 </ul>
 <h3 id="types--type-aliases">Types / Type aliases</h3>
@@ -459,8 +459,8 @@
 <li><a href="R0535.html">R0535</a> <code>Self</code> is the type of the block</li>
 <li><a href="R0536.html">R0536</a> What the blocks of a type declare has different names</li>
 <li><a href="R0537.html">R0537</a> Blocks for other type arguments are separate</li>
-<li><a href="R0538.html">R0538</a> A variant's name isn't used again</li>
-<li><a href="R0539.html">R0539</a> A method can have the name of a field or a variant</li>
+<li><a href="R0538.html">R0538</a> A case's name isn't used again</li>
+<li><a href="R0539.html">R0539</a> A method can have the name of a field or a case</li>
 </ul>
 <h3 id="types--layout">Types / Layout</h3>
 <ul>
@@ -472,7 +472,7 @@
 <li><a href="R0545.html">R0545</a> A packed field is used like every other</li>
 <li><a href="R0546.html">R0546</a> The fields of a fixed layout have fixed layouts</li>
 <li><a href="R0547.html">R0547</a> A struct with a fixed layout has no type parameters</li>
-<li><a href="R0548.html">R0548</a> An enum has no fixed layout</li>
+<li><a href="R0548.html">R0548</a> A variant has no fixed layout</li>
 <li><a href="R0549.html">R0549</a> The size of a struct can't depend on itself</li>
 <li><a href="R0550.html">R0550</a> The space between fields has no defined value</li>
 <li><a href="R0551.html">R0551</a> Bytes can be viewed as values of a type</li>
@@ -575,7 +575,7 @@
 <li><a href="R0709.html">R0709</a> <code>fail e</code> ends the function with an error</li>
 <li><a href="R0710.html">R0710</a> An error is in the error set, or converts to one type of it</li>
 <li><a href="R0711.html">R0711</a> The error set decides the open type arguments of an error</li>
-<li><a href="R0712.html">R0712</a> <code>fail .Variant</code> finds the enum in the error set</li>
+<li><a href="R0712.html">R0712</a> <code>fail .Case</code> finds the variant in the error set</li>
 <li><a href="R0713.html">R0713</a> A function without <code>fails</code> can't fail</li>
 <li><a href="R0714.html">R0714</a> A new type in <code>fails</code> of an <code>export</code> function breaks its users</li>
 </ul>
@@ -623,7 +623,7 @@
 <li><a href="R0744.html">R0744</a> A field in <code>msg</code> can be shown</li>
 <li><a href="R0745.html">R0745</a> <code>code</code> is a text without values</li>
 <li><a href="R0746.html">R0746</a> The field of <code>source</code> is an error itself</li>
-<li><a href="R0747.html">R0747</a> The attributes of an error stand on the struct or the variant</li>
+<li><a href="R0747.html">R0747</a> The attributes of an error stand on the struct or the case</li>
 <li><a href="R0748.html">R0748</a> The attributes of an error are checked</li>
 <li><a href="R0749.html">R0749</a> <code>fails Error</code> accepts every error</li>
 <li><a href="R0750.html">R0750</a> <code>context</code> says what the program was doing</li>
@@ -920,7 +920,7 @@
 <li><a href="R1320.html">R1320</a> A <code>Type</code> can be compared and shown</li>
 <li><a href="R1321.html">R1321</a> What a <code>Field</code> can tell</li>
 <li><a href="R1322.html">R1322</a> <code>f.default()</code> gives the code of a default value</li>
-<li><a href="R1323.html">R1323</a> What a <code>Variant</code> can tell</li>
+<li><a href="R1323.html">R1323</a> What a <code>Case</code> can tell</li>
 <li><a href="R1324.html">R1324</a> <code>doc()</code> gives the text of the documentation</li>
 </ul>
 <h3 id="compile-time--derives">Compile time / Derives</h3>
@@ -1158,7 +1158,7 @@
 <li><a href="R2059.html">R2059</a> A pattern in a declaration counts as one variable</li>
 <li><a href="R2004.html">R2004</a> <code>defer</code> takes part in the order</li>
 <li><a href="R2005.html">R2005</a> A struct is destroyed before its fields</li>
-<li><a href="R2060.html">R2060</a> A variant is destroyed before its fields</li>
+<li><a href="R2060.html">R2060</a> A case is destroyed before its fields</li>
 <li><a href="R2006.html">R2006</a> A list is destroyed from front to back</li>
 <li><a href="R2061.html">R2061</a> Sets and maps are destroyed in the order of iteration</li>
 <li><a href="R2007.html">R2007</a> A temporary value is destroyed after the call that uses it</li>
@@ -1356,12 +1356,12 @@
 <ul>
 <li><a href="R2222.html">R2222</a> <code>@derive</code> writes an implementation</li>
 <li><a href="R2223.html">R2223</a> The derived <code>Debug</code> of a struct</li>
-<li><a href="R2224.html">R2224</a> The derived <code>Debug</code> of an enum</li>
+<li><a href="R2224.html">R2224</a> The derived <code>Debug</code> of a variant</li>
 <li><a href="R2225.html">R2225</a> Values inside use their own <code>Debug</code></li>
-<li><a href="R2226.html">R2226</a> <code>Show</code> is derived only for an enum without data</li>
+<li><a href="R2226.html">R2226</a> <code>Show</code> is derived only for a variant without data</li>
 <li><a href="R2227.html">R2227</a> Every field implements the derived trait</li>
 <li><a href="R2228.html">R2228</a> A derived <code>Default</code> uses the default of a field</li>
-<li><a href="R2229.html">R2229</a> A derived <code>Default</code> of an enum</li>
+<li><a href="R2229.html">R2229</a> A derived <code>Default</code> of a variant</li>
 <li><a href="R2230.html">R2230</a> A derive doesn't bring the traits that it requires</li>
 <li><a href="R2231.html">R2231</a> A generic type has a derived trait when its arguments have it</li>
 <li><a href="R2232.html">R2232</a> A field of an associated type needs a bound</li>
@@ -1841,7 +1841,7 @@
 <li><a href="R3124.html">R3124</a> A blank line between two parts breaks a list</li>
 <li><a href="R3125.html">R3125</a> The last argument can have the ends of the lines</li>
 <li><a href="R3126.html">R3126</a> A tuple with one part keeps its comma</li>
-<li><a href="R3127.html">R3127</a> Attributes and invariants break a struct or an enum</li>
+<li><a href="R3127.html">R3127</a> Attributes and invariants break a struct or a variant</li>
 <li><a href="R3128.html">R3128</a> The body of a declaration is always broken</li>
 <li><a href="R3129.html">R3129</a> Another block is on one line if one statement is in it</li>
 <li><a href="R3130.html">R3130</a> The branches of an <code>if</code> are all on one line, or none is</li>

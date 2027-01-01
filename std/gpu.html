@@ -100,7 +100,7 @@ q.<i class="f">launch</i>(<i class="f">scale_add</i>(<i class="n">2.0</i>, x, y,
 </tr>
 </tbody>
 </table></div><figure class="code"><pre tabindex="0"><code><i class="c">// declared in std/gpu</i>
-<i class="k">enum</i> <i class="t">Feature</i> {
+<i class="k">variant</i> <i class="t">Feature</i> {
     <i class="t">Threads</i>,        <i class="c">// runs thread kernels (`@kernel`); every GPU, but not NPUs. Tile kernels run everywhere</i>
     <i class="t">F16</i>,            <i class="c">// Float16 arithmetic</i>
     <i class="t">BF16</i>,           <i class="c">// BFloat16 arithmetic</i>
@@ -111,7 +111,7 @@ q.<i class="f">launch</i>(<i class="f">scale_add</i>(<i class="n">2.0</i>, x, y,
     <i class="t">UnifiedMemory</i>,  <i class="c">// CPU and GPU share memory: uploads and downloads don&#x27;t copy</i>
 }</code></pre></figure>
 <h2 id="buffers">Buffers</h2>
-<p>A buffer is an array in GPU memory. Its elements are <code>Plain</code> values: numbers, <code>Bool</code>, arrays and <code>@derive(Plain)</code> structs (<a href="../book/05-structs-and-enums.html">05</a>).</p>
+<p>A buffer is an array in GPU memory. Its elements are <code>Plain</code> values: numbers, <code>Bool</code>, arrays and <code>@derive(Plain)</code> structs (<a href="../book/05-structs-and-variants.html">05</a>).</p>
 <div class="tw"><table><thead>
 <tr>
 <th>Signature</th>
@@ -153,7 +153,7 @@ q.<i class="f">launch</i>(<i class="f">scale_add</i>(<i class="n">2.0</i>, x, y,
 </tr>
 <tr>
 <td><code>fn view&lt;U&gt;(self) -&gt; Buffer&lt;U&gt;</code></td>
-<td>the same bytes seen as another <code>Plain</code> type (a byte buffer of weights seen as blocks of quantized values); <code>U</code> is a number type or a <code>@repr(C)</code> or <code>@repr(packed)</code> struct, so the bytes mean the same on every device (<a href="../book/05-structs-and-enums.html#memory-layout">05</a>). Panics if the sizes don't divide</td>
+<td>the same bytes seen as another <code>Plain</code> type (a byte buffer of weights seen as blocks of quantized values); <code>U</code> is a number type or a <code>@repr(C)</code> or <code>@repr(packed)</code> struct, so the bytes mean the same on every device (<a href="../book/05-structs-and-variants.html#memory-layout">05</a>). Panics if the sizes don't divide</td>
 </tr>
 <tr>
 <td><code>fn freeze(own self) -&gt; ReadBuffer&lt;T&gt;</code></td>
@@ -287,7 +287,7 @@ q.<i class="f">launch</i>(<i class="f">scale_add</i>(<i class="n">2.0</i>, x, y,
 <h2 id="errors">Errors</h2>
 <figure class="code"><pre tabindex="0"><code><i class="c">// declared in std/gpu</i>
 <i class="k">@derive</i>(<i class="t">Error</i>, <i class="t">Debug</i>)
-<i class="k">enum</i> <i class="t">GpuError</i> {
+<i class="k">variant</i> <i class="t">GpuError</i> {
     @{ msg: <i class="s">&quot;no GPU device found&quot;</i> }                                     <i class="t">NoDevice</i>,
     @{ msg: <i class="s">&quot;out of GPU memory: </i>{wanted}<i class="s"> bytes requested&quot;</i> }             <i class="t">OutOfMemory</i>(wanted: <i class="t">Int</i>),
     @{ msg: <i class="s">&quot;</i>{feature}<i class="s"> is not supported by </i>{device}<i class="s">&quot;</i> }                  <i class="t">Unsupported</i>(feature: <i class="t">Str</i>, device: <i class="t">Str</i>),

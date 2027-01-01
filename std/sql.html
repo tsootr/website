@@ -297,7 +297,7 @@
 <td>nullable column</td>
 </tr>
 <tr>
-<td><code>@repr(Int)</code> enum / enum without data</td>
+<td><code>@repr(Int)</code> variant / variant without data</td>
 <td><code>integer</code> / <code>text</code></td>
 <td><code>int</code> / <code>varchar(n)</code></td>
 <td><code>int</code> / <code>varchar(n)</code></td>
@@ -392,7 +392,7 @@
 <h2 id="errors">Errors</h2>
 <figure class="code"><pre tabindex="0"><code><i class="c">// declared in std/sql</i>
 <i class="k">@derive</i>(<i class="t">Error</i>, <i class="t">Debug</i>)
-<i class="k">enum</i> <i class="t">Error</i> {                                     <i class="c">// sql.Error</i>
+<i class="k">variant</i> <i class="t">Error</i> {                                     <i class="c">// sql.Error</i>
     @{ msg: <i class="s">&quot;no row found&quot;</i> }
     <i class="t">NotFound</i>,
 
@@ -417,10 +417,10 @@
     @{ msg: <i class="s">&quot;database error </i>{code}<i class="s">: </i>{message}<i class="s">&quot;</i> }
     <i class="t">Database</i>(code: <i class="t">Str</i>, message: <i class="t">Str</i>),
 }</code></pre></figure>
-<p>The variants are the same for every database. <code>constraint</code> is the name of the constraint, or of the key on MySQL and MariaDB (<code>email</code>, without the table name that MySQL puts in front). <code>Database.code</code> is the server's own code: <code>&quot;42601&quot;</code> for a syntax error on PostgreSQL, <code>&quot;1064&quot;</code> on MySQL and MariaDB.</p>
+<p>The cases are the same for every database. <code>constraint</code> is the name of the constraint, or of the key on MySQL and MariaDB (<code>email</code>, without the table name that MySQL puts in front). <code>Database.code</code> is the server's own code: <code>&quot;42601&quot;</code> for a syntax error on PostgreSQL, <code>&quot;1064&quot;</code> on MySQL and MariaDB.</p>
 <p><code>UniqueViolation</code> makes &quot;already exists&quot; easy to report without checking first:</p>
 <figure class="code"><pre tabindex="0"><code><i class="k">@derive</i>(<i class="t">Error</i>, <i class="t">Debug</i>)
-<i class="k">enum</i> <i class="t">UserError</i> {
+<i class="k">variant</i> <i class="t">UserError</i> {
     @{ msg: <i class="s">&quot;</i>{email}<i class="s"> is already registered&quot;</i> }
     <i class="t">Duplicate</i>(email: <i class="t">Str</i>),
 

@@ -18,7 +18,7 @@
 <i class="k">import</i> std/wire.{<i class="t">Wire</i>};
 <i class="k">import</i> std/wire/protobuf;          <i class="c">// only for Protocol Buffers</i></code></pre></figure>
 <p>No capability is needed: the module works on <code>Bytes</code> and streams (<a href="io.html">io</a>).</p>
-<p>Guide: <a href="../book/14-building-a-web-service.html">14 — Building a web service</a> and <a href="../book/05-structs-and-enums.html">05</a> for the types it encodes.</p>
+<p>Guide: <a href="../book/14-building-a-web-service.html">14 — Building a web service</a> and <a href="../book/05-structs-and-variants.html">05</a> for the types it encodes.</p>
 <p><strong>When to use it instead of JSON:</strong> JSON (<a href="json.html">json</a>) is readable and accepted everywhere, which makes it right for public APIs. <code>std/wire</code> is smaller and much faster to read and write, keeps old data readable as types change (with a compatibility check in CI), and can read a single field of a large message without decoding the rest.</p>
 <figure class="code"><pre tabindex="0"><code><i class="k">@derive</i>(<i class="t">Wire</i>, <i class="t">Eq</i>, <i class="t">Debug</i>)
 @{ wire: (reserved: [<i class="n">4</i>]) }                  <i class="c">// number 4 belonged to a removed field</i>
@@ -51,15 +51,15 @@
 <li>Renaming a field or moving it in the declaration changes nothing in the data.</li>
 <li>When a field is removed, its number goes into <code>reserved</code> on the type, so it can never be given to a new field that would misread old data. Using a reserved number is a compile error.</li>
 </ul>
-<p>Enum variants are numbered the same way:</p>
+<p>Variant cases are numbered the same way:</p>
 <figure class="code"><pre tabindex="0"><code><i class="k">@derive</i>(<i class="t">Wire</i>, <i class="t">Eq</i>, <i class="t">Debug</i>)
 @{ wire: (unknown: <i class="t">Unknown</i>) }
-<i class="k">enum</i> <i class="t">Payment</i> {
+<i class="k">variant</i> <i class="t">Payment</i> {
     <i class="k">@wire</i>(<i class="n">1</i>) <i class="t">Card</i>(last4: <i class="t">Str</i>),
     <i class="k">@wire</i>(<i class="n">2</i>) <i class="t">Transfer</i>(iban: <i class="t">Str</i>),
-    <i class="k">@wire</i>(<i class="n">3</i>) <i class="t">Unknown</i>,                       <i class="c">// receives variants added in newer versions</i>
+    <i class="k">@wire</i>(<i class="n">3</i>) <i class="t">Unknown</i>,                       <i class="c">// receives cases added in newer versions</i>
 }</code></pre></figure>
-<p>The fields of a data-carrying variant are numbered in order from 1 unless they have their own <code>@wire(n)</code>.</p>
+<p>The fields of a data-carrying case are numbered in order from 1 unless they have their own <code>@wire(n)</code>.</p>
 <h2 id="functions">Functions</h2>
 <div class="tw"><table><thead>
 <tr>
@@ -165,8 +165,8 @@
 <td>a nested table</td>
 </tr>
 <tr>
-<td>enum with <code>@derive(Wire)</code></td>
-<td>the variant number, then its fields</td>
+<td>variant with <code>@derive(Wire)</code></td>
+<td>the case number, then its fields</td>
 </tr>
 <tr>
 <td><code>Time</code>, <code>Duration</code></td>
@@ -216,8 +216,8 @@
 <td>no: old data can't provide it</td>
 </tr>
 <tr>
-<td>add an enum variant</td>
-<td>yes, if old readers have an <code>unknown</code> variant to receive it; otherwise they fail with <code>UnknownVariant</code></td>
+<td>add a variant case</td>
+<td>yes, if old readers have an <code>unknown</code> case to receive it; otherwise they fail with <code>UnknownCase</code></td>
 </tr>
 <tr>
 <td>reuse a number</td>
@@ -288,11 +288,11 @@
 <td><code>map</code></td>
 </tr>
 <tr>
-<td>enum without data</td>
+<td>variant without data</td>
 <td><code>enum</code>; <code>unknown</code> receives unrecognised values</td>
 </tr>
 <tr>
-<td>enum with data</td>
+<td>variant with data</td>
 <td><code>oneof</code></td>
 </tr>
 <tr>
@@ -335,7 +335,7 @@
 <h2 id="errors">Errors</h2>
 <figure class="code"><pre tabindex="0"><code><i class="c">// declared in std/wire</i>
 <i class="k">@derive</i>(<i class="t">Error</i>, <i class="t">Debug</i>)
-<i class="k">enum</i> <i class="t">DecodeError</i> {                                   <i class="c">// wire.DecodeError</i>
+<i class="k">variant</i> <i class="t">DecodeError</i> {                                   <i class="c">// wire.DecodeError</i>
     @{ msg: <i class="s">&quot;message is truncated&quot;</i> }
     <i class="t">Truncated</i>,
 
@@ -348,8 +348,8 @@
     @{ msg: <i class="s">&quot;missing required field `</i>{path}<i class="s">`&quot;</i> }
     <i class="t">MissingField</i>(path: <i class="t">Str</i>),
 
-    @{ msg: <i class="s">&quot;unknown variant </i>{number}<i class="s"> at `</i>{path}<i class="s">`&quot;</i> }
-    <i class="t">UnknownVariant</i>(path: <i class="t">Str</i>, number: <i class="t">Int</i>),
+    @{ msg: <i class="s">&quot;unknown case </i>{number}<i class="s"> at `</i>{path}<i class="s">`&quot;</i> }
+    <i class="t">UnknownCase</i>(path: <i class="t">Str</i>, number: <i class="t">Int</i>),
 
     @{ msg: <i class="s">&quot;invalid UTF-8 in `</i>{path}<i class="s">`&quot;</i> }
     <i class="t">InvalidUtf8</i>(path: <i class="t">Str</i>),

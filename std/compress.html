@@ -115,7 +115,7 @@
 </tbody>
 </table></div><p>Decompress-only modules (<code>xz</code>, <code>bzip2</code>) have <code>decompress</code> and <code>Decoder</code>.</p>
 <figure class="code"><pre tabindex="0"><code><i class="c">// declared in each codec module</i>
-<i class="k">enum</i> <i class="t">Level</i> { <i class="t">Fastest</i>, <i class="t">Default</i>, <i class="t">Smallest</i>, <i class="t">Exact</i>(n: <i class="t">Int</i>) }</code></pre></figure>
+<i class="k">variant</i> <i class="t">Level</i> { <i class="t">Fastest</i>, <i class="t">Default</i>, <i class="t">Smallest</i>, <i class="t">Exact</i>(n: <i class="t">Int</i>) }</code></pre></figure>
 <p><code>Exact</code> takes the format's own scale (1–9 for gzip, 1–22 for zstd, 0–11 for brotli); a value out of range is clamped.</p>
 <h2 id="detecting-the-format">Detecting the format</h2>
 <div class="tw"><table><thead>
@@ -151,7 +151,7 @@
 <h2 id="errors">Errors</h2>
 <figure class="code"><pre tabindex="0"><code><i class="c">// declared in std/compress</i>
 <i class="k">@derive</i>(<i class="t">Error</i>, <i class="t">Debug</i>)
-<i class="k">enum</i> <i class="t">CompressError</i> {
+<i class="k">variant</i> <i class="t">CompressError</i> {
     @{ msg: <i class="s">&quot;corrupt compressed data: </i>{reason}<i class="s">&quot;</i> }
     <i class="t">Corrupt</i>(reason: <i class="t">Str</i>),
 

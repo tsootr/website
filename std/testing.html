@@ -235,7 +235,7 @@
 </table></div><p>To use a server that is already running instead of a container, set its URL in <code>TSOOTR_TEST_POSTGRES_URL</code>, <code>TSOOTR_TEST_MYSQL_URL</code>, <code>TSOOTR_TEST_MARIADB_URL</code> or <code>TSOOTR_TEST_REDIS_URL</code>.</p>
 <p>These are meant for <code>@integration</code> tests, which <code>tsootr test</code> runs only with <code>--integration</code>.</p>
 <h2 id="property-test-generators">Property-test generators</h2>
-<p><code>for (x: T) in any</code> uses the <code>Arbitrary</code> implementation of <code>T</code>. The types of the prelude have one, and <code>@derive(Arbitrary)</code> gives one to a struct or an enum whose parts have it. Generated floats are always finite. The rules of these tests are in the <a href="../reference/rules/index.html#tests--property-tests">reference</a>.</p>
+<p><code>for (x: T) in any</code> uses the <code>Arbitrary</code> implementation of <code>T</code>. The types of the prelude have one, and <code>@derive(Arbitrary)</code> gives one to a struct or a variant whose parts have it. Generated floats are always finite. The rules of these tests are in the <a href="../reference/rules/index.html#tests--property-tests">reference</a>.</p>
 <p>A <code>Gen&lt;T&gt;</code> makes values of the type <code>T</code>. The module <code>std/testing/gen</code> has the usual ones:</p>
 <div class="tw"><table><thead>
 <tr>
@@ -319,8 +319,8 @@
 <td>a number from 0 to <code>n - 1</code>, all equally often</td>
 </tr>
 <tr>
-<td><code>fn variant(mut self, simplest: Int, all: Int) -&gt; Int</code></td>
-<td>the number of a variant to build, from 0 to <code>all - 1</code>; deep inside other values one of the first <code>simplest</code>, so that a value that holds others of its type ends</td>
+<td><code>fn case(mut self, simplest: Int, all: Int) -&gt; Int</code></td>
+<td>the number of a case to build, from 0 to <code>all - 1</code>; deep inside other values one of the first <code>simplest</code>, so that a value that holds others of its type ends</td>
 </tr>
 <tr>
 <td><code>fn up_to(mut self, max: Int) -&gt; Int</code></td>
@@ -408,7 +408,7 @@
 <h2 id="errors">Errors</h2>
 <figure class="code"><pre tabindex="0"><code><i class="c">// declared in std/testing</i>
 <i class="k">@derive</i>(<i class="t">Error</i>, <i class="t">Debug</i>)
-<i class="k">enum</i> <i class="t">TestingError</i> {
+<i class="k">variant</i> <i class="t">TestingError</i> {
     @{ msg: <i class="s">&quot;no container runtime found (install Docker or Podman, or set </i>{env}<i class="s">)&quot;</i> }
     <i class="t">NoContainerRuntime</i>(env: <i class="t">Str</i>),
 

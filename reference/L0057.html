@@ -22,12 +22,12 @@
 </ul>
 <h2 id="synopsis">Synopsis</h2>
 <figure class="code"><pre tabindex="0"><code>@derive(Error, Debug) @{ msg: &quot;text {field}&quot; } struct Name { … }
-@derive(Error, Debug) enum Name { @{ msg: &quot;text&quot;, source: field } Variant(field: E) }</code></pre></figure>
+@derive(Error, Debug) variant Name { @{ msg: &quot;text&quot;, source: field } Case(field: E) }</code></pre></figure>
 <h2 id="description">Description</h2>
 <p>A type is an error when it implements <code>Error</code> (<a href="rules/R0738.html">R0738</a>). <code>@derive(Error)</code> writes that from attributes (<a href="rules/R0741.html">R0741</a>):</p>
 <figure class="code"><pre tabindex="0"><code><i class="k">@derive</i>(<i class="t">Error</i>, <i class="t">Debug</i>) @{ msg: <i class="s">&quot;disk </i>{name}<i class="s"> is full&quot;</i> } <i class="k">struct</i> <i class="t">Full</i> { name: <i class="t">Str</i> }
 <i class="k">@derive</i>(<i class="t">Error</i>, <i class="t">Debug</i>)
-<i class="k">enum</i> <i class="t">SaveError</i> {
+<i class="k">variant</i> <i class="t">SaveError</i> {
     @{ msg: <i class="s">&quot;no name&quot;</i> } <i class="t">NoName</i>,
     @{ msg: <i class="s">&quot;can&#x27;t save&quot;</i>, source: cause } <i class="t">Disk</i>(cause: <i class="t">Full</i>),
 }

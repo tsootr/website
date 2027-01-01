@@ -27,7 +27,7 @@ path         = &#x27;~&#x27; (&#x27;/&#x27; segment)* | segment (&#x27;/&#x27; s
 segment      = name ((&#x27;.&#x27; | &#x27;-&#x27;) name)* ;      (* no whitespace inside a segment: `github.com`, `my-lib` *)
 name         = ident | keyword ;               (* a directory may be named like a keyword *)
 
-item         = attribute* visibility? ( fn_decl | limit? struct_decl | enum_decl | trait_decl
+item         = attribute* visibility? ( fn_decl | limit? struct_decl | variant_decl | trait_decl
              | impl_decl | type_alias | const_decl | contract_decl | derive_decl | test_decl | bench_decl | fuzz_decl ) ;
 visibility   = &#x27;export&#x27; (&#x27;(&#x27; &#x27;package&#x27; &#x27;)&#x27;)? ;
 limit        = &#x27;readonly&#x27; | &#x27;opaque&#x27; ;        (* before `struct`, and only after `export`: R3152 *)
@@ -57,8 +57,8 @@ field_list   = sep(field | invariant, &#x27;,&#x27;) ;
 field        = attribute* name &#x27;:&#x27; type (&#x27;=&#x27; expr)? ;
 invariant    = &#x27;invariant&#x27; clause ;
 
-enum_decl    = &#x27;enum&#x27; ident generics? &#x27;{&#x27; sep(variant, &#x27;,&#x27;)? &#x27;}&#x27; ;
-variant      = attribute* (ident | &#x27;none&#x27;) ( &#x27;(&#x27; sep(vfield, &#x27;,&#x27;) &#x27;)&#x27; )? (&#x27;=&#x27; int_lit)? ;   (* `none`: the variant of `Option` *)
+variant_decl = &#x27;variant&#x27; ident generics? &#x27;{&#x27; sep(case, &#x27;,&#x27;)? &#x27;}&#x27; ;
+case         = attribute* (ident | &#x27;none&#x27;) ( &#x27;(&#x27; sep(vfield, &#x27;,&#x27;) &#x27;)&#x27; )? (&#x27;=&#x27; int_lit)? ;   (* `none`: the case of `Option` *)
 vfield       = attribute* (name &#x27;:&#x27;)? type ;
 
 trait_decl   = &#x27;capability&#x27;? &#x27;trait&#x27; ident generics? (&#x27;:&#x27; bounds)? &#x27;{&#x27; trait_item* &#x27;}&#x27; ;

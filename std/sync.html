@@ -63,7 +63,7 @@
 <p>The single-task types are not <code>Send</code>: the compiler refuses to let them cross into another task (<a href="../book/13-concurrency.html#send">13</a>).</p>
 <p>Mutation always goes through a closure (<code>m.lock(fn(mut v) =&gt; …)</code>), so a lock can't be held by mistake after the closure ends, and an unlock can't be forgotten.</p>
 <h2 id="singleptrt"><code>SinglePtr&lt;T&gt;</code></h2>
-<p>A value stored on the heap with a single owner. Needed for recursive types (<code>enum Expr { Num(Int), Add(SinglePtr&lt;Expr&gt;, SinglePtr&lt;Expr&gt;) }</code>).</p>
+<p>A value stored on the heap with a single owner. Needed for recursive types (<code>variant Expr { Num(Int), Add(SinglePtr&lt;Expr&gt;, SinglePtr&lt;Expr&gt;) }</code>).</p>
 <div class="tw"><table><thead>
 <tr>
 <th>Signature</th>
