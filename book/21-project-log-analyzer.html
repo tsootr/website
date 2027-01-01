@@ -7,7 +7,7 @@
 <meta name="description" content="Not every program is a server. Developers and operators also need small tools that run in a terminal, read some files, print a result and stop. This chapter builds one: logstat, which reads the access">
 <link rel="icon" href="../assets/favicon.ico">
 <link rel="preload" href="../assets/fonts/familjen-grotesk-v11-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/style.151df075.css">
+<link rel="stylesheet" href="../assets/style.09713138.css">
 <script src="../assets/site.4d4ec9cb.js" defer></script>
 </head>
 <body>
@@ -326,7 +326,7 @@ Options:
     }
 }</code></pre></figure>
 <p><code>main</code> is two lines on purpose. Everything else is in <code>run</code>, which takes the parsed command and states its capabilities, so tests call it directly with a fake file system and captured output.</p>
-<p>The exit code tells a script what happened, without reading the output (<a href="../reference/rules/28-runtime.html#the-end-of-a-program">runtime</a>):</p>
+<p>The exit code tells a script what happened, without reading the output (<a href="../reference/rules/index.html#runtime--the-end-of-a-program">runtime</a>):</p>
 <div class="tw"><table><thead>
 <tr>
 <th>Code</th>
@@ -439,7 +439,7 @@ exit code 2</code></pre></figure>
 <p>A release build is in <code>target/release/logstat</code>. <code>--target</code> with other systems than Linux on x86-64 is <em>planned</em>.</p>
 <figure class="code"><pre tabindex="0"><code><i class="c">$ </i>tsootr build --release
 <i class="c">$ </i>cp target/release/logstat ~/.local/bin/</code></pre></figure>
-<p>The program is one file with no dependencies, so copying it is the whole installation. To build it for other systems, add <code>--target</code>: <code>linux-arm64</code>, <code>macos-arm64</code>, <code>windows-x64</code> (<a href="../reference/tool.html">CLI</a>).</p>
+<p>The program is one file with no dependencies, so copying it is the whole installation. To build it for other systems, add <code>--target</code>: <code>linux-arm64</code>, <code>macos-arm64</code>, <code>windows-x64</code> (<a href="../reference/index.html#the-tool">CLI</a>).</p>
 <h2 id="where-to-go-next">Where to go next</h2>
 <ul>
 <li><strong>A progress bar</strong> for large files: <code>ProgressBar.bytes(size)</code> wraps the file reader and draws on standard error (<a href="../std/term.html#progress-bars-and-spinners">term</a>). It is only shown in a terminal.</li>

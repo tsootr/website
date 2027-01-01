@@ -7,7 +7,7 @@
 <meta name="description" content="The assertion functions, the fake implementations of every standard capability, generators for property tests, snapshot helpers and throwaway databases. The assertion functions are available in every ">
 <link rel="icon" href="../assets/favicon.ico">
 <link rel="preload" href="../assets/fonts/familjen-grotesk-v11-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/style.151df075.css">
+<link rel="stylesheet" href="../assets/style.09713138.css">
 <script src="../assets/site.4d4ec9cb.js" defer></script>
 </head>
 <body>
@@ -112,7 +112,7 @@
 <td>two implementations of a trait answer random sequences of calls in the same way (<a href="#comparing-two-implementations">below</a>)</td>
 </tr>
 </tbody>
-</table></div><p>A failing call passed directly to <code>expect_ok</code>, <code>expect_err</code>, <code>expect_eq</code>, <code>expect_ne</code> or <code>expect_match</code> doesn't need <code>try</code>: it is captured as a <code>Result</code> (<a href="../book/11-testing.html#assertions">11</a>). The exact rules are in the <a href="../reference/rules/24-tests.html#assertions">reference</a>.</p>
+</table></div><p>A failing call passed directly to <code>expect_ok</code>, <code>expect_err</code>, <code>expect_eq</code>, <code>expect_ne</code> or <code>expect_match</code> doesn't need <code>try</code>: it is captured as a <code>Result</code> (<a href="../book/11-testing.html#assertions">11</a>). The exact rules are in the <a href="../reference/rules/index.html#tests--assertions">reference</a>.</p>
 <h2 id="fakes">Fakes</h2>
 <p>Each standard capability has a fake. Provide them with <code>using</code>; a test that reaches a capability nobody provided doesn't compile (<a href="../book/12-capabilities.html">12</a>).</p>
 <div class="tw"><table><thead>
@@ -235,7 +235,7 @@
 </table></div><p>To use a server that is already running instead of a container, set its URL in <code>TSOOTR_TEST_POSTGRES_URL</code>, <code>TSOOTR_TEST_MYSQL_URL</code>, <code>TSOOTR_TEST_MARIADB_URL</code> or <code>TSOOTR_TEST_REDIS_URL</code>.</p>
 <p>These are meant for <code>@integration</code> tests, which <code>tsootr test</code> runs only with <code>--integration</code>.</p>
 <h2 id="property-test-generators">Property-test generators</h2>
-<p><code>for (x: T) in any</code> uses the <code>Arbitrary</code> implementation of <code>T</code>. The types of the prelude have one, and <code>@derive(Arbitrary)</code> gives one to a struct or an enum whose parts have it. Generated floats are always finite. The rules of these tests are in the <a href="../reference/rules/24-tests.html#property-tests">reference</a>.</p>
+<p><code>for (x: T) in any</code> uses the <code>Arbitrary</code> implementation of <code>T</code>. The types of the prelude have one, and <code>@derive(Arbitrary)</code> gives one to a struct or an enum whose parts have it. Generated floats are always finite. The rules of these tests are in the <a href="../reference/rules/index.html#tests--property-tests">reference</a>.</p>
 <p>A <code>Gen&lt;T&gt;</code> makes values of the type <code>T</code>. The module <code>std/testing/gen</code> has the usual ones:</p>
 <div class="tw"><table><thead>
 <tr>

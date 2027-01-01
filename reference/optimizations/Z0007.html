@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Z0007 Work out what is known already · Tsootr</title>
+<meta name="description" content="Z0007 Work out what is known already, in the Tsootr reference.">
+<link rel="icon" href="../../assets/favicon.ico">
+<link rel="preload" href="../../assets/fonts/familjen-grotesk-v11-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/style.09713138.css">
+<script src="../../assets/site.4d4ec9cb.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar g" style="background:#63bcda"><a class="brand" href="../../index.html"><svg class="word" viewBox="281 863 684 127" role="img" aria-label="Tsootr" fill="currentColor" fill-rule="evenodd"><path d="M281 865.3H421.1L403.5 886.9H359.5V988.7H331.9V886.9H281Z"/><path d="M508.4 891.4H437C421 891.4 404.9 900 404.9 921C404.9 937 415 946.3 434 948.6L470 953.2C478 954.2 482 956.5 482 961C482 966 478 968.8 470 968.8H405.2V988.7H474C492 988.7 512.1 979 512.1 961C512.1 946.5 497 937.6 484 935.9L443 930.4C436 929.4 432.9 926 432.9 921C432.9 915 437 911 446 911H498.1Z"/><path d="M558.6 889.9H608.3a36 36 0 0 1 36 36V952.9a36 36 0 0 1-36 36H558.6a36 36 0 0 1-36-36V925.9a36 36 0 0 1 36-36ZM565.9 910.7a16 16 0 0 0-16 16V952.9a16 16 0 0 0 16 16H601.5a16 16 0 0 0 16-16V926.7a16 16 0 0 0-16-16Z"/><path d="M695.4 889.9H745.1a36 36 0 0 1 36 36V952.9a36 36 0 0 1-36 36H695.4a36 36 0 0 1-36-36V925.9a36 36 0 0 1 36-36ZM702.7 910.7a16 16 0 0 0-16 16V952.9a16 16 0 0 0 16 16H738.3a16 16 0 0 0 16-16V926.7a16 16 0 0 0-16-16Z"/><path d="M803.1 863.7H830.8V890.4H876V911H830.8V952.5a16 16 0 0 0 16 16H876V988.7H837.1a34 34 0 0 1-34-34Z"/><path d="M964.2 889.9V910.7H937.5a16 16 0 0 0-16 16V988.7H893.9V925.9a36 36 0 0 1 36-36Z"/></svg></a><nav aria-label="Main"><a href="../../book/index.html">Book</a><a href="../index.html" class=in>Reference</a><a href="../../std/index.html">Standard library</a><a href="../../examples/index.html">Examples</a><a href="https://github.com/tsootr/">GitHub</a></nav></header><div class="title" style="background:#63bcda"><div class="g"><a class="up" href="../index.html">Reference</a><h1>Z0007 Work out what is known already</h1></div><svg preserveAspectRatio="xMidYMid slice" viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" fill="#f3d559"/><path d="M12 18H88V82H12Z" fill="#171310"/><path d="M12 18H88V32H12Z" fill="#fff"/><path d="M25 44L39 56L25 68M47 69H69" stroke="#f3d559" stroke-width="8" fill="none"/></svg></div>
+<div class="doc"><div class="side"><button class="menu" aria-expanded="false" aria-controls="side">All of reference</button><nav id="side" aria-label="Reference"><h2><a href="passes-of-the-optimiser.html">Passes of the optimiser</a></h2><ul><li><a href="Z0001.html">Z0001 Put small functions into their callers</a></li><li><a href="Z0002.html">Z0002 Join blocks that follow each other</a></li><li><a href="Z0003.html">Z0003 Name the variable behind an address</a></li><li><a href="Z0004.html">Z0004 Leave out steps whose results nothing needs</a></li><li><a href="Z0005.html">Z0005 Split structs into their fields</a></li><li><a href="Z0006.html">Z0006 Keep variables out of memory</a></li><li><a href="Z0007.html" aria-current=page>Z0007 Work out what is known already</a></li><li><a href="Z0008.html">Z0008 Leave out checks that can't fail</a></li><li><a href="Z0009.html">Z0009 Jump to where a jump leads in the end</a></li></ul></nav></div>
+<main id="main" class="text"><ul class="facts">
+<li>Topic: Passes of the optimiser</li>
+<li>Name: answers</li>
+<li>Stability: draft</li>
+<li>Since: 0.0.1</li>
+<li>Level: release</li>
+<li>Guarantee: permitted</li>
+<li>Targets: all</li>
+<li>Rules: <a href="../rules/R2914.html">R2914</a></li>
+</ul>
+<h2 id="transformation">Transformation</h2>
+<p>A comparison, an <code>&amp;</code>, <code>|</code> or <code>^</code>, or a small number whose inputs are known becomes its answer. A jump that asks for a known answer goes one way, and the other one goes away.</p>
+<h2 id="conditions">Conditions</h2>
+<p>All inputs are known during compilation.</p>
+<h2 id="when-it-must-not-apply">When it must not apply</h2>
+<ul>
+<li>To floats.</li>
+<li>To a step that can fail, such as a division or arithmetic with a check.</li>
+</ul>
+<h2 id="preserved-behaviour">Preserved behaviour</h2>
+<p>The answer is the same each time the program runs.</p>
+<h2 id="example">Example</h2>
+<figure class="code"><pre tabindex="0"><code><i class="k">fn</i> <i class="f">checked</i>(n: <i class="t">Int</i>) -&gt; <i class="t">Int</i> { <i class="k">val</i> limit = <i class="n">3</i>; <i class="k">if</i> limit &gt; <i class="n">2</i> { n } <i class="k">else</i> { <i class="n">0</i> } }
+<i class="f">println</i>(<i class="f">checked</i>(<i class="n">8</i>));
+<i class="c">// Output: 8</i></code></pre></figure>
+<p>Before:</p>
+<figure class="code"><pre tabindex="0"><code>w2 = 1
+if w2 block 1 else block 2</code></pre></figure>
+<p>After, the function returns its argument:</p>
+<figure class="code"><pre tabindex="0"><code>return w1</code></pre></figure>
+<h2 id="verification">Verification</h2>
+<ul>
+<li><code>tsootr dump lir --release --without=answers</code> shows the program without it.</li>
+<li>In <code>src/opt/opt_test.tsr</code>: <code>the lowest bits of a number are one with or without a sign</code>.</li>
+<li>The programs in <code>tools/compare/programs</code> do the same in a release build as in a debug build.</li>
+</ul>
+<h2 id="notes">Notes</h2>
+<p>Programs rarely ask such a question as they are written. It appears when <a href="Z0001.html">Z0001</a> copies a function into a caller that knows an argument.</p>
+<h2 id="measurements">Measurements</h2>
+<p>Four programs, in milliseconds, each built with all passes and without this one:</p>
+<div class="tw"><table><thead>
+<tr>
+<th>Program</th>
+<th>With</th>
+<th>Without</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>lexer</code></td>
+<td>91</td>
+<td>118</td>
+</tr>
+<tr>
+<td><code>sums</code></td>
+<td>486</td>
+<td>483</td>
+</tr>
+<tr>
+<td><code>waves</code></td>
+<td>335</td>
+<td>336</td>
+</tr>
+<tr>
+<td><code>operations</code></td>
+<td>1393</td>
+<td>1620</td>
+</tr>
+</tbody>
+</table></div><p>Version 0.0.1 on an Intel Core i7-9750H, 1 January 2027: the best of five runs, and of three for <code>operations</code>. Differences of up to 4 % are noise.</p>
+<h2 id="references">References</h2>
+<p>A related method: M. Wegman, F. K. Zadeck, <em>Constant Propagation with Conditional Branches</em>, ACM TOPLAS 13(2), 1991.</p>
+<p class="edit"><a href="https://github.com/tsootr/lang/blob/main/docs/optimizations/Z0007.md">See this page on GitHub</a></p><nav class="step" aria-label="Previous and next"><a href="Z0006.html"><span>Previous</span>Z0006 Keep variables out of memory</a><a class="nx" href="Z0008.html" style="background:#63bcda"><span>Next</span>Z0008 Leave out checks that can't fail</a></nav></main>
+<aside class="toc"><nav aria-label="On this page"><h2>On this page</h2><ul><li><a href="#transformation">Transformation</a></li><li><a href="#conditions">Conditions</a></li><li><a href="#when-it-must-not-apply">When it must not apply</a></li><li><a href="#preserved-behaviour">Preserved behaviour</a></li><li><a href="#example">Example</a></li><li><a href="#verification">Verification</a></li><li><a href="#notes">Notes</a></li><li><a href="#measurements">Measurements</a></li><li><a href="#references">References</a></li></ul></nav></aside></div>
+<footer class="g ink"><span>Tsootr is open source under MIT or Apache 2.0, as you choose.</span><a href="https://github.com/tsootr/" aria-label="Tsootr on GitHub" title="Tsootr on GitHub"><svg width="28" height="28" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/></svg></a><a class="pv" href="../../privacy.html">Privacy</a></footer>
+</body></html>

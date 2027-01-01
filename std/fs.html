@@ -7,7 +7,7 @@
 <meta name="description" content="Reading and writing files and directories. Every operation needs the Fs capability, so tests run against an in-memory file system (MemFs) and never touch the disk by accident.">
 <link rel="icon" href="../assets/favicon.ico">
 <link rel="preload" href="../assets/fonts/familjen-grotesk-v11-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/style.151df075.css">
+<link rel="stylesheet" href="../assets/style.09713138.css">
 <script src="../assets/site.4d4ec9cb.js" defer></script>
 </head>
 <body>
@@ -320,7 +320,7 @@
     <i class="k">fn</i> <i class="f">sync</i>(<i class="k">self</i>) -&gt; () <i class="k">fails</i> <i class="t">FsError</i>;
     <i class="k">fn</i> <i class="f">metadata</i>(<i class="k">self</i>) -&gt; <i class="t">Metadata</i> <i class="k">fails</i> <i class="t">FsError</i>;
 }</code></pre></figure>
-<p><code>SystemFs</code> is the file system of the computer, which <code>main</code> starts with. Only <code>main</code> and <code>@integration</code> tests can name it (<a href="../reference/capabilities.html#the-rights-of-a-program">capabilities</a>).</p>
+<p><code>SystemFs</code> is the file system of the computer, which <code>main</code> starts with. Only <code>main</code> and <code>@integration</code> tests can name it (<a href="../reference/L0067.html">capabilities</a>).</p>
 <h2 id="testing">Testing</h2>
 <p><code>MemFs</code> implements <code>Fs</code> in memory:</p>
 <figure class="code"><pre tabindex="0"><code><i class="k">import</i> std/testing.{<i class="t">MemFs</i>};

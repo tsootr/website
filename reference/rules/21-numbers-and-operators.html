@@ -3,109 +3,48 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Literals, numbers and operators · Tsootr</title>
-<meta name="description" content="What a literal is, how numbers are converted and computed, and what each operator does. The reference explains these rules with examples and tables. The number types and their sizes are in built-in ty">
+<title>Numbers and operators · Tsootr</title>
+<meta name="description" content="Numbers and operators, in the Tsootr reference.">
 <link rel="icon" href="../../assets/favicon.ico">
 <link rel="preload" href="../../assets/fonts/familjen-grotesk-v11-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../../assets/style.151df075.css">
+<link rel="stylesheet" href="../../assets/style.09713138.css">
 <script src="../../assets/site.4d4ec9cb.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<header class="bar g" style="background:#63bcda"><a class="brand" href="../../index.html"><svg class="word" viewBox="281 863 684 127" role="img" aria-label="Tsootr" fill="currentColor" fill-rule="evenodd"><path d="M281 865.3H421.1L403.5 886.9H359.5V988.7H331.9V886.9H281Z"/><path d="M508.4 891.4H437C421 891.4 404.9 900 404.9 921C404.9 937 415 946.3 434 948.6L470 953.2C478 954.2 482 956.5 482 961C482 966 478 968.8 470 968.8H405.2V988.7H474C492 988.7 512.1 979 512.1 961C512.1 946.5 497 937.6 484 935.9L443 930.4C436 929.4 432.9 926 432.9 921C432.9 915 437 911 446 911H498.1Z"/><path d="M558.6 889.9H608.3a36 36 0 0 1 36 36V952.9a36 36 0 0 1-36 36H558.6a36 36 0 0 1-36-36V925.9a36 36 0 0 1 36-36ZM565.9 910.7a16 16 0 0 0-16 16V952.9a16 16 0 0 0 16 16H601.5a16 16 0 0 0 16-16V926.7a16 16 0 0 0-16-16Z"/><path d="M695.4 889.9H745.1a36 36 0 0 1 36 36V952.9a36 36 0 0 1-36 36H695.4a36 36 0 0 1-36-36V925.9a36 36 0 0 1 36-36ZM702.7 910.7a16 16 0 0 0-16 16V952.9a16 16 0 0 0 16 16H738.3a16 16 0 0 0 16-16V926.7a16 16 0 0 0-16-16Z"/><path d="M803.1 863.7H830.8V890.4H876V911H830.8V952.5a16 16 0 0 0 16 16H876V988.7H837.1a34 34 0 0 1-34-34Z"/><path d="M964.2 889.9V910.7H937.5a16 16 0 0 0-16 16V988.7H893.9V925.9a36 36 0 0 1 36-36Z"/></svg></a><nav aria-label="Main"><a href="../../book/index.html">Book</a><a href="../index.html" class=in>Reference</a><a href="../../std/index.html">Standard library</a><a href="../../examples/index.html">Examples</a><a href="https://github.com/tsootr/">GitHub</a></nav></header><div class="title" style="background:#63bcda"><div class="g"><a class="up" href="../index.html">Reference</a><h1>Literals, numbers and operators</h1></div><svg preserveAspectRatio="xMidYMid slice" viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" fill="#f3d559"/><path d="M12 18H88V82H12Z" fill="#171310"/><path d="M12 18H88V32H12Z" fill="#fff"/><path d="M25 44L39 56L25 68M47 69H69" stroke="#f3d559" stroke-width="8" fill="none"/></svg></div>
-<div class="doc"><div class="side"><button class="menu" aria-expanded="false" aria-controls="side">All of reference</button><nav id="side" aria-label="Reference"><h2>The language</h2><ul><li><a href="../names.html">Names</a></li><li><a href="../expressions.html">Expressions and control flow</a></li><li><a href="../functions.html">Functions and closures</a></li><li><a href="../types.html">Structs, enums and methods</a></li><li><a href="../traits.html">Traits</a></li><li><a href="../generics.html">Generics</a></li><li><a href="../memory.html">Memory</a></li><li><a href="../errors.html">Errors</a></li><li><a href="../modules.html">Modules and packages</a></li><li><a href="../capabilities.html">Capabilities</a></li><li><a href="../tasks.html">Tasks</a></li><li><a href="../compile-time.html">Compile-time code and attributes</a></li><li><a href="../contracts.html">Contracts</a></li><li><a href="../tests.html">Tests</a></li></ul><h2>Syntax, types and tools</h2><ul><li><a href="../grammar.html">Grammar</a></li><li><a href="../operators.html">Literals, numbers and operators</a></li><li><a href="../built-in-types.html">Built-in types</a></li><li><a href="../runtime.html">The runtime</a></li><li><a href="../tool.html">The tool <code>tsootr</code></a></li><li><a href="../calling-c.html">Calling C</a></li><li><a href="../system-layer.html">The system layer</a></li><li><a href="../programs-without-a-system.html">Programs without an operating system</a></li><li><a href="../glossary.html">Glossary</a></li></ul><h2>Rules</h2><ul><li><a href="index.html">Overview</a></li><li><a href="01-names.html">Names: files, statements, variables and scopes</a></li><li><a href="02-expressions.html">Expressions and control flow</a></li><li><a href="03-memory.html">Memory: owning and borrowing</a></li><li><a href="04-functions.html">Functions and closures</a></li><li><a href="05-types.html">Structs, enums and methods</a></li><li><a href="06-traits.html">Traits</a></li><li><a href="07-errors.html">Errors</a></li><li><a href="09-tasks.html">Tasks</a></li><li><a href="10-capabilities.html">Capabilities</a></li><li><a href="12-modules.html">Modules and packages</a></li><li><a href="13-compile-time.html">Compile-time code and attributes</a></li><li><a href="17-contracts.html">Contracts</a></li><li><a href="19-system-layer.html">The system layer</a></li><li><a href="20-life-of-a-value.html">Memory: the life of a value</a></li><li><a href="21-numbers-and-operators.html" aria-current=page>Literals, numbers and operators</a></li><li><a href="22-built-in-types.html">Built-in types</a></li><li><a href="23-generics.html">Generics</a></li><li><a href="24-tests.html">Tests</a></li><li><a href="25-calling-c.html">Calling C</a></li><li><a href="26-programs-without-a-system.html">Programs without an operating system</a></li><li><a href="27-grammar.html">Grammar</a></li><li><a href="28-runtime.html">Runtime</a></li><li><a href="29-tool.html">The tool <code>tsootr</code></a></li><li><a href="30-versions.html">Versions</a></li><li><a href="31-layout.html">Layout</a></li></ul><h2>Error codes</h2><ul><li><a href="../errors/index.html">Overview</a></li><li><a href="../errors/00-general.html">General errors</a></li><li><a href="../errors/01-names.html">Errors about names</a></li><li><a href="../errors/02-expressions.html">Errors about types, expressions and patterns</a></li><li><a href="../errors/03-memory.html">Errors about memory</a></li><li><a href="../errors/04-functions.html">Errors about functions</a></li><li><a href="../errors/06-traits.html">Errors about traits and generics</a></li><li><a href="../errors/07-errors.html">Errors about failing functions</a></li><li><a href="../errors/09-tasks.html">Errors about tasks</a></li><li><a href="../errors/10-capabilities.html">Errors about capabilities</a></li><li><a href="../errors/12-modules.html">Errors about modules and packages</a></li><li><a href="../errors/13-compile-time.html">Errors about compile-time code and attributes</a></li><li><a href="../errors/14-formats.html">Errors about texts of a format</a></li><li><a href="../errors/17-contracts.html">Errors about contracts</a></li><li><a href="../errors/19-system-layer.html">Errors about system code and calls of C</a></li></ul></nav></div>
-<main id="main" class="text"><p class="intro">What a literal is, how numbers are converted and computed, and what each operator does. The <a href="../operators.html">reference</a> explains these rules with examples and tables. The number types and their sizes are in <a href="22-built-in-types.html">built-in types</a>.</p><h2 id="literals">Literals</h2>
-<h3 id="r2101-a-whole-number-takes-its-type-from-the-context">R2101 A whole number takes its type from the context</h3>
-<p>An integer literal takes any integer type that the context expects. It is an <code>Int</code> when the context expects none.</p>
-<h3 id="r2102-a-number-with-a-fraction-takes-its-type-from-the-context">R2102 A number with a fraction takes its type from the context</h3>
-<p>A float literal takes any float type that the context expects. It is a <code>Float</code> when the context expects none.</p>
-<h3 id="r2103-a-whole-number-never-becomes-a-float">R2103 A whole number never becomes a float</h3>
-<p>Where a <code>Float</code> is expected, <code>3</code> is an error and <code>3.0</code> is right.</p>
-<ul>
-<li>Error: E0201</li>
-</ul>
-<h3 id="r2104-literals-of-decimal-and-bigint">R2104 Literals of <code>Decimal</code> and <code>BigInt</code></h3>
-<p>A literal takes these types from the context, too.</p>
-<ul>
-<li>Planned: they come with <a href="../../std/math.html">std/math</a>. The core of the language has none.</li>
-</ul>
-<h3 id="r2105-a-literal-fits-its-type">R2105 A literal fits its type</h3>
-<p>A literal that is too large or too small for its type is an error.</p>
-<ul>
-<li>Error: E0219</li>
-</ul>
-<h3 id="r2106-a-minus-sign-belongs-to-the-literal-after-it">R2106 A minus sign belongs to the literal after it</h3>
-<p>So <code>-128</code> is an <code>Int8</code>.</p>
-<h3 id="r2107-the-argument-of-a-conversion-has-no-context">R2107 The argument of a conversion has no context</h3>
-<p>In <code>UInt(18446744073709551615)</code>, the literal is an <code>Int</code>, and too large for it. <code>val n: UInt = 18446744073709551615;</code> is right.</p>
-<ul>
-<li>Error: E0219</li>
-</ul>
-<h3 id="r2108-a-literal-becomes-a-type-that-is-made-from-it">R2108 A literal becomes a type that is made from it</h3>
-<p>Where a type <code>T</code> is expected that implements <code>From</code> for the type of the literal, the literal becomes a <code>T</code>: <code>val p: Path = &quot;a.txt&quot;;</code> means <code>Path.from(&quot;a.txt&quot;)</code>. This holds for literals of numbers (also after <code>-</code>), strings (also with interpolation), byte strings, characters, bytes, <code>Bool</code>, <code>Duration</code>, lists and maps.</p>
-<h3 id="r2109-a-literal-becomes-the-type-inside-an-option">R2109 A literal becomes the type inside an <code>Option</code></h3>
-<p>Where an <code>Option&lt;T&gt;</code> is expected, a literal can become a <code>T</code> by R2108.</p>
-<h3 id="r2110-the-items-of-a-list-or-a-map-convert-by-the-same-rule">R2110 The items of a list or a map convert by the same rule</h3>
-<p>They take the types that the <code>From</code> of the expected type needs: <code>[&quot;id&quot;: 7]</code> can be a <code>Json</code> when <code>Json</code> implements <code>From&lt;Map&lt;Str, Json&gt;&gt;</code> and <code>From&lt;Int&gt;</code>.</p>
-<h3 id="r2111-fromint-and-fromfloat-come-first">R2111 <code>From&lt;Int&gt;</code> and <code>From&lt;Float&gt;</code> come first</h3>
-<p>A number uses <code>From&lt;Int&gt;</code> or <code>From&lt;Float&gt;</code> when the type has it, and otherwise its only <code>From</code> of another integer or float type.</p>
-<h3 id="r2112-a-literal-needs-one-way-to-convert">R2112 A literal needs one way to convert</h3>
-<p>When several types remain possible, for a number, a list or a map, it is an error.</p>
-<ul>
-<li>Error: E0601</li>
-</ul>
-<h3 id="r2113-only-a-literal-converts-by-itself">R2113 Only a literal converts by itself</h3>
-<p>A variable or a call of type <code>Str</code> needs <code>Path.from(name)</code>.</p>
-<ul>
-<li>Error: E0201</li>
-</ul>
-<h3 id="r2114-a-literal-in-a-pattern-never-converts">R2114 A literal in a pattern never converts</h3>
-<ul>
-<li>Error: E0201</li>
-</ul>
-<h2 id="conversions">Conversions</h2>
-<h3 id="r2115-no-number-is-converted-implicitly">R2115 No number is converted implicitly</h3>
-<ul>
-<li>Error: E0201</li>
-</ul>
-<h3 id="r2116-tx-converts-a-number-or-panics">R2116 <code>T(x)</code> converts a number or panics</h3>
-<p><code>T(x)</code> gives the number <code>x</code> as a <code>T</code>. It panics when the value doesn't fit.</p>
-<h3 id="r2117-ttry_fromx-converts-a-number-or-gives-none">R2117 <code>T.try_from(x)</code> converts a number or gives <code>none</code></h3>
-<p>It gives an <code>Option&lt;T&gt;</code>, which is <code>none</code> when the value doesn't fit.</p>
-<h3 id="r2118-tx-and-ttry_fromx-drop-the-fraction-of-a-float">R2118 <code>T(x)</code> and <code>T.try_from(x)</code> drop the fraction of a float</h3>
-<h3 id="r2119-truncate-keeps-the-lowest-bits-of-an-integer">R2119 <code>truncate</code> keeps the lowest bits of an integer</h3>
-<p><code>x.truncate&lt;T&gt;()</code> always gives a number. From an integer to a smaller integer type, the lowest bits stay: <code>300.truncate&lt;UInt8&gt;()</code> is <code>44</code>.</p>
-<h3 id="r2120-truncate-gives-the-nearest-number-for-a-float">R2120 <code>truncate</code> gives the nearest number for a float</h3>
-<p>From a float to an integer type, a value outside the type gives the smallest or the largest one, and <code>NaN</code> gives <code>0</code>.</p>
-<h3 id="r2121-every-number-fits-a-float-type">R2121 Every number fits a float type</h3>
-<p>It is rounded. So a conversion to a float type never panics and never gives <code>none</code>.</p>
-<h3 id="r2122-only-number-types-convert-this-way">R2122 Only number types convert this way</h3>
-<p><code>T(x)</code>, <code>T.try_from(x)</code> and <code>x.truncate&lt;T&gt;()</code> convert between number types, and no others.</p>
-<ul>
-<li>Error: E0604</li>
-</ul>
-<h2 id="arithmetic">Arithmetic</h2>
-<h3 id="r2123-integer-overflow-panics">R2123 Integer overflow panics</h3>
-<p>This holds in every build mode.</p>
-<ul>
-<li>Except: R2124</li>
-<li>Why: a wrong number that goes on unnoticed is worse than a program that stops, and a test build that differs from the release build hides mistakes.</li>
-</ul>
-<h3 id="r2124----and--wrap-around">R2124 <code>+%</code>, <code>-%</code> and <code>*%</code> wrap around</h3>
-<h3 id="r2125-division-of-an-integer-by-zero-panics">R2125 Division of an integer by zero panics</h3>
-<p>This holds for <code>/</code> and for <code>%</code>.</p>
-<h3 id="r2126--on-integers-rounds-toward-zero">R2126 <code>/</code> on integers rounds toward zero</h3>
-<h3 id="r2127-the-sign-of--follows-the-dividend">R2127 The sign of <code>%</code> follows the dividend</h3>
-<p><code>-7 % 2</code> is <code>-1</code>, and <code>7 % -2</code> is <code>1</code>.</p>
-<h3 id="r2128-int-and-duration-arent-added">R2128 <code>Int</code> and <code>Duration</code> aren't added</h3>
-<p>They don't combine with <code>+</code> or <code>-</code>.</p>
-<ul>
-<li>Error: E0201</li>
-<li>Why: a number doesn't say its unit.</li>
-</ul>
-<h3 id="r2129-an-integer-times-a-duration-scales-it">R2129 An integer times a <code>Duration</code> scales it</h3>
-<h3 id="r2161-what-can-be-computed-with-a-duration">R2161 What can be computed with a <code>Duration</code></h3>
-<div class="tw"><table><thead>
+<header class="bar g" style="background:#63bcda"><a class="brand" href="../../index.html"><svg class="word" viewBox="281 863 684 127" role="img" aria-label="Tsootr" fill="currentColor" fill-rule="evenodd"><path d="M281 865.3H421.1L403.5 886.9H359.5V988.7H331.9V886.9H281Z"/><path d="M508.4 891.4H437C421 891.4 404.9 900 404.9 921C404.9 937 415 946.3 434 948.6L470 953.2C478 954.2 482 956.5 482 961C482 966 478 968.8 470 968.8H405.2V988.7H474C492 988.7 512.1 979 512.1 961C512.1 946.5 497 937.6 484 935.9L443 930.4C436 929.4 432.9 926 432.9 921C432.9 915 437 911 446 911H498.1Z"/><path d="M558.6 889.9H608.3a36 36 0 0 1 36 36V952.9a36 36 0 0 1-36 36H558.6a36 36 0 0 1-36-36V925.9a36 36 0 0 1 36-36ZM565.9 910.7a16 16 0 0 0-16 16V952.9a16 16 0 0 0 16 16H601.5a16 16 0 0 0 16-16V926.7a16 16 0 0 0-16-16Z"/><path d="M695.4 889.9H745.1a36 36 0 0 1 36 36V952.9a36 36 0 0 1-36 36H695.4a36 36 0 0 1-36-36V925.9a36 36 0 0 1 36-36ZM702.7 910.7a16 16 0 0 0-16 16V952.9a16 16 0 0 0 16 16H738.3a16 16 0 0 0 16-16V926.7a16 16 0 0 0-16-16Z"/><path d="M803.1 863.7H830.8V890.4H876V911H830.8V952.5a16 16 0 0 0 16 16H876V988.7H837.1a34 34 0 0 1-34-34Z"/><path d="M964.2 889.9V910.7H937.5a16 16 0 0 0-16 16V988.7H893.9V925.9a36 36 0 0 1 36-36Z"/></svg></a><nav aria-label="Main"><a href="../../book/index.html">Book</a><a href="../index.html" class=in>Reference</a><a href="../../std/index.html">Standard library</a><a href="../../examples/index.html">Examples</a><a href="https://github.com/tsootr/">GitHub</a></nav></header><div class="title" style="background:#63bcda"><div class="g"><a class="up" href="../index.html">Reference</a><h1>Numbers and operators</h1></div><svg preserveAspectRatio="xMidYMid slice" viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" fill="#f3d559"/><path d="M12 18H88V82H12Z" fill="#171310"/><path d="M12 18H88V32H12Z" fill="#fff"/><path d="M25 44L39 56L25 68M47 69H69" stroke="#f3d559" stroke-width="8" fill="none"/></svg></div>
+<div class="doc"><div class="side"><button class="menu" aria-expanded="false" aria-controls="side">All of reference</button><nav id="side" aria-label="Reference"><h2>Rules</h2><ul><li><a href="01-names.html">Names</a></li><li><a href="02-expressions.html">Expressions</a></li><li><a href="03-memory.html">Memory</a></li><li><a href="04-functions.html">Functions</a></li><li><a href="05-types.html">Types</a></li><li><a href="06-traits.html">Traits</a></li><li><a href="07-errors.html">Errors</a></li><li><a href="09-tasks.html">Tasks</a></li><li><a href="10-capabilities.html">Capabilities</a></li><li><a href="12-modules.html">Modules</a></li><li><a href="13-compile-time.html">Compile time</a></li><li><a href="17-contracts.html">Contracts</a></li><li><a href="19-system-layer.html">System layer</a></li><li><a href="20-life-of-a-value.html">Life of a value</a></li><li><a href="21-numbers-and-operators.html" aria-current=page>Numbers and operators</a></li><li><a href="22-built-in-types.html">Built-in types</a></li><li><a href="23-generics.html">Generics</a></li><li><a href="24-tests.html">Tests</a></li><li><a href="25-calling-c.html">Calling C</a></li><li><a href="26-programs-without-a-system.html">Programs without a system</a></li><li><a href="27-grammar.html">Grammar</a></li><li><a href="28-runtime.html">Runtime</a></li><li><a href="29-tool.html">The tool</a></li><li><a href="30-versions.html">Versions</a></li><li><a href="31-layout.html">Layout</a></li></ul><h2>Other numbers</h2><ul><li><a href="../index.html">Reference</a></li><li><a href="../errors/index.html">Errors</a></li><li><a href="../optimizations/index.html">Optimisations</a></li></ul></nav></div>
+<main id="main" class="text"><p>What a literal is, how numbers are converted and computed, and what each operator does. The <a href="../index.html#numbers-and-operators">reference</a> explains these rules with examples and tables. The number types and their sizes are in <a href="index.html#built-in-types">built-in types</a>.</p>
+<h2 id="literals">Literals</h2><a id="r2101"></a><h3 id="r2101-a-whole-number-takes-its-type-from-the-context"><a href="R2101.html">R2101 A whole number takes its type from the context</a></h3><p>An integer literal takes any integer type that the context expects. It is an <code>Int</code> when the context expects none.</p>
+<a id="r2102"></a><h3 id="r2102-a-number-with-a-fraction-takes-its-type-from-the-context"><a href="R2102.html">R2102 A number with a fraction takes its type from the context</a></h3><p>A float literal takes any float type that the context expects. It is a <code>Float</code> when the context expects none.</p>
+<a id="r2103"></a><h3 id="r2103-a-whole-number-never-becomes-a-float"><a href="R2103.html">R2103 A whole number never becomes a float</a></h3><p>Where a <code>Float</code> is expected, <code>3</code> is an error and <code>3.0</code> is right.</p>
+<a id="r2104"></a><h3 id="r2104-literals-of-decimal-and-bigint"><a href="R2104.html">R2104 Literals of <code>Decimal</code> and <code>BigInt</code></a></h3><p>A literal takes these types from the context, too.</p>
+<a id="r2105"></a><h3 id="r2105-a-literal-fits-its-type"><a href="R2105.html">R2105 A literal fits its type</a></h3><p>A literal that is too large or too small for its type is an error.</p>
+<a id="r2106"></a><h3 id="r2106-a-minus-sign-belongs-to-the-literal-after-it"><a href="R2106.html">R2106 A minus sign belongs to the literal after it</a></h3><p>So <code>-128</code> is an <code>Int8</code>.</p>
+<a id="r2107"></a><h3 id="r2107-the-argument-of-a-conversion-has-no-context"><a href="R2107.html">R2107 The argument of a conversion has no context</a></h3><p>In <code>UInt(18446744073709551615)</code>, the literal is an <code>Int</code>, and too large for it. <code>val n: UInt = 18446744073709551615;</code> is right.</p>
+<a id="r2108"></a><h3 id="r2108-a-literal-becomes-a-type-that-is-made-from-it"><a href="R2108.html">R2108 A literal becomes a type that is made from it</a></h3><p>Where a type <code>T</code> is expected that implements <code>From</code> for the type of the literal, the literal becomes a <code>T</code>: <code>val p: Path = &quot;a.txt&quot;;</code> means <code>Path.from(&quot;a.txt&quot;)</code>. This holds for literals of numbers (also after <code>-</code>), strings (also with interpolation), byte strings, characters, bytes, <code>Bool</code>, <code>Duration</code>, lists and maps.</p>
+<a id="r2109"></a><h3 id="r2109-a-literal-becomes-the-type-inside-an-option"><a href="R2109.html">R2109 A literal becomes the type inside an <code>Option</code></a></h3><p>Where an <code>Option&lt;T&gt;</code> is expected, a literal can become a <code>T</code> by <a href="R2108.html">R2108</a>.</p>
+<a id="r2110"></a><h3 id="r2110-the-items-of-a-list-or-a-map-convert-by-the-same-rule"><a href="R2110.html">R2110 The items of a list or a map convert by the same rule</a></h3><p>They take the types that the <code>From</code> of the expected type needs: <code>[&quot;id&quot;: 7]</code> can be a <code>Json</code> when <code>Json</code> implements <code>From&lt;Map&lt;Str, Json&gt;&gt;</code> and <code>From&lt;Int&gt;</code>.</p>
+<a id="r2111"></a><h3 id="r2111-fromint-and-fromfloat-come-first"><a href="R2111.html">R2111 <code>From&lt;Int&gt;</code> and <code>From&lt;Float&gt;</code> come first</a></h3><p>A number uses <code>From&lt;Int&gt;</code> or <code>From&lt;Float&gt;</code> when the type has it, and otherwise its only <code>From</code> of another integer or float type.</p>
+<a id="r2112"></a><h3 id="r2112-a-literal-needs-one-way-to-convert"><a href="R2112.html">R2112 A literal needs one way to convert</a></h3><p>When several types remain possible, for a number, a list or a map, it is an error.</p>
+<a id="r2113"></a><h3 id="r2113-only-a-literal-converts-by-itself"><a href="R2113.html">R2113 Only a literal converts by itself</a></h3><p>A variable or a call of type <code>Str</code> needs <code>Path.from(name)</code>.</p>
+<a id="r2114"></a><h3 id="r2114-a-literal-in-a-pattern-never-converts"><a href="R2114.html">R2114 A literal in a pattern never converts</a></h3><p>A literal in a pattern never converts.</p>
+<h2 id="conversions">Conversions</h2><a id="r2115"></a><h3 id="r2115-no-number-is-converted-implicitly"><a href="R2115.html">R2115 No number is converted implicitly</a></h3><p>No number is converted implicitly.</p>
+<a id="r2116"></a><h3 id="r2116-tx-converts-a-number-or-panics"><a href="R2116.html">R2116 <code>T(x)</code> converts a number or panics</a></h3><p><code>T(x)</code> gives the number <code>x</code> as a <code>T</code>. It panics when the value doesn't fit.</p>
+<a id="r2117"></a><h3 id="r2117-ttry_fromx-converts-a-number-or-gives-none"><a href="R2117.html">R2117 <code>T.try_from(x)</code> converts a number or gives <code>none</code></a></h3><p>It gives an <code>Option&lt;T&gt;</code>, which is <code>none</code> when the value doesn't fit.</p>
+<a id="r2118"></a><h3 id="r2118-tx-and-ttry_fromx-drop-the-fraction-of-a-float"><a href="R2118.html">R2118 <code>T(x)</code> and <code>T.try_from(x)</code> drop the fraction of a float</a></h3><p><code>T(x)</code> and <code>T.try_from(x)</code> drop the fraction of a float.</p>
+<a id="r2119"></a><h3 id="r2119-truncate-keeps-the-lowest-bits-of-an-integer"><a href="R2119.html">R2119 <code>truncate</code> keeps the lowest bits of an integer</a></h3><p><code>x.truncate&lt;T&gt;()</code> always gives a number. From an integer to a smaller integer type, the lowest bits stay: <code>300.truncate&lt;UInt8&gt;()</code> is <code>44</code>.</p>
+<a id="r2120"></a><h3 id="r2120-truncate-gives-the-nearest-number-for-a-float"><a href="R2120.html">R2120 <code>truncate</code> gives the nearest number for a float</a></h3><p>From a float to an integer type, a value outside the type gives the smallest or the largest one, and <code>NaN</code> gives <code>0</code>.</p>
+<a id="r2121"></a><h3 id="r2121-every-number-fits-a-float-type"><a href="R2121.html">R2121 Every number fits a float type</a></h3><p>It is rounded. So a conversion to a float type never panics and never gives <code>none</code>.</p>
+<a id="r2122"></a><h3 id="r2122-only-number-types-convert-this-way"><a href="R2122.html">R2122 Only number types convert this way</a></h3><p><code>T(x)</code>, <code>T.try_from(x)</code> and <code>x.truncate&lt;T&gt;()</code> convert between number types, and no others.</p>
+<h2 id="arithmetic">Arithmetic</h2><a id="r2123"></a><h3 id="r2123-integer-overflow-panics"><a href="R2123.html">R2123 Integer overflow panics</a></h3><p>This holds in every build mode.</p>
+<a id="r2124"></a><h3 id="r2124----and--wrap-around"><a href="R2124.html">R2124 <code>+%</code>, <code>-%</code> and <code>*%</code> wrap around</a></h3><p><code>+%</code>, <code>-%</code> and <code>*%</code> wrap around.</p>
+<a id="r2125"></a><h3 id="r2125-division-of-an-integer-by-zero-panics"><a href="R2125.html">R2125 Division of an integer by zero panics</a></h3><p>This holds for <code>/</code> and for <code>%</code>.</p>
+<a id="r2126"></a><h3 id="r2126--on-integers-rounds-toward-zero"><a href="R2126.html">R2126 <code>/</code> on integers rounds toward zero</a></h3><p><code>/</code> on integers rounds toward zero.</p>
+<a id="r2127"></a><h3 id="r2127-the-sign-of--follows-the-dividend"><a href="R2127.html">R2127 The sign of <code>%</code> follows the dividend</a></h3><p><code>-7 % 2</code> is <code>-1</code>, and <code>7 % -2</code> is <code>1</code>.</p>
+<a id="r2128"></a><h3 id="r2128-int-and-duration-arent-added"><a href="R2128.html">R2128 <code>Int</code> and <code>Duration</code> aren't added</a></h3><p>They don't combine with <code>+</code> or <code>-</code>.</p>
+<a id="r2129"></a><h3 id="r2129-an-integer-times-a-duration-scales-it"><a href="R2129.html">R2129 An integer times a <code>Duration</code> scales it</a></h3><p>An integer times a <code>Duration</code> scales it.</p>
+<a id="r2161"></a><h3 id="r2161-what-can-be-computed-with-a-duration"><a href="R2161.html">R2161 What can be computed with a <code>Duration</code></a></h3><div class="tw"><table><thead>
 <tr>
 <th>Expression</th>
 <th>Type</th>
@@ -125,37 +64,14 @@
 <td><code>Duration</code></td>
 </tr>
 </tbody>
-</table></div><p>On the left of <code>*</code>, only an integer can stand before a <code>Duration</code> (R2129).</p>
-<ul>
-<li>Error: E0201</li>
-</ul>
-<h3 id="r2130-float-follows-ieee-754">R2130 <code>Float</code> follows IEEE 754</h3>
-<p>So <code>NaN</code> isn't equal to itself, and a division by zero gives an infinity or <code>NaN</code>.</p>
-<h3 id="r2131-a-comparison-with-nan-is-false">R2131 A comparison with <code>NaN</code> is false</h3>
-<p><code>&lt;</code>, <code>&lt;=</code>, <code>&gt;</code> and <code>&gt;=</code> are false when one side is <code>NaN</code>.</p>
-<ul>
-<li>Except: R2132</li>
-</ul>
-<h3 id="r2132-in-generic-code-nan-comes-after-every-number">R2132 In generic code, <code>NaN</code> comes after every number</h3>
-<p>Where an operator uses <code>Ord</code>, <code>NaN</code> comes after every number and equals itself.</p>
-<ul>
-<li>Why: sorting needs an order in which every value has a place.</li>
-</ul>
-<h3 id="r2133-total_cmp-orders-every-float">R2133 <code>total_cmp</code> orders every float</h3>
-<p><code>a.total_cmp(b)</code> also tells <code>-0.0</code> from <code>0.0</code>.</p>
-<h3 id="r2134-a-float-cant-be-a-key">R2134 A float can't be a key</h3>
-<p><code>Float</code> and <code>Float32</code> don't implement <code>Hash</code>, so they can't be the key of a map.</p>
-<ul>
-<li>Error: E0604</li>
-</ul>
-<h3 id="r2135-decimal-has-no-">R2135 <code>Decimal</code> has no <code>/</code></h3>
-<p>It has <code>+</code>, <code>-</code> and <code>*</code>. A division states its scale and rounding: <code>a.div(b, scale: 2)</code>.</p>
-<ul>
-<li>Planned: with <a href="../../std/math.html#decimal">std/math</a>.</li>
-</ul>
-<h2 id="precedence">Precedence</h2>
-<h3 id="r2136-the-precedence-of-the-operators">R2136 The precedence of the operators</h3>
-<p>From the operators that bind most tightly to those that bind least:</p>
+</table></div><p>On the left of <code>*</code>, only an integer can stand before a <code>Duration</code> (<a href="R2129.html">R2129</a>).</p>
+<a id="r2130"></a><h3 id="r2130-float-follows-ieee-754"><a href="R2130.html">R2130 <code>Float</code> follows IEEE 754</a></h3><p>So <code>NaN</code> isn't equal to itself, and a division by zero gives an infinity or <code>NaN</code>.</p>
+<a id="r2131"></a><h3 id="r2131-a-comparison-with-nan-is-false"><a href="R2131.html">R2131 A comparison with <code>NaN</code> is false</a></h3><p><code>&lt;</code>, <code>&lt;=</code>, <code>&gt;</code> and <code>&gt;=</code> are false when one side is <code>NaN</code>.</p>
+<a id="r2132"></a><h3 id="r2132-in-generic-code-nan-comes-after-every-number"><a href="R2132.html">R2132 In generic code, <code>NaN</code> comes after every number</a></h3><p>Where an operator uses <code>Ord</code>, <code>NaN</code> comes after every number and equals itself.</p>
+<a id="r2133"></a><h3 id="r2133-total_cmp-orders-every-float"><a href="R2133.html">R2133 <code>total_cmp</code> orders every float</a></h3><p><code>a.total_cmp(b)</code> also tells <code>-0.0</code> from <code>0.0</code>.</p>
+<a id="r2134"></a><h3 id="r2134-a-float-cant-be-a-key"><a href="R2134.html">R2134 A float can't be a key</a></h3><p><code>Float</code> and <code>Float32</code> don't implement <code>Hash</code>, so they can't be the key of a map.</p>
+<a id="r2135"></a><h3 id="r2135-decimal-has-no-"><a href="R2135.html">R2135 <code>Decimal</code> has no <code>/</code></a></h3><p>It has <code>+</code>, <code>-</code> and <code>*</code>. A division states its scale and rounding: <code>a.div(b, scale: 2)</code>.</p>
+<h2 id="precedence">Precedence</h2><a id="r2136"></a><h3 id="r2136-the-precedence-of-the-operators"><a href="R2136.html">R2136 The precedence of the operators</a></h3><p>From the operators that bind most tightly to those that bind least:</p>
 <div class="tw"><table><thead>
 <tr>
 <th>Level</th>
@@ -241,104 +157,31 @@
 </tr>
 </tbody>
 </table></div><p>So <code>flags &amp; MASK != 0</code> means <code>(flags &amp; MASK) != 0</code>, <code>1 &lt;&lt; n + 1</code> means <code>1 &lt;&lt; (n + 1)</code>, and <code>!a == b</code> means <code>(!a) == b</code>.</p>
-<ul>
-<li>Why: in C, <code>flags &amp; MASK != 0</code> compares first, which is a well-known source of mistakes.</li>
-</ul>
-<h3 id="r2137-operators-without-associativity-dont-chain">R2137 Operators without associativity don't chain</h3>
-<p><code>a &lt; b &lt; c</code>, <code>a == b == c</code> and <code>a == b is c</code> are errors. Write <code>lo &lt;= x &amp;&amp; x &lt;= hi</code>, or <code>x in lo..=hi</code>.</p>
-<ul>
-<li>Error: E0002</li>
-</ul>
-<h3 id="r2138-the-place-of-a-symbol-decides-its-meaning">R2138 The place of a symbol decides its meaning</h3>
-<p>Where a symbol has two meanings, types and spaces play no part in the choice.</p>
-<h3 id="r2139--between-two-operands-is-bitwise-and">R2139 <code>&amp;</code> between two operands is bitwise AND</h3>
-<p>Before an operand, it is the mark of R0343.</p>
-<h3 id="r2140--in-a-pattern-separates-alternatives">R2140 <code>|</code> in a pattern separates alternatives</h3>
-<p>After <code>is</code>, <code>|</code> belongs to the pattern: <code>x is 1 | 2</code> tests for both values.</p>
-<h3 id="r2141--ends-a-pattern">R2141 <code>||</code> ends a pattern</h3>
-<p><code>x is 1 | 2 || done</code> means <code>(x is 1 | 2) || done</code>.</p>
-<h3 id="r2142--in-type-arguments-closes-two-lists">R2142 <code>&gt;&gt;</code> in type arguments closes two lists</h3>
-<p><code>List&lt;List&lt;Int&gt;&gt;</code> needs no space. Everywhere else, <code>&gt;&gt;</code> is a shift.</p>
-<h3 id="r2143--in-an-import-names-the-current-package">R2143 <code>~</code> in an import names the current package</h3>
-<p>At the start of the path of an import, <code>~</code> stands for the current package: <code>import ~/users;</code>. In an expression, it is bitwise NOT.</p>
-<h2 id="logical-operators">Logical operators</h2>
-<h3 id="r2144---and--work-on-bool">R2144 <code>!</code>, <code>&amp;&amp;</code> and <code>||</code> work on <code>Bool</code></h3>
-<p>The operands and the result have the type <code>Bool</code>. No other type is accepted in its place.</p>
-<ul>
-<li>Error: E0201</li>
-<li>See: R0206</li>
-</ul>
-<h3 id="r2145-there-is-no--and-no-">R2145 There is no <code>&amp;&amp;=</code> and no <code>||=</code></h3>
-<ul>
-<li>Error: E0002</li>
-</ul>
-<h3 id="r2146-and-or-and-not-arent-operators">R2146 <code>and</code>, <code>or</code> and <code>not</code> aren't operators</h3>
-<p>Written as one, they are an error that gives the symbol to use. They are ordinary names elsewhere, as in <code>opt.or(other)</code>.</p>
-<ul>
-<li>Error: E0001</li>
-</ul>
-<h2 id="bitwise-operators">Bitwise operators</h2>
-<h3 id="r2147-the-bitwise-operators-work-on-integers">R2147 The bitwise operators work on integers</h3>
-<p><code>~</code>, <code>&amp;</code>, <code>|</code>, <code>^</code>, <code>&lt;&lt;</code> and <code>&gt;&gt;</code> accept no other type, and so no <code>Bool</code>.</p>
-<ul>
-<li>Error: E0201</li>
-<li>Why: <code>&amp;</code> written for <code>&amp;&amp;</code> is then always an error, and never a different program.</li>
-</ul>
-<h3 id="r2148---and--need-two-operands-of-one-type">R2148 <code>&amp;</code>, <code>|</code> and <code>^</code> need two operands of one type</h3>
-<p>This is also the type of the result.</p>
-<ul>
-<li>Error: E0201</li>
-</ul>
-<h3 id="r2149-a-shift-is-by-an-int">R2149 A shift is by an <code>Int</code></h3>
-<p>The right operand of <code>&lt;&lt;</code> and <code>&gt;&gt;</code> is an <code>Int</code>, whatever the type of the left one is. The result has the type of the left one.</p>
-<ul>
-<li>Error: E0201</li>
-</ul>
-<h3 id="r2150-a-shift-by-too-many-bits-panics">R2150 A shift by too many bits panics</h3>
-<p>So does a shift by a negative number. Too many are at least as many bits as the type has.</p>
-<ul>
-<li>Why: processors disagree about the result, so it is treated as a mistake, like an overflow.</li>
-</ul>
-<h3 id="r2151-the-bits-that-a-shift-moves-out-are-lost">R2151 The bits that a shift moves out are lost</h3>
-<p>This isn't an overflow: for a <code>UInt8</code>, <code>0b1100_0001 &lt;&lt; 1</code> is <code>0b1000_0010</code>.</p>
-<h3 id="r2152-what-a-shift-fills-in">R2152 What a shift fills in</h3>
-<p><code>&lt;&lt;</code> fills with zeros. <code>&gt;&gt;</code> fills with zeros for an unsigned type, and with copies of the sign bit for a signed one: <code>-8 &gt;&gt; 1</code> is <code>-4</code>.</p>
-<h3 id="r2153-other-operations-on-bits-are-methods">R2153 Other operations on bits are methods</h3>
-<p><code>rotate_left</code>, <code>count_ones</code> and the others are in <a href="../../std/math.html#bits-and-bytes">std/math</a>.</p>
-<h2 id="assignment">Assignment</h2>
-<h3 id="r2154-an-assignment-has-no-value">R2154 An assignment has no value</h3>
-<p>It is a statement, so <code>if x = 5 { … }</code> is an error.</p>
-<ul>
-<li>Error: E0002</li>
-</ul>
-<h3 id="r2155-x-op-e-means-x--x-op-e">R2155 <code>x op= e</code> means <code>x = x op e</code></h3>
-<p>The place <code>x</code> is evaluated only once. The operators are <code>+=</code> <code>-=</code> <code>*=</code> <code>/=</code> <code>%=</code> <code>+%=</code> <code>-%=</code> <code>*%=</code> <code>&amp;=</code> <code>|=</code> <code>^=</code> <code>&lt;&lt;=</code> <code>&gt;&gt;=</code>.</p>
-<ul>
-<li>See: R0208</li>
-</ul>
-<h3 id="r2156-there-is-no--and-no---">R2156 There is no <code>++</code> and no <code>--</code></h3>
-<ul>
-<li>Error: E0002</li>
-</ul>
-<h2 id="operators-for-other-types">Operators for other types</h2>
-<h3 id="r2157-a-type-gets-an-operator-by-implementing-its-trait">R2157 A type gets an operator by implementing its trait</h3>
-<p>This holds for <code>+ - * / %</code>, <code>-</code> before an operand, <code>==</code>, the comparisons, <code>[]</code> and <code>in</code>. The traits are listed in <a href="22-built-in-types.html#core-traits">built-in types</a>.</p>
-<ul>
-<li>Error: E0604</li>
-</ul>
-<h3 id="r2158--comes-with-eq">R2158 <code>!=</code> comes with <code>Eq</code></h3>
-<p>It is the opposite of <code>==</code>, and can't be implemented by itself.</p>
-<ul>
-<li>Error: E0605</li>
-</ul>
-<h3 id="r2159-the-comparisons-come-with-ord">R2159 The comparisons come with <code>Ord</code></h3>
-<p><code>&lt;</code>, <code>&lt;=</code>, <code>&gt;</code> and <code>&gt;=</code> use the <code>cmp</code> of the type.</p>
-<h3 id="r2160-no-other-operator-can-be-implemented">R2160 No other operator can be implemented</h3>
-<p>The logical and the bitwise operators work only on the types of R2144 and R2147.</p>
-<ul>
-<li>Error: E0201</li>
-</ul>
-<p class="edit"><a href="https://github.com/tsootr/lang/blob/main/docs/rules/21-numbers-and-operators.md">See this page on GitHub</a></p><nav class="step" aria-label="Previous and next"><a href="20-life-of-a-value.html"><span>Previous</span>Memory: the life of a value</a><a class="nx" href="22-built-in-types.html" style="background:#63bcda"><span>Next</span>Built-in types</a></nav></main>
+<a id="r2137"></a><h3 id="r2137-operators-without-associativity-dont-chain"><a href="R2137.html">R2137 Operators without associativity don't chain</a></h3><p><code>a &lt; b &lt; c</code>, <code>a == b == c</code> and <code>a == b is c</code> are errors. Write <code>lo &lt;= x &amp;&amp; x &lt;= hi</code>, or <code>x in lo..=hi</code>.</p>
+<a id="r2138"></a><h3 id="r2138-the-place-of-a-symbol-decides-its-meaning"><a href="R2138.html">R2138 The place of a symbol decides its meaning</a></h3><p>Where a symbol has two meanings, types and spaces play no part in the choice.</p>
+<a id="r2139"></a><h3 id="r2139--between-two-operands-is-bitwise-and"><a href="R2139.html">R2139 <code>&amp;</code> between two operands is bitwise AND</a></h3><p>Before an operand, it is the mark of <a href="R0343.html">R0343</a>.</p>
+<a id="r2140"></a><h3 id="r2140--in-a-pattern-separates-alternatives"><a href="R2140.html">R2140 <code>|</code> in a pattern separates alternatives</a></h3><p>After <code>is</code>, <code>|</code> belongs to the pattern: <code>x is 1 | 2</code> tests for both values.</p>
+<a id="r2141"></a><h3 id="r2141--ends-a-pattern"><a href="R2141.html">R2141 <code>||</code> ends a pattern</a></h3><p><code>x is 1 | 2 || done</code> means <code>(x is 1 | 2) || done</code>.</p>
+<a id="r2142"></a><h3 id="r2142--in-type-arguments-closes-two-lists"><a href="R2142.html">R2142 <code>&gt;&gt;</code> in type arguments closes two lists</a></h3><p><code>List&lt;List&lt;Int&gt;&gt;</code> needs no space. Everywhere else, <code>&gt;&gt;</code> is a shift.</p>
+<a id="r2143"></a><h3 id="r2143--in-an-import-names-the-current-package"><a href="R2143.html">R2143 <code>~</code> in an import names the current package</a></h3><p>At the start of the path of an import, <code>~</code> stands for the current package: <code>import ~/users;</code>. In an expression, it is bitwise NOT.</p>
+<h2 id="logical-operators">Logical operators</h2><a id="r2144"></a><h3 id="r2144---and--work-on-bool"><a href="R2144.html">R2144 <code>!</code>, <code>&amp;&amp;</code> and <code>||</code> work on <code>Bool</code></a></h3><p>The operands and the result have the type <code>Bool</code>. No other type is accepted in its place.</p>
+<a id="r2145"></a><h3 id="r2145-there-is-no--and-no-"><a href="R2145.html">R2145 There is no <code>&amp;&amp;=</code> and no <code>||=</code></a></h3><p>There is no <code>&amp;&amp;=</code> and no <code>||=</code>.</p>
+<a id="r2146"></a><h3 id="r2146-and-or-and-not-arent-operators"><a href="R2146.html">R2146 <code>and</code>, <code>or</code> and <code>not</code> aren't operators</a></h3><p>Written as one, they are an error that gives the symbol to use. They are ordinary names elsewhere, as in <code>opt.or(other)</code>.</p>
+<h2 id="bitwise-operators">Bitwise operators</h2><a id="r2147"></a><h3 id="r2147-the-bitwise-operators-work-on-integers"><a href="R2147.html">R2147 The bitwise operators work on integers</a></h3><p><code>~</code>, <code>&amp;</code>, <code>|</code>, <code>^</code>, <code>&lt;&lt;</code> and <code>&gt;&gt;</code> accept no other type, and so no <code>Bool</code>.</p>
+<a id="r2148"></a><h3 id="r2148---and--need-two-operands-of-one-type"><a href="R2148.html">R2148 <code>&amp;</code>, <code>|</code> and <code>^</code> need two operands of one type</a></h3><p>This is also the type of the result.</p>
+<a id="r2149"></a><h3 id="r2149-a-shift-is-by-an-int"><a href="R2149.html">R2149 A shift is by an <code>Int</code></a></h3><p>The right operand of <code>&lt;&lt;</code> and <code>&gt;&gt;</code> is an <code>Int</code>, whatever the type of the left one is. The result has the type of the left one.</p>
+<a id="r2150"></a><h3 id="r2150-a-shift-by-too-many-bits-panics"><a href="R2150.html">R2150 A shift by too many bits panics</a></h3><p>So does a shift by a negative number. Too many are at least as many bits as the type has.</p>
+<a id="r2151"></a><h3 id="r2151-the-bits-that-a-shift-moves-out-are-lost"><a href="R2151.html">R2151 The bits that a shift moves out are lost</a></h3><p>This isn't an overflow: for a <code>UInt8</code>, <code>0b1100_0001 &lt;&lt; 1</code> is <code>0b1000_0010</code>.</p>
+<a id="r2152"></a><h3 id="r2152-what-a-shift-fills-in"><a href="R2152.html">R2152 What a shift fills in</a></h3><p><code>&lt;&lt;</code> fills with zeros. <code>&gt;&gt;</code> fills with zeros for an unsigned type, and with copies of the sign bit for a signed one: <code>-8 &gt;&gt; 1</code> is <code>-4</code>.</p>
+<a id="r2153"></a><h3 id="r2153-other-operations-on-bits-are-methods"><a href="R2153.html">R2153 Other operations on bits are methods</a></h3><p><code>rotate_left</code>, <code>count_ones</code> and the others are in <a href="../../std/math.html#bits-and-bytes">std/math</a>.</p>
+<h2 id="assignment">Assignment</h2><a id="r2154"></a><h3 id="r2154-an-assignment-has-no-value"><a href="R2154.html">R2154 An assignment has no value</a></h3><p>It is a statement, so <code>if x = 5 { … }</code> is an error.</p>
+<a id="r2155"></a><h3 id="r2155-x-op-e-means-x--x-op-e"><a href="R2155.html">R2155 <code>x op= e</code> means <code>x = x op e</code></a></h3><p>The place <code>x</code> is evaluated only once. The operators are <code>+=</code> <code>-=</code> <code>*=</code> <code>/=</code> <code>%=</code> <code>+%=</code> <code>-%=</code> <code>*%=</code> <code>&amp;=</code> <code>|=</code> <code>^=</code> <code>&lt;&lt;=</code> <code>&gt;&gt;=</code>.</p>
+<a id="r2156"></a><h3 id="r2156-there-is-no--and-no---"><a href="R2156.html">R2156 There is no <code>++</code> and no <code>--</code></a></h3><p>There is no <code>++</code> and no <code>--</code>.</p>
+<h2 id="operators-for-other-types">Operators for other types</h2><a id="r2157"></a><h3 id="r2157-a-type-gets-an-operator-by-implementing-its-trait"><a href="R2157.html">R2157 A type gets an operator by implementing its trait</a></h3><p>This holds for <code>+ - * / %</code>, <code>-</code> before an operand, <code>==</code>, the comparisons, <code>[]</code> and <code>in</code>. The traits are listed in <a href="index.html#built-in-types--core-traits">built-in types</a>.</p>
+<a id="r2158"></a><h3 id="r2158--comes-with-eq"><a href="R2158.html">R2158 <code>!=</code> comes with <code>Eq</code></a></h3><p>It is the opposite of <code>==</code>, and can't be implemented by itself.</p>
+<a id="r2159"></a><h3 id="r2159-the-comparisons-come-with-ord"><a href="R2159.html">R2159 The comparisons come with <code>Ord</code></a></h3><p><code>&lt;</code>, <code>&lt;=</code>, <code>&gt;</code> and <code>&gt;=</code> use the <code>cmp</code> of the type.</p>
+<a id="r2160"></a><h3 id="r2160-no-other-operator-can-be-implemented"><a href="R2160.html">R2160 No other operator can be implemented</a></h3><p>The logical and the bitwise operators work only on the types of <a href="R2144.html">R2144</a> and <a href="R2147.html">R2147</a>.</p>
+<p class="edit"><a href="https://github.com/tsootr/lang/blob/main/docs/rules/README.md">See this page on GitHub</a></p><nav class="step" aria-label="Previous and next"><a href="20-life-of-a-value.html"><span>Previous</span>Life of a value</a><a class="nx" href="22-built-in-types.html" style="background:#63bcda"><span>Next</span>Built-in types</a></nav></main>
 <aside class="toc"><nav aria-label="On this page"><h2>On this page</h2><ul><li><a href="#literals">Literals</a></li><li><a href="#conversions">Conversions</a></li><li><a href="#arithmetic">Arithmetic</a></li><li><a href="#precedence">Precedence</a></li><li><a href="#logical-operators">Logical operators</a></li><li><a href="#bitwise-operators">Bitwise operators</a></li><li><a href="#assignment">Assignment</a></li><li><a href="#operators-for-other-types">Operators for other types</a></li></ul></nav></aside></div>
 <footer class="g ink"><span>Tsootr is open source under MIT or Apache 2.0, as you choose.</span><a href="https://github.com/tsootr/" aria-label="Tsootr on GitHub" title="Tsootr on GitHub"><svg width="28" height="28" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/></svg></a><a class="pv" href="../../privacy.html">Privacy</a></footer>
 </body></html>

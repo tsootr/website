@@ -7,7 +7,7 @@
 <meta name="description" content="Tsootr is designed for a world where a lot of code is written, reviewed and refactored by humans and AI agents together. This affects both the language (covered in earlier chapters) and the tools, whi">
 <link rel="icon" href="../assets/favicon.ico">
 <link rel="preload" href="../assets/fonts/familjen-grotesk-v11-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/style.151df075.css">
+<link rel="stylesheet" href="../assets/style.09713138.css">
 <script src="../assets/site.4d4ec9cb.js" defer></script>
 </head>
 <body>
@@ -117,7 +117,7 @@
 <p>This changes what the reviewer has to do. Instead of reading every line for a subtle change, they read a short list of differences and decide which were intended, then look at the functions reported as not checked. An agent can do the first pass itself: run <code>tsootr equiv --json</code>, fix the differences it didn't intend, and explain the others.</p>
 <p>It works without extra annotations because of rules the language already has: a signature names every side effect (<code>with</code>), parameters are the only values a function can change (<code>mut</code>), and there is no global state. So the compiler knows what to supply to a function and what to compare afterwards.</p>
 <h2 id="lints">Lints</h2>
-<p>Lints are part of <code>tsootr check</code>. Lints have stable names and three levels (<code>allow</code>, <code>warn</code>, <code>deny</code>), set in <code>tsootr.toml</code> under <code>[lints]</code>. The exact rules are in the <a href="../reference/tool.html#lints">reference</a>. Setting the level of a lint marked <em>planned</em> is an error until it is built.</p>
+<p>Lints are part of <code>tsootr check</code>. Lints have stable names and three levels (<code>allow</code>, <code>warn</code>, <code>deny</code>), set in <code>tsootr.toml</code> under <code>[lints]</code>. The exact rules are in the <a href="../reference/L0115.html">reference</a>. Setting the level of a lint marked <em>planned</em> is an error until it is built.</p>
 <div class="tw"><table><thead>
 <tr>
 <th>Lint</th>

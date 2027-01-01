@@ -7,7 +7,7 @@
 <meta name="description" content="5. Structs, enums and tuples, in the Tsootr book.">
 <link rel="icon" href="../assets/favicon.ico">
 <link rel="preload" href="../assets/fonts/familjen-grotesk-v11-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/style.151df075.css">
+<link rel="stylesheet" href="../assets/style.09713138.css">
 <script src="../assets/site.4d4ec9cb.js" defer></script>
 </head>
 <body>
@@ -16,7 +16,7 @@
 <div class="doc"><div class="side"><button class="menu" aria-expanded="false" aria-controls="side">All of the book</button><nav id="side" aria-label="Book"><h2>Learning the language</h2><ul><li><a href="01-getting-started.html"><b>1</b>Getting started</a></li><li><a href="02-basics.html"><b>2</b>Basics</a></li><li><a href="03-control-flow.html"><b>3</b>Control flow</a></li><li><a href="04-functions.html"><b>4</b>Functions</a></li><li><a href="05-structs-and-enums.html" aria-current=page><b>5</b>Structs, enums and tuples</a></li><li><a href="06-memory.html"><b>6</b>Memory</a></li><li><a href="07-strings-and-collections.html"><b>7</b>Strings and collections</a></li><li><a href="08-errors.html"><b>8</b>Errors and optional values</a></li><li><a href="09-traits-and-generics.html"><b>9</b>Traits and generics</a></li></ul><h2>Building programs</h2><ul><li><a href="10-modules-and-packages.html"><b>10</b>Modules and packages</a></li><li><a href="11-testing.html"><b>11</b>Testing</a></li><li><a href="12-capabilities.html"><b>12</b>Capabilities</a></li><li><a href="13-concurrency.html"><b>13</b>Concurrency and parallelism</a></li><li><a href="14-building-a-web-service.html"><b>14</b>Building a web service</a></li></ul><h2>Advanced topics</h2><ul><li><a href="15-metaprogramming.html"><b>15</b>Metaprogramming</a></li><li><a href="16-contracts.html"><b>16</b>Contracts</a></li><li><a href="17-tooling-and-ai.html"><b>17</b>Tooling and AI-assisted development</a></li><li><a href="18-writing-libraries.html"><b>18</b>Writing libraries</a></li><li><a href="19-gpu-programming.html"><b>19</b>GPU programming</a></li></ul><h2>Projects</h2><ul><li><a href="20-project-link-shortener.html"><b>20</b>A link shortener</a></li><li><a href="21-project-log-analyzer.html"><b>21</b>A command-line log analyzer</a></li><li><a href="22-project-text-generation.html"><b>22</b>A text generation service</a></li></ul></nav></div>
 <main id="main" class="text"><p>Programs model things: a user, an order, the result of a payment. Tsootr has two ways to define such data. A <strong>struct</strong> groups several values that all exist together: a user has an id <em>and</em> an email <em>and</em> a name. An <strong>enum</strong> is one of several alternatives: a payment is <em>either</em> approved <em>or</em> declined with a reason. This chapter shows how to declare, build and read both, how to attach methods to them with <code>impl</code>, and how attributes such as <code>@derive</code> give them standard behaviour. Behaviour shared by many types comes later, with <a href="09-traits-and-generics.html">traits</a>.</p>
 <blockquote>
-<p>The exact rules of this chapter are in the reference: <a href="../reference/types.html">types</a>. Error codes are explained in <a href="../reference/errors/index.html">diagnostics</a>.</p>
+<p>The exact rules of this chapter are in the reference: <a href="../reference/index.html#types">types</a>. Error codes are explained in <a href="../reference/errors/index.html">diagnostics</a>.</p>
 </blockquote>
 <h2 id="structs">Structs</h2>
 <figure class="code"><pre tabindex="0"><code><i class="k">pub</i> <i class="k">struct</i> <i class="t">User</i> {
@@ -59,12 +59,12 @@
 <li>The fields of an <code>@open</code> struct can't have their own <code>pub</code>. Mixing public and private fields is written without <code>@open</code>.</li>
 <li>An <code>@open</code> struct can't declare a type invariant (<a href="16-contracts.html#type-invariants">16</a>), because code in other modules could break it.</li>
 </ul>
-<figure class="code"><figcaption class="bad">Does not compile: <a href="../reference/errors/12-modules.html#e1203">E1203</a></figcaption><pre tabindex="0"><code><i class="k">@open</i>
+<figure class="code"><figcaption class="bad">Does not compile: <a href="../reference/errors/E1203.html">E1203</a></figcaption><pre tabindex="0"><code><i class="k">@open</i>
 <i class="k">pub</i> <i class="k">struct</i> <i class="t">Point</i> {
     <i class="k">pub</i> x: <i class="t">Float</i>,      <i class="c">// error[E1203]: field `x` of `@open` struct `Point` has its own visibility</i>
     y: <i class="t">Float</i>,          <i class="c">//   help: remove `pub`; `@open` already makes every field `pub`</i>
 }</code></pre></figure>
-<p>The exact rules are in the reference: <a href="../reference/types.html#structs">types</a>.</p>
+<p>The exact rules are in the reference: <a href="../reference/L0024.html">types</a>.</p>
 <h3 id="field-access-and-mutation">Field access and mutation</h3>
 <figure class="code"><pre tabindex="0"><code><i class="k">mut</i> u = <i class="f">load_user</i>();
 u.name = <i class="s">&quot;Ada Lovelace&quot;</i>;           <i class="c">// u must be `mut`</i>
@@ -80,7 +80,7 @@ _ = <i class="f">find</i>(<i class="t">UserId</i>(<i class="n">42</i>));       <
 <i class="k">val</i> id = <i class="t">UserId</i>(<i class="n">42</i>);
 <i class="k">val</i> raw: <i class="t">Int</i> = id.<i class="n">0</i>;        <i class="c">// the wrapped value</i></code></pre></figure>
 <p>A plain <code>Int</code> is not a <code>UserId</code>, so mixing them up is a compile error:</p>
-<figure class="code"><figcaption class="bad">Does not compile: <a href="../reference/errors/02-expressions.html#e0201">E0201</a></figcaption><pre tabindex="0"><code>_ = <i class="f">find</i>(<i class="n">42</i>);               <i class="c">// error[E0201]: expected `UserId`, found `Int`</i></code></pre></figure>
+<figure class="code"><figcaption class="bad">Does not compile: <a href="../reference/errors/E0201.html">E0201</a></figcaption><pre tabindex="0"><code>_ = <i class="f">find</i>(<i class="n">42</i>);               <i class="c">// error[E0201]: expected `UserId`, found `Int`</i></code></pre></figure>
 <p>The field of a newtype is private to its module, like any field (<a href="#field-visibility">field visibility</a>). Positional fields can't be marked <code>pub</code>, so there are two kinds of newtype:</p>
 <ul>
 <li>
@@ -102,7 +102,7 @@ _ = <i class="f">find</i>(<i class="t">UserId</i>(<i class="n">42</i>));       <
 </li>
 </ul>
 <p>Another module can't skip the check:</p>
-<figure class="code"><figcaption class="bad">Does not compile: <a href="../reference/errors/12-modules.html#e1202">E1202</a></figcaption><pre tabindex="0"><code><i class="k">val</i> e = <i class="t">Email</i>(<i class="s">&quot;junk&quot;</i>);      <i class="c">// error[E1202]: the field of `Email` is private to module `~/users`</i>
+<figure class="code"><figcaption class="bad">Does not compile: <a href="../reference/errors/E1202.html">E1202</a></figcaption><pre tabindex="0"><code><i class="k">val</i> e = <i class="t">Email</i>(<i class="s">&quot;junk&quot;</i>);      <i class="c">// error[E1202]: the field of `Email` is private to module `~/users`</i>
                             <i class="c">//   help: add `@open` to the struct `Email`, or use a function of `~/users` such as `Email.parse`</i></code></pre></figure>
 <p>A newtype can reuse the behaviour of the type it wraps with <code>@derive(Eq, Ord, Hash, Data)</code>: an <code>Email</code> compares and hashes like the <code>Str</code> inside it. A newtype over a <a href="06-memory.html#plain-types">plain</a> value, such as <code>UserId(Int)</code>, can add <code>Plain</code>, and is then copied implicitly. <code>Show</code>, the text for users, is written by hand. <code>@derive</code> is explained in <a href="#attributes-and-derive">attributes and <code>derive</code></a> below.</p>
 <h3 id="unit-and-tuple-structs">Unit and tuple structs</h3>
@@ -238,7 +238,7 @@ _ = <i class="f">find</i>(<i class="t">UserId</i>(<i class="n">42</i>));       <
 <td><a href="08-errors.html#designing-error-types">08</a></td>
 </tr>
 </tbody>
-</table></div><p>On an enum, <code>Debug</code> shows the variant name and its data, without the enum's name: <code>Circle(radius: 2.0)</code>, <code>Some(Point { x: 1, y: 2 })</code>. <code>Show</code> can be derived only for an enum whose variants have no data, and shows the variant name (<code>Red</code>); other types write their <code>Show</code> by hand, because text for users needs choices that a derive can't make. The exact rules are in <a href="../reference/rules/22-built-in-types.html#how-values-are-shown">how values are shown</a>.</p>
+</table></div><p>On an enum, <code>Debug</code> shows the variant name and its data, without the enum's name: <code>Circle(radius: 2.0)</code>, <code>Some(Point { x: 1, y: 2 })</code>. <code>Show</code> can be derived only for an enum whose variants have no data, and shows the variant name (<code>Red</code>); other types write their <code>Show</code> by hand, because text for users needs choices that a derive can't make. The exact rules are in <a href="../reference/rules/index.html#built-in-types--how-values-are-shown">how values are shown</a>.</p>
 <p>A derive is checked like hand-written code: deriving <code>Eq</code> on a type with a field that can't be compared is an error that names the field.</p>
 <h3 id="several-attributes-at-once---">Several attributes at once: <code>@{ … }</code></h3>
 <p>A declaration can need several attributes. Instead of writing each one with its own <code>@</code>, list them in an <strong>attribute block</strong>:</p>

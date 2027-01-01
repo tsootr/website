@@ -10,6 +10,7 @@ import hashlib,html,json,os,posixpath,re,subprocess,sys,tempfile
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from markdown_it import MarkdownIt
+from markdown_it.token import Token
 from parts import *
 from home import home
 
@@ -33,11 +34,35 @@ for f in sorted((REPOS/'book').glob('*.md')):
 STD='docs/std/'
 for f in sorted((REPOS/'lang'/STD).glob('*.md')):
     pages['lang',STD+f.name]=f"std/{'index' if f.name=='README.md' else f.stem}.html"
-for part,folder in(('reference',''),('rules','rules/'),('errors','errors/')):
-    for f in sorted((REPOS/'lang/docs'/part).glob('*.md')):
-        pages['lang',f'docs/{part}/{f.name}']=f"reference/{folder}{'index' if f.name=='README.md' else f.stem}.html"
-# the page of each error code
-codes={c:pages['lang',f'docs/errors/{f.name}'] for f in sorted((REPOS/'lang/docs/errors').glob('*.md')) for c in re.findall(r'^### (E\d{4})',f.read_text(),re.M)}
+# The pages with a number: folder in lang/docs, letter, folder here, name, section to show among others
+KINDS=[('reference','L','','Reference','Description'),('rules','R','rules/','Rules','Rule'),('errors','E','errors/','Errors','Description'),('optimizations','Z','optimizations/','Optimisations','Transformation')]
+# The topics that had a page with this address before each number had its own. Their anchors still work.
+STEMS={'rules':{'Names':'01-names','Expressions':'02-expressions','Memory':'03-memory','Functions':'04-functions','Types':'05-types','Traits':'06-traits','Errors':'07-errors','Tasks':'09-tasks','Capabilities':'10-capabilities','Modules':'12-modules','Compile time':'13-compile-time','Contracts':'17-contracts','System layer':'19-system-layer','Life of a value':'20-life-of-a-value','Numbers and operators':'21-numbers-and-operators','Built-in types':'22-built-in-types','Generics':'23-generics','Tests':'24-tests','Calling C':'25-calling-c','Programs without a system':'26-programs-without-a-system','Grammar':'27-grammar','Runtime':'28-runtime','The tool':'29-tool','Versions':'30-versions','Layout':'31-layout'},
+ 'errors':{'Text of a program':'00-general','Names':'01-names','Types and expressions':'02-expressions','Memory':'03-memory','Functions':'04-functions','Traits and generics':'06-traits','Failing functions':'07-errors','Tasks':'09-tasks','Capabilities':'10-capabilities','Modules and packages':'12-modules','Compile time':'13-compile-time','Formats':'14-formats','Contracts':'17-contracts','System code and C':'19-system-layer'},
+ 'reference':{'The tool':'tool','Numbers and operators':'operators'}}
+def slug(s): return re.sub(r'[^\w\- ]','',s.strip().lower()).replace(' ','-')
+def contents(kind,letter):
+    """The list of a folder: [(topic, text, [(heading or '', [(number, title)])])], and the text after it."""
+    topics=[]; rest=''
+    for part in re.split(r'^## ',(REPOS/'lang/docs'/kind/'README.md').read_text(),flags=re.M)[1:]:
+        name,body=part.split('\n',1); entry=re.compile(rf'^- \[({letter}\d{{4}})\]\([^)]*\) (.*)$',re.M)
+        if not entry.search(body): rest+='## '+part; continue
+        groups=[]
+        for g in re.split(r'^### ',body,flags=re.M):
+            h='' if g is body or not groups else g.split('\n',1)[0].split(' / ',1)[1]
+            groups.append((h,entry.findall(g)))
+        text=re.split(r'^(?:### |- \[)',body,flags=re.M)[0].strip()
+        topics.append((name.strip(),text,[g for g in groups if g[1]]))
+    return topics,rest
+CONTENTS={}; codes={} # codes: the page of each number
+for kind,letter,folder,_,_ in KINDS:
+    CONTENTS[kind]=contents(kind,letter)
+    for f in sorted((REPOS/'lang/docs'/kind).glob('*.md')):
+        if f.name=='template.md': continue
+        out=pages['lang',f'docs/{kind}/{f.name}']=f"reference/{folder}{'index' if f.name=='README.md' else f.stem}.html"
+        if re.fullmatch(r'[RELZ]\d{4}',f.stem): codes[f.stem]=out
+pages['lang','docs/conventions.md']='reference/conventions.html'
+def topic_page(kind,topic): return f"reference/{dict((k,f) for k,_,f,_,_ in KINDS)[kind]}{STEMS.get(kind,{}).get(topic,slug(topic))}.html"
 pages['examples','README.md']='examples/index.html'
 for f in sorted((REPOS/'examples').glob('*/*.tsr')):
     pages['examples',f"{f.parent.name}/{f.name}"]=f'examples/{f.parent.name}/{f.stem}.html'
@@ -50,7 +75,8 @@ def resolve(repo,src,out,href):
     """A link of the documentation, as a link of the website."""
     m=re.match(r'https://github\.com/tsootr/([\w-]+)(?:/(?:blob|tree)/main/([^#]*))?(#.*)?$',href)
     if m: r2,path,frag=m[1],(m[2] or 'README.md').rstrip('/'),m[3] or ''
-    elif re.match(r'[a-z]+:',href) or href.startswith('#'): return href
+    elif re.match(r'[a-z]+:',href): return href
+    elif href.startswith('#'): return href if pages.get((repo,src),out)==out else rel(out,pages[repo,src])+href
     else:
         path,_,frag=href.partition('#'); frag='#'+frag if frag else ''
         r2,path=repo,posixpath.normpath(posixpath.join(posixpath.dirname(src),path))
@@ -67,7 +93,7 @@ def fence(tokens,i,options,env):
         if x.startswith('file='): cap=f'<figcaption>{esc(x[5:])}</figcaption>'
         if x=='compile_fail':
             e=info[k+2] if len(info)>k+2 else ''
-            href=rel(env['out'],codes[e])+'#'+e.lower() if e else ''
+            href=rel(env['out'],codes[e]) if e else ''
             cap=f'<figcaption class="bad">Does not compile'+(f': <a href="{href}">{esc(e)}</a>' if e else '')+'</figcaption>'
         if x=='no_run': cap='<figcaption>Not run</figcaption>'
     # setup lines that start with "# " are compiled, but not shown (doc-tests.md, rule 7)
@@ -89,9 +115,20 @@ def links(tokens,env):
         for c in t.children or []:
             if c.type=='link_open': c.attrSet('href',resolve(env['repo'],env['src'],env['out'],c.attrGet('href')))
             if c.type=='image': c.attrSet('src',resolve(env['repo'],env['src'],env['out'],c.attrGet('src')))
+        if t.children and t.type=='inline': t.children=numbers(t.children,env)
+def numbers(children,env):
+    """Makes links of the numbers in a text, such as R0304."""
+    out=[]; depth=0
+    for c in children:
+        depth+=(c.type=='link_open')-(c.type=='link_close')
+        if c.type!='text' or depth or env.get('plain') or not re.search(r'\b[RELZ]\d{4}\b',c.content): out.append(c); continue
+        def one(m):
+            to=codes.get(m[0]); return m[0] if not to or to==env['out'] else f'<a href="{rel(env["out"],to)}">{m[0]}</a>'
+        n=Token('html_inline','',0); n.content=re.sub(r'\b[RELZ]\d{4}\b',one,esc(c.content,quote=False)); out.append(n)
+    return out
 def inline(text,env):
     t=md.parseInline(text); links(t,env); return md.renderer.render(t,md.options,env)
-def plain(tok): return ''.join(c.content for c in tok.children if c.type in('text','code_inline'))
+def plain(tok): return ''.join(re.sub(r'<[^>]+>','',html.unescape(c.content)) if c.type=='html_inline' else c.content for c in tok.children if c.type in('text','code_inline','html_inline'))
 def document(text,env):
     """(title, lead, body, headings) of a Markdown page."""
     t=md.parse(text); links(t,env)
@@ -203,29 +240,65 @@ def book():
     sequence('book',flat,side)
 
 def finder(what,extra=''): return f'<div class="find g"><label for="q">Find {what}</label><input id="q" type="search" autocomplete="off" spellcheck="false">{extra}<p id="count" role="status"></p></div>'
+# The headings that these pages had as sections, where the title is another one now.
+OLD={'L0001': 'Statements', 'L0007': 'Values', 'L0008': 'Order', 'L0013': 'Labels', 'L0016': 'Declarations', 'L0025': 'Structs without names, or without fields', 'L0028': 'Layout', 'L0029': 'Declaring and implementing', 'L0030': 'One implementation', 'L0037': 'Values', 'L0064': 'The signature says it', 'L0078': 'Three clauses', 'L0081': 'Traits', 'L0082': 'When they are checked', 'L0084': 'Many inputs', 'L0087': 'Items', 'L0088': 'Types', 'L0089': 'Statements', 'L0090': 'Expressions', 'L0091': 'Patterns', 'L0092': 'Words', 'L0094': 'Two meanings', 'L0103': 'Overview', 'L0106': 'Derives', 'L0108': 'Tasks', 'L0109': 'Panics', 'L0111': 'Commands', 'L0112': 'Flags', 'L0118': 'Declaring a function', 'L0119': 'When it runs', 'L0124': 'Testing it', 'L0126': 'What works'}
+def fields(body):
+    """The fields at the start of a page with a number."""
+    return re.sub(r'^\s*<ul>',r'<ul class="facts">',body,count=1)
+def numbered(kind,letter,folder,name,main):
+    """The pages with a number, and one for each topic that shows them together."""
+    topics,_=CONTENTS[kind]; readme=f'docs/{kind}/README.md'
+    others=[(f'reference/{f}index.html',n) for k,_,f,n,_ in KINDS if k!=kind]
+    tops=[(topic_page(kind,t),esc(t)) for t,_,_ in topics]; side=[(name,tops),('Other numbers',others)]
+    flat=[(i,t,topic,h) for topic,_,gs in topics for h,es in gs for i,t in es]
+    title=lambda i,t: f'{i} '+inline(t,{'repo':'lang','src':readme,'out':'','plain':True})
+    for n,(topic,text,gs) in enumerate(topics):
+        out=topic_page(kind,topic); env={'repo':'lang','src':readme,'out':out}; body=''; heads=[]
+        for h,es in gs:
+            if h: body+=f'<h2 id="{slug(h)}">{inline(h,env)}</h2>'; heads.append((2,slug(h),h))
+            for i,t in es:
+                src=f'docs/{kind}/{i}.md'; whole=(REPOS/'lang'/src).read_text()
+                part=document(section(whole,main),{**env,'src':src})[2]
+                # the address that this had among others
+                old=slug(f'{i} {t}') if kind!='reference' else slug(OLD.get(i,t))
+                also=f'<a id="{i.lower()}"></a>'
+                body+=f'{also}<h3 id="{old}"><a href="{rel(out,codes[i])}">{title(i,t)}</a></h3>{part}'
+                if not h: heads.append((2,old,plain_text(t)))
+        lead=document(text,env)[2] if text else ''
+        p=lambda k:tops[k] if 0<=k<len(tops) else None
+        doc('lang',readme,out,topic,side,p(n-1),p(n+1),body=(esc(topic),'',lead+body,heads))
+    ofs={topic:[(codes[i],title(i,t)) for h,es in gs for i,t in es] for topic,_,gs in topics}
+    at=lambda k:(codes[flat[k][0]],title(*flat[k][:2])) if 0<=k<len(flat) else None
+    for n,(i,t,topic,h) in enumerate(flat):
+        out=codes[i]; src=f'docs/{kind}/{i}.md'; env={'repo':'lang','src':src,'out':out}
+        ti,lead,text,heads=document((REPOS/'lang'/src).read_text(),env)
+        doc('lang',src,out,i,[(f'<a href="{rel(out,topic_page(kind,topic))}">{esc(topic)}</a>',ofs[topic])],at(n-1),at(n+1),body=(ti,lead,fields(text),heads))
+def plain_text(t): return t.replace('`','')
+def cards(kind,out,env):
+    """The topics of a kind, as tiles."""
+    li=''
+    for topic,text,gs in CONTENTS[kind][0]:
+        n=sum(len(es) for _,es in gs); first=inline(re.split(r'(?<=[.])\s',text,maxsplit=1)[0],{**env,'plain':True}) if text else ''
+        li+=f'<li data-f><a href="{rel(out,topic_page(kind,topic))}"><h3>{esc(topic)}</h3></a><p>{first} <small>{n} page{"s" if n!=1 else ""}</small></p></li>'
+    return f'<ul>{li}</ul>'
 def reference():
     out='reference/index.html'; src='docs/reference/README.md'; env={'repo':'lang','src':src,'out':out}; text=(REPOS/'lang'/src).read_text()
-    flat=[]; side=[]; body=''
-    def group(h,entries):
-        nonlocal body
-        ls=[]; li=''
-        for f,name,desc in entries:
-            o=pages['lang',f]; flat.append((f,name)); ls.append((o,name))
-            li+=f'<li data-f><a href="{rel(out,o)}"><h3>{name}</h3></a><p>{desc[0].upper()+desc[1:]}</p></li>'
-        side.append((h,ls)); body+=f'<section class="cards g"><h2>{h}</h2><ul>{li}</ul></section>'
-    for h,rs in rows(text):
-        group(h,[(f'docs/reference/{m[2]}',inline(m[1],env),inline(desc,env)) for link,desc in rs for m in [LINK.match(link)]])
-    for part,h,first in(('rules','Rules','what a rule is, and how it is numbered'),('errors','Error codes','how the codes are numbered')):
-        folder=f'docs/{part}/'; e={**env,'src':folder+'README.md'}
-        table=rows((REPOS/'lang'/folder/'README.md').read_text())[0][1]
-        def name(f): return inline((REPOS/'lang'/folder/f).read_text().split('\n',1)[0][2:],e)
-        group(h,[(folder+'README.md','Overview',first)]+[(folder+f,name(f),inline(f'{numbers}: {concern}',e)) for numbers,concern,link in table for f in [LINK.match(link)[2]]])
-    count=sum(len(re.findall(r'^### R\d{4}',f.read_text(),re.M)) for f in (REPOS/'lang/docs/rules').glob('*.md') if f.name!='README.md')
+    body=f'<section class="cards g"><h2>Reference</h2>{cards("reference",out,env)}</section>'
+    count={k:sum(len(es) for _,_,gs in c[0] for _,es in gs) for k,c in CONTENTS.items()}
+    about={'rules':f'{count["rules"]} rules: what holds in the language.','errors':f'{count["errors"]} errors: what each means, a wrong program and the corrected one.','optimizations':f'{count["optimizations"]} optimisations: what a release build changes, and why no program notices it.'}
+    more=''.join(f'<li data-f><a href="{f}index.html"><h3>{n}</h3></a><p>{about[k]}</p></li>' for k,_,f,n,_ in KINDS[1:])
+    more+='<li data-f><a href="glossary.html"><h3>Glossary</h3></a><p>The terms of the language.</p></li><li data-f><a href="conventions.html"><h3>How the documents are written</h3></a><p>Numbers, fields, sections, and what is binding.</p></li>'
+    body+=f'<section class="cards g"><h2>Everything with a number</h2><ul>{more}</ul></section>'
     goals=document(section(text,'Design goals'),env)[2]; non=document(section(text,'Non-goals'),env)[2]
+    ids=''.join(f'<a id="{slug(t)}"></a>' for t,_,_ in CONTENTS['reference'][0])
     write(out,'Tsootr reference','The exact rules of the Tsootr language, its syntax, types and tools.',
      hero(L,'Language reference','The exact rules, for looking things up. To learn the language, start with <a href="../book/index.html">the book</a>.',[term(Y,K,'#fff',Y),chip(B,Y,L,K),weave(Y,R,O),tick(R,Y,K),star(B,'#fff',O),sun(N,Y,O,R)],f'<div class="act"><a class="btn p" href="grammar.html">Read the grammar</a><a class="btn" href="errors/index.html">Look up an error code</a></div>')
-     +f'<main id="main">{finder("a page, a keyword or a topic")}{body}<section class="goals"><div class="text g" style="background:{Y}"><h2 id="design-goals">Design goals</h2>{goals}</div><div class="text g" style="background:{O}"><h2 id="non-goals">Not goals</h2>{non}<p>The language has {count} numbered rules, and {len(codes)} error codes that name them.</p></div></section></main>',L)
-    sequence('lang',flat,side)
+     +f'<main id="main">{ids}{finder("a page, a keyword or a topic")}{body}<section class="goals"><div class="text g" style="background:{Y}"><h2 id="design-goals">Design goals</h2>{goals}</div><div class="text g" style="background:{O}"><h2 id="non-goals">Not goals</h2>{non}</div></section></main>',L)
+    side=[('All numbers',[(f'reference/{f}index.html',n) for _,_,f,n,_ in KINDS])]
+    for kind,letter,folder,name,_ in KINDS:
+        if kind!='reference': doc('lang',f'docs/{kind}/README.md',f'reference/{folder}index.html',name,[(name,[(topic_page(kind,t),esc(t)) for t,_,_ in CONTENTS[kind][0]]),*side])
+    for f in('docs/reference/glossary.md','docs/conventions.md'): doc('lang',f,pages['lang',f],f,side)
+    for k in KINDS: numbered(*k)
 
 # The pages of the reference that had another address once. Links from elsewhere still find them.
 MOVED={'attributes':'compile-time','builtin-types':'built-in-types','cli':'tool','concurrency':'tasks','diagnostics':'errors/index',
@@ -233,6 +306,7 @@ MOVED={'attributes':'compile-time','builtin-types':'built-in-types','cli':'tool'
  'kernels':G+'reference/blob/main/kernels.md'}
 def moved():
     for old,new in MOVED.items():
+        assert ':' in new or f'reference/{new}.html' in written,new
         find=''; to=new if ':' in new else new+'.html'
         if old=='diagnostics': # diagnostics.html#e0302 was the place of an error
             find=f"const pages={json.dumps({c.lower():rel('reference/',o) for c,o in codes.items()})},code=location.hash.slice(1);if(pages[code])location.replace(pages[code]+location.hash);else "

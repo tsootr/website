@@ -7,7 +7,7 @@
 <meta name="description" content="Parsing a program&#x27;s command line into typed values: subcommands, options, flags and positional arguments, with generated help. A web service uses it to add admin commands to the same binary: shop serv">
 <link rel="icon" href="../assets/favicon.ico">
 <link rel="preload" href="../assets/fonts/familjen-grotesk-v11-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/style.151df075.css">
+<link rel="stylesheet" href="../assets/style.09713138.css">
 <script src="../assets/site.4d4ec9cb.js" defer></script>
 </head>
 <body>
@@ -225,7 +225,7 @@ Options:
 <p>A flattened <code>@derive(Config)</code> struct keeps all its sources: its fields can still come from the file and environment variables, and the command-line value, if given, wins.</p>
 <p>For prompts, tables and progress bars in admin commands, see <a href="term.html">term</a>. For full-screen interfaces, see <a href="tui.html">tui</a>.</p>
 <h2 id="exit-codes">Exit codes</h2>
-<p><code>cli.parse_or_exit</code> exits with code 2 for a usage error, distinct from code 1 (<code>main</code> failed) (<a href="../reference/rules/28-runtime.html#the-end-of-a-program">runtime</a>). Scripts that call an admin command can tell &quot;wrong arguments&quot; from &quot;the operation failed&quot;.</p>
+<p><code>cli.parse_or_exit</code> exits with code 2 for a usage error, distinct from code 1 (<code>main</code> failed) (<a href="../reference/rules/index.html#runtime--the-end-of-a-program">runtime</a>). Scripts that call an admin command can tell &quot;wrong arguments&quot; from &quot;the operation failed&quot;.</p>
 <h2 id="errors">Errors</h2>
 <figure class="code"><pre tabindex="0"><code><i class="c">// declared in std/cli</i>
 <i class="k">@derive</i>(<i class="t">Error</i>, <i class="t">Eq</i>, <i class="t">Debug</i>)

@@ -7,7 +7,7 @@
 <meta name="description" content="Types for sharing a value between several owners and between tasks. SinglePtr, SharedPtr, SyncSharedPtr, WeakPtr and CheckedPtr are in the prelude; the others come from std/sync:">
 <link rel="icon" href="../assets/favicon.ico">
 <link rel="preload" href="../assets/fonts/familjen-grotesk-v11-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/style.151df075.css">
+<link rel="stylesheet" href="../assets/style.09713138.css">
 <script src="../assets/site.4d4ec9cb.js" defer></script>
 </head>
 <body>
@@ -59,7 +59,7 @@
 <td>none yet</td>
 </tr>
 </tbody>
-</table></div><p>All of them are safe: the compiler or the running program stops every wrong use. They have nothing to do with <code>Ptr</code> and <code>PtrMut</code> of <a href="../reference/rules/19-system-layer.html">std/sys</a>, which are plain addresses for system code.</p>
+</table></div><p>All of them are safe: the compiler or the running program stops every wrong use. They have nothing to do with <code>Ptr</code> and <code>PtrMut</code> of <a href="../reference/rules/index.html#system-layer">std/sys</a>, which are plain addresses for system code.</p>
 <p>The single-task types are not <code>Send</code>: the compiler refuses to let them cross into another task (<a href="../book/13-concurrency.html#send">13</a>).</p>
 <p>Mutation always goes through a closure (<code>m.lock(fn(mut v) =&gt; …)</code>), so a lock can't be held by mistake after the closure ends, and an unlock can't be forgotten.</p>
 <h2 id="singleptrt"><code>SinglePtr&lt;T&gt;</code></h2>
@@ -131,7 +131,7 @@ b.<i class="f">make_mut</i>(<i class="k">fn</i>(<i class="k">mut</i> xs) =&gt; x
 <i class="c">// 2</i>
 <i class="c">// 1 3 4</i></code></pre></figure>
 <h3 id="reading-the-value-inside">Reading the value inside</h3>
-<p><code>SinglePtr&lt;T&gt;</code>, <code>SharedPtr&lt;T&gt;</code> and <code>SyncSharedPtr&lt;T&gt;</code> are accepted wherever a <code>T</code> is only read, so the value inside needs no extra step (<a href="../reference/rules/20-life-of-a-value.html#reading-through-singleptr-sharedptr-and-syncsharedptr">memory</a>):</p>
+<p><code>SinglePtr&lt;T&gt;</code>, <code>SharedPtr&lt;T&gt;</code> and <code>SyncSharedPtr&lt;T&gt;</code> are accepted wherever a <code>T</code> is only read, so the value inside needs no extra step (<a href="../reference/rules/index.html#life-of-a-value--reading-through-singleptr-sharedptr-and-syncsharedptr">memory</a>):</p>
 <figure class="code"><pre tabindex="0"><code><i class="k">fn</i> <i class="f">total</i>(xs: <i class="t">List</i>&lt;<i class="t">Int</i>&gt;) -&gt; <i class="t">Int</i> =&gt; xs.<i class="f">sum</i>();
 
 <i class="k">val</i> shared = <i class="t">SharedPtr</i>.<i class="f">new</i>([<i class="n">1</i>, <i class="n">2</i>, <i class="n">3</i>]);
@@ -393,7 +393,7 @@ other.<i class="f">update</i>(<i class="k">fn</i>(<i class="k">mut</i> n) =&gt; 
 <ul>
 <li><a href="task.html">task</a> for tasks, scopes and channels.</li>
 <li><a href="../book/06-memory.html#shared-ownership">06</a> and <a href="../book/13-concurrency.html#shared-state">13</a> for when sharing is needed at all.</li>
-<li><a href="../reference/rules/09-tasks.html#send">concurrency</a> for which types can cross into another task.</li>
+<li><a href="../reference/rules/index.html#tasks--send">concurrency</a> for which types can cross into another task.</li>
 </ul>
 <h2 id="design-rationale">Design rationale</h2>
 <ul>

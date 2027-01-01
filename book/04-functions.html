@@ -7,7 +7,7 @@
 <meta name="description" content="4. Functions, in the Tsootr book.">
 <link rel="icon" href="../assets/favicon.ico">
 <link rel="preload" href="../assets/fonts/familjen-grotesk-v11-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/style.151df075.css">
+<link rel="stylesheet" href="../assets/style.09713138.css">
 <script src="../assets/site.4d4ec9cb.js" defer></script>
 </head>
 <body>
@@ -16,7 +16,7 @@
 <div class="doc"><div class="side"><button class="menu" aria-expanded="false" aria-controls="side">All of the book</button><nav id="side" aria-label="Book"><h2>Learning the language</h2><ul><li><a href="01-getting-started.html"><b>1</b>Getting started</a></li><li><a href="02-basics.html"><b>2</b>Basics</a></li><li><a href="03-control-flow.html"><b>3</b>Control flow</a></li><li><a href="04-functions.html" aria-current=page><b>4</b>Functions</a></li><li><a href="05-structs-and-enums.html"><b>5</b>Structs, enums and tuples</a></li><li><a href="06-memory.html"><b>6</b>Memory</a></li><li><a href="07-strings-and-collections.html"><b>7</b>Strings and collections</a></li><li><a href="08-errors.html"><b>8</b>Errors and optional values</a></li><li><a href="09-traits-and-generics.html"><b>9</b>Traits and generics</a></li></ul><h2>Building programs</h2><ul><li><a href="10-modules-and-packages.html"><b>10</b>Modules and packages</a></li><li><a href="11-testing.html"><b>11</b>Testing</a></li><li><a href="12-capabilities.html"><b>12</b>Capabilities</a></li><li><a href="13-concurrency.html"><b>13</b>Concurrency and parallelism</a></li><li><a href="14-building-a-web-service.html"><b>14</b>Building a web service</a></li></ul><h2>Advanced topics</h2><ul><li><a href="15-metaprogramming.html"><b>15</b>Metaprogramming</a></li><li><a href="16-contracts.html"><b>16</b>Contracts</a></li><li><a href="17-tooling-and-ai.html"><b>17</b>Tooling and AI-assisted development</a></li><li><a href="18-writing-libraries.html"><b>18</b>Writing libraries</a></li><li><a href="19-gpu-programming.html"><b>19</b>GPU programming</a></li></ul><h2>Projects</h2><ul><li><a href="20-project-link-shortener.html"><b>20</b>A link shortener</a></li><li><a href="21-project-log-analyzer.html"><b>21</b>A command-line log analyzer</a></li><li><a href="22-project-text-generation.html"><b>22</b>A text generation service</a></li></ul></nav></div>
 <main id="main" class="text"><p>A function gives a name to a piece of work, so it can be reused, tested and understood on its own. In Tsootr a function's signature tells you everything a caller needs: what it takes, what it returns, how it can fail and which side effects it has. This chapter shows how to declare and call functions, how arguments are passed, named and given defaults, how to write <em>closures</em> (functions without a name, written inside an expression), and how a parameter can take a value known at compile time.</p>
 <blockquote>
-<p>The exact rules of this chapter are in the reference: <a href="../reference/functions.html">functions</a>. Error codes are explained in <a href="../reference/errors/index.html">diagnostics</a>.</p>
+<p>The exact rules of this chapter are in the reference: <a href="../reference/index.html#functions">functions</a>. Error codes are explained in <a href="../reference/errors/index.html">diagnostics</a>.</p>
 </blockquote>
 <h2 id="declaration">Declaration</h2>
 <figure class="code"><pre tabindex="0"><code><i class="k">fn</i> <i class="f">add</i>(a: <i class="t">Int</i>, b: <i class="t">Int</i>) -&gt; <i class="t">Int</i> {
@@ -92,7 +92,7 @@
     path
 }</code></pre></figure>
 <p>The <code>&amp;</code> shows, at the call, which arguments the function may change. It is required for a <code>mut</code> parameter and an error for any other:</p>
-<figure class="code"><figcaption class="bad">Does not compile: <a href="../reference/errors/02-expressions.html#e0211">E0211</a></figcaption><pre tabindex="0"><code><i class="k">fn</i> <i class="f">double</i>(<i class="k">mut</i> n: <i class="t">Int</i>) -&gt; () { n *= <i class="n">2</i>; }
+<figure class="code"><figcaption class="bad">Does not compile: <a href="../reference/errors/E0211.html">E0211</a></figcaption><pre tabindex="0"><code><i class="k">fn</i> <i class="f">double</i>(<i class="k">mut</i> n: <i class="t">Int</i>) -&gt; () { n *= <i class="n">2</i>; }
 
 <i class="k">fn</i> <i class="f">main</i>() -&gt; () {
     <i class="k">mut</i> count = <i class="n">4</i>;
@@ -127,7 +127,7 @@
 
 <i class="k">val</i> a = <i class="f">fold_blocks</i>(packet, <i class="n">16</i>);          <i class="c">// a copy of the function with size = 16</i></code></pre></figure>
 <p>The argument must be a constant. A value that is only known when the program runs is rejected:</p>
-<figure class="code"><figcaption class="bad">Does not compile: <a href="../reference/errors/04-functions.html#e0410">E0410</a></figcaption><pre tabindex="0"><code><i class="k">fn</i> <i class="f">checksum</i>(packet: <i class="t">Bytes</i>, n: <i class="t">Int</i>) -&gt; () {
+<figure class="code"><figcaption class="bad">Does not compile: <a href="../reference/errors/E0410.html">E0410</a></figcaption><pre tabindex="0"><code><i class="k">fn</i> <i class="f">checksum</i>(packet: <i class="t">Bytes</i>, n: <i class="t">Int</i>) -&gt; () {
     <i class="k">val</i> b = <i class="f">fold_blocks</i>(packet, n);       <i class="c">// error[E0410]: `n` is not known at compile time</i>
 }</code></pre></figure>
 <ul>
@@ -146,7 +146,7 @@
 <i class="f">println</i>(m);
 <i class="c">// Output: 7</i></code></pre></figure>
 <p>Explicit type arguments are rarely needed, and the values must still match them:</p>
-<figure class="code"><figcaption class="bad">Does not compile: <a href="../reference/errors/02-expressions.html#e0201">E0201</a></figcaption><pre tabindex="0"><code><i class="k">val</i> f = max&lt;<i class="t">Float</i>&gt;(<i class="n">1.0</i>, <i class="n">2</i>);   <i class="c">// error[E0201]: expected `Float`, found an integer literal</i></code></pre></figure>
+<figure class="code"><figcaption class="bad">Does not compile: <a href="../reference/errors/E0201.html">E0201</a></figcaption><pre tabindex="0"><code><i class="k">val</i> f = max&lt;<i class="t">Float</i>&gt;(<i class="n">1.0</i>, <i class="n">2</i>);   <i class="c">// error[E0201]: expected `Float`, found an integer literal</i></code></pre></figure>
 <p>See <a href="09-traits-and-generics.html">09 — Traits &amp; generics</a>.</p>
 <h2 id="methods">Methods</h2>
 <p>Methods are functions declared in an <code>impl</code> block. Their first parameter is <code>self</code>, with a convention:</p>
@@ -236,7 +236,7 @@ orders.<i class="f">iter</i>().<i class="f">for_each</i>(<i class="k">fn</i>(o) 
 <i class="f">println</i>(total);
 <i class="c">// Output: 30</i></code></pre></figure>
 <p>Inside a non-escaping closure, assigning to a variable of the enclosing function mutates it, so that variable must be <code>mut</code> (see <a href="02-basics.html#scoping-rules">02 — scoping rules</a>). Variables declared inside the closure are local to it. An escaping closure can't mutate the enclosing function's variables.</p>
-<p>A chain of iterators runs the closures of <code>filter</code> and <code>map</code> later, but still inside the same expression. So they can read the variables around them, and can't change them (<a href="../reference/rules/04-functions.html#closures-in-a-chain">closures in a chain</a>):</p>
+<p>A chain of iterators runs the closures of <code>filter</code> and <code>map</code> later, but still inside the same expression. So they can read the variables around them, and can't change them (<a href="../reference/rules/index.html#functions--closures-in-a-chain">closures in a chain</a>):</p>
 <figure class="code"><pre tabindex="0"><code><i class="k">val</i> temperatures = [<i class="n">14</i>, <i class="n">17</i>, <i class="n">15</i>, <i class="n">19</i>];
 <i class="k">val</i> warmer = (<i class="n">1..temperatures.len</i>()).<i class="f">filter</i>(<i class="k">fn</i>(i) =&gt; temperatures[i] &gt; temperatures[i - <i class="n">1</i>]).<i class="f">count</i>();
 <i class="f">println</i>(warmer);
@@ -257,7 +257,7 @@ orders.<i class="f">iter</i>().<i class="f">for_each</i>(<i class="k">fn</i>(o) 
 <i class="k">test</i> <i class="s">&quot;a million steps&quot;</i> {
     <i class="f">expect</i>(<i class="f">sum_to</i>(<i class="n">1_000_000</i>, <i class="n">0</i>) == <i class="n">500_000_500_000</i>);
 }</code></pre></figure>
-<p>If something is left to do after the call, as in <code>n + sum_to(n - 1)</code>, the compiler says so instead of making an ordinary call. The exact conditions are in the <a href="../reference/rules/04-functions.html#recursion">reference</a>.</p>
+<p>If something is left to do after the call, as in <code>n + sum_to(n - 1)</code>, the compiler says so instead of making an ordinary call. The exact conditions are in the <a href="../reference/rules/index.html#functions--recursion">reference</a>.</p>
 <h2 id="variadics">Variadics</h2>
 <p>There are no variadic functions. Pass a list: <code>sum([1, 2, 3])</code>. <code>println</code> and the formatting functions use interpolated strings instead of format arguments.</p>
 <h2 id="function-contracts">Function contracts</h2>

@@ -7,7 +7,7 @@
 <meta name="description" content="This chapter gets a first Tsootr program running. You will write &quot;Hello, world&quot;, create a project with the tsootr tool, and read a small program that uses variables, a function, a list and a loop. Eve">
 <link rel="icon" href="../assets/favicon.ico">
 <link rel="preload" href="../assets/fonts/familjen-grotesk-v11-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/style.151df075.css">
+<link rel="stylesheet" href="../assets/style.09713138.css">
 <script src="../assets/site.4d4ec9cb.js" defer></script>
 </head>
 <body>
@@ -58,7 +58,7 @@ main.tsr</code></pre></figure>
 tsootr test               # run all tests
 tsootr fmt                # format the code; the format isn&#x27;t configurable
 tsootr build --release    # build a program without contract checks, in target/release</code></pre></figure>
-<p>Tsootr compiles ahead of time to native code. Debug builds are tuned to compile fast; release builds produce one self-contained executable file (about 1–2 MB for a small HTTP server). Every command is listed in the <a href="../reference/tool.html">CLI reference</a>.</p>
+<p>Tsootr compiles ahead of time to native code. Debug builds are tuned to compile fast; release builds produce one self-contained executable file (about 1–2 MB for a small HTTP server). Every command is listed in the <a href="../reference/index.html#the-tool">CLI reference</a>.</p>
 <h2 id="a-first-program">A first program</h2>
 <p>Replace the contents of <code>src/main.tsr</code> with:</p>
 <figure class="code"><pre tabindex="0"><code><i class="c">/// The average of the scores, or 0.0 for an empty list.</i>
@@ -154,7 +154,7 @@ tsootr build --release    # build a program without contract checks, in target/r
 </tbody>
 </table></div><h2 id="what-tsootr-is-not">What Tsootr is not</h2>
 <ul>
-<li><strong>Not a systems language.</strong> There are no raw pointers, no inline assembly and no manual allocation. Interop with C exists but stays at the edges (see <a href="../reference/calling-c.html">calling C</a>).</li>
+<li><strong>Not a systems language.</strong> There are no raw pointers, no inline assembly and no manual allocation. Interop with C exists but stays at the edges (see <a href="../reference/index.html#calling-c">calling C</a>).</li>
 <li><strong>No background memory collector.</strong> Memory is freed at a predictable point: when the variable that owns it goes out of scope (<a href="06-memory.html">06</a>).</li>
 <li><strong>Not &quot;clever&quot;.</strong> There is no inheritance, no function overloading, no implicit conversions, no exceptions and no user-defined operators beyond a fixed set of traits. When there are two ways to write something, the formatter or the linter picks one.</li>
 </ul>

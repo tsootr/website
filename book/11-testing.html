@@ -7,7 +7,7 @@
 <meta name="description" content="Testing is a first-class workflow in Tsootr. You don&#x27;t need a framework, mocks, external runner or extra package:">
 <link rel="icon" href="../assets/favicon.ico">
 <link rel="preload" href="../assets/fonts/familjen-grotesk-v11-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/style.151df075.css">
+<link rel="stylesheet" href="../assets/style.09713138.css">
 <script src="../assets/site.4d4ec9cb.js" defer></script>
 </head>
 <body>
@@ -105,7 +105,7 @@
 <ul>
 <li><code>test group</code> nests and namespaces tests (&quot;cart / total sums item prices&quot;). Ordinary functions declared inside act as fixtures.</li>
 <li>Setup and teardown use normal RAII and <code>defer</code>: a fixture returns a value whose <code>Drop</code> cleans up.</li>
-<li>Attributes: <code>@skip(&quot;reason&quot;)</code>, <code>@only</code> (a run on CI fails while one is left in), <code>@slow</code>, <code>@integration</code>, <code>@timeout(5s)</code>, <code>@flaky(retries: 2)</code> (reported separately so it can't hide). The <a href="../reference/rules/24-tests.html#attributes-of-tests">reference</a> describes each one.</li>
+<li>Attributes: <code>@skip(&quot;reason&quot;)</code>, <code>@only</code> (a run on CI fails while one is left in), <code>@slow</code>, <code>@integration</code>, <code>@timeout(5s)</code>, <code>@flaky(retries: 2)</code> (reported separately so it can't hide). The <a href="../reference/rules/index.html#tests--attributes-of-tests">reference</a> describes each one.</li>
 </ul>
 <h2 id="table-tests">Table tests</h2>
 <figure class="code"><pre tabindex="0"><code><i class="k">test</i> <i class="s">&quot;parse_port&quot;</i> <i class="k">for</i> (input, want) <i class="k">in</i> [
@@ -198,7 +198,7 @@
 <li>A <strong><code>where</code> clause</strong> leaves out inputs. Use it when most inputs fit: a test that has to leave out more than ten for each one it needs fails, because it tests too little.</li>
 </ul>
 <p>A call in the test that breaks a <code>requires</code> clause leaves the input out as well (<a href="16-contracts.html#contracts-and-testing">16</a>).</p>
-<p>The inputs are the same on every run, so a test that passes keeps passing until the code changes. To look further, run <code>tsootr test --seed random --cases 10000</code>; a failure prints the <code>--seed</code> that repeats it. <code>@cases(1000)</code> gives one test more inputs. The rules are in the <a href="../reference/rules/24-tests.html#property-tests">reference</a>.</p>
+<p>The inputs are the same on every run, so a test that passes keeps passing until the code changes. To look further, run <code>tsootr test --seed random --cases 10000</code>; a failure prints the <code>--seed</code> that repeats it. <code>@cases(1000)</code> gives one test more inputs. The rules are in the <a href="../reference/rules/index.html#tests--property-tests">reference</a>.</p>
 <h2 id="checking-that-behaviour-did-not-change">Checking that behaviour did not change</h2>
 <p>A rewrite that is supposed to change nothing (a simplification, an optimisation, a refactor by an AI assistant) is hard to review by reading, and the existing tests only cover the cases somebody thought of. Two tools compare behaviour directly, by running both sides on the same generated inputs:</p>
 <div class="tw"><table><thead>

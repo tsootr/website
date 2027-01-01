@@ -7,7 +7,7 @@
 <meta name="description" content="Interactive programs that take over the whole terminal window: dashboards, log viewers, queue inspectors, admin consoles that are navigated with the keyboard. The program describes what the screen sho">
 <link rel="icon" href="../assets/favicon.ico">
 <link rel="preload" href="../assets/fonts/familjen-grotesk-v11-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/style.151df075.css">
+<link rel="stylesheet" href="../assets/style.09713138.css">
 <script src="../assets/site.4d4ec9cb.js" defer></script>
 </head>
 <body>
@@ -121,7 +121,7 @@ t.<i class="f">key</i>(<i class="s">&quot;j&quot;</i>);
 <td><code>some(rows)</code> draws in that many rows below the cursor instead of taking over the window, and leaves them on screen at the end</td>
 </tr>
 </tbody>
-</table></div><p>While it runs, the terminal is in <strong>raw mode</strong> (keys arrive one by one, without being shown) and on the <strong>alternate screen</strong> (a separate buffer, so the shell's contents come back afterwards). The terminal is always restored when <code>run</code> ends, whether the app quits, <code>update</code> fails, the program panics or receives a terminating signal (<a href="../reference/rules/28-runtime.html#the-end-of-a-program">runtime</a>). Ctrl-C arrives as an ordinary key event (<code>Key.Ctrl('c')</code>), so the app decides what it means; ignoring it is possible, but a second Ctrl-C within a second always quits.</p>
+</table></div><p>While it runs, the terminal is in <strong>raw mode</strong> (keys arrive one by one, without being shown) and on the <strong>alternate screen</strong> (a separate buffer, so the shell's contents come back afterwards). The terminal is always restored when <code>run</code> ends, whether the app quits, <code>update</code> fails, the program panics or receives a terminating signal (<a href="../reference/rules/index.html#runtime--the-end-of-a-program">runtime</a>). Ctrl-C arrives as an ordinary key event (<code>Key.Ctrl('c')</code>), so the app decides what it means; ignoring it is possible, but a second Ctrl-C within a second always quits.</p>
 <p><code>run</code> fails with <code>NotATerminal</code> if standard input or output is not a terminal: a dashboard started from a script stops at once with a clear message instead of filling a log with escape sequences.</p>
 <h2 id="the-app-trait">The <code>App</code> trait</h2>
 <div class="tw"><table><thead>

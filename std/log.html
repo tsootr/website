@@ -7,7 +7,7 @@
 <meta name="description" content="Structured logging: each log entry is a message plus named fields. Entries go through a configurable pipeline: processors add or remove information, then each sink writes the entry somewhere (the term">
 <link rel="icon" href="../assets/favicon.ico">
 <link rel="preload" href="../assets/fonts/familjen-grotesk-v11-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/style.151df075.css">
+<link rel="stylesheet" href="../assets/style.09713138.css">
 <script src="../assets/site.4d4ec9cb.js" defer></script>
 </head>
 <body>
@@ -346,7 +346,7 @@
 </table></div><ul>
 <li><strong>Template.</strong> The placeholders are <code>{time}</code>, <code>{level}</code> (upper case, padded to 5 characters), <code>{msg}</code>, <code>{fields}</code>, <code>{span}</code>, <code>{module}</code> and <code>{location}</code>. Any other text is copied as is. Write a template as a raw literal, <code>r&quot;…&quot;</code>, so that its braces aren't read as interpolation. <code>{span}</code> is empty outside a span; when the template doesn't contain <code>{span}</code>, the span appears as a <code>span=</code> field.</li>
 <li><strong>Fields</strong> are written <code>key=value</code>, separated by spaces. A value containing a space, <code>=</code> or <code>&quot;</code> is quoted: <code>user=&quot;Ada Lovelace&quot;</code>. <code>Json</code> values are written as compact JSON; an <code>Error</code> is written as its message followed by <code>(caused by: …)</code> for each source.</li>
-<li><strong>One record, one line.</strong> Newlines, tabs and other control characters in the message and the values are written as <a href="../reference/rules/22-built-in-types.html#how-values-are-shown">visible escapes</a> (<code>\n</code>, <code>\t</code>, <code>\u{1b}</code>). A user who types a newline into a form field therefore can't add a fake line to the log.</li>
+<li><strong>One record, one line.</strong> Newlines, tabs and other control characters in the message and the values are written as <a href="../reference/rules/index.html#built-in-types--how-values-are-shown">visible escapes</a> (<code>\n</code>, <code>\t</code>, <code>\u{1b}</code>). A user who types a newline into a form field therefore can't add a fake line to the log.</li>
 <li><strong><code>time_format</code></strong> is <code>&quot;rfc3339&quot;</code> (UTC with milliseconds: <code>2026-03-01T09:30:00.000Z</code>), <code>&quot;unix_ms&quot;</code>, or a pattern of <a href="time.html#format-patterns">time</a>.</li>
 <li><strong><code>color</code></strong> is <code>.Never</code>, <code>.Always</code>, or <code>.Auto</code> (colors only when the sink writes to a terminal). Colors mark the level only; the text is the same. While a progress bar of <a href="term.html#progress-bars-and-spinners">term</a> is visible, lines written to stderr appear above it instead of breaking it.</li>
 </ul>

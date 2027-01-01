@@ -7,7 +7,7 @@
 <meta name="description" content="A graphics processor (GPU) is a second processor with thousands of small cores. Each core is slower than a CPU core, but together they do the same computation on huge amounts of data far faster: multi">
 <link rel="icon" href="../assets/favicon.ico">
 <link rel="preload" href="../assets/fonts/familjen-grotesk-v11-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/style.151df075.css">
+<link rel="stylesheet" href="../assets/style.09713138.css">
 <script src="../assets/site.4d4ec9cb.js" defer></script>
 </head>
 <body>
@@ -368,7 +368,7 @@ q.<i class="f">launch</i>(<i class="f">softmax_rows</i>(x, &amp;out, <i class="n
         <i class="f">expect_eq</i>(<i class="k">try</i> out.<i class="f">download</i>(), xs.<i class="f">map</i>(<i class="k">fn</i>(v) =&gt; <i class="n">3.0</i> * v));
     }
 }</code></pre></figure>
-<p><code>CpuGpu</code> runs every thread on the CPU, in a fixed, reproducible order, with every bounds check and race check active. It emulates subgroups of a chosen size (<code>CpuGpu.new(subgroup: 32)</code>), so code that assumes one size is caught by running the tests with another. <code>tsootr test --gpu=all</code> runs the same tests again on each real GPU backend of the machine (<a href="../reference/tool.html#flags">CLI</a>).</p>
+<p><code>CpuGpu</code> runs every thread on the CPU, in a fixed, reproducible order, with every bounds check and race check active. It emulates subgroups of a chosen size (<code>CpuGpu.new(subgroup: 32)</code>), so code that assumes one size is caught by running the tests with another. <code>tsootr test --gpu=all</code> runs the same tests again on each real GPU backend of the machine (<a href="../reference/L0112.html">CLI</a>).</p>
 <h2 id="targets">Targets</h2>
 <p>The compiler produces the GPU code itself; building needs no vendor toolkit. <code>tsootr.toml</code> lists the targets to include (<a href="10-modules-and-packages.html#packages">10</a>):</p>
 <figure class="code"><pre tabindex="0"><code>[gpu]

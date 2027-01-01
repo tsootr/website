@@ -118,3 +118,4 @@ main.text h2{font-size:34px;margin:52px 0 16px;padding-top:18px;border-top:2px s
 @media(max-width:760px){.ask{bottom:16px;grid-template-columns:84px 1fr;gap:0 16px}.ask p{padding:14px 14px 14px 0;font-size:16px}.ask .act{grid-column:1/-1;gap:3px;padding:3px 0 0;background:#fff}.ask .btn{flex:1;justify-content:center}}
 @media(prefers-reduced-motion:reduce){.ask{animation:none}}
 .ck{padding:0;border:0;background:none;color:inherit;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:2px}
+main.text .facts{display:flex;flex-wrap:wrap;gap:4px 24px;list-style:none;padding:0;margin:0 0 24px;font-size:16px} main.text .facts li{margin:0}

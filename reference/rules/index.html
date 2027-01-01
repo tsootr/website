@@ -5,207 +5,1868 @@
 <script>if(location.pathname.endsWith('/reference/rules'))location.replace(location.pathname+'/'+location.search+location.hash)</script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>The rules of Tsootr · Tsootr</title>
-<meta name="description" content="Every rule of the language, with a number. A rule is stated here and nowhere else: the reference explains the rules and shows examples, the errors say what to do when one is broken, and both name the ">
+<meta name="description" content="Every rule of the language, each with a number and a page. A rule is stated there and nowhere else: the reference explains the rules, the errors say what to do when one is broken, and both name the ru">
 <link rel="icon" href="../../assets/favicon.ico">
 <link rel="preload" href="../../assets/fonts/familjen-grotesk-v11-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../../assets/style.151df075.css">
+<link rel="stylesheet" href="../../assets/style.09713138.css">
 <script src="../../assets/site.4d4ec9cb.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="bar g" style="background:#63bcda"><a class="brand" href="../../index.html"><svg class="word" viewBox="281 863 684 127" role="img" aria-label="Tsootr" fill="currentColor" fill-rule="evenodd"><path d="M281 865.3H421.1L403.5 886.9H359.5V988.7H331.9V886.9H281Z"/><path d="M508.4 891.4H437C421 891.4 404.9 900 404.9 921C404.9 937 415 946.3 434 948.6L470 953.2C478 954.2 482 956.5 482 961C482 966 478 968.8 470 968.8H405.2V988.7H474C492 988.7 512.1 979 512.1 961C512.1 946.5 497 937.6 484 935.9L443 930.4C436 929.4 432.9 926 432.9 921C432.9 915 437 911 446 911H498.1Z"/><path d="M558.6 889.9H608.3a36 36 0 0 1 36 36V952.9a36 36 0 0 1-36 36H558.6a36 36 0 0 1-36-36V925.9a36 36 0 0 1 36-36ZM565.9 910.7a16 16 0 0 0-16 16V952.9a16 16 0 0 0 16 16H601.5a16 16 0 0 0 16-16V926.7a16 16 0 0 0-16-16Z"/><path d="M695.4 889.9H745.1a36 36 0 0 1 36 36V952.9a36 36 0 0 1-36 36H695.4a36 36 0 0 1-36-36V925.9a36 36 0 0 1 36-36ZM702.7 910.7a16 16 0 0 0-16 16V952.9a16 16 0 0 0 16 16H738.3a16 16 0 0 0 16-16V926.7a16 16 0 0 0-16-16Z"/><path d="M803.1 863.7H830.8V890.4H876V911H830.8V952.5a16 16 0 0 0 16 16H876V988.7H837.1a34 34 0 0 1-34-34Z"/><path d="M964.2 889.9V910.7H937.5a16 16 0 0 0-16 16V988.7H893.9V925.9a36 36 0 0 1 36-36Z"/></svg></a><nav aria-label="Main"><a href="../../book/index.html">Book</a><a href="../index.html" class=in>Reference</a><a href="../../std/index.html">Standard library</a><a href="../../examples/index.html">Examples</a><a href="https://github.com/tsootr/">GitHub</a></nav></header><div class="title" style="background:#63bcda"><div class="g"><a class="up" href="../index.html">Reference</a><h1>The rules of Tsootr</h1></div><svg preserveAspectRatio="xMidYMid slice" viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" fill="#f3d559"/><path d="M12 18H88V82H12Z" fill="#171310"/><path d="M12 18H88V32H12Z" fill="#fff"/><path d="M25 44L39 56L25 68M47 69H69" stroke="#f3d559" stroke-width="8" fill="none"/></svg></div>
-<div class="doc"><div class="side"><button class="menu" aria-expanded="false" aria-controls="side">All of reference</button><nav id="side" aria-label="Reference"><h2>The language</h2><ul><li><a href="../names.html">Names</a></li><li><a href="../expressions.html">Expressions and control flow</a></li><li><a href="../functions.html">Functions and closures</a></li><li><a href="../types.html">Structs, enums and methods</a></li><li><a href="../traits.html">Traits</a></li><li><a href="../generics.html">Generics</a></li><li><a href="../memory.html">Memory</a></li><li><a href="../errors.html">Errors</a></li><li><a href="../modules.html">Modules and packages</a></li><li><a href="../capabilities.html">Capabilities</a></li><li><a href="../tasks.html">Tasks</a></li><li><a href="../compile-time.html">Compile-time code and attributes</a></li><li><a href="../contracts.html">Contracts</a></li><li><a href="../tests.html">Tests</a></li></ul><h2>Syntax, types and tools</h2><ul><li><a href="../grammar.html">Grammar</a></li><li><a href="../operators.html">Literals, numbers and operators</a></li><li><a href="../built-in-types.html">Built-in types</a></li><li><a href="../runtime.html">The runtime</a></li><li><a href="../tool.html">The tool <code>tsootr</code></a></li><li><a href="../calling-c.html">Calling C</a></li><li><a href="../system-layer.html">The system layer</a></li><li><a href="../programs-without-a-system.html">Programs without an operating system</a></li><li><a href="../glossary.html">Glossary</a></li></ul><h2>Rules</h2><ul><li><a href="index.html" aria-current=page>Overview</a></li><li><a href="01-names.html">Names: files, statements, variables and scopes</a></li><li><a href="02-expressions.html">Expressions and control flow</a></li><li><a href="03-memory.html">Memory: owning and borrowing</a></li><li><a href="04-functions.html">Functions and closures</a></li><li><a href="05-types.html">Structs, enums and methods</a></li><li><a href="06-traits.html">Traits</a></li><li><a href="07-errors.html">Errors</a></li><li><a href="09-tasks.html">Tasks</a></li><li><a href="10-capabilities.html">Capabilities</a></li><li><a href="12-modules.html">Modules and packages</a></li><li><a href="13-compile-time.html">Compile-time code and attributes</a></li><li><a href="17-contracts.html">Contracts</a></li><li><a href="19-system-layer.html">The system layer</a></li><li><a href="20-life-of-a-value.html">Memory: the life of a value</a></li><li><a href="21-numbers-and-operators.html">Literals, numbers and operators</a></li><li><a href="22-built-in-types.html">Built-in types</a></li><li><a href="23-generics.html">Generics</a></li><li><a href="24-tests.html">Tests</a></li><li><a href="25-calling-c.html">Calling C</a></li><li><a href="26-programs-without-a-system.html">Programs without an operating system</a></li><li><a href="27-grammar.html">Grammar</a></li><li><a href="28-runtime.html">Runtime</a></li><li><a href="29-tool.html">The tool <code>tsootr</code></a></li><li><a href="30-versions.html">Versions</a></li><li><a href="31-layout.html">Layout</a></li></ul><h2>Error codes</h2><ul><li><a href="../errors/index.html">Overview</a></li><li><a href="../errors/00-general.html">General errors</a></li><li><a href="../errors/01-names.html">Errors about names</a></li><li><a href="../errors/02-expressions.html">Errors about types, expressions and patterns</a></li><li><a href="../errors/03-memory.html">Errors about memory</a></li><li><a href="../errors/04-functions.html">Errors about functions</a></li><li><a href="../errors/06-traits.html">Errors about traits and generics</a></li><li><a href="../errors/07-errors.html">Errors about failing functions</a></li><li><a href="../errors/09-tasks.html">Errors about tasks</a></li><li><a href="../errors/10-capabilities.html">Errors about capabilities</a></li><li><a href="../errors/12-modules.html">Errors about modules and packages</a></li><li><a href="../errors/13-compile-time.html">Errors about compile-time code and attributes</a></li><li><a href="../errors/14-formats.html">Errors about texts of a format</a></li><li><a href="../errors/17-contracts.html">Errors about contracts</a></li><li><a href="../errors/19-system-layer.html">Errors about system code and calls of C</a></li></ul></nav></div>
-<main id="main" class="text"><p class="intro">Every rule of the language, with a number. A rule is stated here and nowhere else: the <a href="../index.html">reference</a> explains the rules and shows examples, the <a href="../errors/index.html">errors</a> say what to do when one is broken, and both name the rule by its number. Where another page disagrees with a rule, the rule is right.</p><h2 id="concerns">Concerns</h2>
-<p>The first two digits of a number are its concern. Where a concern has error codes, both start with the same digits: <code>R03xx</code> and <code>E03xx</code> are about memory.</p>
-<div class="tw"><table><thead>
-<tr>
-<th>Numbers</th>
-<th>Concern</th>
-<th>Page</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>R01xx</code></td>
-<td>names: files, statements, variables and scopes</td>
-<td><a href="01-names.html">01-names.md</a></td>
-</tr>
-<tr>
-<td><code>R02xx</code></td>
-<td>expressions and control flow: order, conditions, patterns, loops, indexing</td>
-<td><a href="02-expressions.html">02-expressions.md</a></td>
-</tr>
-<tr>
-<td><code>R03xx</code></td>
-<td>memory: owning, copying, moving and borrowing values</td>
-<td><a href="03-memory.html">03-memory.md</a></td>
-</tr>
-<tr>
-<td><code>R04xx</code></td>
-<td>functions: declarations, arguments, closures, function types</td>
-<td><a href="04-functions.html">04-functions.md</a></td>
-</tr>
-<tr>
-<td><code>R05xx</code></td>
-<td>structs, enums, methods, and the layout of a type</td>
-<td><a href="05-types.html">05-types.md</a></td>
-</tr>
-<tr>
-<td><code>R06xx</code></td>
-<td>traits: implementations, the choice of a method, traits as types</td>
-<td><a href="06-traits.html">06-traits.md</a></td>
-</tr>
-<tr>
-<td><code>R07xx</code></td>
-<td>errors: optional values, <code>fails</code>, <code>try</code>, <code>catch</code>, <code>Result</code>, panics</td>
-<td><a href="07-errors.html">07-errors.md</a></td>
-</tr>
-<tr>
-<td><code>R09xx</code></td>
-<td>tasks: scopes, what a task uses, <code>Send</code>, cancelling, channels, parallel loops</td>
-<td><a href="09-tasks.html">09-tasks.md</a></td>
-</tr>
-<tr>
-<td><code>R10xx</code></td>
-<td>capabilities: requiring and providing them, the rights of a program</td>
-<td><a href="10-capabilities.html">10-capabilities.md</a></td>
-</tr>
-<tr>
-<td><code>R12xx</code></td>
-<td>modules, imports, visibility and packages</td>
-<td><a href="12-modules.html">12-modules.md</a></td>
-</tr>
-<tr>
-<td><code>R13xx</code></td>
-<td>compile-time code, reflection, derives, attributes, template literals</td>
-<td><a href="13-compile-time.html">13-compile-time.md</a></td>
-</tr>
-<tr>
-<td><code>R17xx</code></td>
-<td>contracts: conditions, invariants, checking, the report</td>
-<td><a href="17-contracts.html">17-contracts.md</a></td>
-</tr>
-<tr>
-<td><code>R19xx</code></td>
-<td>the system layer: marks, addresses, layouts, the order of accesses</td>
-<td><a href="19-system-layer.html">19-system-layer.md</a></td>
-</tr>
-<tr>
-<td><code>R20xx</code></td>
-<td>memory: the life of a value, from its destruction to shared values and functions that don't allocate</td>
-<td><a href="20-life-of-a-value.html">20-life-of-a-value.md</a></td>
-</tr>
-<tr>
-<td><code>R21xx</code></td>
-<td>literals, numbers and operators</td>
-<td><a href="21-numbers-and-operators.html">21-numbers-and-operators.md</a></td>
-</tr>
-<tr>
-<td><code>R22xx</code></td>
-<td>built-in types: what they implement, how they are shown, derives</td>
-<td><a href="22-built-in-types.html">22-built-in-types.md</a></td>
-</tr>
-<tr>
-<td><code>R23xx</code></td>
-<td>generics: type parameters, associated types, lengths</td>
-<td><a href="23-generics.html">23-generics.md</a></td>
-</tr>
-<tr>
-<td><code>R24xx</code></td>
-<td>tests: assertions, tables, properties, snapshots</td>
-<td><a href="24-tests.html">24-tests.md</a></td>
-</tr>
-<tr>
-<td><code>R25xx</code></td>
-<td>calling C</td>
-<td><a href="25-calling-c.html">25-calling-c.md</a></td>
-</tr>
-<tr>
-<td><code>R26xx</code></td>
-<td>programs without an operating system</td>
-<td><a href="26-programs-without-a-system.html">26-programs-without-a-system.md</a></td>
-</tr>
-<tr>
-<td><code>R27xx</code></td>
-<td>grammar: comments, literals, words, forms with two meanings</td>
-<td><a href="27-grammar.html">27-grammar.md</a></td>
-</tr>
-<tr>
-<td><code>R28xx</code></td>
-<td>the runtime: tasks, and the end of a program</td>
-<td><a href="28-runtime.html">28-runtime.md</a></td>
-</tr>
-<tr>
-<td><code>R29xx</code></td>
-<td>the tool <code>tsootr</code>: <code>tsootr.toml</code>, building, checking, lints</td>
-<td><a href="29-tool.html">29-tool.md</a></td>
-</tr>
-<tr>
-<td><code>R30xx</code></td>
-<td>versions, and what they promise</td>
-<td><a href="30-versions.html">30-versions.md</a></td>
-</tr>
-<tr>
-<td><code>R31xx</code></td>
-<td>the layout that <code>tsootr fmt</code> writes</td>
-<td><a href="31-layout.html">31-layout.md</a></td>
-</tr>
-</tbody>
-</table></div><h2 id="an-entry">An entry</h2>
-<figure class="code"><pre tabindex="0"><code>### R0326 Only an owner can give a value away
-
-Moving out of something borrowed is an error.
-
-- Error: E0303
-- Except: R0327
-- Why: the owner would be left without a value, and nothing in its code shows it.</code></pre></figure>
-<ol>
-<li>The title is short. The text below it is the rule, complete: a reader needs no other page to know what is allowed.</li>
-<li>An entry makes one claim, so that one test can show it.</li>
-<li>These lines can follow, in this order:</li>
-</ol>
-<div class="tw"><table><thead>
-<tr>
-<th>Line</th>
-<th>Meaning</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>Error:</code></td>
-<td>the <a href="../errors/index.html">codes</a> that report a program that breaks the rule</td>
-</tr>
-<tr>
-<td><code>Lint:</code></td>
-<td>the lint that reports it</td>
-</tr>
-<tr>
-<td><code>Except:</code></td>
-<td>the rules that take something away from this one</td>
-</tr>
-<tr>
-<td><code>See:</code></td>
-<td>rules that are needed to understand this one</td>
-</tr>
-<tr>
-<td><code>Planned:</code></td>
-<td>the compiler can't do it yet, and why</td>
-</tr>
-<tr>
-<td><code>Why:</code></td>
-<td>the reason for the rule, where it isn't obvious</td>
-</tr>
-</tbody>
-</table></div><h2 id="numbers">Numbers</h2>
-<ol>
-<li>A number is never used again. A rule that is removed keeps its entry, which says since when it doesn't hold.</li>
-<li>A new rule gets the next free number of its concern, and stands in the section where a reader looks for it. So the order of the numbers means nothing.</li>
-<li>A concern that has used its 100 numbers gets a second range.</li>
-<li>When the text of a rule changes, its meaning may change only as <a href="30-versions.html#changes-of-the-core">versions and stability</a> allows.</li>
-</ol>
+<div class="doc"><div class="side"><button class="menu" aria-expanded="false" aria-controls="side">All of reference</button><nav id="side" aria-label="Reference"><h2>Rules</h2><ul><li><a href="01-names.html">Names</a></li><li><a href="02-expressions.html">Expressions</a></li><li><a href="03-memory.html">Memory</a></li><li><a href="04-functions.html">Functions</a></li><li><a href="05-types.html">Types</a></li><li><a href="06-traits.html">Traits</a></li><li><a href="07-errors.html">Errors</a></li><li><a href="09-tasks.html">Tasks</a></li><li><a href="10-capabilities.html">Capabilities</a></li><li><a href="12-modules.html">Modules</a></li><li><a href="13-compile-time.html">Compile time</a></li><li><a href="17-contracts.html">Contracts</a></li><li><a href="19-system-layer.html">System layer</a></li><li><a href="20-life-of-a-value.html">Life of a value</a></li><li><a href="21-numbers-and-operators.html">Numbers and operators</a></li><li><a href="22-built-in-types.html">Built-in types</a></li><li><a href="23-generics.html">Generics</a></li><li><a href="24-tests.html">Tests</a></li><li><a href="25-calling-c.html">Calling C</a></li><li><a href="26-programs-without-a-system.html">Programs without a system</a></li><li><a href="27-grammar.html">Grammar</a></li><li><a href="28-runtime.html">Runtime</a></li><li><a href="29-tool.html">The tool</a></li><li><a href="30-versions.html">Versions</a></li><li><a href="31-layout.html">Layout</a></li></ul><h2>All numbers</h2><ul><li><a href="../index.html">Reference</a></li><li><a href="index.html" aria-current=page>Rules</a></li><li><a href="../errors/index.html">Errors</a></li><li><a href="../optimizations/index.html">Optimisations</a></li></ul></nav></div>
+<main id="main" class="text"><p class="intro">Every rule of the language, each with a number and a page. A rule is stated there and nowhere else: the <a href="../index.html">reference</a> explains the rules, the <a href="../errors/index.html">errors</a> say what to do when one is broken, and both name the rule by its number. Where another page disagrees with a rule, the rule is right.</p><p>How a page is built, and what of it is binding, is in the <a href="../conventions.html">conventions</a>. To add a rule, start with the <a href="https://github.com/tsootr/lang/blob/main/docs/rules/template.md">template</a>.</p>
+<h2 id="names">Names</h2>
+<p>How the text of a program is divided into statements, how things are named, and where a name can be used. The <a href="../index.html#names">reference</a> explains these rules with examples. Which tokens and forms exist is in the <a href="../index.html#grammar">grammar</a>.</p>
+<h3 id="names--source-files">Names / Source files</h3>
+<ul>
+<li><a href="R0101.html">R0101</a> A source file is UTF-8 text</li>
+<li><a href="R0102.html">R0102</a> There is one layout</li>
+</ul>
+<h3 id="names--statements">Names / Statements</h3>
+<ul>
+<li><a href="R0103.html">R0103</a> A statement ends with <code>;</code></li>
+<li><a href="R0104.html">R0104</a> A statement that ends with a block needs no <code>;</code></li>
+<li><a href="R0105.html">R0105</a> A declaration ends with <code>;</code> also after a block</li>
+<li><a href="R0106.html">R0106</a> The value of a block is its last expression</li>
+<li><a href="R0107.html">R0107</a> A block that ends with <code>;</code> has the value <code>()</code></li>
+<li><a href="R0108.html">R0108</a> Where <code>()</code> is expected, the last <code>;</code> may be left out</li>
+<li><a href="R0109.html">R0109</a> Commas separate the parts of a list</li>
+<li><a href="R0110.html">R0110</a> A comma may follow the last part</li>
+<li><a href="R0111.html">R0111</a> The comma after an arm with a block is optional</li>
+</ul>
+<h3 id="names--identifiers">Names / Identifiers</h3>
+<ul>
+<li><a href="R0112.html">R0112</a> An identifier has letters, digits and <code>_</code></li>
+<li><a href="R0113.html">R0113</a> The style of a name says what it names</li>
+<li><a href="R0114.html">R0114</a> What a function declares is a variable</li>
+<li><a href="R0115.html">R0115</a> Four variants and the tags of templates are in lower case</li>
+<li><a href="R0116.html">R0116</a> A name that starts with <code>_</code> is unused on purpose</li>
+<li><a href="R0117.html">R0117</a> <code>_</code> alone discards a value</li>
+<li><a href="R0118.html">R0118</a> A reserved word isn't an identifier</li>
+<li><a href="R0119.html">R0119</a> A reserved word can name a function, a method or a field</li>
+</ul>
+<h3 id="names--variables">Names / Variables</h3>
+<ul>
+<li><a href="R0120.html">R0120</a> <code>val</code> and <code>mut</code> declare a variable</li>
+<li><a href="R0121.html">R0121</a> A declaration has a value or a type</li>
+<li><a href="R0122.html">R0122</a> A declaration without a value declares one name</li>
+<li><a href="R0123.html">R0123</a> Only what is declared as changing is assigned again</li>
+<li><a href="R0124.html">R0124</a> A parameter with <code>mut</code> or <code>own</code> can be assigned</li>
+<li><a href="R0125.html">R0125</a> Nothing inside a <code>val</code> changes</li>
+<li><a href="R0126.html">R0126</a> A type that guards its value changes it through a <code>val</code></li>
+<li><a href="R0127.html">R0127</a> Nothing inside a constant changes</li>
+<li><a href="R0128.html">R0128</a> Only a declared variable can be assigned</li>
+<li><a href="R0129.html">R0129</a> Only a variable or a part of one can be assigned</li>
+<li><a href="R0130.html">R0130</a> A variable has the type of its value</li>
+<li><a href="R0131.html">R0131</a> Later uses complete a type</li>
+<li><a href="R0132.html">R0132</a> A type that nothing decides is an error</li>
+<li><a href="R0133.html">R0133</a> Some uses need the type at once</li>
+<li><a href="R0152.html">R0152</a> The parts of an expression are looked at from left to right</li>
+<li><a href="R0153.html">R0153</a> A result that nothing uses can be <code>()</code></li>
+<li><a href="R0134.html">R0134</a> Signatures and fields write their types</li>
+</ul>
+<h3 id="names--scopes">Names / Scopes</h3>
+<ul>
+<li><a href="R0135.html">R0135</a> A variable exists until the end of its block</li>
+<li><a href="R0136.html">R0136</a> A visible name of the function can't be declared again</li>
+<li><a href="R0137.html">R0137</a> Blocks beside each other can use the same name</li>
+<li><a href="R0138.html">R0138</a> A declaration can hide a name of the prelude</li>
+<li><a href="R0139.html">R0139</a> An error says what a name hides</li>
+<li><a href="R0140.html">R0140</a> Outside functions there is only <code>val</code></li>
+<li><a href="R0141.html">R0141</a> The value of a constant is computed at compile time</li>
+<li><a href="R0142.html">R0142</a> Where a name is looked up</li>
+<li><a href="R0143.html">R0143</a> A name that isn't found is an error</li>
+<li><a href="R0144.html">R0144</a> A name must refer to the right kind of thing</li>
+</ul>
+<h3 id="names--the-entry-point">Names / The entry point</h3>
+<ul>
+<li><a href="R0145.html">R0145</a> A program starts with <code>main</code></li>
+<li><a href="R0146.html">R0146</a> <code>main</code> returns nothing</li>
+<li><a href="R0147.html">R0147</a> <code>main</code> may fail</li>
+<li><a href="R0148.html">R0148</a> <code>main</code> takes nothing or the arguments</li>
+<li><a href="R0149.html">R0149</a> <code>main</code> is an ordinary function</li>
+<li><a href="R0150.html">R0150</a> <code>main</code> holds the capabilities of the program</li>
+<li><a href="R0151.html">R0151</a> <code>main</code> names only standard capabilities</li>
+</ul>
+<h2 id="expressions">Expressions</h2>
+<p>What an expression gives, in which order its parts are computed, and how conditions, patterns and loops work. The <a href="../index.html#expressions">reference</a> explains these rules with examples. The operators are in <a href="#numbers-and-operators">literals, numbers and operators</a>.</p>
+<h3 id="expressions--values">Expressions / Values</h3>
+<ul>
+<li><a href="R0201.html">R0201</a> Control flow gives values</li>
+<li><a href="R0202.html">R0202</a> What leaves a place has the type <code>Never</code></li>
+</ul>
+<h3 id="expressions--order">Expressions / Order</h3>
+<ul>
+<li><a href="R0203.html">R0203</a> Parts are computed from left to right</li>
+<li><a href="R0204.html">R0204</a> Arguments and fields are computed as they are written</li>
+<li><a href="R0205.html">R0205</a> Default values are computed last</li>
+<li><a href="R0206.html">R0206</a> Some right sides are computed only when they are needed</li>
+<li><a href="R0207.html">R0207</a> An assignment computes its place first</li>
+<li><a href="R0208.html">R0208</a> <code>x += e</code> computes <code>e</code> before it reads <code>x</code></li>
+</ul>
+<h3 id="expressions--conditions">Expressions / Conditions</h3>
+<ul>
+<li><a href="R0209.html">R0209</a> A condition is a <code>Bool</code></li>
+<li><a href="R0210.html">R0210</a> The branches of an <code>if</code> have braces</li>
+<li><a href="R0211.html">R0211</a> An <code>if</code> that is used as a value has an <code>else</code></li>
+<li><a href="R0212.html">R0212</a> An <code>if</code> without <code>else</code> has the value <code>()</code></li>
+<li><a href="R0213.html">R0213</a> The branches of an <code>if</code> have one type</li>
+</ul>
+<h3 id="expressions--pattern-tests">Expressions / Pattern tests</h3>
+<ul>
+<li><a href="R0214.html">R0214</a> <code>is</code> tests a pattern and gives a <code>Bool</code></li>
+<li><a href="R0215.html">R0215</a> The names of a test exist where it is true</li>
+<li><a href="R0216.html">R0216</a> The names of a test don't exist elsewhere</li>
+<li><a href="R0217.html">R0217</a> <code>&amp;</code> lets a pattern change the value</li>
+<li><a href="R0218.html">R0218</a> The place after <code>&amp;</code> can change</li>
+<li><a href="R0219.html">R0219</a> The place stays borrowed as long as its names are used</li>
+</ul>
+<h3 id="expressions--guard">Expressions / <code>guard</code></h3>
+<ul>
+<li><a href="R0220.html">R0220</a> <code>guard</code> runs its <code>else</code> when the condition is false</li>
+<li><a href="R0221.html">R0221</a> The <code>else</code> of a <code>guard</code> leaves the block around it</li>
+<li><a href="R0222.html">R0222</a> The names of a <code>guard</code> exist until the end of the block</li>
+</ul>
+<h3 id="expressions--match">Expressions / <code>match</code></h3>
+<ul>
+<li><a href="R0223.html">R0223</a> A <code>match</code> covers every value</li>
+<li><a href="R0224.html">R0224</a> An arm with a guard may not match</li>
+<li><a href="R0225.html">R0225</a> An arm that can never run is an error</li>
+<li><a href="R0226.html">R0226</a> The first arm that matches runs</li>
+<li><a href="R0227.html">R0227</a> Variants in patterns need no enum name</li>
+<li><a href="R0228.html">R0228</a> An arm has an expression or a block</li>
+<li><a href="R0229.html">R0229</a> The arms of a <code>match</code> have one type</li>
+</ul>
+<h3 id="expressions--patterns">Expressions / Patterns</h3>
+<ul>
+<li><a href="R0230.html">R0230</a> What a pattern matches</li>
+<li><a href="R0231.html">R0231</a> A pattern names every field or ends with <code>..</code></li>
+<li><a href="R0232.html">R0232</a> The fields in a pattern are visible</li>
+<li><a href="R0233.html">R0233</a> A struct without fields is matched through its module</li>
+<li><a href="R0234.html">R0234</a> A pattern can leave out type arguments</li>
+<li><a href="R0235.html">R0235</a> The length of an array is known</li>
+<li><a href="R0236.html">R0236</a> A name in a pattern is a new variable</li>
+<li><a href="R0237.html">R0237</a> A pattern that tests doesn't have the name of a constant</li>
+<li><a href="R0238.html">R0238</a> Some places need a pattern that always matches</li>
+<li><a href="R0239.html">R0239</a> Alternatives have the same names</li>
+<li><a href="R0240.html">R0240</a> A name can stand for different parts in the alternatives</li>
+<li><a href="R0241.html">R0241</a> After <code>is</code>, such a name is a copy</li>
+</ul>
+<h3 id="expressions--loops">Expressions / Loops</h3>
+<ul>
+<li><a href="R0242.html">R0242</a> <code>for</code> goes through an <code>Iterable</code></li>
+<li><a href="R0243.html">R0243</a> <code>for x in xs</code> borrows the collection</li>
+<li><a href="R0244.html">R0244</a> <code>for mut x in xs</code> changes the elements in place</li>
+<li><a href="R0245.html">R0245</a> <code>for x in own xs</code> takes the elements out</li>
+<li><a href="R0278.html">R0278</a> <code>for x in it</code> takes an iterator</li>
+<li><a href="R0246.html">R0246</a> <code>for mut</code> over another value has a variable</li>
+<li><a href="R0247.html">R0247</a> The variable of a loop is assigned only with <code>mut</code></li>
+<li><a href="R0248.html">R0248</a> A loop over a map gives the key and the value</li>
+<li><a href="R0249.html">R0249</a> The keys of a map don't change in a loop</li>
+<li><a href="R0250.html">R0250</a> One name for an entry of a map is a copy</li>
+<li><a href="R0251.html">R0251</a> One name for an entry can't be <code>mut</code></li>
+<li><a href="R0252.html">R0252</a> <code>while</code> tests before each pass</li>
+<li><a href="R0253.html">R0253</a> <code>loop</code> repeats until something leaves it</li>
+<li><a href="R0254.html">R0254</a> <code>for</code> and <code>while</code> have the value <code>()</code></li>
+<li><a href="R0255.html">R0255</a> A <code>loop</code> has the type of its <code>break</code> values</li>
+</ul>
+<h3 id="expressions--break-continue-and-labels">Expressions / <code>break</code>, <code>continue</code> and labels</h3>
+<ul>
+<li><a href="R0256.html">R0256</a> <code>break</code> leaves the innermost loop</li>
+<li><a href="R0257.html">R0257</a> <code>break</code> and <code>continue</code> stand in a loop</li>
+<li><a href="R0258.html">R0258</a> A label stands before a loop</li>
+<li><a href="R0259.html">R0259</a> <code>break name</code> and <code>continue name</code> mean the loop with this label</li>
+<li><a href="R0260.html">R0260</a> A loop can't have the label of a loop around it</li>
+<li><a href="R0261.html">R0261</a> A label isn't visible inside a function in the loop</li>
+<li><a href="R0262.html">R0262</a> <code>break value</code> gives a value to a <code>loop</code></li>
+<li><a href="R0263.html">R0263</a> How a value after a label begins</li>
+<li><a href="R0264.html">R0264</a> A label is used</li>
+</ul>
+<h3 id="expressions--return">Expressions / <code>return</code></h3>
+<ul>
+<li><a href="R0265.html">R0265</a> <code>return</code> ends the function with a value</li>
+<li><a href="R0266.html">R0266</a> <code>return</code> stands in the body of a function</li>
+</ul>
+<h3 id="expressions--arrays-of-one-value">Expressions / Arrays of one value</h3>
+<ul>
+<li><a href="R0267.html">R0267</a> <code>[value; count]</code> repeats a value</li>
+<li><a href="R0268.html">R0268</a> The count is a length</li>
+<li><a href="R0269.html">R0269</a> <code>[none; count]</code> works for every type</li>
+</ul>
+<h3 id="expressions--indexing">Expressions / Indexing</h3>
+<ul>
+<li><a href="R0270.html">R0270</a> An index outside a collection panics</li>
+<li><a href="R0271.html">R0271</a> The compiler leaves out checks that can't fail</li>
+<li><a href="R0272.html">R0272</a> There is no index without a check</li>
+<li><a href="R0273.html">R0273</a> <code>xs[a..b]</code> is a new list</li>
+<li><a href="R0274.html">R0274</a> <code>s[a..b]</code> is a part of the text</li>
+<li><a href="R0275.html">R0275</a> A range outside the length panics</li>
+<li><a href="R0276.html">R0276</a> Between the brackets, a range can leave out an end</li>
+<li><a href="R0277.html">R0277</a> Nothing changes through a part of a list</li>
+</ul>
+<h2 id="memory">Memory</h2>
+<p>Who owns a value, when it is copied or moved, and who may use it meanwhile. The <a href="../index.html#memory">reference</a> explains these rules with examples. What happens at the end of a value is in <a href="#life-of-a-value">the life of a value</a>.</p>
+<p>Three words are used in many rules:</p>
+<ul>
+<li>A type is <em>plain</em> when <a href="R0304.html">R0304</a> lists it.</li>
+<li>A value is <em>copied implicitly</em> when its type is plain or one of those in <a href="R0315.html">R0315</a> and <a href="R0316.html">R0316</a>.</li>
+<li>A use <em>needs ownership</em> when it is one of those in <a href="R0320.html">R0320</a>.</li>
+</ul>
+<h3 id="memory--values">Memory / Values</h3>
+<ul>
+<li><a href="R0301.html">R0301</a> Every variable owns its value</li>
+<li><a href="R0302.html">R0302</a> A value has no address</li>
+<li><a href="R0303.html">R0303</a> A function returns an owned value</li>
+</ul>
+<h3 id="memory--copies">Memory / Copies</h3>
+<ul>
+<li><a href="R0304.html">R0304</a> The plain types</li>
+<li><a href="R0305.html">R0305</a> A plain type has only plain fields</li>
+<li><a href="R0306.html">R0306</a> A plain type keeps no capability</li>
+<li><a href="R0307.html">R0307</a> A generic type is plain when its fields are</li>
+<li><a href="R0308.html">R0308</a> <code>Plain</code> can't be implemented by hand</li>
+<li><a href="R0309.html">R0309</a> A plain value is copied wherever it is used</li>
+<li><a href="R0310.html">R0310</a> What is copied implicitly is copied before a call changes its origin</li>
+<li><a href="R0311.html">R0311</a> A plain type implements <code>Copy</code></li>
+<li><a href="R0312.html">R0312</a> A plain type has at most 64 bytes</li>
+<li><a href="R0313.html">R0313</a> Other values are copied only by <code>.copy()</code></li>
+<li><a href="R0314.html">R0314</a> A unique resource can't be copied</li>
+<li><a href="R0315.html">R0315</a> Texts and shared values are copied implicitly</li>
+<li><a href="R0316.html">R0316</a> An <code>Option</code> or a tuple is copied implicitly like its parts</li>
+<li><a href="R0317.html">R0317</a> An implicit copy shares what is on the heap</li>
+<li><a href="R0318.html">R0318</a> A shared text is copied when an owner changes it</li>
+<li><a href="R0319.html">R0319</a> No other type is copied implicitly</li>
+</ul>
+<h3 id="memory--moves">Memory / Moves</h3>
+<ul>
+<li><a href="R0320.html">R0320</a> The last use of a variable moves its value</li>
+<li><a href="R0321.html">R0321</a> A borrow that lasts counts as a use until it ends</li>
+<li><a href="R0322.html">R0322</a> An earlier use can't take a value that can be copied</li>
+<li><a href="R0323.html">R0323</a> A value that can't be copied is moved by its first owner</li>
+<li><a href="R0324.html">R0324</a> In a loop, the next pass comes later</li>
+<li><a href="R0325.html">R0325</a> A value moved in one branch is moved after it</li>
+<li><a href="R0326.html">R0326</a> Only an owner can give a value away</li>
+<li><a href="R0327.html">R0327</a> A <code>mut</code> parameter can be moved out when it gets a new value</li>
+<li><a href="R0328.html">R0328</a> The new value comes before anything that can panic</li>
+<li><a href="R0329.html">R0329</a> A field can be moved on its own</li>
+<li><a href="R0330.html">R0330</a> A value with a moved field isn't usable as a whole</li>
+<li><a href="R0331.html">R0331</a> A field can't be moved out of a type with <code>Drop</code></li>
+<li><a href="R0332.html">R0332</a> A pattern borrows the value it looks at</li>
+<li><a href="R0333.html">R0333</a> A pattern moves the parts that are needed</li>
+<li><a href="R0334.html">R0334</a> The parts that a pattern doesn't move are destroyed later</li>
+<li><a href="R0335.html">R0335</a> A guard only borrows the variables of its pattern</li>
+</ul>
+<h3 id="memory--parameters">Memory / Parameters</h3>
+<ul>
+<li><a href="R0336.html">R0336</a> A parameter borrows by default</li>
+<li><a href="R0337.html">R0337</a> A <code>mut</code> parameter changes the caller's variable</li>
+<li><a href="R0338.html">R0338</a> An <code>own</code> parameter takes the value</li>
+<li><a href="R0339.html">R0339</a> The argument of a <code>mut</code> parameter is a place that can change</li>
+<li><a href="R0340.html">R0340</a> <code>&amp;</code> stands before the argument of a <code>mut</code> parameter, and only there</li>
+<li><a href="R0341.html">R0341</a> A <code>mut</code> argument is never converted</li>
+<li><a href="R0342.html">R0342</a> An <code>own</code> parameter is a variable of the function</li>
+<li><a href="R0343.html">R0343</a> <code>&amp;</code> has no other meaning</li>
+<li><a href="R0344.html">R0344</a> A receiver has the convention of <code>self</code></li>
+<li><a href="R0345.html">R0345</a> A <code>mut self</code> method needs a receiver that can change</li>
+<li><a href="R0346.html">R0346</a> A default argument is borrowed also when it is converted</li>
+</ul>
+<h3 id="memory--borrows">Memory / Borrows</h3>
+<ul>
+<li><a href="R0347.html">R0347</a> What borrows a value</li>
+<li><a href="R0348.html">R0348</a> A borrow ends with the code that made it</li>
+<li><a href="R0349.html">R0349</a> A borrow can't be stored</li>
+<li><a href="R0379.html">R0379</a> A call that borrows a value can't also take it</li>
+</ul>
+<h3 id="memory--projections">Memory / Projections</h3>
+<ul>
+<li><a href="R0350.html">R0350</a> A field or an element is a borrow of a part</li>
+<li><a href="R0351.html">R0351</a> A projection is used like a borrow</li>
+<li><a href="R0352.html">R0352</a> The entry of a map is borrowed where it is only looked at</li>
+<li><a href="R0353.html">R0353</a> The entry of a map can be changed in place</li>
+<li><a href="R0354.html">R0354</a> A map is borrowed as long as its entry is used</li>
+<li><a href="R0355.html">R0355</a> Everywhere else the entry of a map is a copy</li>
+<li><a href="R0356.html">R0356</a> A name for the whole entry gets a copy</li>
+<li><a href="R0357.html">R0357</a> A <code>subscript</code> defines a projection</li>
+<li><a href="R0358.html">R0358</a> A <code>subscript</code> has a parameter besides <code>self</code></li>
+<li><a href="R0359.html">R0359</a> The number of values chooses the <code>subscript</code></li>
+<li><a href="R0360.html">R0360</a> A <code>subscript</code> lends a part of a parameter</li>
+<li><a href="R0361.html">R0361</a> A name of a pattern stands for the part that it names</li>
+<li><a href="R0362.html">R0362</a> What a <code>subscript</code> lends can change when its base can</li>
+<li><a href="R0363.html">R0363</a> A <code>subscript</code> lends no right that it doesn't have</li>
+<li><a href="R0364.html">R0364</a> A <code>subscript</code> yields exactly once</li>
+<li><a href="R0365.html">R0365</a> What a <code>subscript</code> borrows exists until the access ends</li>
+<li><a href="R0366.html">R0366</a> An access that only gives copies ends early</li>
+<li><a href="R0367.html">R0367</a> The code after <code>yield</code> runs when the access ends</li>
+<li><a href="R0368.html">R0368</a> <code>return</code> in a <code>subscript</code> gives no value</li>
+<li><a href="R0369.html">R0369</a> <code>yield</code> stands in the <code>subscript</code> itself</li>
+</ul>
+<h3 id="memory--exclusivity">Memory / Exclusivity</h3>
+<ul>
+<li><a href="R0370.html">R0370</a> What is borrowed to change has no other access</li>
+<li><a href="R0371.html">R0371</a> What is borrowed to read doesn't change</li>
+<li><a href="R0372.html">R0372</a> A call can't get the same variable twice to change it</li>
+<li><a href="R0373.html">R0373</a> Different fields are different values</li>
+<li><a href="R0374.html">R0374</a> Two elements of a collection count as the same value</li>
+<li><a href="R0375.html">R0375</a> Exclusivity is checked within one function</li>
+</ul>
+<h3 id="memory--initialisation">Memory / Initialisation</h3>
+<ul>
+<li><a href="R0376.html">R0376</a> A variable has a value before every use</li>
+<li><a href="R0377.html">R0377</a> A declaration without a value is assigned once</li>
+<li><a href="R0378.html">R0378</a> No type has an implicit zero value</li>
+</ul>
+<h2 id="functions">Functions</h2>
+<p>How functions are declared and called, and what a closure does with the variables around it. The <a href="../index.html#functions">reference</a> explains these rules with examples. How a parameter borrows or takes its argument is in <a href="#memory--parameters">owning and borrowing</a>.</p>
+<h3 id="functions--declarations">Functions / Declarations</h3>
+<ul>
+<li><a href="R0401.html">R0401</a> A function writes its types</li>
+<li><a href="R0402.html">R0402</a> The clauses of a function have an order</li>
+<li><a href="R0403.html">R0403</a> A body is a block or one expression</li>
+<li><a href="R0404.html">R0404</a> A function without a body is declared elsewhere</li>
+<li><a href="R0405.html">R0405</a> A name means one function</li>
+<li><a href="R0406.html">R0406</a> Functions can be declared inside functions</li>
+<li><a href="R0464.html">R0464</a> No other declaration can be inside a function</li>
+<li><a href="R0407.html">R0407</a> A nested function doesn't see the variables around it</li>
+</ul>
+<h3 id="functions--recursion">Functions / Recursion</h3>
+<ul>
+<li><a href="R0408.html">R0408</a> A function can call itself</li>
+<li><a href="R0409.html">R0409</a> With <code>@tailrec</code>, a call to itself is a jump</li>
+<li><a href="R0410.html">R0410</a> A <code>@tailrec</code> call is the last thing that happens</li>
+<li><a href="R0411.html">R0411</a> The variables are destroyed before the jump</li>
+<li><a href="R0412.html">R0412</a> The arguments of a <code>@tailrec</code> call outlive the jump</li>
+<li><a href="R0413.html">R0413</a> Where <code>@tailrec</code> stands</li>
+</ul>
+<h3 id="functions--arguments">Functions / Arguments</h3>
+<ul>
+<li><a href="R0414.html">R0414</a> Arguments without a name come first</li>
+<li><a href="R0415.html">R0415</a> A variable can stand for the parameter with its name</li>
+<li><a href="R0416.html">R0416</a> Every parameter gets one argument</li>
+<li><a href="R0417.html">R0417</a> A parameter with a default can be left out</li>
+<li><a href="R0418.html">R0418</a> A default is computed at each call</li>
+<li><a href="R0419.html">R0419</a> The defaults of a trait's method stand in the trait</li>
+<li><a href="R0420.html">R0420</a> A number or a <code>Bool</code> in a long call has a name</li>
+<li><a href="R0421.html">R0421</a> What can be called</li>
+</ul>
+<h3 id="functions--comptime-parameters">Functions / <code>comptime</code> parameters</h3>
+<ul>
+<li><a href="R0422.html">R0422</a> A <code>comptime</code> parameter takes a value known during compilation</li>
+<li><a href="R0423.html">R0423</a> The types of <code>comptime</code> parameters</li>
+<li><a href="R0424.html">R0424</a> A <code>comptime</code> parameter has no convention</li>
+<li><a href="R0425.html">R0425</a> A <code>comptime</code> parameter is a constant in the function</li>
+<li><a href="R0426.html">R0426</a> Each combination of <code>comptime</code> arguments has its own copy</li>
+<li><a href="R0427.html">R0427</a> <code>comptime assert</code> is checked for each copy</li>
+</ul>
+<h3 id="functions--closures">Functions / Closures</h3>
+<ul>
+<li><a href="R0428.html">R0428</a> The forms of a closure</li>
+<li><a href="R0429.html">R0429</a> The full form writes what the closure gives</li>
+<li><a href="R0430.html">R0430</a> The short form infers its types</li>
+<li><a href="R0431.html">R0431</a> The parameters of a closure have conventions</li>
+<li><a href="R0432.html">R0432</a> A closure can leave out <code>own</code></li>
+<li><a href="R0433.html">R0433</a> A closure without <code>mut</code> only reads</li>
+<li><a href="R0434.html">R0434</a> The parameter of a closure can be a pattern</li>
+<li><a href="R0435.html">R0435</a> A closure uses the capabilities around it</li>
+<li><a href="R0436.html">R0436</a> <code>fn(</code> and <code>fn[</code> start a closure</li>
+</ul>
+<h3 id="functions--captures">Functions / Captures</h3>
+<ul>
+<li><a href="R0437.html">R0437</a> Which closures escape</li>
+<li><a href="R0438.html">R0438</a> A closure that doesn't escape borrows</li>
+<li><a href="R0439.html">R0439</a> A closure that doesn't escape can change variables</li>
+<li><a href="R0440.html">R0440</a> An escaping closure takes its values</li>
+<li><a href="R0441.html">R0441</a> An escaping closure can't change variables around it</li>
+<li><a href="R0442.html">R0442</a> A capture list says what a closure takes</li>
+<li><a href="R0443.html">R0443</a> A capture list has each name once</li>
+<li><a href="R0444.html">R0444</a> A closure is <code>Send</code> when its captures are</li>
+<li><a href="R0445.html">R0445</a> Only a <code>Send</code> closure is kept</li>
+<li><a href="R0446.html">R0446</a> A closure is never <code>Copy</code></li>
+</ul>
+<h3 id="functions--closures-in-a-chain">Functions / Closures in a chain</h3>
+<ul>
+<li><a href="R0447.html">R0447</a> What a chain is</li>
+<li><a href="R0448.html">R0448</a> When a chain is used up in place</li>
+<li><a href="R0449.html">R0449</a> A chain can contain others</li>
+<li><a href="R0450.html">R0450</a> A closure in such a chain borrows</li>
+<li><a href="R0451.html">R0451</a> The borrows last until the chain is used up</li>
+<li><a href="R0452.html">R0452</a> A closure in a chain can't change variables around it</li>
+<li><a href="R0453.html">R0453</a> In any other chain, the closures escape</li>
+<li><a href="R0454.html">R0454</a> A closure in a chain needs no <code>Send</code></li>
+<li><a href="R0455.html">R0455</a> After <code>par()</code>, closures need <code>Send</code></li>
+<li><a href="R0456.html">R0456</a> An iterator can't replace the methods of <code>Iterator</code></li>
+</ul>
+<h3 id="functions--function-types">Functions / Function types</h3>
+<ul>
+<li><a href="R0457.html">R0457</a> How a function type is written</li>
+<li><a href="R0465.html">R0465</a> Behind a function type as a result, <code>with</code> belongs to the function</li>
+<li><a href="R0458.html">R0458</a> When a function fits a function type</li>
+<li><a href="R0459.html">R0459</a> The errors of a function fit the type</li>
+<li><a href="R0460.html">R0460</a> The conventions of a declared function</li>
+<li><a href="R0461.html">R0461</a> When conventions match</li>
+<li><a href="R0462.html">R0462</a> A function type can be generic over its errors</li>
+<li><a href="R0463.html">R0463</a> A function value has no names and no defaults</li>
+</ul>
+<h2 id="types">Types</h2>
+<p>The types that a program declares, what they contain, and how methods belong to them. The <a href="../index.html#types">reference</a> explains these rules with examples. What a type can do through traits is in <a href="#traits">traits</a>, and type parameters are in <a href="#generics">generics</a>.</p>
+<h3 id="types--structs">Types / Structs</h3>
+<ul>
+<li><a href="R0501.html">R0501</a> A struct has named fields</li>
+<li><a href="R0502.html">R0502</a> A field can have a default value</li>
+<li><a href="R0503.html">R0503</a> The fields of a struct have different names</li>
+<li><a href="R0504.html">R0504</a> A field is private to its module</li>
+<li><a href="R0505.html">R0505</a> A struct literal gives every field once</li>
+<li><a href="R0506.html">R0506</a> A variable can stand for the field with its name</li>
+<li><a href="R0507.html">R0507</a> A literal can take the other fields from a value</li>
+<li><a href="R0508.html">R0508</a> A struct with a private field is made in its module</li>
+<li><a href="R0509.html">R0509</a> A tuple struct has positional fields</li>
+<li><a href="R0510.html">R0510</a> A positional field has no visibility of its own</li>
+<li><a href="R0511.html">R0511</a> A struct can have no fields</li>
+<li><a href="R0512.html">R0512</a> A struct is a type of its own</li>
+<li><a href="R0513.html">R0513</a> <code>@open</code> makes all fields as visible as the struct</li>
+<li><a href="R0514.html">R0514</a> Where <code>@open</code> stands</li>
+<li><a href="R0515.html">R0515</a> Only fields that exist can be named</li>
+</ul>
+<h3 id="types--enums">Types / Enums</h3>
+<ul>
+<li><a href="R0516.html">R0516</a> An enum has variants</li>
+<li><a href="R0517.html">R0517</a> How a variant is written</li>
+<li><a href="R0518.html">R0518</a> Only variants that exist can be named</li>
+<li><a href="R0519.html">R0519</a> Variants have different names</li>
+<li><a href="R0520.html">R0520</a> <code>@repr(Int)</code> stores each variant as a number</li>
+<li><a href="R0521.html">R0521</a> The number of a variant</li>
+<li><a href="R0522.html">R0522</a> Variants have different numbers</li>
+<li><a href="R0523.html">R0523</a> Only <code>@repr(Int)</code> allows numbers</li>
+<li><a href="R0524.html">R0524</a> A number can become a variant again</li>
+<li><a href="R0525.html">R0525</a> A type can't contain itself</li>
+</ul>
+<h3 id="types--type-aliases">Types / Type aliases</h3>
+<ul>
+<li><a href="R0526.html">R0526</a> An alias is another name for a type</li>
+<li><a href="R0527.html">R0527</a> An alias can't refer to itself</li>
+</ul>
+<h3 id="types--methods">Types / Methods</h3>
+<ul>
+<li><a href="R0528.html">R0528</a> Methods stand in <code>impl</code> blocks</li>
+<li><a href="R0529.html">R0529</a> The blocks of a type are in its module</li>
+<li><a href="R0530.html">R0530</a> <code>self</code> is the first parameter of a method</li>
+<li><a href="R0531.html">R0531</a> A function without <code>self</code> is called on the type</li>
+<li><a href="R0532.html">R0532</a> A method needs a value</li>
+<li><a href="R0533.html">R0533</a> The name of a struct without fields calls both</li>
+<li><a href="R0534.html">R0534</a> An <code>impl</code> block can declare constants</li>
+<li><a href="R0535.html">R0535</a> <code>Self</code> is the type of the block</li>
+<li><a href="R0536.html">R0536</a> What the blocks of a type declare has different names</li>
+<li><a href="R0537.html">R0537</a> Blocks for other type arguments are separate</li>
+<li><a href="R0538.html">R0538</a> A variant's name isn't used again</li>
+<li><a href="R0539.html">R0539</a> A method can have the name of a field or a variant</li>
+</ul>
+<h3 id="types--layout">Types / Layout</h3>
+<ul>
+<li><a href="R0540.html">R0540</a> The compiler chooses the layout</li>
+<li><a href="R0541.html">R0541</a> <code>@repr(C)</code> and <code>@repr(packed)</code> fix the layout of a struct</li>
+<li><a href="R0542.html">R0542</a> The types with a fixed layout</li>
+<li><a href="R0543.html">R0543</a> <code>@repr(C)</code> lays out the fields like C</li>
+<li><a href="R0544.html">R0544</a> <code>@repr(packed)</code> leaves no space between fields</li>
+<li><a href="R0545.html">R0545</a> A packed field is used like every other</li>
+<li><a href="R0546.html">R0546</a> The fields of a fixed layout have fixed layouts</li>
+<li><a href="R0547.html">R0547</a> A struct with a fixed layout has no type parameters</li>
+<li><a href="R0548.html">R0548</a> An enum has no fixed layout</li>
+<li><a href="R0549.html">R0549</a> The size of a struct can't depend on itself</li>
+<li><a href="R0550.html">R0550</a> The space between fields has no defined value</li>
+<li><a href="R0551.html">R0551</a> Bytes can be viewed as values of a type</li>
+</ul>
+<h2 id="traits">Traits</h2>
+<p>What a trait declares, how a type implements it, which method a call runs, and traits as types. The <a href="../index.html#traits">reference</a> explains these rules with examples. Bounds and type parameters are in <a href="#generics">generics</a>, and the traits of the language in <a href="#built-in-types">built-in types</a>.</p>
+<h3 id="traits--declaring-a-trait">Traits / Declaring a trait</h3>
+<ul>
+<li><a href="R0601.html">R0601</a> What a trait declares</li>
+<li><a href="R0602.html">R0602</a> A method of a trait can have a body</li>
+<li><a href="R0603.html">R0603</a> What a trait declares has different names</li>
+<li><a href="R0604.html">R0604</a> A trait can require other traits</li>
+<li><a href="R0605.html">R0605</a> An associated type can have bounds</li>
+<li><a href="R0606.html">R0606</a> A constant of a trait has a type, and may have a value</li>
+<li><a href="R0607.html">R0607</a> Contracts of a trait hold for every implementation</li>
+</ul>
+<h3 id="traits--implementing-a-trait">Traits / Implementing a trait</h3>
+<ul>
+<li><a href="R0608.html">R0608</a> A type implements a trait only when it says so</li>
+<li><a href="R0609.html">R0609</a> An <code>impl</code> gives everything that has no default</li>
+<li><a href="R0610.html">R0610</a> An <code>impl</code> gives nothing else</li>
+<li><a href="R0611.html">R0611</a> A method has the signature of the trait</li>
+<li><a href="R0612.html">R0612</a> The names of parameters may differ</li>
+<li><a href="R0613.html">R0613</a> A constant has the type of the trait</li>
+<li><a href="R0614.html">R0614</a> <code>Self</code> and <code>Self.Item</code> stand for what the <code>impl</code> gives</li>
+<li><a href="R0615.html">R0615</a> An associated type can't be made from itself</li>
+<li><a href="R0616.html">R0616</a> An <code>impl</code> can promise more, but not ask for more</li>
+</ul>
+<h3 id="traits--constants">Traits / Constants</h3>
+<ul>
+<li><a href="R0617.html">R0617</a> A constant is read through a type</li>
+<li><a href="R0618.html">R0618</a> A type's own constant hides the one of a trait</li>
+<li><a href="R0619.html">R0619</a> Two traits with the same constant are ambiguous</li>
+</ul>
+<h3 id="traits--coherence">Traits / Coherence</h3>
+<ul>
+<li><a href="R0620.html">R0620</a> A type implements a trait at most once</li>
+<li><a href="R0621.html">R0621</a> A trait with other type arguments is another trait</li>
+<li><a href="R0622.html">R0622</a> The bounds of an implementation count</li>
+<li><a href="R0623.html">R0623</a> An implementation is with the trait or the type</li>
+<li><a href="R0624.html">R0624</a> An <code>impl</code> isn't for an associated type</li>
+</ul>
+<h3 id="traits--reserved-method-names">Traits / Reserved method names</h3>
+<ul>
+<li><a href="R0625.html">R0625</a> Only <code>Copy</code> has a method <code>copy</code></li>
+<li><a href="R0626.html">R0626</a> Only <code>Drop</code> has a method <code>drop</code></li>
+<li><a href="R0627.html">R0627</a> Other things can be called <code>copy</code> and <code>drop</code></li>
+</ul>
+<h3 id="traits--which-method-a-call-runs">Traits / Which method a call runs</h3>
+<ul>
+<li><a href="R0628.html">R0628</a> The order of the search</li>
+<li><a href="R0629.html">R0629</a> A method of the type comes first</li>
+<li><a href="R0630.html">R0630</a> An array has the reading methods of a list</li>
+<li><a href="R0631.html">R0631</a> A method of a trait needs the trait in scope</li>
+<li><a href="R0632.html">R0632</a> An imported module brings its traits for their methods</li>
+<li><a href="R0633.html">R0633</a> Two traits with the same method are ambiguous</li>
+<li><a href="R0634.html">R0634</a> <code>Trait.name(x)</code> calls the method of one trait</li>
+<li><a href="R0635.html">R0635</a> Several implementations of one trait are chosen by types</li>
+<li><a href="R0636.html">R0636</a> A method that isn't found is an error</li>
+<li><a href="R0637.html">R0637</a> An import never changes which method runs</li>
+</ul>
+<h3 id="traits--traits-as-types">Traits / Traits as types</h3>
+<ul>
+<li><a href="R0638.html">R0638</a> The name of a trait is a type</li>
+<li><a href="R0639.html">R0639</a> <code>A + B</code> is the type of what implements both</li>
+<li><a href="R0640.html">R0640</a> A trait type doesn't depend on its values</li>
+<li><a href="R0641.html">R0641</a> A value becomes a trait type where one is expected</li>
+<li><a href="R0642.html">R0642</a> A trait type becomes a smaller one</li>
+<li><a href="R0643.html">R0643</a> No other value converts by itself</li>
+<li><a href="R0644.html">R0644</a> What contains a value doesn't convert</li>
+<li><a href="R0645.html">R0645</a> Every trait can be a type</li>
+<li><a href="R0646.html">R0646</a> A method that returns <code>Self</code> gives the trait type</li>
+<li><a href="R0647.html">R0647</a> <code>Self</code> inside another type can't be returned</li>
+<li><a href="R0648.html">R0648</a> <code>.copy()</code> on a trait type needs a trait that requires <code>Copy</code></li>
+<li><a href="R0649.html">R0649</a> A trait type can say what an associated type is</li>
+<li><a href="R0650.html">R0650</a> The trait itself declares this associated type</li>
+<li><a href="R0651.html">R0651</a> An associated type that isn't given is unknown</li>
+<li><a href="R0652.html">R0652</a> When a trait type meets its own bound</li>
+<li><a href="R0653.html">R0653</a> A trait type has no <code>Eq</code>, <code>Ord</code> or <code>Hash</code></li>
+<li><a href="R0654.html">R0654</a> Generic code runs the default where it must</li>
+<li><a href="R0655.html">R0655</a> The constant of a trait type is the one of the trait</li>
+<li><a href="R0656.html">R0656</a> A trait type has no <code>impl</code> block</li>
+<li><a href="R0657.html">R0657</a> An <code>impl</code> for all types of a trait covers the trait type</li>
+</ul>
+<h2 id="errors">Errors</h2>
+<p>What a missing value is, how a function fails, and what its caller does about it. The <a href="../index.html#errors">reference</a> explains these rules with examples.</p>
+<h3 id="errors--optional-values">Errors / Optional values</h3>
+<ul>
+<li><a href="R0701.html">R0701</a> An <code>Option</code> has a value or none</li>
+<li><a href="R0702.html">R0702</a> A value becomes an <code>Option</code> where one is expected</li>
+<li><a href="R0703.html">R0703</a> <code>a ?? b</code> gives a value for <code>none</code></li>
+<li><a href="R0704.html">R0704</a> <code>a?.f</code> reads through an <code>Option</code></li>
+<li><a href="R0705.html">R0705</a> <code>?.</code> never nests an <code>Option</code></li>
+<li><a href="R0706.html">R0706</a> <code>try</code> on an <code>Option</code> returns <code>none</code></li>
+</ul>
+<h3 id="errors--failing-functions">Errors / Failing functions</h3>
+<ul>
+<li><a href="R0707.html">R0707</a> A function lists its errors in <code>fails</code></li>
+<li><a href="R0708.html">R0708</a> The return type describes success only</li>
+<li><a href="R0709.html">R0709</a> <code>fail e</code> ends the function with an error</li>
+<li><a href="R0710.html">R0710</a> An error is in the error set, or converts to one type of it</li>
+<li><a href="R0711.html">R0711</a> The error set decides the open type arguments of an error</li>
+<li><a href="R0712.html">R0712</a> <code>fail .Variant</code> finds the enum in the error set</li>
+<li><a href="R0713.html">R0713</a> A function without <code>fails</code> can't fail</li>
+<li><a href="R0714.html">R0714</a> A new type in <code>fails</code> of a <code>pub</code> function breaks its users</li>
+</ul>
+<h3 id="errors--calling-a-failing-function">Errors / Calling a failing function</h3>
+<ul>
+<li><a href="R0715.html">R0715</a> A call that can fail is marked</li>
+<li><a href="R0716.html">R0716</a> <code>try</code> passes the error on</li>
+<li><a href="R0717.html">R0717</a> An assertion about a result takes a failing call</li>
+<li><a href="R0718.html">R0718</a> A closure passes no error to the function around it</li>
+<li><a href="R0719.html">R0719</a> A function that takes a failing function passes its errors on</li>
+<li><a href="R0720.html">R0720</a> The argument decides whether such a call can fail</li>
+</ul>
+<h3 id="errors--catch">Errors / <code>catch</code></h3>
+<ul>
+<li><a href="R0721.html">R0721</a> <code>e catch default</code> gives a value for an error</li>
+<li><a href="R0722.html">R0722</a> <code>e catch name { … }</code> names the error</li>
+<li><a href="R0723.html">R0723</a> <code>e catch { … }</code> matches the error</li>
+<li><a href="R0724.html">R0724</a> What an arm of <code>catch</code> can name</li>
+<li><a href="R0725.html">R0725</a> <code>Error</code> hides which error it holds</li>
+<li><a href="R0726.html">R0726</a> The arms of <code>catch</code> cover every error</li>
+<li><a href="R0727.html">R0727</a> An arm of <code>catch</code> that can never run is an error</li>
+<li><a href="R0728.html">R0728</a> No guard on a name for errors of several types</li>
+<li><a href="R0729.html">R0729</a> An arm of <code>catch</code> can fail again</li>
+<li><a href="R0763.html">R0763</a> If there is never a value, the handler says the type</li>
+<li><a href="R0730.html">R0730</a> <code>e catch {}</code> ignores every error</li>
+<li><a href="R0731.html">R0731</a> A <code>catch</code> that nothing needs is reported</li>
+</ul>
+<h3 id="errors--result">Errors / <code>Result</code></h3>
+<ul>
+<li><a href="R0732.html">R0732</a> A <code>Result</code> stores a success or a failure</li>
+<li><a href="R0733.html">R0733</a> <code>Result.of(f)</code> calls <code>f</code> and stores what happened</li>
+<li><a href="R0734.html">R0734</a> <code>r.get()</code> is a failing call again</li>
+<li><a href="R0735.html">R0735</a> A <code>Result</code> can have several types of errors</li>
+<li><a href="R0736.html">R0736</a> An error set has the traits that all its types have</li>
+<li><a href="R0737.html">R0737</a> An error set can be compared when its types can</li>
+</ul>
+<h3 id="errors--error-types">Errors / Error types</h3>
+<ul>
+<li><a href="R0738.html">R0738</a> A type in <code>fails</code> implements <code>Error</code></li>
+<li><a href="R0739.html">R0739</a> <code>fail</code> and <code>try</code> give only errors</li>
+<li><a href="R0740.html">R0740</a> What an error can say</li>
+<li><a href="R0741.html">R0741</a> <code>@derive(Error)</code> writes <code>Error</code> and <code>Show</code> from attributes</li>
+<li><a href="R0742.html">R0742</a> <code>@derive(Error)</code> doesn't write <code>Debug</code></li>
+<li><a href="R0743.html">R0743</a> <code>msg</code> shows only fields</li>
+<li><a href="R0744.html">R0744</a> A field in <code>msg</code> can be shown</li>
+<li><a href="R0745.html">R0745</a> <code>code</code> is a text without values</li>
+<li><a href="R0746.html">R0746</a> The field of <code>source</code> is an error itself</li>
+<li><a href="R0747.html">R0747</a> The attributes of an error stand on the struct or the variant</li>
+<li><a href="R0748.html">R0748</a> The attributes of an error are checked</li>
+<li><a href="R0749.html">R0749</a> <code>fails Error</code> accepts every error</li>
+<li><a href="R0750.html">R0750</a> <code>context</code> says what the program was doing</li>
+<li><a href="R0751.html">R0751</a> <code>context</code> needs <code>Error</code> as the only error</li>
+<li><a href="R0752.html">R0752</a> <code>context</code> isn't for an <code>Option</code></li>
+<li><a href="R0753.html">R0753</a> A library names its errors</li>
+</ul>
+<h3 id="errors--errors-as-http-responses">Errors / Errors as HTTP responses</h3>
+<ul>
+<li><a href="R0754.html">R0754</a> <code>@derive(Problem)</code> makes a response of an error</li>
+<li><a href="R0755.html">R0755</a> What a problem contains</li>
+<li><a href="R0756.html">R0756</a> A problem leaves out what is private</li>
+<li><a href="R0757.html">R0757</a> A problem of the server says nothing about it</li>
+</ul>
+<h3 id="errors--panics">Errors / Panics</h3>
+<ul>
+<li><a href="R0758.html">R0758</a> A panic leaves every function of its task</li>
+<li><a href="R0759.html">R0759</a> What panics</li>
+<li><a href="R0760.html">R0760</a> A panic in a task leaves its <code>scope</code></li>
+<li><a href="R0761.html">R0761</a> <code>isolate</code> stops a panic</li>
+<li><a href="R0762.html">R0762</a> A panic in <code>main</code> ends the process</li>
+</ul>
+<h2 id="tasks">Tasks</h2>
+<p>How parts of a program run at the same time, what they share, and how they end. The <a href="../index.html#tasks">reference</a> explains these rules with examples. The functions and types are in <a href="../../std/task.html">std/task</a> and <a href="../../std/sync.html">std/sync</a>.</p>
+<h3 id="tasks--tasks-and-scopes">Tasks / Tasks and scopes</h3>
+<ul>
+<li><a href="R0901.html">R0901</a> <code>spawn</code> starts a task</li>
+<li><a href="R0902.html">R0902</a> The whole expression runs in the task</li>
+<li><a href="R0903.html">R0903</a> A task is started in a <code>scope</code></li>
+<li><a href="R0904.html">R0904</a> <code>scope as s</code> names the <code>Spawner</code> of the scope</li>
+<li><a href="R0905.html">R0905</a> A <code>Spawner</code> can't be kept</li>
+<li><a href="R0906.html">R0906</a> A scope ends after its tasks</li>
+<li><a href="R0907.html">R0907</a> The value of a scope is that of its block</li>
+<li><a href="R0908.html">R0908</a> <code>join</code> waits for a task</li>
+<li><a href="R0909.html">R0909</a> A <code>Task</code> can't leave its scope</li>
+<li><a href="R0910.html">R0910</a> A task need not be joined</li>
+<li><a href="R0911.html">R0911</a> The body of a task is like that of a closure</li>
+<li><a href="R0912.html">R0912</a> The block of a scope belongs to the function</li>
+<li><a href="R0913.html">R0913</a> The body of a task or a closure isn't in the scope</li>
+<li><a href="R0914.html">R0914</a> An error in the block of a scope cancels its tasks</li>
+<li><a href="R0915.html">R0915</a> Leaving a scope early waits for its tasks</li>
+<li><a href="R0916.html">R0916</a> A program in which every task waits for another ends</li>
+</ul>
+<h3 id="tasks--what-a-task-uses">Tasks / What a task uses</h3>
+<ul>
+<li><a href="R0917.html">R0917</a> A task takes a variable as it needs it</li>
+<li><a href="R0918.html">R0918</a> A task borrows no variable of its scope</li>
+<li><a href="R0919.html">R0919</a> A task can borrow a part of something outside the scope</li>
+<li><a href="R0920.html">R0920</a> A task of a <code>Spawner</code> borrows nothing of its function</li>
+<li><a href="R0921.html">R0921</a> A task can't change its copy of a variable</li>
+<li><a href="R0922.html">R0922</a> Only the tasks of a scope use its <code>Task</code> and <code>Spawner</code></li>
+<li><a href="R0923.html">R0923</a> What one task changes, no other task uses</li>
+<li><a href="R0924.html">R0924</a> What a task borrows, the scope doesn't change</li>
+<li><a href="R0925.html">R0925</a> Tasks can change different items of a list</li>
+</ul>
+<h3 id="tasks--send">Tasks / <code>Send</code></h3>
+<ul>
+<li><a href="R0926.html">R0926</a> Only a <code>Send</code> value goes from one task to another</li>
+<li><a href="R0927.html">R0927</a> Most types are <code>Send</code></li>
+<li><a href="R0928.html">R0928</a> The compiler decides which types are <code>Send</code></li>
+<li><a href="R0929.html">R0929</a> A type parameter is <code>Send</code> only with a bound</li>
+<li><a href="R0930.html">R0930</a> A function type is <code>Send</code></li>
+<li><a href="R0931.html">R0931</a> A closure that isn't <code>Send</code> can't be kept</li>
+<li><a href="R0932.html">R0932</a> A task can use a function parameter only with <code>own</code></li>
+<li><a href="R0933.html">R0933</a> A trait type is <code>Send</code> when the trait requires it</li>
+<li><a href="R0934.html">R0934</a> An <code>Error</code> is always <code>Send</code></li>
+</ul>
+<h3 id="tasks--errors-in-tasks">Tasks / Errors in tasks</h3>
+<ul>
+<li><a href="R0935.html">R0935</a> When a task is surely joined</li>
+<li><a href="R0936.html">R0936</a> The errors of a task that is surely joined go to its <code>join</code></li>
+<li><a href="R0937.html">R0937</a> The errors of the other tasks go to the scope</li>
+<li><a href="R0938.html">R0938</a> A failed task cancels the rest of its scope</li>
+<li><a href="R0939.html">R0939</a> A failed task cleans up first</li>
+<li><a href="R0940.html">R0940</a> The scope passes on the first failure</li>
+<li><a href="R0941.html">R0941</a> A task of a <code>Spawner</code> deals with its errors itself</li>
+</ul>
+<h3 id="tasks--cancelling">Tasks / Cancelling</h3>
+<ul>
+<li><a href="R0942.html">R0942</a> <code>t.cancel()</code> cancels a task</li>
+<li><a href="R0943.html">R0943</a> A cancelled task stops where it waits</li>
+<li><a href="R0944.html">R0944</a> A cancelled task cleans up</li>
+<li><a href="R0945.html">R0945</a> A cleanup is never cut off</li>
+<li><a href="R0946.html">R0946</a> Giving back a lock always works</li>
+<li><a href="R0947.html">R0947</a> Nothing stops a cancellation</li>
+<li><a href="R0948.html">R0948</a> A cancellation loses no data</li>
+<li><a href="R0949.html">R0949</a> <code>catch</code> doesn't stop a panic</li>
+</ul>
+<h3 id="tasks--time-limits-and-races">Tasks / Time limits and races</h3>
+<ul>
+<li><a href="R0950.html">R0950</a> <code>timeout(d) { … }</code> is a scope with a time limit</li>
+<li><a href="R0951.html">R0951</a> The block of a <code>timeout</code> is a body of its own</li>
+<li><a href="R0952.html">R0952</a> <code>timeout</code> requires <code>Clock</code></li>
+<li><a href="R0953.html">R0953</a> A time limit inside another isn't later</li>
+<li><a href="R0954.html">R0954</a> <code>race { … }</code> gives the first success</li>
+<li><a href="R0955.html">R0955</a> A <code>race</code> contains only <code>spawn</code></li>
+<li><a href="R0956.html">R0956</a> The tasks of a <code>race</code> have the same type</li>
+</ul>
+<h3 id="tasks--channels">Tasks / Channels</h3>
+<ul>
+<li><a href="R0957.html">R0957</a> <code>channel&lt;T&gt;(capacity: n)</code> gives both ends of a channel</li>
+<li><a href="R0958.html">R0958</a> <code>send</code> waits while the channel is full</li>
+<li><a href="R0959.html">R0959</a> <code>send</code> fails without a receiver</li>
+<li><a href="R0960.html">R0960</a> <code>recv</code> gives <code>none</code> at the end</li>
+<li><a href="R0961.html">R0961</a> When a channel closes</li>
+<li><a href="R0962.html">R0962</a> A <code>Sender</code> can be copied, a <code>Receiver</code> can't</li>
+<li><a href="R0963.html">R0963</a> <code>select</code> runs the first arm that is ready</li>
+<li><a href="R0964.html">R0964</a> What an arm of <code>select</code> waits for</li>
+<li><a href="R0965.html">R0965</a> A <code>send</code> in <code>select</code> deals with its error</li>
+<li><a href="R0966.html">R0966</a> <code>after</code> requires <code>Clock</code></li>
+<li><a href="R0967.html">R0967</a> <code>select</code> evaluates each part once</li>
+<li><a href="R0977.html">R0977</a> The pattern in an arm of <code>select</code> always matches</li>
+<li><a href="R0978.html">R0978</a> The arms of a <code>select</code> have one type</li>
+</ul>
+<h3 id="tasks--parallel-loops">Tasks / Parallel loops</h3>
+<ul>
+<li><a href="R0968.html">R0968</a> <code>parallel for</code> runs its iterations as tasks</li>
+<li><a href="R0969.html">R0969</a> An iteration is like the body of a task</li>
+<li><a href="R0970.html">R0970</a> What a parallel loop uses is <code>Send</code></li>
+<li><a href="R0971.html">R0971</a> An iteration changes only its own item</li>
+<li><a href="R0972.html">R0972</a> A loop that changes <code>out[i]</code> uses <code>out</code> for nothing else</li>
+<li><a href="R0973.html">R0973</a> <code>chunk</code> and <code>workers</code> don't change the result</li>
+</ul>
+<h3 id="tasks--shared-values">Tasks / Shared values</h3>
+<ul>
+<li><a href="R0974.html">R0974</a> Tasks share a value through a <code>SyncSharedPtr</code></li>
+<li><a href="R0975.html">R0975</a> A shared value is changed through a lock or an <code>Atomic</code></li>
+<li><a href="R0976.html">R0976</a> A lock is held for one call</li>
+</ul>
+<h2 id="capabilities">Capabilities</h2>
+<p>What code may do outside the program, and who allows it. The <a href="../index.html#capabilities">reference</a> explains these rules with examples.</p>
+<h3 id="capabilities--declaring">Capabilities / Declaring</h3>
+<ul>
+<li><a href="R1001.html">R1001</a> A capability is a trait with <code>capability</code> before it</li>
+<li><a href="R1002.html">R1002</a> The name of a capability stands for its implementation</li>
+<li><a href="R1003.html">R1003</a> Only a capability can be required or provided</li>
+<li><a href="R1004.html">R1004</a> <code>Std</code> stands for every standard capability</li>
+<li><a href="R1005.html">R1005</a> <code>Gpu</code>, <code>Log</code> and <code>Metrics</code> aren't finished</li>
+<li><a href="R1049.html">R1049</a> Tasks can share what a capability stands for</li>
+</ul>
+<h3 id="capabilities--requiring">Capabilities / Requiring</h3>
+<ul>
+<li><a href="R1006.html">R1006</a> A function names the capabilities that it requires</li>
+<li><a href="R1007.html">R1007</a> A function without <code>with</code> requires nothing</li>
+<li><a href="R1008.html">R1008</a> <code>fs</code>, <code>net</code>, <code>env</code>, <code>rand</code> and <code>log</code> use their capability</li>
+</ul>
+<h3 id="capabilities--providing">Capabilities / Providing</h3>
+<ul>
+<li><a href="R1009.html">R1009</a> <code>using</code> provides an implementation for a block</li>
+<li><a href="R1010.html">R1010</a> What <code>using</code> provides implements the capability</li>
+<li><a href="R1011.html">R1011</a> <code>Std</code> can't be provided</li>
+<li><a href="R1012.html">R1012</a> The innermost <code>using</code> counts</li>
+<li><a href="R1013.html">R1013</a> The new implementation can use the old one</li>
+<li><a href="R1014.html">R1014</a> <code>using</code> with a variable uses the variable itself</li>
+<li><a href="R1015.html">R1015</a> What keeps an implementation keeps its value alive</li>
+<li><a href="R1016.html">R1016</a> A variable that is kept can't be moved out</li>
+<li><a href="R1017.html">R1017</a> A value with nothing to clean up is copied for the block</li>
+<li><a href="R1018.html">R1018</a> A borrowed implementation can't be kept</li>
+<li><a href="R1019.html">R1019</a> With other tasks, this panic ends the program</li>
+</ul>
+<h3 id="capabilities--implementations-with-capabilities">Capabilities / Implementations with capabilities</h3>
+<ul>
+<li><a href="R1020.html">R1020</a> An <code>impl</code> can name the capabilities of its methods</li>
+<li><a href="R1021.html">R1021</a> A function without <code>self</code> can't use them</li>
+<li><a href="R1022.html">R1022</a> Making such a value requires the capabilities</li>
+<li><a href="R1023.html">R1023</a> The value uses the implementations from where it was made</li>
+<li><a href="R1024.html">R1024</a> The value keeps the implementations alive</li>
+<li><a href="R1025.html">R1025</a> A copy keeps the same implementations</li>
+<li><a href="R1026.html">R1026</a> Only the <code>impl</code> of a trait for a type of the module has <code>with</code></li>
+<li><a href="R1027.html">R1027</a> A method requires no more than its trait says</li>
+<li><a href="R1028.html">R1028</a> A capability in the method comes from the caller</li>
+<li><a href="R1029.html">R1029</a> A value that keeps an implementation can be taken apart</li>
+</ul>
+<h3 id="capabilities--where-capabilities-come-from">Capabilities / Where capabilities come from</h3>
+<ul>
+<li><a href="R1030.html">R1030</a> <code>main</code> starts with the implementations of the system</li>
+<li><a href="R1031.html">R1031</a> A test holds no capability</li>
+<li><a href="R1032.html">R1032</a> Only an <code>@integration</code> test names capabilities</li>
+<li><a href="R1033.html">R1033</a> An <code>@integration</code> test holds the real implementations</li>
+<li><a href="R1034.html">R1034</a> A closure keeps the implementations that it needs</li>
+<li><a href="R1035.html">R1035</a> A function as a value works like a closure</li>
+<li><a href="R1036.html">R1036</a> A task holds the capabilities of its <code>spawn</code></li>
+<li><a href="R1037.html">R1037</a> An example in the documentation holds capabilities</li>
+</ul>
+<h3 id="capabilities--the-rights-of-a-program">Capabilities / The rights of a program</h3>
+<ul>
+<li><a href="R1038.html">R1038</a> The <code>with</code> of <code>main</code> limits the program</li>
+<li><a href="R1039.html">R1039</a> Using <code>main</code> requires its capabilities</li>
+<li><a href="R1040.html">R1040</a> The implementations of the system are named only where the capability is real</li>
+<li><a href="R1041.html">R1041</a> Code for tests can name <code>SystemClock</code></li>
+<li><a href="R1042.html">R1042</a> A target can lack capabilities</li>
+<li><a href="R1043.html">R1043</a> What <code>main</code> does without a capability</li>
+<li><a href="R1044.html">R1044</a> System code and C aren't checked</li>
+<li><a href="R1048.html">R1048</a> A program that is started isn't limited</li>
+<li><a href="R1045.html">R1045</a> Capabilities are checked only during compilation</li>
+<li><a href="R1046.html">R1046</a> A function without <code>with</code> receives nothing</li>
+<li><a href="R1047.html">R1047</a> A capability with one implementation costs no indirect call</li>
+</ul>
+<h2 id="modules">Modules</h2>
+<p>How a program is divided into files, modules and packages, and what each can see of the others. The <a href="../index.html#modules">reference</a> explains these rules with examples.</p>
+<h3 id="modules--modules">Modules / Modules</h3>
+<ul>
+<li><a href="R1201.html">R1201</a> A module is a directory</li>
+<li><a href="R1202.html">R1202</a> The order of declarations doesn't matter</li>
+<li><a href="R1203.html">R1203</a> A name is declared once in a module</li>
+<li><a href="R1204.html">R1204</a> Derives have names of their own</li>
+</ul>
+<h3 id="modules--imports">Modules / Imports</h3>
+<ul>
+<li><a href="R1205.html">R1205</a> An import is at the top of a file and holds for it alone</li>
+<li><a href="R1206.html">R1206</a> How the path of an import starts</li>
+<li><a href="R1207.html">R1207</a> The imported module exists</li>
+<li><a href="R1208.html">R1208</a> <code>import a/b;</code> binds <code>b</code></li>
+<li><a href="R1209.html">R1209</a> <code>as</code> gives another name</li>
+<li><a href="R1210.html">R1210</a> A module whose name isn't an identifier needs <code>as</code></li>
+<li><a href="R1211.html">R1211</a> <code>import a/b.{C, d};</code> binds items</li>
+<li><a href="R1212.html">R1212</a> An imported item exists</li>
+<li><a href="R1213.html">R1213</a> A package imports its own modules with <code>~</code></li>
+<li><a href="R1214.html">R1214</a> How messages name a module</li>
+<li><a href="R1215.html">R1215</a> No import is relative, and none takes everything</li>
+<li><a href="R1216.html">R1216</a> An import that the file doesn't use is an error</li>
+<li><a href="R1217.html">R1217</a> Modules don't import each other in a circle</li>
+<li><a href="R1218.html">R1218</a> The imports of <code>*_test.tsr</code> files don't count for a circle</li>
+<li><a href="R1219.html">R1219</a> A module of the prelude can be imported</li>
+<li><a href="R1220.html">R1220</a> An import can hide a name of the prelude</li>
+<li><a href="R1221.html">R1221</a> A name is bound once in a file</li>
+</ul>
+<h3 id="modules--visibility">Modules / Visibility</h3>
+<ul>
+<li><a href="R1222.html">R1222</a> Who can see an item</li>
+<li><a href="R1223.html">R1223</a> The members of an <code>impl</code> have a visibility of their own</li>
+<li><a href="R1224.html">R1224</a> The members of a trait are as visible as the trait</li>
+<li><a href="R1249.html">R1249</a> A declaration in a function has no <code>pub</code></li>
+<li><a href="R1225.html">R1225</a> An implementation is visible where its trait and its type are</li>
+<li><a href="R1226.html">R1226</a> A private method hides nothing outside its module</li>
+<li><a href="R1227.html">R1227</a> A signature uses only types that its users can see</li>
+<li><a href="R1228.html">R1228</a> <code>@internal</code> leaves a <code>pub</code> item out of the documentation</li>
+<li><a href="R1229.html">R1229</a> The files in <code>tests/</code> see only what is <code>pub</code></li>
+<li><a href="R1230.html">R1230</a> A directory in <code>tests/</code> is a module for tests</li>
+<li><a href="R1231.html">R1231</a> A directory in <code>tests/</code> with a <code>tsootr.toml</code> is a package of its own</li>
+</ul>
+<h3 id="modules--packages">Modules / Packages</h3>
+<ul>
+<li><a href="R1232.html">R1232</a> A package is a directory with <code>tsootr.toml</code></li>
+<li><a href="R1233.html">R1233</a> The name of a package is a path</li>
+<li><a href="R1234.html">R1234</a> A build takes the lowest version that is enough</li>
+<li><a href="R1235.html">R1235</a> Two major versions are two packages</li>
+<li><a href="R1236.html">R1236</a> Installing a package runs none of its code</li>
+<li><a href="R1237.html">R1237</a> The packages of a workspace share a lock file and a cache</li>
+<li><a href="R1250.html">R1250</a> Each member of a workspace has a package</li>
+<li><a href="R1238.html">R1238</a> <code>path</code> names the directory of a dependency</li>
+<li><a href="R1239.html">R1239</a> A dependency without <code>path</code> can't be used yet</li>
+<li><a href="R1240.html">R1240</a> Packages don't depend on each other in a circle</li>
+<li><a href="R1241.html">R1241</a> A build has one package of each name</li>
+<li><a href="R1242.html">R1242</a> A program contains what its dependencies need</li>
+<li><a href="R1243.html">R1243</a> Lints of a dependency aren't reported</li>
+<li><a href="R1244.html">R1244</a> Only tests use <code>[dev-dependencies]</code></li>
+<li><a href="R1245.html">R1245</a> The users of a package don't need its <code>[dev-dependencies]</code></li>
+</ul>
+<h3 id="modules--editions">Modules / Editions</h3>
+<ul>
+<li><a href="R1246.html">R1246</a> The <code>edition</code> of a package fixes its syntax</li>
+<li><a href="R1247.html">R1247</a> A compiler knows every edition</li>
+<li><a href="R1248.html">R1248</a> The prelude grows only with an edition</li>
+</ul>
+<h2 id="compile-time">Compile time</h2>
+<p>What runs while a program is compiled: <code>comptime</code>, reflection, derives, attributes and template literals. The <a href="../index.html#compile-time">reference</a> explains these rules with examples.</p>
+<h3 id="compile-time--comptime">Compile time / <code>comptime</code></h3>
+<ul>
+<li><a href="R1301.html">R1301</a> <code>comptime e</code> is evaluated during compilation</li>
+<li><a href="R1302.html">R1302</a> What compile-time code can name</li>
+<li><a href="R1303.html">R1303</a> Any function without capabilities can run during compilation</li>
+<li><a href="R1304.html">R1304</a> <code>comptime.embed_file</code> puts a file into the program</li>
+<li><a href="R1305.html">R1305</a> Compile-time code has a budget of steps</li>
+<li><a href="R1306.html">R1306</a> <code>comptime assert</code> is checked during compilation</li>
+<li><a href="R1307.html">R1307</a> <code>if comptime</code> compiles one branch</li>
+<li><a href="R1308.html">R1308</a> Both branches of <code>if comptime</code> are checked</li>
+<li><a href="R1309.html">R1309</a> A panic during compilation is an error</li>
+<li><a href="R1310.html">R1310</a> A constant can't change</li>
+<li><a href="R1311.html">R1311</a> What a constant can't contain</li>
+<li><a href="R1312.html">R1312</a> A constant isn't too deep</li>
+<li><a href="R1313.html">R1313</a> A <code>comptime fn</code> runs only during compilation</li>
+<li><a href="R1314.html">R1314</a> A constant doesn't need itself</li>
+<li><a href="R1315.html">R1315</a> <code>comptime</code> expressions aren't too deep</li>
+</ul>
+<h3 id="compile-time--reflection">Compile time / Reflection</h3>
+<ul>
+<li><a href="R1316.html">R1316</a> The name of a type is a value of <code>Type</code></li>
+<li><a href="R1317.html">R1317</a> Types are values only during compilation</li>
+<li><a href="R1318.html">R1318</a> What a <code>Type</code> can tell</li>
+<li><a href="R1319.html">R1319</a> What is a primitive type</li>
+<li><a href="R1320.html">R1320</a> A <code>Type</code> can be compared and shown</li>
+<li><a href="R1321.html">R1321</a> What a <code>Field</code> can tell</li>
+<li><a href="R1322.html">R1322</a> <code>f.default()</code> gives the code of a default value</li>
+<li><a href="R1323.html">R1323</a> What a <code>Variant</code> can tell</li>
+<li><a href="R1324.html">R1324</a> <code>doc()</code> gives the text of the documentation</li>
+</ul>
+<h3 id="compile-time--derives">Compile time / Derives</h3>
+<ul>
+<li><a href="R1325.html">R1325</a> <code>derive</code> declares a derive</li>
+<li><a href="R1326.html">R1326</a> The names of derives are only in <code>@derive</code></li>
+<li><a href="R1327.html">R1327</a> The derives of the standard library need no import</li>
+<li><a href="R1328.html">R1328</a> <code>@derive(A, B)</code> runs each derive for a type</li>
+<li><a href="R1329.html">R1329</a> A derive gives only <code>impl</code> blocks</li>
+<li><a href="R1330.html">R1330</a> The code of a derive is checked like written code</li>
+<li><a href="R1331.html">R1331</a> Names in the code of a derive</li>
+<li><a href="R1332.html">R1332</a> A derive doesn't see the code of other derives</li>
+<li><a href="R1333.html">R1333</a> A derive for a generic type gets its parameters</li>
+<li><a href="R1334.html">R1334</a> <code>tsootr expand</code> shows the code of the derives</li>
+</ul>
+<h3 id="compile-time--code-in-a-quote">Compile time / Code in a <code>quote</code></h3>
+<ul>
+<li><a href="R1335.html">R1335</a> <code>quote { … }</code> is code as a value</li>
+<li><a href="R1336.html">R1336</a> The code in a <code>quote</code> isn't checked there</li>
+<li><a href="R1337.html">R1337</a> <code>{</code> without a space inserts a value</li>
+<li><a href="R1338.html">R1338</a> What an inserted value becomes</li>
+<li><a href="R1339.html">R1339</a> <code>ident(text)</code> makes a name</li>
+<li><a href="R1340.html">R1340</a> <code>quote</code> runs only during compilation</li>
+</ul>
+<h3 id="compile-time--attributes">Compile time / Attributes</h3>
+<ul>
+<li><a href="R1341.html">R1341</a> An attribute stands before what it describes</li>
+<li><a href="R1342.html">R1342</a> The forms of an attribute</li>
+<li><a href="R1343.html">R1343</a> An attribute is written once on a declaration</li>
+<li><a href="R1344.html">R1344</a> The value of an attribute is a constant</li>
+<li><a href="R1345.html">R1345</a> An attribute that nothing reads is an error</li>
+<li><a href="R1346.html">R1346</a> A wrong or missing value of an attribute is an error</li>
+<li><a href="R1347.html">R1347</a> The attributes that the compiler reads</li>
+<li><a href="R1348.html">R1348</a> <code>@inline</code> and <code>@cold</code> are advice</li>
+<li><a href="R1349.html">R1349</a> The result of a <code>@must_use</code> function is used</li>
+<li><a href="R1350.html">R1350</a> A use of something deprecated is reported</li>
+<li><a href="R1351.html">R1351</a> <code>@internal</code> stands only on something <code>pub</code></li>
+<li><a href="R1352.html">R1352</a> An attribute that isn't built yet is an error</li>
+<li><a href="R1364.html">R1364</a> A function for a GPU has a mark</li>
+</ul>
+<h3 id="compile-time--attributes-of-derives">Compile time / Attributes of derives</h3>
+<ul>
+<li><a href="R1353.html">R1353</a> A derive names its attributes in <code>attrs</code></li>
+<li><a href="R1354.html">R1354</a> The attributes of a derive are for its types</li>
+<li><a href="R1355.html">R1355</a> How the value of an attribute is written</li>
+<li><a href="R1356.html">R1356</a> <code>attr</code> reads an attribute</li>
+<li><a href="R1357.html">R1357</a> Only the body of the derive reads its attributes</li>
+</ul>
+<h3 id="compile-time--template-literals">Compile time / Template literals</h3>
+<ul>
+<li><a href="R1358.html">R1358</a> A tag before a text makes a template literal</li>
+<li><a href="R1359.html">R1359</a> The text of a template is checked during compilation</li>
+<li><a href="R1360.html">R1360</a> The values of a template have the type of its format</li>
+<li><a href="R1361.html">R1361</a> A value with a format becomes text</li>
+<li><a href="R1362.html">R1362</a> <code>build</code> makes the value of the literal</li>
+<li><a href="R1363.html">R1363</a> A template literal isn't a <code>Str</code></li>
+</ul>
+<h2 id="contracts">Contracts</h2>
+<p>What has to be true when a function is called, when it returns, and for every value of a type. The <a href="../index.html#contracts">reference</a> explains these rules with examples.</p>
+<h3 id="contracts--declaring-a-contract">Contracts / Declaring a contract</h3>
+<ul>
+<li><a href="R1701.html">R1701</a> A contract is a condition with a name</li>
+<li><a href="R1702.html">R1702</a> A contract can have several clauses</li>
+<li><a href="R1703.html">R1703</a> The result type of a contract isn't written</li>
+<li><a href="R1704.html">R1704</a> A contract can be generic and <code>pub</code></li>
+<li><a href="R1705.html">R1705</a> A contract can belong to a type or a trait</li>
+<li><a href="R1706.html">R1706</a> <code>else</code> gives a message</li>
+<li><a href="R1707.html">R1707</a> A contract is also a function</li>
+<li><a href="R1708.html">R1708</a> Such a call always runs</li>
+</ul>
+<h3 id="contracts--what-a-condition-can-do">Contracts / What a condition can do</h3>
+<p>These rules hold for contracts, for the clauses <code>requires</code> and <code>ensures</code>, and for <code>invariant</code>.</p>
+<ul>
+<li><a href="R1709.html">R1709</a> A condition uses no capability</li>
+<li><a href="R1710.html">R1710</a> A condition can't fail</li>
+<li><a href="R1711.html">R1711</a> A condition changes nothing</li>
+<li><a href="R1712.html">R1712</a> The parameters of a contract are borrowed</li>
+<li><a href="R1713.html">R1713</a> A contract can't give its parameters away</li>
+<li><a href="R1714.html">R1714</a> A contract doesn't call itself</li>
+<li><a href="R1715.html">R1715</a> <code>return</code> can't leave a clause</li>
+<li><a href="R1716.html">R1716</a> A panic in a condition breaks the contract</li>
+</ul>
+<h3 id="contracts--clauses-of-a-function">Contracts / Clauses of a function</h3>
+<ul>
+<li><a href="R1717.html">R1717</a> <code>requires</code> says what is true before a call</li>
+<li><a href="R1718.html">R1718</a> Several clauses of a kind work as one</li>
+<li><a href="R1719.html">R1719</a> <code>result</code> is the value that the function returned</li>
+<li><a href="R1720.html">R1720</a> <code>old(e)</code> is the value from the start of the function</li>
+<li><a href="R1721.html">R1721</a> <code>old(e)</code> uses only parameters</li>
+<li><a href="R1722.html">R1722</a> <code>old</code> can't be in <code>comptime</code> or in a closure with a capture list</li>
+<li><a href="R1723.html">R1723</a> <code>old</code> copies nothing by itself</li>
+<li><a href="R1724.html">R1724</a> <code>ensures</code> is checked only after a success</li>
+<li><a href="R1725.html">R1725</a> <code>ensures</code> can't use an <code>own</code> parameter</li>
+<li><a href="R1726.html">R1726</a> An <code>own</code> parameter that is copied implicitly can be used in <code>ensures</code></li>
+<li><a href="R1727.html">R1727</a> The order of the checks</li>
+</ul>
+<h3 id="contracts--invariants">Contracts / Invariants</h3>
+<ul>
+<li><a href="R1728.html">R1728</a> <code>invariant</code> says what is true for every value of a struct</li>
+<li><a href="R1729.html">R1729</a> An invariant is checked when a value is made</li>
+<li><a href="R1730.html">R1730</a> An invariant is checked after each <code>mut self</code> method</li>
+<li><a href="R1731.html">R1731</a> An invariant isn't checked elsewhere</li>
+</ul>
+<h3 id="contracts--contracts-of-traits">Contracts / Contracts of traits</h3>
+<ul>
+<li><a href="R1732.html">R1732</a> The clauses of a trait hold for every call</li>
+<li><a href="R1733.html">R1733</a> The clauses of the trait are around those of the implementation</li>
+</ul>
+<h3 id="contracts--checking">Contracts / Checking</h3>
+<ul>
+<li><a href="R1734.html">R1734</a> A contract that is broken panics</li>
+<li><a href="R1735.html">R1735</a> <code>catch</code> doesn't see a broken contract</li>
+<li><a href="R1736.html">R1736</a> Who is blamed</li>
+<li><a href="R1737.html">R1737</a> The mode says which clauses are checked</li>
+<li><a href="R1738.html">R1738</a> A release build checks no contract</li>
+<li><a href="R1739.html">R1739</a> Leaving out the checks changes no correct program</li>
+<li><a href="R1740.html">R1740</a> During compilation every clause is checked</li>
+<li><a href="R1741.html">R1741</a> Contracts can be proved</li>
+</ul>
+<h3 id="contracts--the-report">Contracts / The report</h3>
+<ul>
+<li><a href="R1742.html">R1742</a> The first line names the clause</li>
+<li><a href="R1743.html">R1743</a> <code>clause</code> shows the part of a contract that failed</li>
+<li><a href="R1744.html">R1744</a> <code>message</code> shows the texts of <code>else</code></li>
+<li><a href="R1745.html">R1745</a> <code>values</code> shows what the clause used</li>
+<li><a href="R1746.html">R1746</a> The last lines show the place</li>
+<li><a href="R1747.html">R1747</a> <code>panic</code> replaces the lines about the clause</li>
+</ul>
+<h2 id="system-layer">System layer</h2>
+<p>Code that uses addresses, exact layouts and instructions of the processor: the runtime, drivers and kernels. The <a href="../index.html#system-layer">reference</a> explains these rules with examples. Programs without an operating system are in <a href="#programs-without-a-system">their own page</a>, and calls of C in <a href="#calling-c">another</a>.</p>
+<p><code>std/sys</code> isn't frozen, and can change with every version. The marks of system code are.</p>
+<h3 id="system-layer--permission">System layer / Permission</h3>
+<ul>
+<li><a href="R1901.html">R1901</a> A package asks for system code</li>
+<li><a href="R1902.html">R1902</a> The built package allows the system code of others</li>
+<li><a href="R1903.html">R1903</a> <code>allow</code> names only packages with system code</li>
+<li><a href="R1904.html">R1904</a> No argument of a command allows system code</li>
+<li><a href="R1905.html">R1905</a> A single file can't contain system code</li>
+<li><a href="R1906.html">R1906</a> Only the standard library uses <code>std/runtime</code> and <code>@builtin</code></li>
+</ul>
+<h3 id="system-layer--marks">System layer / Marks</h3>
+<ul>
+<li><a href="R1907.html">R1907</a> <code>@system { … }</code> allows system code</li>
+<li><a href="R1908.html">R1908</a> A <code>@system</code> function needs something from its caller</li>
+<li><a href="R1909.html">R1909</a> The body of a <code>@system</code> function is ordinary code</li>
+<li><a href="R1910.html">R1910</a> A <code>@system</code> method belongs to a <code>@system</code> method of the trait</li>
+<li><a href="R1911.html">R1911</a> <code>main</code> can't be <code>@system</code></li>
+<li><a href="R1912.html">R1912</a> Each mark has a <code>Safety:</code> text</li>
+<li><a href="R1913.html">R1913</a> A <code>pub</code> function with an address is <code>@system</code></li>
+<li><a href="R1914.html">R1914</a> System code switches no check off</li>
+<li><a href="R1915.html">R1915</a> <code>tsootr audit --system</code> lists the marks</li>
+<li><a href="R1916.html">R1916</a> Code that uses <code>std/sys</code> is compiled to run</li>
+</ul>
+<h3 id="system-layer--addresses">System layer / Addresses</h3>
+<ul>
+<li><a href="R1917.html">R1917</a> <code>sys.Ptr&lt;T&gt;</code> and <code>sys.PtrMut&lt;T&gt;</code> are addresses</li>
+<li><a href="R1918.html">R1918</a> <code>p.read()</code> and <code>p.write(x)</code> use the memory</li>
+<li><a href="R1919.html">R1919</a> <code>sys.with_ptr(x, f)</code> gives the address of a variable</li>
+<li><a href="R1920.html">R1920</a> <code>sys.lend_at(at, f)</code> lends the value at an address</li>
+<li><a href="R1921.html">R1921</a> <code>sys.allocate(size)</code> gives new memory</li>
+<li><a href="R1922.html">R1922</a> <code>sys.static_of&lt;T&gt;()</code> gives memory that exists once</li>
+<li><a href="R1923.html">R1923</a> <code>static_of</code> can ask for an alignment</li>
+<li><a href="R1924.html">R1924</a> Values can be seen as bytes</li>
+</ul>
+<h3 id="system-layer--addresses-and-tasks">System layer / Addresses and tasks</h3>
+<ul>
+<li><a href="R1925.html">R1925</a> An address isn't <code>Send</code></li>
+<li><a href="R1926.html">R1926</a> <code>@system impl Send</code> makes a type with addresses <code>Send</code></li>
+<li><a href="R1927.html">R1927</a> The promise is only about the addresses</li>
+<li><a href="R1928.html">R1928</a> An <code>impl</code> of <code>Send</code> has no other bounds</li>
+<li><a href="R1929.html">R1929</a> The number of an address is <code>Send</code></li>
+</ul>
+<h3 id="system-layer--what-system-code-leaves-true">System layer / What system code leaves true</h3>
+<p>Ordinary code relies on these rules. They hold when a <code>@system</code> block ends, also by a panic, and the compiler can't check them.</p>
+<ul>
+<li><a href="R1930.html">R1930</a> Every value is valid for its type</li>
+<li><a href="R1931.html">R1931</a> Every value has one owner and is destroyed at most once</li>
+<li><a href="R1932.html">R1932</a> Nothing else uses a value that is being changed</li>
+<li><a href="R1933.html">R1933</a> Memory is given back once, with its size</li>
+<li><a href="R1934.html">R1934</a> An address from <code>with_ptr</code> isn't kept</li>
+<li><a href="R1935.html">R1935</a> Threads share memory only through atomics or a lock</li>
+<li><a href="R1936.html">R1936</a> A task goes on only after its registers are saved</li>
+<li><a href="R1937.html">R1937</a> Code of an interrupt doesn't allocate or wait</li>
+<li><a href="R1938.html">R1938</a> A field that a block relies on is private</li>
+</ul>
+<h3 id="system-layer--layout">System layer / Layout</h3>
+<ul>
+<li><a href="R1939.html">R1939</a> <code>@repr(C, overlay)</code> puts all fields at the start</li>
+<li><a href="R1940.html">R1940</a> The fields of an overlay have a fixed layout and no <code>Drop</code></li>
+<li><a href="R1941.html">R1941</a> An overlay has no <code>invariant</code></li>
+<li><a href="R1942.html">R1942</a> An overlay is written with one field</li>
+<li><a href="R1943.html">R1943</a> Assigning to a field of an overlay changes only its bytes</li>
+<li><a href="R1944.html">R1944</a> The fields of an overlay are one place</li>
+<li><a href="R1945.html">R1945</a> Reading a field of an overlay is system code</li>
+<li><a href="R1946.html">R1946</a> An overlay can derive only <code>Plain</code> and <code>Copy</code></li>
+<li><a href="R1947.html">R1947</a> <code>sys.size_of&lt;T&gt;()</code> and <code>sys.align_of&lt;T&gt;()</code> give bytes</li>
+<li><a href="R1948.html">R1948</a> <code>sys.offset_of&lt;T&gt;(&quot;field&quot;)</code> says where a field starts</li>
+<li><a href="R1949.html">R1949</a> There are no fields of single bits</li>
+</ul>
+<h3 id="system-layer--order-of-accesses">System layer / Order of accesses</h3>
+<ul>
+<li><a href="R1950.html">R1950</a> <code>volatile_read</code> and <code>volatile_write</code> are one access each</li>
+<li><a href="R1951.html">R1951</a> What a volatile access can read</li>
+<li><a href="R1952.html">R1952</a> A volatile access says nothing to other threads</li>
+<li><a href="R1953.html">R1953</a> The atomic operations</li>
+<li><a href="R1954.html">R1954</a> An atomic operation has an order</li>
+<li><a href="R1955.html">R1955</a> <code>.Acquire</code> sees what came before a <code>.Release</code></li>
+<li><a href="R1956.html">R1956</a> A load has no <code>.Release</code>, and a store no <code>.Acquire</code></li>
+<li><a href="R1957.html">R1957</a> A <code>compare_swap</code> that finds another value only reads</li>
+<li><a href="R1958.html">R1958</a> <code>sys.fence(order)</code> orders the accesses around it</li>
+<li><a href="R1959.html">R1959</a> <code>sys.compiler_fence(order)</code> orders only for the compiler</li>
+<li><a href="R1960.html">R1960</a> <code>Atomic&lt;T&gt;</code> of <code>std/sync</code> is always <code>.Sequential</code></li>
+</ul>
+<h3 id="system-layer--checks-in-tests">System layer / Checks in tests</h3>
+<ul>
+<li><a href="R1961.html">R1961</a> <code>--sys-check</code> checks each access to an address</li>
+<li><a href="R1962.html">R1962</a> The check includes all system code of the program</li>
+<li><a href="R1963.html">R1963</a> What the check finds</li>
+<li><a href="R1964.html">R1964</a> The check knows the memory of the program</li>
+<li><a href="R1965.html">R1965</a> <code>sys.mark_free</code> and <code>sys.mark_used</code> divide memory for the check</li>
+<li><a href="R1966.html">R1966</a> A mistake that the check finds ends the program</li>
+<li><a href="R1967.html">R1967</a> The check doesn't find everything</li>
+</ul>
+<h3 id="system-layer--libraries-of-the-system">System layer / Libraries of the system</h3>
+<ul>
+<li><a href="R1968.html">R1968</a> System code can load a library while the program runs</li>
+</ul>
+<h2 id="life-of-a-value">Life of a value</h2>
+<p>When a value is destroyed, how a value can have several owners, and how a function promises not to ask for memory. The <a href="../L0045.html">reference</a> explains these rules with examples. The words <em>plain</em>, <em>copied implicitly</em> and <em>needs ownership</em> are those of <a href="#memory">owning and borrowing</a>.</p>
+<h3 id="life-of-a-value--destruction">Life of a value / Destruction</h3>
+<ul>
+<li><a href="R2001.html">R2001</a> A value is destroyed when its owner goes out of scope</li>
+<li><a href="R2002.html">R2002</a> A moved value is destroyed by its new owner</li>
+<li><a href="R2003.html">R2003</a> Variables are destroyed in reverse order</li>
+<li><a href="R2059.html">R2059</a> A pattern in a declaration counts as one variable</li>
+<li><a href="R2004.html">R2004</a> <code>defer</code> takes part in the order</li>
+<li><a href="R2005.html">R2005</a> A struct is destroyed before its fields</li>
+<li><a href="R2060.html">R2060</a> A variant is destroyed before its fields</li>
+<li><a href="R2006.html">R2006</a> A list is destroyed from front to back</li>
+<li><a href="R2061.html">R2061</a> Sets and maps are destroyed in the order of iteration</li>
+<li><a href="R2007.html">R2007</a> A temporary value is destroyed after the call that uses it</li>
+<li><a href="R2008.html">R2008</a> What a pattern or a loop looks at stays until its code is done</li>
+<li><a href="R2009.html">R2009</a> A panic destroys what is in scope</li>
+<li><a href="R2010.html">R2010</a> A panic destroys everything exactly once</li>
+<li><a href="R2011.html">R2011</a> A panic in <code>drop</code> doesn't stop the destruction</li>
+<li><a href="R2012.html">R2012</a> A second panic ends the program</li>
+<li><a href="R2013.html">R2013</a> A panic that is stopped inside <code>drop</code> isn't a second one</li>
+<li><a href="R2014.html">R2014</a> Destroying a value never uses up the stack</li>
+</ul>
+<h3 id="life-of-a-value--drop">Life of a value / <code>drop</code></h3>
+<ul>
+<li><a href="R2015.html">R2015</a> Only <code>impl Drop for T</code> gives a type a <code>drop</code> method</li>
+<li><a href="R2016.html">R2016</a> <code>drop</code> can't fail</li>
+<li><a href="R2017.html">R2017</a> A <code>drop</code> that needs a capability names it on the block</li>
+<li><a href="R2018.html">R2018</a> <code>drop</code> runs exactly once for each value</li>
+<li><a href="R2019.html">R2019</a> <code>drop</code> can't be called</li>
+<li><a href="R2020.html">R2020</a> <code>discard</code> destroys a value early</li>
+</ul>
+<h3 id="life-of-a-value--defer">Life of a value / <code>defer</code></h3>
+<ul>
+<li><a href="R2021.html">R2021</a> <code>defer</code> runs when its scope is left</li>
+<li><a href="R2022.html">R2022</a> Nothing leaves a <code>defer</code></li>
+<li><a href="R2023.html">R2023</a> <code>errdefer</code> runs only after an error</li>
+<li><a href="R2024.html">R2024</a> Deferred actions run in reverse order</li>
+<li><a href="R2025.html">R2025</a> A deferred action sees the variables before it</li>
+</ul>
+<h3 id="life-of-a-value--shared-values">Life of a value / Shared values</h3>
+<ul>
+<li><a href="R2026.html">R2026</a> <code>SharedPtr</code> and <code>SyncSharedPtr</code> share a value</li>
+<li><a href="R2027.html">R2027</a> A shared value can't change</li>
+<li><a href="R2028.html">R2028</a> A shared value changes only through a type that guards it</li>
+<li><a href="R2058.html">R2058</a> <code>make_mut</code> changes the value of one owner</li>
+<li><a href="R2029.html">R2029</a> <code>SharedPtr</code> isn't <code>Send</code></li>
+<li><a href="R2030.html">R2030</a> <code>SyncSharedPtr&lt;T&gt;</code> is <code>Send</code> when <code>T</code> is</li>
+</ul>
+<h3 id="life-of-a-value--reading-through-singleptr-sharedptr-and-syncsharedptr">Life of a value / Reading through <code>SinglePtr</code>, <code>SharedPtr</code> and <code>SyncSharedPtr</code></h3>
+<p>These three are called <em>wrappers</em> here.</p>
+<ul>
+<li><a href="R2031.html">R2031</a> A wrapper is read like the value inside</li>
+<li><a href="R2032.html">R2032</a> The value inside may also be converted</li>
+<li><a href="R2033.html">R2033</a> A pattern that is only a name matches the wrapper</li>
+<li><a href="R2034.html">R2034</a> Each part of a pattern is read through</li>
+<li><a href="R2035.html">R2035</a> A method of the wrapper comes first</li>
+<li><a href="R2036.html">R2036</a> The value in a <code>SinglePtr</code> can be changed in place</li>
+<li><a href="R2037.html">R2037</a> A value can't be moved out through a wrapper</li>
+<li><a href="R2038.html">R2038</a> An <code>own</code> parameter doesn't accept a wrapper</li>
+<li><a href="R2039.html">R2039</a> <code>into_inner</code> takes the value out of a <code>SinglePtr</code></li>
+<li><a href="R2040.html">R2040</a> A type that isn't known yet gets the wrapper</li>
+</ul>
+<h3 id="life-of-a-value--functions-that-dont-allocate">Life of a value / Functions that don't allocate</h3>
+<ul>
+<li><a href="R2041.html">R2041</a> A function with <code>@no_alloc</code> can't ask for memory</li>
+<li><a href="R2042.html">R2042</a> The functions that it calls need no mark</li>
+<li><a href="R2043.html">R2043</a> The error shows the way to the allocation</li>
+<li><a href="R2044.html">R2044</a> Every request for memory counts</li>
+<li><a href="R2045.html">R2045</a> Giving memory back doesn't count</li>
+<li><a href="R2046.html">R2046</a> An implicit copy doesn't count</li>
+<li><a href="R2047.html">R2047</a> A panic doesn't count from the moment it begins</li>
+<li><a href="R2048.html">R2048</a> The text for a panic counts</li>
+<li><a href="R2049.html">R2049</a> A closure counts as called</li>
+<li><a href="R2050.html">R2050</a> A function value from elsewhere doesn't count</li>
+<li><a href="R2051.html">R2051</a> A method that isn't known needs the mark in its trait</li>
+<li><a href="R2052.html">R2052</a> The mark in a trait holds for every implementation</li>
+<li><a href="R2053.html">R2053</a> A C function can't be called</li>
+<li><a href="R2054.html">R2054</a> Where <code>@no_alloc</code> stands</li>
+<li><a href="R2055.html">R2055</a> Each copy of a generic function is checked by itself</li>
+<li><a href="R2056.html">R2056</a> Only functions that the program can reach are checked</li>
+<li><a href="R2057.html">R2057</a> The answer doesn't depend on an optimisation</li>
+</ul>
+<h2 id="numbers-and-operators">Numbers and operators</h2>
+<p>What a literal is, how numbers are converted and computed, and what each operator does. The <a href="../index.html#numbers-and-operators">reference</a> explains these rules with examples and tables. The number types and their sizes are in <a href="#built-in-types">built-in types</a>.</p>
+<h3 id="numbers-and-operators--literals">Numbers and operators / Literals</h3>
+<ul>
+<li><a href="R2101.html">R2101</a> A whole number takes its type from the context</li>
+<li><a href="R2102.html">R2102</a> A number with a fraction takes its type from the context</li>
+<li><a href="R2103.html">R2103</a> A whole number never becomes a float</li>
+<li><a href="R2104.html">R2104</a> Literals of <code>Decimal</code> and <code>BigInt</code></li>
+<li><a href="R2105.html">R2105</a> A literal fits its type</li>
+<li><a href="R2106.html">R2106</a> A minus sign belongs to the literal after it</li>
+<li><a href="R2107.html">R2107</a> The argument of a conversion has no context</li>
+<li><a href="R2108.html">R2108</a> A literal becomes a type that is made from it</li>
+<li><a href="R2109.html">R2109</a> A literal becomes the type inside an <code>Option</code></li>
+<li><a href="R2110.html">R2110</a> The items of a list or a map convert by the same rule</li>
+<li><a href="R2111.html">R2111</a> <code>From&lt;Int&gt;</code> and <code>From&lt;Float&gt;</code> come first</li>
+<li><a href="R2112.html">R2112</a> A literal needs one way to convert</li>
+<li><a href="R2113.html">R2113</a> Only a literal converts by itself</li>
+<li><a href="R2114.html">R2114</a> A literal in a pattern never converts</li>
+</ul>
+<h3 id="numbers-and-operators--conversions">Numbers and operators / Conversions</h3>
+<ul>
+<li><a href="R2115.html">R2115</a> No number is converted implicitly</li>
+<li><a href="R2116.html">R2116</a> <code>T(x)</code> converts a number or panics</li>
+<li><a href="R2117.html">R2117</a> <code>T.try_from(x)</code> converts a number or gives <code>none</code></li>
+<li><a href="R2118.html">R2118</a> <code>T(x)</code> and <code>T.try_from(x)</code> drop the fraction of a float</li>
+<li><a href="R2119.html">R2119</a> <code>truncate</code> keeps the lowest bits of an integer</li>
+<li><a href="R2120.html">R2120</a> <code>truncate</code> gives the nearest number for a float</li>
+<li><a href="R2121.html">R2121</a> Every number fits a float type</li>
+<li><a href="R2122.html">R2122</a> Only number types convert this way</li>
+</ul>
+<h3 id="numbers-and-operators--arithmetic">Numbers and operators / Arithmetic</h3>
+<ul>
+<li><a href="R2123.html">R2123</a> Integer overflow panics</li>
+<li><a href="R2124.html">R2124</a> <code>+%</code>, <code>-%</code> and <code>*%</code> wrap around</li>
+<li><a href="R2125.html">R2125</a> Division of an integer by zero panics</li>
+<li><a href="R2126.html">R2126</a> <code>/</code> on integers rounds toward zero</li>
+<li><a href="R2127.html">R2127</a> The sign of <code>%</code> follows the dividend</li>
+<li><a href="R2128.html">R2128</a> <code>Int</code> and <code>Duration</code> aren't added</li>
+<li><a href="R2129.html">R2129</a> An integer times a <code>Duration</code> scales it</li>
+<li><a href="R2161.html">R2161</a> What can be computed with a <code>Duration</code></li>
+<li><a href="R2130.html">R2130</a> <code>Float</code> follows IEEE 754</li>
+<li><a href="R2131.html">R2131</a> A comparison with <code>NaN</code> is false</li>
+<li><a href="R2132.html">R2132</a> In generic code, <code>NaN</code> comes after every number</li>
+<li><a href="R2133.html">R2133</a> <code>total_cmp</code> orders every float</li>
+<li><a href="R2134.html">R2134</a> A float can't be a key</li>
+<li><a href="R2135.html">R2135</a> <code>Decimal</code> has no <code>/</code></li>
+</ul>
+<h3 id="numbers-and-operators--precedence">Numbers and operators / Precedence</h3>
+<ul>
+<li><a href="R2136.html">R2136</a> The precedence of the operators</li>
+<li><a href="R2137.html">R2137</a> Operators without associativity don't chain</li>
+<li><a href="R2138.html">R2138</a> The place of a symbol decides its meaning</li>
+<li><a href="R2139.html">R2139</a> <code>&amp;</code> between two operands is bitwise AND</li>
+<li><a href="R2140.html">R2140</a> <code>|</code> in a pattern separates alternatives</li>
+<li><a href="R2141.html">R2141</a> <code>||</code> ends a pattern</li>
+<li><a href="R2142.html">R2142</a> <code>&gt;&gt;</code> in type arguments closes two lists</li>
+<li><a href="R2143.html">R2143</a> <code>~</code> in an import names the current package</li>
+</ul>
+<h3 id="numbers-and-operators--logical-operators">Numbers and operators / Logical operators</h3>
+<ul>
+<li><a href="R2144.html">R2144</a> <code>!</code>, <code>&amp;&amp;</code> and <code>||</code> work on <code>Bool</code></li>
+<li><a href="R2145.html">R2145</a> There is no <code>&amp;&amp;=</code> and no <code>||=</code></li>
+<li><a href="R2146.html">R2146</a> <code>and</code>, <code>or</code> and <code>not</code> aren't operators</li>
+</ul>
+<h3 id="numbers-and-operators--bitwise-operators">Numbers and operators / Bitwise operators</h3>
+<ul>
+<li><a href="R2147.html">R2147</a> The bitwise operators work on integers</li>
+<li><a href="R2148.html">R2148</a> <code>&amp;</code>, <code>|</code> and <code>^</code> need two operands of one type</li>
+<li><a href="R2149.html">R2149</a> A shift is by an <code>Int</code></li>
+<li><a href="R2150.html">R2150</a> A shift by too many bits panics</li>
+<li><a href="R2151.html">R2151</a> The bits that a shift moves out are lost</li>
+<li><a href="R2152.html">R2152</a> What a shift fills in</li>
+<li><a href="R2153.html">R2153</a> Other operations on bits are methods</li>
+</ul>
+<h3 id="numbers-and-operators--assignment">Numbers and operators / Assignment</h3>
+<ul>
+<li><a href="R2154.html">R2154</a> An assignment has no value</li>
+<li><a href="R2155.html">R2155</a> <code>x op= e</code> means <code>x = x op e</code></li>
+<li><a href="R2156.html">R2156</a> There is no <code>++</code> and no <code>--</code></li>
+</ul>
+<h3 id="numbers-and-operators--operators-for-other-types">Numbers and operators / Operators for other types</h3>
+<ul>
+<li><a href="R2157.html">R2157</a> A type gets an operator by implementing its trait</li>
+<li><a href="R2158.html">R2158</a> <code>!=</code> comes with <code>Eq</code></li>
+<li><a href="R2159.html">R2159</a> The comparisons come with <code>Ord</code></li>
+<li><a href="R2160.html">R2160</a> No other operator can be implemented</li>
+</ul>
+<h2 id="built-in-types">Built-in types</h2>
+<p>The types and traits that the language itself knows, how their values are shown, and what a derive writes. The <a href="../index.html#built-in-types">reference</a> explains these rules with examples. The methods of each type are in the <a href="../../std/index.html">standard library</a>.</p>
+<h3 id="built-in-types--types">Built-in types / Types</h3>
+<ul>
+<li><a href="R2201.html">R2201</a> The number types</li>
+<li><a href="R2202.html">R2202</a> Three types have a second name</li>
+<li><a href="R2203.html">R2203</a> The other simple types</li>
+<li><a href="R2204.html">R2204</a> There is no short form for <code>Option</code></li>
+<li><a href="R2205.html">R2205</a> <code>Result</code> isn't plain</li>
+<li><a href="R2206.html">R2206</a> The prelude needs no import</li>
+<li><a href="R2207.html">R2207</a> Only the standard library declares built-in items</li>
+<li><a href="R2208.html">R2208</a> How a built-in item is declared</li>
+</ul>
+<h3 id="built-in-types--functions-that-never-return">Built-in types / Functions that never return</h3>
+<ul>
+<li><a href="R2209.html">R2209</a> <code>panic</code>, <code>todo</code> and <code>unreachable</code> have the type <code>Never</code></li>
+<li><a href="R2210.html">R2210</a> A release build warns about <code>todo</code></li>
+<li><a href="R2211.html">R2211</a> <code>assert</code> panics when its condition is false</li>
+</ul>
+<h3 id="built-in-types--core-traits">Built-in types / Core traits</h3>
+<ul>
+<li><a href="R2212.html">R2212</a> The traits that the language uses</li>
+<li><a href="R2213.html">R2213</a> Some traits require others</li>
+<li><a href="R2214.html">R2214</a> Equal values have equal hashes</li>
+<li><a href="R2215.html">R2215</a> What the simple types implement</li>
+<li><a href="R2216.html">R2216</a> A tuple or an array implements what its items do</li>
+<li><a href="R2217.html">R2217</a> <code>Never</code> implements every trait</li>
+</ul>
+<h3 id="built-in-types--how-values-are-shown">Built-in types / How values are shown</h3>
+<ul>
+<li><a href="R2218.html">R2218</a> <code>&quot;{x}&quot;</code> uses <code>Show</code>, and <code>&quot;{x:?}&quot;</code> uses <code>Debug</code></li>
+<li><a href="R2219.html">R2219</a> How the values of the prelude are shown</li>
+<li><a href="R2220.html">R2220</a> <code>Debug</code> escapes what a reader can't see</li>
+<li><a href="R2221.html">R2221</a> A secret is shown as <code>***</code></li>
+</ul>
+<h3 id="built-in-types--derives">Built-in types / Derives</h3>
+<ul>
+<li><a href="R2222.html">R2222</a> <code>@derive</code> writes an implementation</li>
+<li><a href="R2223.html">R2223</a> The derived <code>Debug</code> of a struct</li>
+<li><a href="R2224.html">R2224</a> The derived <code>Debug</code> of an enum</li>
+<li><a href="R2225.html">R2225</a> Values inside use their own <code>Debug</code></li>
+<li><a href="R2226.html">R2226</a> <code>Show</code> is derived only for an enum without data</li>
+<li><a href="R2227.html">R2227</a> Every field implements the derived trait</li>
+<li><a href="R2228.html">R2228</a> A derived <code>Default</code> uses the default of a field</li>
+<li><a href="R2229.html">R2229</a> A derived <code>Default</code> of an enum</li>
+<li><a href="R2230.html">R2230</a> A derive doesn't bring the traits that it requires</li>
+<li><a href="R2231.html">R2231</a> A generic type has a derived trait when its arguments have it</li>
+<li><a href="R2232.html">R2232</a> A field of an associated type needs a bound</li>
+</ul>
+<h2 id="generics">Generics</h2>
+<p>Type parameters, what they can do, how their types are found, and lengths. The <a href="../index.html#generics">reference</a> explains these rules with examples.</p>
+<h3 id="generics--type-parameters">Generics / Type parameters</h3>
+<ul>
+<li><a href="R2301.html">R2301</a> What can have type parameters</li>
+<li><a href="R2302.html">R2302</a> The parameters of an item have different names</li>
+<li><a href="R2303.html">R2303</a> A bound can stand after the signature</li>
+<li><a href="R2304.html">R2304</a> A bound can say what an associated type is</li>
+<li><a href="R2305.html">R2305</a> The trait of the bound declares this associated type</li>
+<li><a href="R2306.html">R2306</a> Other places can't say it</li>
+</ul>
+<h3 id="generics--associated-types">Generics / Associated types</h3>
+<ul>
+<li><a href="R2307.html">R2307</a> The bound says which associated type is meant</li>
+<li><a href="R2308.html">R2308</a> Two bounds with the same associated type are ambiguous</li>
+<li><a href="R2309.html">R2309</a> <code>Money.Out</code> needs one answer</li>
+<li><a href="R2310.html">R2310</a> An associated type is a type of its own</li>
+</ul>
+<h3 id="generics--defaults">Generics / Defaults</h3>
+<ul>
+<li><a href="R2311.html">R2311</a> A type parameter of a trait can have a default</li>
+<li><a href="R2312.html">R2312</a> Only traits and functions have such defaults</li>
+<li><a href="R2313.html">R2313</a> The default of a function is used last</li>
+<li><a href="R2314.html">R2314</a> A default can give a closure its types</li>
+<li><a href="R2315.html">R2315</a> A method of an <code>impl</code> has no defaults of its own</li>
+</ul>
+<h3 id="generics--type-arguments">Generics / Type arguments</h3>
+<ul>
+<li><a href="R2316.html">R2316</a> Type arguments are inferred</li>
+<li><a href="R2317.html">R2317</a> A written type argument decides</li>
+<li><a href="R2318.html">R2318</a> All type arguments are written, or none</li>
+<li><a href="R2319.html">R2319</a> Only functions and types take type arguments</li>
+<li><a href="R2320.html">R2320</a> A value of type <code>T</code> can do what its bounds say</li>
+<li><a href="R2321.html">R2321</a> A value of an associated type can do what its bounds say</li>
+<li><a href="R2322.html">R2322</a> Every type argument meets the bounds</li>
+<li><a href="R2323.html">R2323</a> A type is checked also where it is only written</li>
+<li><a href="R2324.html">R2324</a> An alias needs no bounds</li>
+<li><a href="R2325.html">R2325</a> Each list of type arguments has its own copy</li>
+<li><a href="R2326.html">R2326</a> What generics can't do</li>
+</ul>
+<h3 id="generics--lengths">Generics / Lengths</h3>
+<ul>
+<li><a href="R2327.html">R2327</a> A length is a <code>comptime</code> type parameter</li>
+<li><a href="R2328.html">R2328</a> What a length is used for</li>
+<li><a href="R2329.html">R2329</a> A length is inferred or written</li>
+<li><a href="R2330.html">R2330</a> What can be written as a length</li>
+<li><a href="R2331.html">R2331</a> A length and a type don't stand for each other</li>
+<li><a href="R2332.html">R2332</a> A length isn't negative</li>
+<li><a href="R2333.html">R2333</a> Different lengths make different types</li>
+<li><a href="R2334.html">R2334</a> Lengths are equal when their values are</li>
+<li><a href="R2335.html">R2335</a> An expression with a parameter equals only itself</li>
+<li><a href="R2336.html">R2336</a> Types don't compute with a length</li>
+<li><a href="R2337.html">R2337</a> A relation between lengths is checked in the body</li>
+</ul>
 <h2 id="tests">Tests</h2>
-<p>Every rule has an entry in the repository <a href="https://github.com/tsootr/tests/blob/main/README.md">tests</a>, under its number, or a reason there why no test can show it. The word after the title there is made from the text of the rule. When a rule changes, <code>docs check</code> asks for a look at its tests, and prints the new word.</p>
-<p class="edit"><a href="https://github.com/tsootr/lang/blob/main/docs/rules/README.md">See this page on GitHub</a></p><nav class="step" aria-label="Previous and next"><a href="../glossary.html"><span>Previous</span>Glossary</a><a class="nx" href="01-names.html" style="background:#63bcda"><span>Next</span>Names: files, statements, variables and scopes</a></nav></main>
-<aside class="toc"><nav aria-label="On this page"><h2>On this page</h2><ul><li><a href="#concerns">Concerns</a></li><li><a href="#an-entry">An entry</a></li><li><a href="#numbers">Numbers</a></li><li><a href="#tests">Tests</a></li></ul></nav></aside></div>
+<p>How a package tests itself: <code>test</code>, assertions, tables, properties and snapshots. The <a href="../index.html#tests">reference</a> explains these rules with examples. The functions are in <a href="../../std/testing.html">std/testing</a>.</p>
+<h3 id="tests--declaring-a-test">Tests / Declaring a test</h3>
+<ul>
+<li><a href="R2401.html">R2401</a> <code>test &quot;name&quot; { … }</code> declares a test</li>
+<li><a href="R2402.html">R2402</a> A program doesn't contain its tests</li>
+<li><a href="R2403.html">R2403</a> <code>test group &quot;name&quot; { … }</code> holds tests</li>
+<li><a href="R2404.html">R2404</a> The functions of a group are visible only in it</li>
+<li><a href="R2405.html">R2405</a> The full name of a test has the names of its groups</li>
+<li><a href="R2406.html">R2406</a> Two tests of a module have different full names</li>
+<li><a href="R2407.html">R2407</a> The body of a test can fail</li>
+</ul>
+<h3 id="tests--when-a-test-fails">Tests / When a test fails</h3>
+<ul>
+<li><a href="R2408.html">R2408</a> A test passes when nothing went wrong</li>
+<li><a href="R2409.html">R2409</a> A failed test doesn't change the others</li>
+</ul>
+<h3 id="tests--assertions">Tests / Assertions</h3>
+<ul>
+<li><a href="R2410.html">R2410</a> Assertions are visible only in tests</li>
+<li><a href="R2411.html">R2411</a> A test goes on after a failed assertion</li>
+<li><a href="R2412.html">R2412</a> <code>require</code>, <code>expect_ok</code> and <code>expect_some</code> stop the test</li>
+<li><a href="R2413.html">R2413</a> A failure shows the assertion and its values</li>
+<li><a href="R2414.html">R2414</a> <code>expect</code> and <code>require</code> show the parts of a condition</li>
+<li><a href="R2415.html">R2415</a> The second argument of <code>expect_err</code> and <code>expect_match</code> is a pattern</li>
+<li><a href="R2416.html">R2416</a> The pattern of <code>expect_err</code> is for the error</li>
+</ul>
+<h3 id="tests--table-tests">Tests / Table tests</h3>
+<ul>
+<li><a href="R2417.html">R2417</a> A test with a table runs for each row</li>
+<li><a href="R2418.html">R2418</a> Each row is a test of its own</li>
+<li><a href="R2419.html">R2419</a> The name of a row shows its values</li>
+<li><a href="R2420.html">R2420</a> <code>where</code> leaves out rows</li>
+<li><a href="R2421.html">R2421</a> The body borrows its row</li>
+</ul>
+<h3 id="tests--property-tests">Tests / Property tests</h3>
+<ul>
+<li><a href="R2422.html">R2422</a> A test for <code>any</code> runs with values that are made up</li>
+<li><a href="R2423.html">R2423</a> The type of such a variable has <code>Arbitrary</code></li>
+<li><a href="R2424.html">R2424</a> A test can take its values from a <code>Gen</code></li>
+<li><a href="R2425.html">R2425</a> A property test runs 100 times</li>
+<li><a href="R2426.html">R2426</a> The inputs begin with the simplest values</li>
+<li><a href="R2427.html">R2427</a> <code>where</code> leaves out inputs</li>
+<li><a href="R2428.html">R2428</a> An input that breaks a <code>requires</code> is left out</li>
+<li><a href="R2429.html">R2429</a> A property test that leaves out too much fails</li>
+<li><a href="R2430.html">R2430</a> A property test reports the smallest input</li>
+<li><a href="R2431.html">R2431</a> A property test has the same inputs in every run</li>
+<li><a href="R2432.html">R2432</a> <code>@timeout</code> counts for all inputs together</li>
+<li><a href="R2433.html">R2433</a> A property test has no snapshots</li>
+</ul>
+<h3 id="tests--attributes-of-tests">Tests / Attributes of tests</h3>
+<ul>
+<li><a href="R2434.html">R2434</a> The value of an attribute of a test is a literal</li>
+<li><a href="R2435.html">R2435</a> <code>@cases</code> is only for property tests</li>
+<li><a href="R2436.html">R2436</a> An attribute of a test is only for tests</li>
+<li><a href="R2437.html">R2437</a> What the attributes of tests do</li>
+<li><a href="R2438.html">R2438</a> <code>@only</code> isn't left in by mistake</li>
+<li><a href="R2439.html">R2439</a> <code>@timeout</code> counts real time</li>
+<li><a href="R2440.html">R2440</a> A test that passes in a later try is <code>flaky</code></li>
+</ul>
+<h3 id="tests--snapshots">Tests / Snapshots</h3>
+<ul>
+<li><a href="R2441.html">R2441</a> <code>expect_snapshot(x)</code> compares a text with a file</li>
+<li><a href="R2442.html">R2442</a> Where a snapshot is stored</li>
+<li><a href="R2443.html">R2443</a> A missing snapshot is written</li>
+<li><a href="R2444.html">R2444</a> A different text fails the test</li>
+<li><a href="R2445.html">R2445</a> Two tests don't share a snapshot</li>
+</ul>
+<h3 id="tests--running-tests">Tests / Running tests</h3>
+<ul>
+<li><a href="R2446.html">R2446</a> <code>tsootr test</code> checks the package and runs its tests</li>
+<li><a href="R2447.html">R2447</a> <code>tsootr test &lt;text&gt;</code> chooses tests by name</li>
+<li><a href="R2448.html">R2448</a> The clock of a test is virtual</li>
+<li><a href="R2449.html">R2449</a> An <code>@integration</code> test with <code>Clock</code> has the real clock</li>
+<li><a href="R2450.html">R2450</a> The exit status of <code>tsootr test</code></li>
+</ul>
+<h2 id="calling-c">Calling C</h2>
+<p>How a package calls functions of a C library. The <a href="../index.html#calling-c">reference</a> explains these rules with examples, and <a href="../../std/interop.html">std/interop</a> has the types for text and objects of C. This part isn't frozen, and can change with every version.</p>
+<h3 id="calling-c--declarations">Calling C / Declarations</h3>
+<ul>
+<li><a href="R2501.html">R2501</a> <code>@extern(c, &quot;name&quot;)</code> declares a function of C</li>
+<li><a href="R2502.html">R2502</a> A package asks for calls of C</li>
+<li><a href="R2503.html">R2503</a> A function of C is declared in a module</li>
+<li><a href="R2504.html">R2504</a> What a declaration of C can't have</li>
+<li><a href="R2505.html">R2505</a> <code>@extern</code> and a body exclude each other</li>
+<li><a href="R2506.html">R2506</a> A function of C is used like any other</li>
+<li><a href="R2507.html">R2507</a> The author answers for the declaration</li>
+</ul>
+<h3 id="calling-c--types">Calling C / Types</h3>
+<ul>
+<li><a href="R2508.html">R2508</a> What a parameter of C can be</li>
+<li><a href="R2509.html">R2509</a> What a function of C can return</li>
+<li><a href="R2510.html">R2510</a> The numbers of C</li>
+<li><a href="R2511.html">R2511</a> The address of bytes is never null</li>
+<li><a href="R2512.html">R2512</a> C changes only the bytes of the builder</li>
+<li><a href="R2513.html">R2513</a> No parameter of C is <code>own</code></li>
+</ul>
+<h3 id="calling-c--libraries">Calling C / Libraries</h3>
+<ul>
+<li><a href="R2514.html">R2514</a> <code>libs</code> names the libraries</li>
+<li><a href="R2515.html">R2515</a> The system loads the libraries when the program starts</li>
+<li><a href="R2516.html">R2516</a> Only a program that can call C needs a library</li>
+<li><a href="R2517.html">R2517</a> A function with several versions is the one that C takes</li>
+<li><a href="R2518.html">R2518</a> An object file leaves the functions open</li>
+<li><a href="R2519.html">R2519</a> Calls of C work with glibc on Linux</li>
+</ul>
+<h3 id="calling-c--calls">Calling C / Calls</h3>
+<ul>
+<li><a href="R2520.html">R2520</a> C runs on a stack of the thread</li>
+<li><a href="R2521.html">R2521</a> A call of C stops its worker</li>
+<li><a href="R2522.html">R2522</a> <code>@blocking</code> is for functions of C that take long</li>
+<li><a href="R2523.html">R2523</a> A <code>@blocking</code> function keeps nothing for its thread</li>
+<li><a href="R2524.html">R2524</a> A cancelled task waits for its call of C</li>
+<li><a href="R2525.html">R2525</a> A program with C ends like one in C</li>
+</ul>
+<h3 id="calling-c--what-c-has-to-keep">Calling C / What C has to keep</h3>
+<p>The author of the package makes sure of these.</p>
+<ul>
+<li><a href="R2526.html">R2526</a> C doesn't keep an address of a value</li>
+<li><a href="R2527.html">R2527</a> C changes only what is <code>mut</code> or its own</li>
+<li><a href="R2528.html">R2528</a> Several tasks can use one <code>Handle</code> at once</li>
+<li><a href="R2529.html">R2529</a> C returns normally</li>
+<li><a href="R2530.html">R2530</a> C can't call a function of Tsootr</li>
+</ul>
+<h3 id="calling-c--running-and-testing">Calling C / Running and testing</h3>
+<ul>
+<li><a href="R2531.html">R2531</a> A program that can call C is compiled to run</li>
+<li><a href="R2532.html">R2532</a> A test that can call C is a process of its own</li>
+<li><a href="R2533.html">R2533</a> A compiled test has one worker</li>
+<li><a href="R2534.html">R2534</a> C can't run during compilation</li>
+</ul>
+<h2 id="programs-without-a-system">Programs without a system</h2>
+<p>What a kernel, a boot loader or the program of a small device can use, and what it supplies itself. The <a href="../index.html#programs-without-a-system">reference</a> explains these rules with examples. The target isn't frozen, and can change with every version.</p>
+<h3 id="programs-without-a-system--the-image">Programs without a system / The image</h3>
+<ul>
+<li><a href="R2601.html">R2601</a> <code>--target none-x64</code> builds a program without a system</li>
+<li><a href="R2602.html">R2602</a> Such a package has system code</li>
+<li><a href="R2603.html">R2603</a> <code>[image]</code> says where the program is in memory</li>
+<li><a href="R2604.html">R2604</a> <code>main</code> never returns</li>
+<li><a href="R2605.html">R2605</a> <code>sys.start_value()</code> is what the loader passed</li>
+<li><a href="R2606.html">R2606</a> What the loader prepares</li>
+<li><a href="R2607.html">R2607</a> The program has its own stack before <code>main</code></li>
+<li><a href="R2608.html">R2608</a> No memory below the stack pointer is used</li>
+<li><a href="R2609.html">R2609</a> A program with several stacks saves three numbers</li>
+<li><a href="R2610.html">R2610</a> One processor runs the program</li>
+</ul>
+<h3 id="programs-without-a-system--what-works">Programs without a system / What works</h3>
+<ul>
+<li><a href="R2611.html">R2611</a> Everything that is only computation works</li>
+<li><a href="R2612.html">R2612</a> What needs a system is an error</li>
+<li><a href="R2613.html">R2613</a> <code>main</code> holds no capability</li>
+<li><a href="R2614.html">R2614</a> Only code that the program reaches counts</li>
+<li><a href="R2615.html">R2615</a> The tests of such a package run on this computer</li>
+<li><a href="R2616.html">R2616</a> <code>tsootr run</code> refuses a program without a system</li>
+</ul>
+<h3 id="programs-without-a-system--memory">Programs without a system / Memory</h3>
+<ul>
+<li><a href="R2617.html">R2617</a> A function with <code>@supplies(pages)</code> gives memory</li>
+<li><a href="R2618.html">R2618</a> A program without it can't allocate</li>
+<li><a href="R2619.html">R2619</a> The report of a contract then shows no values</li>
+<li><a href="R2620.html">R2620</a> The function that gives memory can't allocate</li>
+<li><a href="R2621.html">R2621</a> The runtime uses memory again</li>
+<li><a href="R2622.html">R2622</a> No memory is a fatal error</li>
+</ul>
+<h3 id="programs-without-a-system--the-end">Programs without a system / The end</h3>
+<ul>
+<li><a href="R2623.html">R2623</a> A function with <code>@supplies(panic)</code> ends the program</li>
+<li><a href="R2624.html">R2624</a> When it is called</li>
+<li><a href="R2625.html">R2625</a> What a report has</li>
+<li><a href="R2626.html">R2626</a> A report doesn't allocate</li>
+<li><a href="R2627.html">R2627</a> After a fatal error, the function has its own stack</li>
+<li><a href="R2628.html">R2628</a> At most eight panics wait for each other</li>
+</ul>
+<h3 id="programs-without-a-system--supplied-functions">Programs without a system / Supplied functions</h3>
+<ul>
+<li><a href="R2629.html">R2629</a> The form of a supplied function</li>
+<li><a href="R2630.html">R2630</a> <code>@supplies</code> stands in a package with system code</li>
+<li><a href="R2631.html">R2631</a> A program has at most one function for each</li>
+<li><a href="R2632.html">R2632</a> On a target with a system, <code>@supplies</code> has no effect</li>
+</ul>
+<h3 id="programs-without-a-system--instructions-of-the-processor">Programs without a system / Instructions of the processor</h3>
+<ul>
+<li><a href="R2633.html">R2633</a> <code>std/sys</code> has functions for single instructions</li>
+<li><a href="R2634.html">R2634</a> Other targets have only <code>cpuid</code></li>
+<li><a href="R2635.html">R2635</a> The number of a control register is known during compilation</li>
+<li><a href="R2636.html">R2636</a> A port has <code>UInt8</code>, <code>UInt16</code> or <code>UInt32</code></li>
+<li><a href="R2637.html">R2637</a> The compiler keeps these instructions in order</li>
+<li><a href="R2638.html">R2638</a> Some instructions are a fence for the compiler</li>
+<li><a href="R2639.html">R2639</a> <code>wait_for_interrupt</code> misses no interrupt</li>
+<li><a href="R2640.html">R2640</a> <code>interrupts_on</code> is a <code>@system</code> function</li>
+</ul>
+<h3 id="programs-without-a-system--interrupts">Programs without a system / Interrupts</h3>
+<ul>
+<li><a href="R2641.html">R2641</a> <code>@interrupt</code> marks a function for an interrupt</li>
+<li><a href="R2642.html">R2642</a> <code>@interrupt</code> stands in a package with system code</li>
+<li><a href="R2643.html">R2643</a> <code>sys.interrupt_entry(f)</code> gives the address for the table</li>
+<li><a href="R2644.html">R2644</a> The author answers for the table of interrupts</li>
+<li><a href="R2645.html">R2645</a> The interrupted code doesn't notice an interrupt</li>
+<li><a href="R2646.html">R2646</a> <code>sys.Interrupted</code> has what the processor saved</li>
+<li><a href="R2647.html">R2647</a> <code>at.go_on_with(next)</code> changes where the code goes on</li>
+<li><a href="R2648.html">R2648</a> The stack of an interrupt isn't checked</li>
+<li><a href="R2649.html">R2649</a> The function of an interrupt can't allocate</li>
+<li><a href="R2650.html">R2650</a> A panic in an interrupt is a fatal error</li>
+<li><a href="R2651.html">R2651</a> The function of an interrupt can be called</li>
+</ul>
+<h2 id="grammar">Grammar</h2>
+<p>How the text of a program is read: comments, literals, words, and forms that could mean two things. The <a href="../index.html#grammar">grammar</a> itself is a page of the reference. How statements end and what an identifier is, is in <a href="#names">names</a>.</p>
+<h3 id="grammar--the-text">Grammar / The text</h3>
+<ul>
+<li><a href="R2701.html">R2701</a> A program follows the grammar</li>
+<li><a href="R2702.html">R2702</a> A line break is a space</li>
+<li><a href="R2742.html">R2742</a> A mark at the start of a file is ignored</li>
+<li><a href="R2746.html">R2746</a> Code nests at most 200 levels deep</li>
+<li><a href="R2703.html">R2703</a> <code>//</code> begins a comment until the end of the line</li>
+<li><a href="R2704.html">R2704</a> <code>/*</code> and <code>*/</code> can be inside each other</li>
+<li><a href="R2705.html">R2705</a> <code>///</code> documents the declaration after it</li>
+<li><a href="R2744.html">R2744</a> <code>///</code> without a declaration after it has no effect</li>
+</ul>
+<h3 id="grammar--numbers">Grammar / Numbers</h3>
+<ul>
+<li><a href="R2706.html">R2706</a> A whole number has one of four forms</li>
+<li><a href="R2707.html">R2707</a> <code>_</code> separates digits</li>
+<li><a href="R2708.html">R2708</a> A number with a fraction has digits on both sides</li>
+<li><a href="R2709.html">R2709</a> A decimal number with a unit is a <code>Duration</code></li>
+<li><a href="R2743.html">R2743</a> A <code>Duration</code> is rounded to nanoseconds</li>
+</ul>
+<h3 id="grammar--texts">Grammar / Texts</h3>
+<ul>
+<li><a href="R2710.html">R2710</a> A text in <code>&quot;</code> ends on its line</li>
+<li><a href="R2711.html">R2711</a> The escapes in a text</li>
+<li><a href="R2712.html">R2712</a> <code>{…}</code> in a text inserts a value</li>
+<li><a href="R2713.html">R2713</a> A format can follow the value</li>
+<li><a href="R2714.html">R2714</a> <code>&quot;&quot;&quot;</code> begins a text that can have several lines</li>
+<li><a href="R2715.html">R2715</a> The indentation of such a text isn't part of it</li>
+<li><a href="R2745.html">R2745</a> A tab in the indentation counts as one character</li>
+<li><a href="R2741.html">R2741</a> A line break in a text is <code>\n</code></li>
+<li><a href="R2716.html">R2716</a> <code>r&quot;…&quot;</code> and <code>r&quot;&quot;&quot;…&quot;&quot;&quot;</code> contain no escapes and no values</li>
+<li><a href="R2717.html">R2717</a> <code>re&quot;…&quot;</code> is read like <code>r&quot;…&quot;</code></li>
+<li><a href="R2718.html">R2718</a> A tag touches its text</li>
+</ul>
+<h3 id="grammar--characters-and-bytes">Grammar / Characters and bytes</h3>
+<ul>
+<li><a href="R2719.html">R2719</a> A <code>Char</code> is one character in <code>'</code></li>
+<li><a href="R2720.html">R2720</a> <code>b&quot;…&quot;</code> is a <code>Bytes</code>, and <code>b'…'</code> a <code>Byte</code></li>
+<li><a href="R2721.html">R2721</a> <code>\x</code> is one byte</li>
+</ul>
+<h3 id="grammar--forms-that-could-mean-two-things">Grammar / Forms that could mean two things</h3>
+<ul>
+<li><a href="R2722.html">R2722</a> When <code>&lt;</code> opens type arguments in an expression</li>
+<li><a href="R2723.html">R2723</a> <code>[</code> never opens type arguments</li>
+<li><a href="R2724.html">R2724</a> A <code>{</code> after a condition opens the block</li>
+<li><a href="R2725.html">R2725</a> A <code>{…}</code> before another <code>{</code> is a struct literal</li>
+<li><a href="R2726.html">R2726</a> A statement that ends with a block ends there</li>
+<li><a href="R2727.html">R2727</a> <code>.Name</code> after an arm with a block is a new arm</li>
+<li><a href="R2728.html">R2728</a> The list after <code>fails</code> or <code>with</code> in a function type</li>
+<li><a href="R2729.html">R2729</a> <code>break name</code> is a label if there is a loop with it</li>
+<li><a href="R2730.html">R2730</a> <code>fn</code> before <code>(</code> or <code>[</code> begins a closure</li>
+<li><a href="R2731.html">R2731</a> The body of a short closure goes as far as it can</li>
+<li><a href="R2732.html">R2732</a> <code>s.spawn</code> starts a task, and <code>s.spawn(…)</code> calls a method</li>
+<li><a href="R2733.html">R2733</a> The clauses of a function have a fixed order</li>
+<li><a href="R2734.html">R2734</a> <code>!</code> stands before a value or in <code>!=</code></li>
+<li><a href="R2740.html">R2740</a> The parts of an import path</li>
+</ul>
+<h3 id="grammar--words">Grammar / Words</h3>
+<ul>
+<li><a href="R2735.html">R2735</a> The reserved words</li>
+<li><a href="R2736.html">R2736</a> Some words are special in one place only</li>
+<li><a href="R2737.html">R2737</a> Words of other languages are ordinary names</li>
+<li><a href="R2738.html">R2738</a> A form of another language is an error that helps</li>
+<li><a href="R2739.html">R2739</a> <code>bench</code> and <code>fuzz</code> aren't checked yet</li>
+</ul>
+<h2 id="runtime">Runtime</h2>
+<p>What every program contains: tasks, memory and panics while it runs. The <a href="../index.html#runtime">reference</a> explains it. How the runtime does this isn't fixed and can change with every version. In which order values are destroyed is in <a href="#life-of-a-value">the life of a value</a>.</p>
+<h3 id="runtime--tasks">Runtime / Tasks</h3>
+<ul>
+<li><a href="R2801.html">R2801</a> A program has several workers</li>
+<li><a href="R2802.html">R2802</a> A task that computes gives way to others</li>
+<li><a href="R2803.html">R2803</a> A task that waits leaves its worker to others</li>
+<li><a href="R2804.html">R2804</a> The order in which tasks run isn't fixed</li>
+<li><a href="R2805.html">R2805</a> <code>TSOOTR_IO</code> chooses how files are read on Linux</li>
+</ul>
+<h3 id="runtime--the-end-of-a-program">Runtime / The end of a program</h3>
+<ul>
+<li><a href="R2806.html">R2806</a> The exit status of a program</li>
+<li><a href="R2807.html">R2807</a> An error of <code>main</code> is printed</li>
+<li><a href="R2808.html">R2808</a> The report of a panic</li>
+<li><a href="R2812.html">R2812</a> A deadlock ends the program</li>
+<li><a href="R2809.html">R2809</a> A fatal error ends the program at once</li>
+<li><a href="R2810.html">R2810</a> A signal cancels the program</li>
+<li><a href="R2811.html">R2811</a> A program can show its tasks</li>
+</ul>
+<h2 id="the-tool">The tool</h2>
+<p>What <code>tsootr.toml</code> says and what the commands do. The <a href="../index.html#the-tool">reference</a> lists the commands. They aren't frozen, and can change with every version; the format of <code>tsootr.toml</code> is.</p>
+<h3 id="the-tool--tsootrtoml">The tool / <code>tsootr.toml</code></h3>
+<ul>
+<li><a href="R2901.html">R2901</a> The sections of <code>tsootr.toml</code></li>
+<li><a href="R2902.html">R2902</a> <code>[package]</code> is required</li>
+<li><a href="R2903.html">R2903</a> A version of a dependency has one to three numbers</li>
+<li><a href="R2904.html">R2904</a> The programs of a package</li>
+<li><a href="R2905.html">R2905</a> The modules of a package are under <code>src/</code></li>
+<li><a href="R2906.html">R2906</a> <code>*_test.tsr</code> files are only for tests</li>
+</ul>
+<h3 id="the-tool--building">The tool / Building</h3>
+<ul>
+<li><a href="R2907.html">R2907</a> <code>tsootr build</code> checks, then writes the programs</li>
+<li><a href="R2908.html">R2908</a> <code>--emit=obj</code> writes an object file</li>
+<li><a href="R2909.html">R2909</a> <code>--strip</code> leaves out what a debugger needs</li>
+<li><a href="R2910.html">R2910</a> <code>--target</code> chooses the system of the program</li>
+<li><a href="R2911.html">R2911</a> The same source gives the same program</li>
+<li><a href="R2912.html">R2912</a> <code>--release</code> builds a faster program</li>
+<li><a href="R2913.html">R2913</a> A release build checks no contract</li>
+<li><a href="R2914.html">R2914</a> A release build does the same otherwise</li>
+<li><a href="R2915.html">R2915</a> A release build reports the same errors</li>
+<li><a href="R2916.html">R2916</a> <code>gdb</code> shows a program by its source</li>
+<li><a href="R2917.html">R2917</a> A program has a script that shows its values</li>
+</ul>
+<h3 id="the-tool--checking-and-running">The tool / Checking and running</h3>
+<ul>
+<li><a href="R2918.html">R2918</a> <code>tsootr check</code> reports every error</li>
+<li><a href="R2919.html">R2919</a> A check includes the tests</li>
+<li><a href="R2920.html">R2920</a> Errors of the grammar are reported alone</li>
+<li><a href="R2921.html">R2921</a> <code>--format json</code> writes one object for each error</li>
+<li><a href="R2922.html">R2922</a> The exit status of a command</li>
+<li><a href="R2923.html">R2923</a> <code>tsootr run</code> checks and runs a program</li>
+<li><a href="R2924.html">R2924</a> <code>tsootr run</code> and a built program do the same</li>
+<li><a href="R2925.html">R2925</a> <code>--contracts</code> chooses the contracts that are checked</li>
+<li><a href="R2926.html">R2926</a> <code>tsootr test --docs</code> tests the examples of documentation</li>
+<li><a href="R2927.html">R2927</a> <code>tsootr test --json</code> writes one object for each test</li>
+<li><a href="R2928.html">R2928</a> <code>tsootr fmt</code> writes the one layout</li>
+<li><a href="R2929.html">R2929</a> <code>TSOOTR_STD</code> names another standard library</li>
+<li><a href="R2949.html">R2949</a> The standard library is beside the compiler</li>
+<li><a href="R2930.html">R2930</a> A command that isn't built is refused</li>
+</ul>
+<h3 id="the-tool--tsootr-audit---system">The tool / <code>tsootr audit --system</code></h3>
+<ul>
+<li><a href="R2931.html">R2931</a> The list has each mark of system code</li>
+<li><a href="R2932.html">R2932</a> The list has every package with system code</li>
+<li><a href="R2933.html">R2933</a> The list counts the lines of system code</li>
+<li><a href="R2934.html">R2934</a> Tests and the standard library are left out</li>
+<li><a href="R2935.html">R2935</a> The list needs files that can be read</li>
+<li><a href="R2936.html">R2936</a> The list as JSON</li>
+</ul>
+<h3 id="the-tool--tsootr-audit---caps">The tool / <code>tsootr audit --caps</code></h3>
+<ul>
+<li><a href="R2937.html">R2937</a> The list has the capabilities of a program</li>
+<li><a href="R2938.html">R2938</a> The list compares them with the <code>with</code> of <code>main</code></li>
+<li><a href="R2939.html">R2939</a> The list has the packages that need no capability</li>
+<li><a href="R2940.html">R2940</a> The program has no errors</li>
+<li><a href="R2941.html">R2941</a> The list as JSON</li>
+</ul>
+<h3 id="the-tool--lints">The tool / Lints</h3>
+<ul>
+<li><a href="R2942.html">R2942</a> A lint reports what is probably a mistake</li>
+<li><a href="R2943.html">R2943</a> A lint has a level</li>
+<li><a href="R2944.html">R2944</a> The lints and their levels</li>
+<li><a href="R2945.html">R2945</a> <code>[lints]</code> names only lints that exist</li>
+<li><a href="R2946.html">R2946</a> What <code>unread-variable</code> reports</li>
+<li><a href="R2947.html">R2947</a> What <code>prefer-val</code> reports</li>
+<li><a href="R2948.html">R2948</a> Lints leave out the code of derives</li>
+</ul>
+<h2 id="versions">Versions</h2>
+<p>What a version of Tsootr promises. The language is <em>frozen</em> since version 0.0.1: its core changes only in the ways of this page.</p>
+<h3 id="versions--numbers">Versions / Numbers</h3>
+<ul>
+<li><a href="R3001.html">R3001</a> Everything has one version</li>
+<li><a href="R3002.html">R3002</a> Before 1.0.0, only the last number grows</li>
+<li><a href="R3003.html">R3003</a> The change log names each change</li>
+<li><a href="R3004.html">R3004</a> From 1.0.0 on, a program keeps working</li>
+</ul>
+<h3 id="versions--the-core">Versions / The core</h3>
+<ul>
+<li><a href="R3005.html">R3005</a> What belongs to the core</li>
+<li><a href="R3006.html">R3006</a> What doesn't belong to the core</li>
+</ul>
+<h3 id="versions--changes-of-the-core">Versions / Changes of the core</h3>
+<ul>
+<li><a href="R3007.html">R3007</a> The core changes in three ways</li>
+<li><a href="R3008.html">R3008</a> The core is broken only for a mistake in the language</li>
+<li><a href="R3009.html">R3009</a> A new keyword or prelude name needs an edition</li>
+<li><a href="R3010.html">R3010</a> A new method in the prelude is an addition</li>
+<li><a href="R3011.html">R3011</a> A new lint that warns is an addition</li>
+</ul>
+<h2 id="layout">Layout</h2>
+<p>How <code>tsootr fmt</code> writes code (<a href="R0102.html">R0102</a>). There are no options, and no comment turns it off.</p>
+<h3 id="layout--what-it-does-to-a-file">Layout / What it does to a file</h3>
+<ul>
+<li><a href="R3101.html">R3101</a> A level is 4 spaces</li>
+<li><a href="R3102.html">R3102</a> A line has at most 100 characters</li>
+<li><a href="R3103.html">R3103</a> Lines end without spaces</li>
+<li><a href="R3104.html">R3104</a> A file with a syntax error isn't changed</li>
+<li><a href="R3105.html">R3105</a> The layout doesn't depend on how the code was laid out</li>
+<li><a href="R3106.html">R3106</a> Formatting changes only spaces, commas and the order of imports</li>
+<li><a href="R3107.html">R3107</a> One blank line stays</li>
+<li><a href="R3108.html">R3108</a> Some blank lines are removed</li>
+<li><a href="R3109.html">R3109</a> A blank line follows the imports</li>
+</ul>
+<h3 id="layout--comments">Layout / Comments</h3>
+<ul>
+<li><a href="R3110.html">R3110</a> A comment on a line of its own stays there</li>
+<li><a href="R3111.html">R3111</a> A comment behind code stays behind it</li>
+<li><a href="R3112.html">R3112</a> Comments behind code stand in one column</li>
+<li><a href="R3113.html">R3113</a> A <code>/* … */</code> stays where it is</li>
+<li><a href="R3114.html">R3114</a> The text of a comment is never changed</li>
+</ul>
+<h3 id="layout--spaces">Layout / Spaces</h3>
+<ul>
+<li><a href="R3115.html">R3115</a> A space stands on both sides of an operator between two values</li>
+<li><a href="R3116.html">R3116</a> A space follows <code>,</code>, <code>:</code> and <code>;</code></li>
+<li><a href="R3117.html">R3117</a> No space stands inside <code>( )</code>, <code>[ ]</code> and <code>&lt; &gt;</code></li>
+<li><a href="R3118.html">R3118</a> A space stands inside <code>{ }</code> on one line</li>
+<li><a href="R3119.html">R3119</a> No space stands around <code>.</code>, <code>?.</code>, <code>..</code> and <code>..=</code></li>
+<li><a href="R3120.html">R3120</a> A space stands between two words</li>
+</ul>
+<h3 id="layout--where-lines-end">Layout / Where lines end</h3>
+<ul>
+<li><a href="R3121.html">R3121</a> A form is on one line if it fits</li>
+<li><a href="R3122.html">R3122</a> A broken list has a line for each part</li>
+<li><a href="R3123.html">R3123</a> A broken list of numbers fills its lines</li>
+<li><a href="R3124.html">R3124</a> A blank line between two parts breaks a list</li>
+<li><a href="R3125.html">R3125</a> The last argument can have the ends of the lines</li>
+<li><a href="R3126.html">R3126</a> A tuple with one part keeps its comma</li>
+<li><a href="R3127.html">R3127</a> Attributes and invariants break a struct or an enum</li>
+<li><a href="R3128.html">R3128</a> The body of a declaration is always broken</li>
+<li><a href="R3129.html">R3129</a> Another block is on one line if one statement is in it</li>
+<li><a href="R3130.html">R3130</a> The branches of an <code>if</code> are all on one line, or none is</li>
+<li><a href="R3131.html">R3131</a> Members and arms have lines of their own</li>
+<li><a href="R3132.html">R3132</a> A comma follows an arm</li>
+<li><a href="R3133.html">R3133</a> A <code>catch</code> with one arm can be on one line</li>
+<li><a href="R3134.html">R3134</a> A line begins with the operator</li>
+<li><a href="R3135.html">R3135</a> A line begins with the <code>|</code> between patterns</li>
+<li><a href="R3136.html">R3136</a> Three calls or more have a line each</li>
+<li><a href="R3137.html">R3137</a> The first call stays with a short name</li>
+<li><a href="R3138.html">R3138</a> <code>fails</code> and <code>with</code> stay on the line of the function</li>
+<li><a href="R3139.html">R3139</a> Otherwise each clause has a line</li>
+<li><a href="R3140.html">R3140</a> <code>=&gt; value;</code> follows the function on its line</li>
+<li><a href="R3141.html">R3141</a> Each attribute of a declaration has a line</li>
+</ul>
+<h3 id="layout--imports">Layout / Imports</h3>
+<ul>
+<li><a href="R3142.html">R3142</a> Imports stand in three groups</li>
+<li><a href="R3143.html">R3143</a> A group is sorted by path</li>
+<li><a href="R3144.html">R3144</a> The names in an import are sorted</li>
+<li><a href="R3145.html">R3145</a> A comment above an import moves with it</li>
+<li><a href="R3146.html">R3146</a> An import that nothing uses stays</li>
+</ul>
+<h3 id="layout--what-is-never-changed">Layout / What is never changed</h3>
+<ul>
+<li><a href="R3147.html">R3147</a> Texts are never changed</li>
+<li><a href="R3148.html">R3148</a> The code in a <code>quote</code> isn't changed</li>
+</ul>
+<p class="edit"><a href="https://github.com/tsootr/lang/blob/main/docs/rules/README.md">See this page on GitHub</a></p></main>
+<aside class="toc"><nav aria-label="On this page"><h2>On this page</h2><ul><li><a href="#names">Names</a></li><li><a href="#expressions">Expressions</a></li><li><a href="#memory">Memory</a></li><li><a href="#functions">Functions</a></li><li><a href="#types">Types</a></li><li><a href="#traits">Traits</a></li><li><a href="#errors">Errors</a></li><li><a href="#tasks">Tasks</a></li><li><a href="#capabilities">Capabilities</a></li><li><a href="#modules">Modules</a></li><li><a href="#compile-time">Compile time</a></li><li><a href="#contracts">Contracts</a></li><li><a href="#system-layer">System layer</a></li><li><a href="#life-of-a-value">Life of a value</a></li><li><a href="#numbers-and-operators">Numbers and operators</a></li><li><a href="#built-in-types">Built-in types</a></li><li><a href="#generics">Generics</a></li><li><a href="#tests">Tests</a></li><li><a href="#calling-c">Calling C</a></li><li><a href="#programs-without-a-system">Programs without a system</a></li><li><a href="#grammar">Grammar</a></li><li><a href="#runtime">Runtime</a></li><li><a href="#the-tool">The tool</a></li><li><a href="#versions">Versions</a></li><li><a href="#layout">Layout</a></li></ul></nav></aside></div>
 <footer class="g ink"><span>Tsootr is open source under MIT or Apache 2.0, as you choose.</span><a href="https://github.com/tsootr/" aria-label="Tsootr on GitHub" title="Tsootr on GitHub"><svg width="28" height="28" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/></svg></a><a class="pv" href="../../privacy.html">Privacy</a></footer>
 </body></html>

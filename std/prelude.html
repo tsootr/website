@@ -7,7 +7,7 @@
 <meta name="description" content="The prelude is what every Tsootr file can use without import. It is small on purpose: the types almost every program needs, the core traits, a few functions, and the names of the standard capabilities">
 <link rel="icon" href="../assets/favicon.ico">
 <link rel="preload" href="../assets/fonts/familjen-grotesk-v11-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/style.151df075.css">
+<link rel="stylesheet" href="../assets/style.09713138.css">
 <script src="../assets/site.4d4ec9cb.js" defer></script>
 </head>
 <body>
@@ -27,7 +27,7 @@
 <tr>
 <td>numbers, <code>Bool</code>, <code>Char</code>, <code>()</code>, <code>Never</code></td>
 <td><code>Int</code>, <code>Int8</code> … <code>Int128</code>, <code>UInt</code>, <code>UInt8</code> (<code>Byte</code>) … <code>UInt128</code>, <code>Float</code>, <code>Float32</code>, <code>Float16</code>, <code>BFloat16</code>, <code>F8E4M3</code>, <code>F8E5M2</code></td>
-<td><a href="../reference/built-in-types.html#overview">built-in types</a>; their methods: <a href="math.html#integers">math</a></td>
+<td><a href="../reference/L0103.html">built-in types</a>; their methods: <a href="math.html#integers">math</a></td>
 </tr>
 <tr>
 <td>text and bytes</td>
@@ -77,7 +77,7 @@
 <tr>
 <td>reflection and derives, only during compilation</td>
 <td><code>Type</code>, <code>TypeKind</code>, <code>Field</code>, <code>Variant</code>, <code>Code</code>, <code>Impl</code></td>
-<td><a href="../reference/compile-time.html#types-as-values">attributes</a></td>
+<td><a href="../reference/L0074.html">attributes</a></td>
 </tr>
 <tr>
 <td>errors</td>
@@ -86,7 +86,7 @@
 </tr>
 </tbody>
 </table></div><h2 id="traits">Traits</h2>
-<p><code>Eq</code>, <code>Ord</code> (with <code>Ordering</code>), <code>Hash</code>, <code>Show</code>, <code>Debug</code>, <code>Copy</code>, <code>Plain</code>, <code>Default</code>, <code>Drop</code>, <code>Send</code>, <code>Error</code>, <code>Iterator</code>, <code>Iterable</code>, <code>From</code>, <code>TryFrom</code>, <code>Parse</code>, <code>Add</code>, <code>Sub</code>, <code>Mul</code>, <code>Div</code>, <code>Rem</code>, <code>Neg</code>, <code>Index</code>, <code>Contains</code>. Their required methods are listed in <a href="../reference/built-in-types.html#core-traits">built-in types</a>, and each has an example in <a href="../examples/index.html#standard-traits"><code>examples/traits/</code></a>.</p>
+<p><code>Eq</code>, <code>Ord</code> (with <code>Ordering</code>), <code>Hash</code>, <code>Show</code>, <code>Debug</code>, <code>Copy</code>, <code>Plain</code>, <code>Default</code>, <code>Drop</code>, <code>Send</code>, <code>Error</code>, <code>Iterator</code>, <code>Iterable</code>, <code>From</code>, <code>TryFrom</code>, <code>Parse</code>, <code>Add</code>, <code>Sub</code>, <code>Mul</code>, <code>Div</code>, <code>Rem</code>, <code>Neg</code>, <code>Index</code>, <code>Contains</code>. Their required methods are listed in <a href="../reference/L0104.html">built-in types</a>, and each has an example in <a href="../examples/index.html#standard-traits"><code>examples/traits/</code></a>.</p>
 <h2 id="functions">Functions</h2>
 <div class="tw"><table><thead>
 <tr>
@@ -113,7 +113,7 @@
 </tr>
 <tr>
 <td><code>ident(text: Str) -&gt; Code</code></td>
-<td>only during compilation: the code of a name, for a <code>quote</code>; panics if <code>text</code> isn't an identifier (<a href="../reference/rules/13-compile-time.html#code-in-a-quote">attributes</a>)</td>
+<td>only during compilation: the code of a name, for a <code>quote</code>; panics if <code>text</code> isn't an identifier (<a href="../reference/rules/index.html#compile-time--code-in-a-quote">attributes</a>)</td>
 </tr>
 <tr>
 <td><code>unreachable(msg: Str = &quot;&quot;) -&gt; Never</code></td>
@@ -200,14 +200,14 @@
 </table></div><p><code>log.info(…)</code> is the same as <code>Log.info(…)</code>: the alias calls the implementation currently provided for the capability.</p>
 <h2 id="see-also">See also</h2>
 <ul>
-<li><a href="../reference/built-in-types.html">built-in types</a> for the core traits and how values are shown.</li>
-<li><a href="../reference/modules.html#imports">modules</a> for the import rules.</li>
+<li><a href="../reference/index.html#built-in-types">built-in types</a> for the core traits and how values are shown.</li>
+<li><a href="../reference/L0061.html">modules</a> for the import rules.</li>
 <li><a href="index.html">std/README</a> for every other module.</li>
 </ul>
 <h2 id="design-rationale">Design rationale</h2>
 <ul>
 <li><strong>A small prelude.</strong> Every name in the prelude is a name a reader must know without seeing an import. Keeping it to the types and functions nearly every file uses means that any other name can be traced to an <code>import</code> line at the top of the file.</li>
-<li><strong>Your names win.</strong> A declaration or import named like a prelude item (<code>max</code>, <code>log</code>, <code>Path</code>) hides it in its scope, with no error or warning. So adding a name to the prelude never breaks existing code; new names also arrive only with a new edition (<a href="../reference/rules/12-modules.html#editions">modules</a>).</li>
+<li><strong>Your names win.</strong> A declaration or import named like a prelude item (<code>max</code>, <code>log</code>, <code>Path</code>) hides it in its scope, with no error or warning. So adding a name to the prelude never breaks existing code; new names also arrive only with a new edition (<a href="../reference/rules/index.html#modules--editions">modules</a>).</li>
 <li><strong>Capabilities by name, implementations by import.</strong> <code>Clock</code> and <code>fs</code> are in the prelude because signatures mention them everywhere; the real and fake implementations (<code>SystemClock</code>, <code>FakeClock</code>) are imported where they are wired in.</li>
 </ul>
 <p class="edit"><a href="https://github.com/tsootr/lang/blob/main/docs/std/prelude.md">See this page on GitHub</a></p><nav class="step" aria-label="Previous and next"><span></span><a class="nx" href="str.html" style="background:#6db351"><span>Next</span>str</a></nav></main>

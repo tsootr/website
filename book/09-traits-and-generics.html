@@ -7,7 +7,7 @@
 <meta name="description" content="9. Traits and generics, in the Tsootr book.">
 <link rel="icon" href="../assets/favicon.ico">
 <link rel="preload" href="../assets/fonts/familjen-grotesk-v11-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/style.151df075.css">
+<link rel="stylesheet" href="../assets/style.09713138.css">
 <script src="../assets/site.4d4ec9cb.js" defer></script>
 </head>
 <body>
@@ -16,7 +16,7 @@
 <div class="doc"><div class="side"><button class="menu" aria-expanded="false" aria-controls="side">All of the book</button><nav id="side" aria-label="Book"><h2>Learning the language</h2><ul><li><a href="01-getting-started.html"><b>1</b>Getting started</a></li><li><a href="02-basics.html"><b>2</b>Basics</a></li><li><a href="03-control-flow.html"><b>3</b>Control flow</a></li><li><a href="04-functions.html"><b>4</b>Functions</a></li><li><a href="05-structs-and-enums.html"><b>5</b>Structs, enums and tuples</a></li><li><a href="06-memory.html"><b>6</b>Memory</a></li><li><a href="07-strings-and-collections.html"><b>7</b>Strings and collections</a></li><li><a href="08-errors.html"><b>8</b>Errors and optional values</a></li><li><a href="09-traits-and-generics.html" aria-current=page><b>9</b>Traits and generics</a></li></ul><h2>Building programs</h2><ul><li><a href="10-modules-and-packages.html"><b>10</b>Modules and packages</a></li><li><a href="11-testing.html"><b>11</b>Testing</a></li><li><a href="12-capabilities.html"><b>12</b>Capabilities</a></li><li><a href="13-concurrency.html"><b>13</b>Concurrency and parallelism</a></li><li><a href="14-building-a-web-service.html"><b>14</b>Building a web service</a></li></ul><h2>Advanced topics</h2><ul><li><a href="15-metaprogramming.html"><b>15</b>Metaprogramming</a></li><li><a href="16-contracts.html"><b>16</b>Contracts</a></li><li><a href="17-tooling-and-ai.html"><b>17</b>Tooling and AI-assisted development</a></li><li><a href="18-writing-libraries.html"><b>18</b>Writing libraries</a></li><li><a href="19-gpu-programming.html"><b>19</b>GPU programming</a></li></ul><h2>Projects</h2><ul><li><a href="20-project-link-shortener.html"><b>20</b>A link shortener</a></li><li><a href="21-project-log-analyzer.html"><b>21</b>A command-line log analyzer</a></li><li><a href="22-project-text-generation.html"><b>22</b>A text generation service</a></li></ul></nav></div>
 <main id="main" class="text"><p>Different types often share an ability: a user and an order can both be printed, compared or turned into JSON. A <em>trait</em> names such an ability, as a set of methods, and each type says how it provides them. <em>Generics</em> then let you write one function that works for every type with a given ability, instead of one copy per type. This chapter shows how to declare and implement traits, how to write and constrain generic functions and types, how to use a trait as a type, so that the implementation is chosen at run time, and which standard traits every type can have.</p>
 <blockquote>
-<p>The exact rules of this chapter are in the reference: <a href="../reference/traits.html">types</a>. Error codes are explained in <a href="../reference/errors/index.html">diagnostics</a>.</p>
+<p>The exact rules of this chapter are in the reference: <a href="../reference/index.html#traits">types</a>. Error codes are explained in <a href="../reference/errors/index.html">diagnostics</a>.</p>
 </blockquote>
 <h2 id="traits">Traits</h2>
 <p>A trait is a named set of methods that a type can implement.</p>
@@ -184,7 +184,7 @@
 <li>Every trait can be used as a type. Methods with type parameters, or with <code>Self</code> in an argument position, are <strong>unavailable</strong> on such a value, and the compiler says so at the call. If such a method has no default body, the trait type can't be used for a type parameter with that bound.</li>
 <li>Two values of type <code>Shape</code> can have different types, so they can't be compared with <code>==</code> or <code>&lt;</code>. To compare values of one type, use a type parameter:</li>
 </ul>
-<figure class="code"><figcaption class="bad">Does not compile: <a href="../reference/errors/06-traits.html#e0604">E0604</a></figcaption><pre tabindex="0"><code><i class="k">fn</i> <i class="f">larger</i>(a: <i class="t">Ord</i>, b: <i class="t">Ord</i>) -&gt; <i class="t">Bool</i> =&gt; a &gt; b;   <i class="c">// error[E0604]: the type `Ord` doesn&#x27;t implement the trait `Ord`</i></code></pre></figure>
+<figure class="code"><figcaption class="bad">Does not compile: <a href="../reference/errors/E0604.html">E0604</a></figcaption><pre tabindex="0"><code><i class="k">fn</i> <i class="f">larger</i>(a: <i class="t">Ord</i>, b: <i class="t">Ord</i>) -&gt; <i class="t">Bool</i> =&gt; a &gt; b;   <i class="c">// error[E0604]: the type `Ord` doesn&#x27;t implement the trait `Ord`</i></code></pre></figure>
 <figure class="code"><pre tabindex="0"><code><i class="k">fn</i> larger&lt;<i class="t">T</i>: <i class="t">Ord</i>&gt;(a: <i class="t">T</i>, b: <i class="t">T</i>) -&gt; <i class="t">Bool</i> =&gt; a &gt; b;
 
 <i class="f">println</i>(<i class="f">larger</i>(<i class="n">3</i>, <i class="n">2</i>));
@@ -229,7 +229,7 @@
 <i class="c">// circle</i>
 <i class="c">// true</i></code></pre></figure>
 <p><code>Circle</code> now has two methods called <code>name</code>, one from each trait, so the short call is rejected:</p>
-<figure class="code"><figcaption class="bad">Does not compile: <a href="../reference/errors/06-traits.html#e0601">E0601</a></figcaption><pre tabindex="0"><code><i class="k">val</i> c = <i class="t">Circle</i> { r: <i class="n">1.0</i> };
+<figure class="code"><figcaption class="bad">Does not compile: <a href="../reference/errors/E0601.html">E0601</a></figcaption><pre tabindex="0"><code><i class="k">val</i> c = <i class="t">Circle</i> { r: <i class="n">1.0</i> };
 <i class="f">println</i>(c.<i class="f">name</i>());   <i class="c">// error[E0601]: `name` is ambiguous: `Named.name` and `Shape.name` both apply</i></code></pre></figure>
 <p><strong>Adding an import never silently changes a call.</strong> If importing a trait would make an existing call resolve to a different method, the call becomes ambiguous and the compiler reports it (<code>E0601</code>). Code never changes behaviour without an error.</p>
 <p><strong>A type can implement one trait several times</strong>, with different type arguments. The types around a call choose the implementation. When they don't say enough, the call is ambiguous too, and you write the type argument:</p>
@@ -269,7 +269,7 @@
 <td>runs automatically at end of scope and can never be called directly (<a href="06-memory.html#raii-and-drop">06</a>)</td>
 </tr>
 </tbody>
-</table></div><figure class="code"><figcaption class="bad">Does not compile: <a href="../reference/errors/06-traits.html#e0602">E0602</a></figcaption><pre tabindex="0"><code><i class="k">impl</i> <i class="t">Document</i> {
+</table></div><figure class="code"><figcaption class="bad">Does not compile: <a href="../reference/errors/E0602.html">E0602</a></figcaption><pre tabindex="0"><code><i class="k">impl</i> <i class="t">Document</i> {
     <i class="k">fn</i> <i class="f">copy</i>(<i class="k">self</i>, to: <i class="t">Path</i>) -&gt; () <i class="k">fails</i> <i class="t">IoError</i> {}
 }</code></pre></figure>
 <figure class="code"><pre tabindex="0"><code><b class="e">error[E0602]</b>: `copy` is reserved for the `Copy` trait
@@ -282,7 +282,7 @@
 <h2 id="coherence">Coherence</h2>
 <p>Each pair <code>(Trait, Type)</code> has at most one implementation in a whole program. <strong>Orphan rule:</strong> you can write <code>impl Trait for Type</code> only in the module that defines <code>Trait</code> or the one that defines <code>Type</code>. To adapt a foreign type to a foreign trait, wrap it in a newtype.</p>
 <h2 id="standard-traits">Standard traits</h2>
-<p>Each trait has a complete, commented example in <a href="../examples/index.html#standard-traits"><code>examples/traits/</code></a>. The methods each trait requires are listed in <a href="../reference/built-in-types.html#core-traits">built-in types</a>.</p>
+<p>Each trait has a complete, commented example in <a href="../examples/index.html#standard-traits"><code>examples/traits/</code></a>. The methods each trait requires are listed in <a href="../reference/L0104.html">built-in types</a>.</p>
 <div class="tw"><table><thead>
 <tr>
 <th>Trait</th>
@@ -405,7 +405,7 @@
 <i class="c">// Output: hello-world</i></code></pre></figure>
 <h2 id="design-rationale">Design rationale</h2>
 <ul>
-<li><strong>Angle brackets for generics</strong> (<code>List&lt;Int&gt;</code>, as in C++, Rust, Java, C#, TypeScript, Swift and Kotlin) are what most developers, and most of the code LLMs learned from, expect. Square brackets were considered (as in Go, Scala and Mojo) but rejected: Tsootr already uses <code>[]</code> for list and map literals, indexing, capture lists and arrays, so <code>req.json[User]()</code> would read like indexing. The usual <code>&lt;&gt;</code> parsing problems are solved without a turbofish: comparisons don't chain, explicit type arguments in expressions are rare, and a deterministic lookahead rule (as in C#) handles the rest (see <a href="../reference/grammar.html#two-meanings">Grammar</a>).</li>
+<li><strong>Angle brackets for generics</strong> (<code>List&lt;Int&gt;</code>, as in C++, Rust, Java, C#, TypeScript, Swift and Kotlin) are what most developers, and most of the code LLMs learned from, expect. Square brackets were considered (as in Go, Scala and Mojo) but rejected: Tsootr already uses <code>[]</code> for list and map literals, indexing, capture lists and arrays, so <code>req.json[User]()</code> would read like indexing. The usual <code>&lt;&gt;</code> parsing problems are solved without a turbofish: comparisons don't chain, explicit type arguments in expressions are rare, and a deterministic lookahead rule (as in C#) handles the rest (see <a href="../reference/L0094.html">Grammar</a>).</li>
 <li><strong>Explicit <code>impl</code></strong>, rather than Go's structural interfaces, means renaming a method cannot silently stop a type from satisfying an interface. It also tells tools exactly which types implement what.</li>
 <li><strong>Small generic system</strong>: enough for collections, generic algorithms and typed APIs. It stops before the features that make type-level code hard to read and slow to compile.</li>
 <li><strong>No word for dynamic dispatch.</strong> Rust writes <code>dyn Shape</code> and Swift <code>any Shape</code>, and both added the word after starting without it: it shows the cost, and it separates the type from the bound. Tsootr leaves it out. The type says the same thing without it, since a bound is always written <code>&lt;T: Shape&gt;</code>, and the two mistakes that the word prevents are errors here: calling a method that needs one known type, and writing an <code>impl</code> for the trait. What is lost is a visible sign of the allocation and of the call through a table.</li>

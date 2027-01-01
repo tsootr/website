@@ -7,7 +7,7 @@
 <meta name="description" content="Everything for computing with numbers: the methods of the built-in integer and float types, mathematical constants, exact decimal numbers for money (Decimal), integers of any size (BigInt), rounding m">
 <link rel="icon" href="../assets/favicon.ico">
 <link rel="preload" href="../assets/fonts/familjen-grotesk-v11-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/style.151df075.css">
+<link rel="stylesheet" href="../assets/style.09713138.css">
 <script src="../assets/site.4d4ec9cb.js" defer></script>
 </head>
 <body>
@@ -25,7 +25,7 @@
 <i class="c">// Output: total 71.96</i></code></pre></figure>
 <p>Guide: <a href="../book/02-basics.html#arithmetic-and-overflow">02 — Arithmetic and overflow</a>.</p>
 <h2 id="integers">Integers</h2>
-<p>The integer types are <code>Int</code> (64-bit, the default), <code>Int8</code> … <code>Int128</code>, <code>UInt</code> and <code>UInt8</code> (<code>Byte</code>) … <code>UInt128</code> (<a href="../reference/built-in-types.html#overview">built-in types</a>). Every method below exists on each of them; <code>T</code> stands for the type itself.</p>
+<p>The integer types are <code>Int</code> (64-bit, the default), <code>Int8</code> … <code>Int128</code>, <code>UInt</code> and <code>UInt8</code> (<code>Byte</code>) … <code>UInt128</code> (<a href="../reference/L0103.html">built-in types</a>). Every method below exists on each of them; <code>T</code> stands for the type itself.</p>
 <p><strong>Constants:</strong> <code>T.MIN</code>, <code>T.MAX</code>, <code>T.BITS</code> (<code>Int32.MAX</code> is 2147483647, <code>UInt8.BITS</code> is 8).</p>
 <h3 id="conversions">Conversions</h3>
 <p>These two exist on every number type, integer or float. <code>S</code> stands for any other number type.</p>
@@ -152,7 +152,7 @@
 </tr>
 </tbody>
 </table></div><h3 id="bits-and-bytes">Bits and bytes</h3>
-<p>A number is stored as a row of bits (binary digits). The operators <code>&amp;</code>, <code>|</code>, <code>^</code>, <code>~</code>, <code>&lt;&lt;</code> and <code>&gt;&gt;</code> work on that row directly (<a href="../reference/operators.html#logic-and-bits">operators</a>), and so do these methods. They are used by hashes, checksums, compression and binary formats (<a href="../book/18-writing-libraries.html">18</a>).</p>
+<p>A number is stored as a row of bits (binary digits). The operators <code>&amp;</code>, <code>|</code>, <code>^</code>, <code>~</code>, <code>&lt;&lt;</code> and <code>&gt;&gt;</code> work on that row directly (<a href="../reference/L0099.html">operators</a>), and so do these methods. They are used by hashes, checksums, compression and binary formats (<a href="../book/18-writing-libraries.html">18</a>).</p>
 <div class="tw"><table><thead>
 <tr>
 <th>Signature</th>
@@ -329,7 +329,7 @@
 <td>the raw IEEE 754 bits, for binary formats. The bits of <code>NAN</code> are always the same</td>
 </tr>
 </tbody>
-</table></div><p><code>NAN</code> is not equal to anything, itself included, so <code>x == x</code> is false when <code>x</code> is <code>NAN</code> (<a href="../reference/operators.html#arithmetic">operators</a>).</p>
+</table></div><p><code>NAN</code> is not equal to anything, itself included, so <code>x == x</code> is false when <code>x</code> is <code>NAN</code> (<a href="../reference/L0097.html">operators</a>).</p>
 <h2 id="constants">Constants</h2>
 <div class="tw"><table><thead>
 <tr>
@@ -740,8 +740,8 @@
 }</code></pre></figure>
 <h2 id="see-also">See also</h2>
 <ul>
-<li><a href="../reference/built-in-types.html#overview">built-in types</a> for the number types and their literals.</li>
-<li><a href="../reference/operators.html">operators</a> for arithmetic, wrapping and bitwise operators.</li>
+<li><a href="../reference/L0103.html">built-in types</a> for the number types and their literals.</li>
+<li><a href="../reference/index.html#numbers-and-operators">operators</a> for arithmetic, wrapping and bitwise operators.</li>
 <li><a href="simd.html">simd</a> to compute on many numbers at once, and <a href="gpu-ops.html">gpu-ops</a> for tensors.</li>
 <li><a href="sql.html#mapping-rows-deriverow">sql</a> for <code>numeric</code> columns as <code>Decimal</code>.</li>
 </ul>

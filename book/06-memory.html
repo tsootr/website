@@ -7,7 +7,7 @@
 <meta name="description" content="6. Memory: values, borrows and ownership, in the Tsootr book.">
 <link rel="icon" href="../assets/favicon.ico">
 <link rel="preload" href="../assets/fonts/familjen-grotesk-v11-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/style.151df075.css">
+<link rel="stylesheet" href="../assets/style.09713138.css">
 <script src="../assets/site.4d4ec9cb.js" defer></script>
 </head>
 <body>
@@ -26,7 +26,7 @@
 </ol>
 <p>Shared ownership exists (<code>SharedPtr</code>, <code>SyncSharedPtr</code>), but you must ask for it explicitly, and shared data is read-only unless it sits behind a synchronisation type.</p>
 <blockquote>
-<p>The exact rules of this chapter are in the reference: <a href="../reference/memory.html">memory</a>. Error codes are explained in <a href="../reference/errors/index.html">diagnostics</a>.</p>
+<p>The exact rules of this chapter are in the reference: <a href="../reference/index.html#memory">memory</a>. Error codes are explained in <a href="../reference/errors/index.html">diagnostics</a>.</p>
 </blockquote>
 <h2 id="values-all-the-way-down">Values all the way down</h2>
 <figure class="code"><pre tabindex="0"><code><i class="k">fn</i> <i class="f">main</i>() -&gt; () {
@@ -49,7 +49,7 @@
 }
 <i class="c">// Output: 2 names</i></code></pre></figure>
 <p>When the value is used again later, the compiler refuses to guess. It asks for an explicit copy:</p>
-<figure class="code"><figcaption class="bad">Does not compile: <a href="../reference/errors/03-memory.html#e0302">E0302</a></figcaption><pre tabindex="0"><code><i class="k">fn</i> <i class="f">main</i>() -&gt; () {
+<figure class="code"><figcaption class="bad">Does not compile: <a href="../reference/errors/E0302.html">E0302</a></figcaption><pre tabindex="0"><code><i class="k">fn</i> <i class="f">main</i>() -&gt; () {
     <i class="k">val</i> names = [<i class="s">&quot;ada&quot;</i>, <i class="s">&quot;grace&quot;</i>];
     <i class="k">val</i> team = <i class="t">Team</i> { names };        <i class="c">// error[E0302]: `names` is used later (line 4)</i>
     <i class="f">println</i>(<i class="s">&quot;</i>{names}<i class="s">&quot;</i>)               <i class="c">//   help: write `names.copy()` to keep an independent copy</i>
@@ -58,7 +58,7 @@
 <p>A type that can't be copied, such as an open file, has no <code>.copy()</code> to suggest. There the compiler points at the later use instead: <code>error[E0301]: </code>file<code> was moved on line 3</code>.</p>
 <h3 id="only-an-owner-can-give-a-value-away">Only an owner can give a value away</h3>
 <p>A function that borrows a value can read it, but can't give it to someone else:</p>
-<figure class="code"><figcaption class="bad">Does not compile: <a href="../reference/errors/03-memory.html#e0303">E0303</a></figcaption><pre tabindex="0"><code><i class="k">struct</i> <i class="t">Member</i> { name: <i class="t">Str</i>, roles: <i class="t">List</i>&lt;<i class="t">Str</i>&gt; }
+<figure class="code"><figcaption class="bad">Does not compile: <a href="../reference/errors/E0303.html">E0303</a></figcaption><pre tabindex="0"><code><i class="k">struct</i> <i class="t">Member</i> { name: <i class="t">Str</i>, roles: <i class="t">List</i>&lt;<i class="t">Str</i>&gt; }
 
 <i class="k">fn</i> <i class="f">roles_of</i>(m: <i class="t">Member</i>) -&gt; <i class="t">List</i>&lt;<i class="t">Str</i>&gt; {
     m.roles                      <i class="c">// error[E0303]: cannot move out of `m`: it is borrowed</i>
@@ -92,7 +92,7 @@
 }
 <i class="c">// Output: Ada Ada! Ada!</i></code></pre></figure>
 <p>The same holds for an <code>Option&lt;Str&gt;</code> and for a tuple of texts and plain values. It doesn't hold for lists, maps, or your own structs that contain a <code>Str</code>: those need <code>.copy()</code>. A type that holds a <code>Str</code> isn't plain:</p>
-<figure class="code"><figcaption class="bad">Does not compile: <a href="../reference/errors/06-traits.html#e0609">E0609</a></figcaption><pre tabindex="0"><code><i class="k">@derive</i>(<i class="t">Plain</i>)
+<figure class="code"><figcaption class="bad">Does not compile: <a href="../reference/errors/E0609.html">E0609</a></figcaption><pre tabindex="0"><code><i class="k">@derive</i>(<i class="t">Plain</i>)
 <i class="k">struct</i> <i class="t">City</i> { name: <i class="t">Str</i>, at: (<i class="t">Float</i>, <i class="t">Float</i>) }   <i class="c">// error[E0609]: `name: Str` is not plain</i></code></pre></figure>
 <h3 id="copy">Copy</h3>
 <p><code>.copy()</code> comes from the <code>Copy</code> trait. The standard library implements it everywhere it makes sense, and <code>@derive(Copy)</code> implements it for user types. Types that represent unique resources (<code>File</code>, <code>Socket</code>, <code>Mutex</code>, <code>Task</code>) do <strong>not</strong> implement <code>Copy</code>, so they can only move.</p>
@@ -198,11 +198,11 @@ m[<i class="n">1</i>, <i class="n">2</i>] = <i class="n">3.0</i>;       <i class
 }</code></pre></figure>
 <h2 id="the-law-of-exclusivity">The law of exclusivity</h2>
 <p>While a value is borrowed <code>mut</code>, <strong>no other access to it</strong> (read or write) may overlap that borrow. While it is borrowed read-only, it may not be mutated. The compiler checks this statically, and the checks are local to one function because borrows can't escape.</p>
-<figure class="code"><figcaption class="bad">Does not compile: <a href="../reference/errors/03-memory.html#e0310">E0310</a></figcaption><pre tabindex="0"><code><i class="k">mut</i> xs = [<i class="n">1</i>, <i class="n">2</i>, <i class="n">3</i>];
+<figure class="code"><figcaption class="bad">Does not compile: <a href="../reference/errors/E0310.html">E0310</a></figcaption><pre tabindex="0"><code><i class="k">mut</i> xs = [<i class="n">1</i>, <i class="n">2</i>, <i class="n">3</i>];
 <i class="k">for</i> x <i class="k">in</i> xs {
     xs.<i class="f">push</i>(x)        <i class="c">// error[E0310]: cannot mutate `xs` while it is borrowed by the `for` loop (line 2)</i>
 }</code></pre></figure>
-<figure class="code"><figcaption class="bad">Does not compile: <a href="../reference/errors/03-memory.html#e0311">E0311</a></figcaption><pre tabindex="0"><code><i class="k">fn</i> <i class="f">swap_first_last</i>(<i class="k">mut</i> a: <i class="t">List</i>&lt;<i class="t">Int</i>&gt;, <i class="k">mut</i> b: <i class="t">List</i>&lt;<i class="t">Int</i>&gt;) -&gt; () {
+<figure class="code"><figcaption class="bad">Does not compile: <a href="../reference/errors/E0311.html">E0311</a></figcaption><pre tabindex="0"><code><i class="k">fn</i> <i class="f">swap_first_last</i>(<i class="k">mut</i> a: <i class="t">List</i>&lt;<i class="t">Int</i>&gt;, <i class="k">mut</i> b: <i class="t">List</i>&lt;<i class="t">Int</i>&gt;) -&gt; () {
     <i class="k">val</i> first = a[<i class="n">0</i>];
     a[<i class="n">0</i>] = b[b.<i class="f">len</i>() - <i class="n">1</i>];
     b[b.<i class="f">len</i>() - <i class="n">1</i>] = first;
@@ -265,7 +265,7 @@ m[<i class="n">1</i>, <i class="n">2</i>] = <i class="n">3.0</i>;       <i class
 <li><code>drop</code> runs exactly once, when the owner goes out of scope, unless the value was moved elsewhere (the new owner drops it).</li>
 <li>Locals are dropped in <strong>reverse declaration order</strong>. Struct fields are dropped in <strong>declaration order</strong> after the struct's own <code>drop</code> (if any). List elements are dropped front to back.</li>
 <li><code>drop</code> must not fail (<code>-&gt; ()</code> only) and should not block for long. Long cleanup belongs in an explicit <code>close()</code>-style method with a <code>fails</code> clause (<code>fn close(own self) -&gt; () fails IoError</code>). <code>drop</code> is the safety net.</li>
-<li>Panics unwind the current task and run <code>drop</code> for everything in scope (see <a href="../reference/runtime.html#panics">Runtime</a>).</li>
+<li>Panics unwind the current task and run <code>drop</code> for everything in scope (see <a href="../reference/L0109.html">Runtime</a>).</li>
 <li>A trait's method doesn't mention the capabilities that one type needs, so the <code>impl</code> block does: <code>with Fs</code>. Creating a <code>TempDir</code> then needs <code>Fs</code>, and the value keeps it for its <code>drop</code> (<a href="12-capabilities.html#capabilities-that-a-value-keeps">12</a>).</li>
 <li>You cannot call <code>drop</code> directly. To destroy a value early, use <code>discard(x)</code> (a function with an <code>own</code> parameter that does nothing), or end its scope.</li>
 </ul>

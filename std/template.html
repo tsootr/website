@@ -7,7 +7,7 @@
 <meta name="description" content="Defining your own template literals: strings with a tag, such as sql&quot;…&quot; or term&quot;…&quot;, whose text is checked while the program is compiled and whose values are inserted safely. You need this module only ">
 <link rel="icon" href="../assets/favicon.ico">
 <link rel="preload" href="../assets/fonts/familjen-grotesk-v11-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/style.151df075.css">
+<link rel="stylesheet" href="../assets/style.09713138.css">
 <script src="../assets/site.4d4ec9cb.js" defer></script>
 </head>
 <body>
@@ -63,8 +63,8 @@
 <i class="f">println</i>(<i class="s">route&quot;/users/</i>{user}<i class="s">/posts/</i>{<i class="n">42</i>}<i class="s">&quot;</i>);
 <i class="c">// Output: /users/a%2Fb/posts/42</i></code></pre></figure>
 <p>A mistake in the text is a compile error at its place in the literal:</p>
-<figure class="code"><figcaption class="bad">Does not compile: <a href="../reference/errors/13-compile-time.html#e1308">E1308</a></figcaption><pre tabindex="0"><code><i class="k">val</i> home = <i class="s">route&quot;/my home&quot;</i>;   <i class="c">// ERROR: a route has no spaces</i></code></pre></figure>
-<p>Guide: <a href="../book/15-metaprogramming.html#template-literals">15 — Metaprogramming</a>. Exact rules: <a href="../reference/compile-time.html#template-literals">template literals</a>.</p>
+<figure class="code"><figcaption class="bad">Does not compile: <a href="../reference/errors/E1308.html">E1308</a></figcaption><pre tabindex="0"><code><i class="k">val</i> home = <i class="s">route&quot;/my home&quot;</i>;   <i class="c">// ERROR: a route has no spaces</i></code></pre></figure>
+<p>Guide: <a href="../book/15-metaprogramming.html#template-literals">15 — Metaprogramming</a>. Exact rules: <a href="../reference/L0077.html">template literals</a>.</p>
 <h2 id="templateformat"><code>TemplateFormat</code></h2>
 <p>The tag of a literal is the name of a type that implements this trait. The type has no values of its own, so it is usually a struct without fields, and it may have a lowercase name. When a module declares a format under the module's own name, importing the module is enough to use the tag.</p>
 <div class="tw"><table><thead>
@@ -131,7 +131,7 @@
 </tr>
 <tr>
 <td><code>ty: Type</code></td>
-<td>the type of the value (<a href="../reference/compile-time.html#types-as-values">reflection</a>)</td>
+<td>the type of the value (<a href="../reference/L0074.html">reflection</a>)</td>
 </tr>
 <tr>
 <td><code>spec: Str</code></td>

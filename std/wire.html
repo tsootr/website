@@ -7,7 +7,7 @@
 <meta name="description" content="A compact binary format for data that programs exchange or store: messages between services, events in a log or queue, cached values, files that must stay readable for years. Types describe themselves">
 <link rel="icon" href="../assets/favicon.ico">
 <link rel="preload" href="../assets/fonts/familjen-grotesk-v11-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/style.151df075.css">
+<link rel="stylesheet" href="../assets/style.09713138.css">
 <script src="../assets/site.4d4ec9cb.js" defer></script>
 </head>
 <body>
@@ -233,7 +233,7 @@
  9 |     @wire(3) lines: List&lt;LineV2&gt;,
    |              ^^^^^^^^^^^^^^^^^^^ field 3 changed from List&lt;Line&gt; to List&lt;LineV2&gt;
 <b class="h">   = help:</b> give the new field a new number, and reserve 3 if the old field is removed</code></pre></figure>
-<p>After an intended, compatible change, <code>tsootr wire snapshot</code> updates the file, so the change shows up in code review (<a href="../reference/tool.html">CLI</a>).</p>
+<p>After an intended, compatible change, <code>tsootr wire snapshot</code> updates the file, so the change shows up in code review (<a href="../reference/index.html#the-tool">CLI</a>).</p>
 <h2 id="protocol-buffers">Protocol Buffers</h2>
 <p>For systems written in other languages, <code>std/wire/protobuf</code> reads and writes the same types in the Protocol Buffers (proto3) format, using the same field numbers. Nothing changes in the type.</p>
 <div class="tw"><table><thead>

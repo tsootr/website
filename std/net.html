@@ -7,7 +7,7 @@
 <meta name="description" content="TCP and UDP sockets, DNS lookups and addresses. Most services never use this module directly: http and sql are built on it. Every operation needs the Net capability, so tests use FakeNet and never ope">
 <link rel="icon" href="../assets/favicon.ico">
 <link rel="preload" href="../assets/fonts/familjen-grotesk-v11-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/style.151df075.css">
+<link rel="stylesheet" href="../assets/style.09713138.css">
 <script src="../assets/site.4d4ec9cb.js" defer></script>
 </head>
 <body>
@@ -39,7 +39,7 @@
     }
 }</code></pre></figure>
 <p>Guide: <a href="../book/12-capabilities.html#standard-capabilities">12 — The standard capabilities</a>; most network code goes through <a href="../book/14-building-a-web-service.html">14 — Building a web service</a>.</p>
-<p>Reads and writes suspend the task, not the thread: thousands of connections each in their own task are normal (<a href="../reference/runtime.html">runtime</a>). Each connection is an open file. A program raises its limit for open files as far as the user allows, which <code>ulimit -Hn</code> shows.</p>
+<p>Reads and writes suspend the task, not the thread: thousands of connections each in their own task are normal (<a href="../reference/index.html#runtime">runtime</a>). Each connection is an open file. A program raises its limit for open files as far as the user allows, which <code>ulimit -Hn</code> shows.</p>
 <h2 id="tcp">TCP</h2>
 <div class="tw"><table><thead>
 <tr>
@@ -368,7 +368,7 @@
 <h2 id="design-rationale">Design rationale</h2>
 <ul>
 <li><strong>The network is a capability.</strong> A function that opens connections says <code>with Net</code>, so a reader sees it in the signature and a test replaces the network with <code>FakeNet</code>.</li>
-<li><strong>Plain sockets, no callbacks.</strong> Each connection is ordinary sequential code in its own task; the runtime suspends the task while it waits (<a href="../reference/runtime.html">runtime</a>).</li>
+<li><strong>Plain sockets, no callbacks.</strong> Each connection is ordinary sequential code in its own task; the runtime suspends the task while it waits (<a href="../reference/index.html#runtime">runtime</a>).</li>
 <li><strong>Addresses are values.</strong> <code>SocketAddr</code>, <code>IpAddr</code> and <code>IpNet</code> are parsed once and then compared, hashed and stored like numbers, which makes allow-lists (<code>ip in net</code>) simple and exact.</li>
 </ul>
 <p class="edit"><a href="https://github.com/tsootr/lang/blob/main/docs/std/net.md">See this page on GitHub</a></p><nav class="step" aria-label="Previous and next"><a href="os.html"><span>Previous</span>std/os</a><a class="nx" href="tls.html" style="background:#6db351"><span>Next</span>std/tls</a></nav></main>

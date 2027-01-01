@@ -7,7 +7,7 @@
 <meta name="description" content="10. Modules and packages, in the Tsootr book.">
 <link rel="icon" href="../assets/favicon.ico">
 <link rel="preload" href="../assets/fonts/familjen-grotesk-v11-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/style.151df075.css">
+<link rel="stylesheet" href="../assets/style.09713138.css">
 <script src="../assets/site.4d4ec9cb.js" defer></script>
 </head>
 <body>
@@ -16,7 +16,7 @@
 <div class="doc"><div class="side"><button class="menu" aria-expanded="false" aria-controls="side">All of the book</button><nav id="side" aria-label="Book"><h2>Learning the language</h2><ul><li><a href="01-getting-started.html"><b>1</b>Getting started</a></li><li><a href="02-basics.html"><b>2</b>Basics</a></li><li><a href="03-control-flow.html"><b>3</b>Control flow</a></li><li><a href="04-functions.html"><b>4</b>Functions</a></li><li><a href="05-structs-and-enums.html"><b>5</b>Structs, enums and tuples</a></li><li><a href="06-memory.html"><b>6</b>Memory</a></li><li><a href="07-strings-and-collections.html"><b>7</b>Strings and collections</a></li><li><a href="08-errors.html"><b>8</b>Errors and optional values</a></li><li><a href="09-traits-and-generics.html"><b>9</b>Traits and generics</a></li></ul><h2>Building programs</h2><ul><li><a href="10-modules-and-packages.html" aria-current=page><b>10</b>Modules and packages</a></li><li><a href="11-testing.html"><b>11</b>Testing</a></li><li><a href="12-capabilities.html"><b>12</b>Capabilities</a></li><li><a href="13-concurrency.html"><b>13</b>Concurrency and parallelism</a></li><li><a href="14-building-a-web-service.html"><b>14</b>Building a web service</a></li></ul><h2>Advanced topics</h2><ul><li><a href="15-metaprogramming.html"><b>15</b>Metaprogramming</a></li><li><a href="16-contracts.html"><b>16</b>Contracts</a></li><li><a href="17-tooling-and-ai.html"><b>17</b>Tooling and AI-assisted development</a></li><li><a href="18-writing-libraries.html"><b>18</b>Writing libraries</a></li><li><a href="19-gpu-programming.html"><b>19</b>GPU programming</a></li></ul><h2>Projects</h2><ul><li><a href="20-project-link-shortener.html"><b>20</b>A link shortener</a></li><li><a href="21-project-log-analyzer.html"><b>21</b>A command-line log analyzer</a></li><li><a href="22-project-text-generation.html"><b>22</b>A text generation service</a></li></ul></nav></div>
 <main id="main" class="text"><p>A program soon grows beyond one file, and it uses code written by other people. <em>Modules</em> organise your own code into directories with clear boundaries: what is public and what stays private. <em>Packages</em> are the unit you publish and depend on, with a version and a lock file that fixes exactly which versions are used. This chapter shows how modules, imports and visibility work, how a package is described in <code>tsootr.toml</code>, and how dependencies are chosen and checked.</p>
 <blockquote>
-<p>The exact rules of this chapter are in the reference: <a href="../reference/modules.html">modules and packages</a>. Error codes are explained in <a href="../reference/errors/index.html">diagnostics</a>.</p>
+<p>The exact rules of this chapter are in the reference: <a href="../reference/index.html#modules">modules and packages</a>. Error codes are explained in <a href="../reference/errors/index.html">diagnostics</a>.</p>
 </blockquote>
 <h2 id="modules">Modules</h2>
 <p>Tsootr source files use the <code>.tsr</code> extension. <strong>One directory is one module.</strong> All <code>.tsr</code> files in a directory belong to the same module and share one namespace, so files are just a way to organise code and don't need to import each other.</p>
@@ -70,7 +70,7 @@
 </table></div><h3 id="importing-your-own-modules-">Importing your own modules: <code>~</code></h3>
 <p>Inside a package, <code>~</code> stands for the package's own root module, the <code>src/</code> directory. A path continues with directory names: <code>~/users</code> is <code>src/users/</code>, and <code>~/billing/invoice</code> is <code>src/billing/invoice/</code>. To import names from the root module itself, write <code>import ~.{Config};</code>.</p>
 <p>The package's name (<code>myapp</code>) appears in exactly one place: <code>name</code> in <code>tsootr.toml</code>. The source code never repeats it. Renaming the package means editing that one line, and no source file changes.</p>
-<figure class="code"><figcaption class="bad">Does not compile: <a href="../reference/errors/12-modules.html#e1201">E1201</a></figcaption><pre tabindex="0"><code><i class="c">// src/billing/invoice.tsr, inside the package named &quot;myapp&quot;</i>
+<figure class="code"><figcaption class="bad">Does not compile: <a href="../reference/errors/E1201.html">E1201</a></figcaption><pre tabindex="0"><code><i class="c">// src/billing/invoice.tsr, inside the package named &quot;myapp&quot;</i>
 <i class="k">import</i> myapp/users.{<i class="t">User</i>};      <i class="c">// error[E1201]: a package imports its own modules with `~`</i>
                                 <i class="c">//   help: write `import ~/users.{User};`</i></code></pre></figure>
 <p>Rules:</p>
@@ -88,7 +88,7 @@
 <li>There are no glob imports (<code>.*</code>). Every name in scope comes from somewhere you can see, which helps readers, grep and AI tools.</li>
 <li>Unused imports are an error.</li>
 <li>Import cycles between modules are a compile error. The message shows the cycle and suggests extracting the shared part.</li>
-<li>The <strong>prelude</strong> is imported implicitly. It contains the built-in types (<code>Int</code>, <code>Str</code>, <code>List</code>, <code>Map</code>, <code>Set</code>, <code>Option</code>, <code>Result</code>, <code>SinglePtr</code>, <code>SharedPtr</code>, <code>SyncSharedPtr</code>, …), the core traits, <code>print</code>/<code>println</code>, <code>assert</code>, <code>panic</code>, <code>todo</code>, <code>unreachable</code>, <code>sleep</code> and <code>timeout</code>, and the lowercase capability modules <code>fs</code>, <code>net</code>, <code>env</code>, <code>rand</code> and <code>log</code> (<a href="12-capabilities.html#two-ways-to-call-a-capability-loginfo-and-loginfo">12</a>). See <a href="../reference/built-in-types.html">Built-in types</a> and <a href="../std/prelude.html">std/prelude</a>.</li>
+<li>The <strong>prelude</strong> is imported implicitly. It contains the built-in types (<code>Int</code>, <code>Str</code>, <code>List</code>, <code>Map</code>, <code>Set</code>, <code>Option</code>, <code>Result</code>, <code>SinglePtr</code>, <code>SharedPtr</code>, <code>SyncSharedPtr</code>, …), the core traits, <code>print</code>/<code>println</code>, <code>assert</code>, <code>panic</code>, <code>todo</code>, <code>unreachable</code>, <code>sleep</code> and <code>timeout</code>, and the lowercase capability modules <code>fs</code>, <code>net</code>, <code>env</code>, <code>rand</code> and <code>log</code> (<a href="12-capabilities.html#two-ways-to-call-a-capability-loginfo-and-loginfo">12</a>). See <a href="../reference/index.html#built-in-types">Built-in types</a> and <a href="../std/prelude.html">std/prelude</a>.</li>
 <li>Your own names hide prelude names: a variable, parameter, function, type or import named <code>max</code> or <code>log</code> wins in its scope, with no error or warning. Writing <code>import std/log;</code> is allowed: it binds the same module and changes nothing.</li>
 </ul>
 <h2 id="visibility">Visibility</h2>
@@ -128,7 +128,7 @@
 <li>A struct field has its own visibility, private by default, even in a <code>pub</code> struct. <code>@open</code> on a struct gives every field the struct's visibility, for structs that are only data (<a href="05-structs-and-enums.html#field-visibility">05</a>).</li>
 </ul>
 <p>Using a private field from another module is an error. The compiler suggests both ways out:</p>
-<figure class="code"><figcaption class="bad">Does not compile: <a href="../reference/errors/12-modules.html#e1202">E1202</a></figcaption><pre tabindex="0"><code><i class="k">fn</i> <i class="f">show</i>(u: <i class="t">User</i>) -&gt; () <i class="k">with</i> <i class="t">Stdio</i> {
+<figure class="code"><figcaption class="bad">Does not compile: <a href="../reference/errors/E1202.html">E1202</a></figcaption><pre tabindex="0"><code><i class="k">fn</i> <i class="f">show</i>(u: <i class="t">User</i>) -&gt; () <i class="k">with</i> <i class="t">Stdio</i> {
     <i class="f">println</i>(u.password_hash);   <i class="c">// error[E1202]: field `password_hash` of `User` is private to module `~/users`</i>
                                 <i class="c">//   help: add `pub` to the field `password_hash`, or `@open` to the struct `User`</i>
 }</code></pre></figure>
