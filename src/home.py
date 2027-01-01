@@ -22,7 +22,7 @@ def home(nav):
     return f'''<main id="main">
 <div class="hero"><div class="left"><header class="top"><a class="brand" href="index.html" aria-current="page">{WORD}</a>{nav("index.html")}</header>
 <h1>Simple tools for the cloud</h1><p>Tsootr is a programming language for cloud services and system tools. One tool builds, tests and formats your code.</p>
-<div class="act"><a class="btn p" href="book/01-getting-started.html">Read chapter 1</a><a class="btn" href="start.html">Build from source</a></div>{pre(HW,"A first program")}</div>{mosaic}</div>
+<div class="act"><a class="btn p" href="book/01-getting-started.html">Read chapter 1</a><a class="btn" href="start.html">Install Tsootr</a></div>{pre(HW,"A first program")}</div>{mosaic}</div>
 <section class="svc sec g"><div><h2>A whole web service, with its test</h2><p>A signature says how a function can fail. The test calls the same routes that <code>main</code> serves, and needs no network.</p></div><div class="ink">{pre(SERVICE+chr(10)*2+TEST,"A web service with its test")}</div></section>
 <section><h2 class="big g">Six promises</h2><ul class="six">{''.join(f'<li style="background:{c}">{tile(t).replace("<svg ","<svg preserveAspectRatio='xMidYMid slice' ",1)}<div><h3>{a}</h3><p>{b}</p></div></li>' for c,t,a,b in six)}</ul>
 <div class="no g"><h3>And two things it doesn’t promise</h3><p><b>To be the fastest language.</b> Speed matters, but Tsootr doesn’t chase benchmarks.</p><p><b>Desktop and mobile apps.</b> They may work one day, but they don’t decide the design.</p></div></section>
@@ -31,5 +31,5 @@ def home(nav):
 <section class="ts sec g">{handheld(R,'#c9301f',Y,K,Y)}<div><h2>It already plays a whole game</h2><p>Tsidy, an emulator of the first Game Boy, is the largest Tsootr program so far. It has picture, sound and saved games, and plays a whole game to its ending.</p><p><a href="{G}tsidy">See Tsidy’s code</a></p></div></section>
 <section class="st"><div style="background:{N}"><h2>Works today</h2><ul><li>Checking, running, testing and formatting programs</li><li>Building them for Linux on x86-64</li></ul></div><div style="background:{Y}"><h2>Still to come</h2><ul><li>A large part of the standard library</li><li>Optimised release builds</li><li>A stable language: it can still change</li></ul></div></section>
 {strip}
-<section class="end sec g"><div><h2>Write your first program</h2><p>There is no installer yet, so you build the compiler yourself. You need Git and Rust.</p><a class="btn p" href="book/01-getting-started.html">Read chapter 1</a></div><div class="cmd ink"><pre tabindex="0" role="region" aria-label="Build commands"><code id="cmd">{BUILD}</code></pre><button data-copy="cmd">Copy commands</button></div></section>
+<section class="end sec g"><div><h2>Write your first program</h2><p>One command installs the compiler on Linux, without an administrator.</p><a class="btn p" href="book/01-getting-started.html">Read chapter 1</a></div><div class="cmd ink"><pre tabindex="0" role="region" aria-label="Commands to install Tsootr"><code id="cmd">{BUILD}</code></pre><button data-copy="cmd">Copy commands</button></div></section>
 </main>'''

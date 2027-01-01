@@ -403,18 +403,17 @@ def examples():
         doc('examples',src,o,l,side,p(i-1) if i else None,p(i+1) if i+1<len(flat) else None,needs([f for f in path.rglob('*.tsr') if 'target' not in f.parts] if path.is_dir() else [path]),body=(esc(l),inline(d[0].upper()+d[1:],e),t,heads))
 
 def start():
-    rust=re.search(r'channel = "(.+?)"',(REPOS/'bootstrap/rust-toolchain.toml').read_text())[1]
     def cmd(i,t): return f'<div class="cmd ink"><pre tabindex="0"><code id="{i}">{esc(t)}</code></pre><button data-copy="{i}">Copy commands</button></div>'
-    steps=[(Y,boxes(B,Y,R,O),'Get the compiler',f'You need Git, and Rust from <a href="https://rustup.rs">rustup</a>. Rustup picks the right version ({rust}) by itself.',cmd('c1','git clone --recurse-submodules https://github.com/tsootr/bootstrap\ncd bootstrap')),
-     (L,chip(Y,B,R,K),'Build it','The result is one program, <code>tsootr</code>. The last line lets you call it from any folder, until you close the terminal.',cmd('c2','cargo build\nexport PATH="$PWD/target/debug:$PATH"')),
-     (O,term(Y,K,'#fff',Y),'Make a project','A new project already has a first program. It prints “Hello, world!”.',cmd('c3','cd ..\ntsootr new hello\ncd hello\ntsootr run'))]
+    steps=[(Y,boxes(B,Y,R,O),'Install it',f'This puts the compiler, the standard library and the documents into your home folder. It needs no administrator. You can <a href="{G}lang/blob/main/tools/release/install.sh">read the script</a> first.',cmd('c1','curl -fsSL https://tsootr.org/install.sh | sh')),
+     (L,chip(Y,B,R,K),'Make a project','A new project already has a first program.',cmd('c2','tsootr new hello\ncd hello')),
+     (O,term(Y,K,'#fff',Y),'Run it','It prints “Hello, world!”.',cmd('c3','tsootr run'))]
     li=''.join(f'<li style="background:{c}">{cover(tile(t))}<div class="tx"><h2>{h}</h2><p>{p}</p></div>{x}</li>' for c,t,h,p,x in steps)
     tools=[('run','checks a project or a file, and runs it'),('test','runs the tests of a project'),('check','reports every error, without building'),('fmt','formats your code; there is nothing to configure'),('build','writes the program to target/debug'),('explain E0302','explains an error code')]
-    write('start.html','Build Tsootr from source','Build the Tsootr compiler and run a first program.',
-     hero(R,'Build from source','There is no installer yet. You need a computer with Linux on x86-64, and three steps.',[term(Y,K,'#fff',Y),chip(B,Y,L,K),star(O,Y,R),cloud(L,'#fff',Y,B),weave(Y,R,O),tick(N,Y,K)])
+    write('start.html','Install Tsootr','Install the Tsootr compiler and run a first program.',
+     hero(R,'Install Tsootr','You need a computer with Linux on x86-64, and three steps.',[term(Y,K,'#fff',Y),chip(B,Y,L,K),star(O,Y,R),cloud(L,'#fff',Y,B),weave(Y,R,O),tick(N,Y,K)])
      +f'''<main id="main"><ol class="steps">{li}</ol>
-<section class="g tools"><h2>One tool for the rest</h2><dl>{''.join(f'<div><dt><code>tsootr {a}</code></dt><dd>{b[0].upper()+b[1:]}</dd></div>' for a,b in tools)}</dl><p><a href="reference/tool.html">See every command</a></p></section>
-<section class="goals"><div class="text g" style="background:{B}"><h2>Your editor</h2><p>There is an extension for Visual Studio Code, with highlighting and snippets. You build it yourself, too.</p><p><a href="{G}editors/tree/main/vscode">Set up the extension</a></p></div><div class="text g" style="background:{Y}"><h2>Next</h2><p>Chapter 1 of the book explains what you just ran, and goes on from there.</p><p><a class="btn p" href="book/01-getting-started.html">Read chapter 1</a></p></div></section></main>''',R)
+<section class="g tools"><h2>One tool for the rest</h2><dl>{''.join(f'<div><dt><code>tsootr {a}</code></dt><dd>{b[0].upper()+b[1:]}</dd></div>' for a,b in tools)}</dl><p><a href="reference/tool.html">See every command</a></p><p>To remove Tsootr, delete <code>~/.local/share/tsootr</code> and <code>~/.local/bin/tsootr</code>. To build it yourself, follow <a href="{G}bootstrap">bootstrap</a>.</p></section>
+<section class="goals"><div class="text g" style="background:{B}"><h2>Your editor</h2><p>There are colours and more for Neovim, Sublime Text, Visual Studio Code and Zed.</p><p><a href="{G}lang/blob/main/editors/README.md">Set up your editor</a></p></div><div class="text g" style="background:{Y}"><h2>Next</h2><p>Chapter 1 of the book explains what you just ran, and goes on from there.</p><p><a class="btn p" href="book/01-getting-started.html">Read chapter 1</a></p></div></section></main>''',R)
 # Who answers for the site, and where to write to them.
 OWNER='Liva Ramarolahy'
 CONTACT='liva.ramarolahy@gmail.com'
@@ -462,4 +461,6 @@ if __name__=='__main__':
     for old in(SITE/'assets').iterdir():
         if re.fullmatch(r'(style(\.[0-9a-f]{8})?\.css|site(\.[0-9a-f]{8})?\.js)',old.name): old.unlink()
     for f,to in ASSETS.items(): (SITE/to).write_text((SITE/'src'/f).read_text())
+    # curl -fsSL https://tsootr.org/install.sh | sh
+    (SITE/'install.sh').write_text((REPOS/'lang/tools/release/install.sh').read_text())
     print(len(written),'pages')

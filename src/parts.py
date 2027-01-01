@@ -119,10 +119,10 @@ ERR='''<b class="e">error[E0302]</b>: `names` is used later (line 6)
    |               ----- used here
    <b class="h">= help:</b> write `names: names.copy()` to keep an independent copy
    <b class="h">= fix:</b> replace `names` (5:23) with `names: names.copy()`'''
-BUILD='''git clone --recurse-submodules https://github.com/tsootr/bootstrap
-cd bootstrap
-cargo build
-target/debug/tsootr new hello'''
+BUILD='''curl -fsSL https://tsootr.org/install.sh | sh
+tsootr new hello
+cd hello
+tsootr run'''
 def handheld(body,shade,screen,ink,btn):
     return f'''<svg class="hand" viewBox="0 0 260 400" role="img" aria-label="Drawing of a handheld game console"><path d="M22 0H238a22 22 0 0 1 22 22V340a60 60 0 0 1-60 60H22a22 22 0 0 1-22-22V22A22 22 0 0 1 22 0Z" fill="{body}"/><path d="M238 0a22 22 0 0 1 22 22V340a60 60 0 0 1-60 60H180a60 60 0 0 0 60-60V0Z" fill="{shade}"/><rect x="24" y="26" width="196" height="164" rx="10" fill="{ink}"/><rect x="52" y="44" width="140" height="126" fill="{screen}"/><g fill="{ink}"><path d="M52 158H192V170H52Z"/><path d="M66 128h36v8H66zM132 104h40v8h-40z"/><path d="M78 108h12v6h6v8h-6v6h-4v-5h-4v5h-4zM144 66h10v10h-10zM166 84h10v10h-10zM112 58h6v6h-6z"/></g><g fill="{ink}"><path d="M52 238h24v24h24v24H76v24H52V286H28V262H52Z"/></g><circle cx="208" cy="250" r="19" fill="{btn}"/><circle cx="160" cy="276" r="19" fill="{btn}"/><g stroke="{ink}" stroke-width="9" stroke-linecap="round"><path d="M86 350l22-10M130 350l22-10"/></g></svg>'''
 
