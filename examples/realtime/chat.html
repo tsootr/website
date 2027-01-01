@@ -40,14 +40,14 @@
     text: <i class="t">Str</i>,
 }
 
-<i class="c">// Everything the handlers share. `Sender`, `Subscriber` and `Arc` are cheap</i>
+<i class="c">// Everything the handlers share. `Sender`, `Subscriber` and `SyncSharedPtr` are cheap</i>
 <i class="c">// handles: copying them gives another handle to the same channel or counter.</i>
 <i class="c">// Copying a `Subscriber` starts a new subscription, so each connection that</i>
 <i class="c">// receives a copy of the hub sees every message from then on.</i>
 <i class="k">struct</i> <i class="t">Hub</i> {
     publish: <i class="t">Sender</i>&lt;<i class="t">ChatMessage</i>&gt;,
     subscribers: <i class="t">Subscriber</i>&lt;<i class="t">ChatMessage</i>&gt;,
-    online: <i class="t">Arc</i>&lt;<i class="t">Atomic</i>&lt;<i class="t">Int</i>&gt;&gt;,
+    online: <i class="t">SyncSharedPtr</i>&lt;<i class="t">Atomic</i>&lt;<i class="t">Int</i>&gt;&gt;,
     online_changed: <i class="t">Sender</i>&lt;<i class="t">Int</i>&gt;,
     online_subscribers: <i class="t">Subscriber</i>&lt;<i class="t">Int</i>&gt;,
 }
@@ -56,7 +56,7 @@
     <i class="k">fn</i> <i class="f">new</i>() -&gt; <i class="t">Hub</i> {
         <i class="k">val</i> (publish, subscribers) = channel.broadcast&lt;<i class="t">ChatMessage</i>&gt;();
         <i class="k">val</i> (online_changed, online_subscribers) = channel.broadcast&lt;<i class="t">Int</i>&gt;(capacity: <i class="n">1</i>);
-        <i class="t">Hub</i> { publish, subscribers, online: <i class="t">Arc</i>.<i class="f">new</i>(<i class="t">Atomic</i>.<i class="f">new</i>(<i class="n">0</i>)), online_changed, online_subscribers }
+        <i class="t">Hub</i> { publish, subscribers, online: <i class="t">SyncSharedPtr</i>.<i class="f">new</i>(<i class="t">Atomic</i>.<i class="f">new</i>(<i class="n">0</i>)), online_changed, online_subscribers }
     }
 
     <i class="k">fn</i> <i class="f">joined</i>(<i class="k">self</i>) -&gt; () {

@@ -218,7 +218,7 @@ prices[<i class="n">90</i>] = <i class="s">&quot;pro&quot;</i>;
 <td>the number of entries; the most it holds before evicting</td>
 </tr>
 </tbody>
-</table></div><p>To share a cache between tasks, wrap it: <code>Arc&lt;Mutex&lt;LruCache&lt;K, V&gt;&gt;&gt;</code> (<a href="sync.html">sync</a>).</p>
+</table></div><p>To share a cache between tasks, wrap it: <code>SyncSharedPtr&lt;Mutex&lt;LruCache&lt;K, V&gt;&gt;&gt;</code> (<a href="sync.html">sync</a>).</p>
 <h2 id="arenat-and-idt"><code>Arena&lt;T&gt;</code> and <code>Id&lt;T&gt;</code></h2>
 <p>Values can't hold references to each other, so graph-shaped data stores its nodes in an arena and refers to them by <code>Id&lt;T&gt;</code>, a small plain number (<a href="../book/06-memory.html#prefer-arenas-for-graphs">06</a>).</p>
 <figure class="code"><pre tabindex="0"><code><i class="k">struct</i> <i class="t">Category</i> { name: <i class="t">Str</i>, parent: <i class="t">Option</i>&lt;<i class="t">Id</i>&lt;<i class="t">Category</i>&gt;&gt; }

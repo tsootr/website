@@ -135,7 +135,7 @@ xs.<i class="f">push</i>(<i class="n">4</i>);                <i class="c">// err
 <p>Giving an integer where a <code>Float</code> is expected, since numbers are never converted silently:</p>
 <figure class="code"><figcaption class="bad">Does not compile: <a href="../reference/errors/02-expressions.html#e0201">E0201</a></figcaption><pre tabindex="0"><code><i class="k">val</i> y: <i class="t">Float</i> = <i class="n">3</i>;          <i class="c">// error[E0201]: expected `Float`, found an integer literal</i>
                            <i class="c">//   help: write `3.0`, or convert with `Float(3)`</i></code></pre></figure>
-<p><code>val</code> immutability is <strong>deep</strong>: because values are never aliased (<a href="06-memory.html">06</a>), nothing reachable from a <code>val</code> binding can change. The only exceptions are types built for synchronised mutation (<code>Mutex</code>, <code>Atomic</code>, <code>Cell</code>), whose methods take <code>self</code> read-only.</p>
+<p><code>val</code> immutability is <strong>deep</strong>: because values are never aliased (<a href="06-memory.html">06</a>), nothing reachable from a <code>val</code> binding can change. The only exceptions are types built for synchronised mutation (<code>Mutex</code>, <code>Atomic</code>, <code>CheckedPtr</code>), whose methods take <code>self</code> read-only.</p>
 <p>Prefer <code>val</code>. The lint <code>prefer-val</code> (warn) offers a fix-it for a <code>mut</code> variable that is never reassigned or mutated.</p>
 <h3 id="scoping-rules">Scoping rules</h3>
 <ol>

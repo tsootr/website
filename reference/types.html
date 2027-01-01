@@ -40,7 +40,7 @@
 <figure class="code"><pre tabindex="0"><code><i class="k">@repr</i>(<i class="t">Int</i>) <i class="k">enum</i> <i class="t">Level</i> { <i class="t">Low</i> = <i class="n">1</i>, <i class="t">High</i> }
 <i class="f">println</i>(<i class="s">&quot;</i>{<i class="t">Level</i>.<i class="t">High</i>.<i class="f">to_int</i>()}<i class="s"> </i>{<i class="t">Level</i>.<i class="f">from_int</i>(<i class="n">9</i>) <i class="k">is</i> <i class="k">none</i>}<i class="s">&quot;</i>);
 <i class="c">// Output: 2 true</i></code></pre></figure>
-<p>A type can't contain itself, because its size would have no end. <code>Box</code> or a collection stores the inner value elsewhere (R0525).</p>
+<p>A type can't contain itself, because its size would have no end. <code>SinglePtr</code> or a collection stores the inner value elsewhere (R0525).</p>
 <h2 id="methods">Methods</h2>
 <p>Methods stand in <code>impl</code> blocks, in the module of the type (R0528, R0529).</p>
 <div class="tw"><table><thead>

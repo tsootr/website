@@ -241,7 +241,7 @@ orders.<i class="f">iter</i>().<i class="f">for_each</i>(<i class="k">fn</i>(o) 
 <i class="k">val</i> warmer = (<i class="n">1..temperatures.len</i>()).<i class="f">filter</i>(<i class="k">fn</i>(i) =&gt; temperatures[i] &gt; temperatures[i - <i class="n">1</i>]).<i class="f">count</i>();
 <i class="f">println</i>(warmer);
 <i class="c">// Output: 2</i></code></pre></figure>
-<p>An escaping closure that captures by move owns its captures. A closure value is <code>Copy</code> only if all its captures are, and <code>Send</code> only if all its captures are. A closure that isn't <code>Send</code>, such as one that captured an <code>Rc</code>, can be called and passed to functions like <code>map</code>, but not stored or returned (<a href="13-concurrency.html#functions-and-tasks">13</a>).</p>
+<p>An escaping closure that captures by move owns its captures. A closure value is <code>Copy</code> only if all its captures are, and <code>Send</code> only if all its captures are. A closure that isn't <code>Send</code>, such as one that captured a <code>SharedPtr</code>, can be called and passed to functions like <code>map</code>, but not stored or returned (<a href="13-concurrency.html#functions-and-tasks">13</a>).</p>
 <h3 id="capture-lists-optional">Capture lists (optional)</h3>
 <p>When the inferred capture isn't what you want, write an explicit capture list between <code>fn</code> and the parameters:</p>
 <figure class="code"><pre tabindex="0"><code><i class="k">val</i> handler = <i class="k">fn</i>[db = db.<i class="f">copy</i>(), log](req) =&gt; <i class="f">process</i>(req, db, log);</code></pre></figure>

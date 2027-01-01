@@ -129,7 +129,7 @@ _ = <i class="f">find</i>(<i class="t">UserId</i>(<i class="n">42</i>));       <
 <figure class="code"><pre tabindex="0"><code><i class="k">@repr</i>(<i class="t">Int</i>)
 <i class="k">enum</i> <i class="t">Priority</i> { <i class="t">Low</i> = <i class="n">1</i>, <i class="t">Medium</i> = <i class="n">5</i>, <i class="t">High</i> = <i class="n">10</i> }</code></pre></figure>
 <h3 id="recursive-enums">Recursive enums</h3>
-<p>Recursive types need indirection through <code>Box</code> (<a href="06-memory.html#boxt-a-single-owner-on-the-heap">06</a>):</p>
+<p>Recursive types need indirection through <code>SinglePtr</code> (<a href="06-memory.html#singleptrt-a-single-owner-on-the-heap">06</a>):</p>
 <figure class="code"><pre tabindex="0"><code><i class="k">enum</i> <i class="t">Json</i> {
     <i class="t">Null</i>,
     <i class="t">Bool</i>(<i class="t">Bool</i>),
@@ -141,8 +141,8 @@ _ = <i class="f">find</i>(<i class="t">UserId</i>(<i class="n">42</i>));       <
 
 <i class="k">enum</i> <i class="t">Expr</i> {
     <i class="t">Lit</i>(<i class="t">Float</i>),
-    <i class="t">Neg</i>(<i class="t">Box</i>&lt;<i class="t">Expr</i>&gt;),
-    <i class="t">Bin</i>(op: <i class="t">Op</i>, lhs: <i class="t">Box</i>&lt;<i class="t">Expr</i>&gt;, rhs: <i class="t">Box</i>&lt;<i class="t">Expr</i>&gt;),
+    <i class="t">Neg</i>(<i class="t">SinglePtr</i>&lt;<i class="t">Expr</i>&gt;),
+    <i class="t">Bin</i>(op: <i class="t">Op</i>, lhs: <i class="t">SinglePtr</i>&lt;<i class="t">Expr</i>&gt;, rhs: <i class="t">SinglePtr</i>&lt;<i class="t">Expr</i>&gt;),
 }</code></pre></figure>
 <h3 id="built-in-enums">Built-in enums</h3>
 <p><code>Option&lt;T&gt;</code> (<code>some(x)</code> or <code>none</code>) represents absence. There is no <code>T?</code> shorthand: the type is always spelled out. <code>Result&lt;T, E&gt;</code> is an ordinary enum for storing failures as values. Functions declare failure with a <code>fails</code> clause instead (see <a href="08-errors.html">08</a>).</p>
@@ -304,7 +304,7 @@ _ = <i class="f">find</i>(<i class="t">UserId</i>(<i class="n">42</i>));       <
 <p><code>[T; N]</code> is an inline array of <code>N</code> elements. It is plain if <code>T</code> is plain. It is useful for small buffers, hashes and keys:</p>
 <figure class="code"><pre tabindex="0"><code><i class="k">val</i> digest: [<i class="t">UInt8</i>; <i class="n">32</i>] = <i class="f">sha256</i>(data).<i class="f">to_bytes</i>().<i class="f">array</i>(<i class="n">0</i>);</code></pre></figure>
 <h2 id="memory-layout">Memory layout</h2>
-<p>Field order and padding are chosen by the compiler (fields may be reordered to reduce size). Enums use the smallest discriminant that fits, and niches are used where possible (<code>Option&lt;Box&lt;T&gt;&gt;</code> is the size of one pointer internally). User code never observes addresses.</p>
+<p>Field order and padding are chosen by the compiler (fields may be reordered to reduce size). Enums use the smallest discriminant that fits, and niches are used where possible (<code>Option&lt;SinglePtr&lt;T&gt;&gt;</code> is the size of one pointer internally). User code never observes addresses.</p>
 <p>Two attributes fix the layout of a struct, for data whose bytes are defined by something else (a file format, GPU memory, the operating system):</p>
 <div class="tw"><table><thead>
 <tr>

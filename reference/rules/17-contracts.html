@@ -21,7 +21,7 @@
 <li>Error: E0201</li>
 </ul>
 <h3 id="r1702-a-contract-can-have-several-clauses">R1702 A contract can have several clauses</h3>
-<p>In <code>contract name(params) { a; b; }</code>, each clause is a <code>Bool</code>, and the contract holds when all of them do. The block contains no other statements.</p>
+<p>In <code>contract name(params) { a; b; }</code>, each clause is a <code>Bool</code>, and the contract holds when all of them do. The block contains at least one, and no other statements.</p>
 <ul>
 <li>Error: E0002</li>
 </ul>
@@ -88,9 +88,16 @@
 <p><code>ensures</code> says what is true after it. Each takes conditions separated by commas. A condition is a <code>Bool</code> or the call of a contract.</p>
 <h3 id="r1718-several-clauses-of-a-kind-work-as-one">R1718 Several clauses of a kind work as one</h3>
 <h3 id="r1719-result-is-the-value-that-the-function-returned">R1719 <code>result</code> is the value that the function returned</h3>
-<p>It exists in <code>ensures</code>.</p>
+<p>It exists in <code>ensures</code>. The clause only borrows it.</p>
+<ul>
+<li>Error: E0303</li>
+<li>See: R0326</li>
+</ul>
 <h3 id="r1720-olde-is-the-value-from-the-start-of-the-function">R1720 <code>old(e)</code> is the value from the start of the function</h3>
-<p><code>e</code> is evaluated before the body. It exists in <code>ensures</code>.</p>
+<p><code>e</code> is evaluated before the body. <code>old</code> exists in <code>ensures</code>, and takes one expression. The clause only borrows its value.</p>
+<ul>
+<li>Error: E0203, E0303</li>
+</ul>
 <h3 id="r1721-olde-uses-only-parameters">R1721 <code>old(e)</code> uses only parameters</h3>
 <p><code>result</code> and a variable of the clause are errors.</p>
 <ul>

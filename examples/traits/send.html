@@ -21,9 +21,9 @@
 <i class="c">// value must be `Send`.</i>
 <i class="c">//</i>
 <i class="c">// You never write `impl Send`: the compiler decides. Numbers, strings, lists,</i>
-<i class="c">// maps, `Arc`, `Mutex`, `Atomic`, channels and your own types are `Send` when</i>
+<i class="c">// maps, `SyncSharedPtr`, `Mutex`, `Atomic`, channels and your own types are `Send` when</i>
 <i class="c">// all their fields are. The exceptions are the single-task sharing types,</i>
-<i class="c">// `Rc`, `Weak` and `Cell`, and every type that contains one: they are faster</i>
+<i class="c">// `SharedPtr`, `WeakPtr` and `CheckedPtr`, and every type that contains one: they are faster</i>
 <i class="c">// because they skip synchronisation, so they must stay in one task.</i>
 <i class="c">//</i>
 <i class="c">// Derivable: no (automatic).   Methods: none (a marker trait).</i>
@@ -42,17 +42,17 @@
 <i class="k">fn</i> <i class="f">main</i>() -&gt; () {
     <i class="k">val</i> urls = [<i class="s">&quot;/a&quot;</i>, <i class="s">&quot;/b&quot;</i>, <i class="s">&quot;/c&quot;</i>];
 
-    <i class="c">// Shared, read-only data for every task: `Arc` (Send), not `Rc` (not Send).</i>
-    <i class="k">val</i> prefix = <i class="t">Arc</i>.<i class="f">new</i>(<i class="s">&quot;https://example.com&quot;</i>);
+    <i class="c">// Shared, read-only data for every task: `SyncSharedPtr` (Send), not `SharedPtr` (not Send).</i>
+    <i class="k">val</i> prefix = <i class="t">SyncSharedPtr</i>.<i class="f">new</i>(<i class="s">&quot;https://example.com&quot;</i>);
 
-    <i class="c">// Shared, mutable data for every task: `Arc&lt;Mutex&lt;…&gt;&gt;` and `Arc&lt;Atomic&lt;…&gt;&gt;`.</i>
-    <i class="k">val</i> pages = <i class="t">Arc</i>.<i class="f">new</i>(<i class="t">Mutex</i>.<i class="f">new</i>(<i class="t">List</i>&lt;<i class="t">Page</i>&gt;.<i class="f">new</i>()));
-    <i class="k">val</i> fetched = <i class="t">Arc</i>.<i class="f">new</i>(<i class="t">Atomic</i>&lt;<i class="t">Int</i>&gt;.<i class="f">new</i>(<i class="n">0</i>));
+    <i class="c">// Shared, mutable data for every task: `SyncSharedPtr&lt;Mutex&lt;…&gt;&gt;` and `SyncSharedPtr&lt;Atomic&lt;…&gt;&gt;`.</i>
+    <i class="k">val</i> pages = <i class="t">SyncSharedPtr</i>.<i class="f">new</i>(<i class="t">Mutex</i>.<i class="f">new</i>(<i class="t">List</i>&lt;<i class="t">Page</i>&gt;.<i class="f">new</i>()));
+    <i class="k">val</i> fetched = <i class="t">SyncSharedPtr</i>.<i class="f">new</i>(<i class="t">Atomic</i>&lt;<i class="t">Int</i>&gt;.<i class="f">new</i>(<i class="n">0</i>));
 
     <i class="k">scope</i> {
         <i class="k">for</i> url <i class="k">in</i> urls {
             <i class="k">spawn</i> {
-                <i class="k">val</i> page = <i class="f">fetch</i>(<i class="s">&quot;</i>{prefix}{url}<i class="s">&quot;</i>);     <i class="c">// `prefix`: Arc, OK</i>
+                <i class="k">val</i> page = <i class="f">fetch</i>(<i class="s">&quot;</i>{prefix}{url}<i class="s">&quot;</i>);     <i class="c">// `prefix`: SyncSharedPtr, OK</i>
                 pages.<i class="f">lock</i>(<i class="k">fn</i>(<i class="k">mut</i> list) =&gt; list.<i class="f">push</i>(page.<i class="f">copy</i>()));
                 fetched.<i class="f">add</i>(<i class="n">1</i>);
             }
@@ -63,17 +63,17 @@
 
     <i class="c">// What the compiler rejects:</i>
     <i class="c">//</i>
-    <i class="c">// val counter = Rc.new(Cell.new(0));</i>
+    <i class="c">// val counter = SharedPtr.new(CheckedPtr.new(0));</i>
     <i class="c">// scope {</i>
     <i class="c">//     spawn { counter.update(fn(mut n) =&gt; n += 1); }</i>
-    <i class="c">//     ^^^^^ error[E0902]: `Rc&lt;Cell&lt;Int&gt;&gt;` can&#x27;t be sent to another task</i>
-    <i class="c">//           = note: `Rc` counts its owners without synchronisation</i>
-    <i class="c">//           = help: use `Arc&lt;Atomic&lt;Int&gt;&gt;` for a counter shared between tasks</i>
+    <i class="c">//     ^^^^^ error[E0902]: `SharedPtr&lt;CheckedPtr&lt;Int&gt;&gt;` can&#x27;t be sent to another task</i>
+    <i class="c">//           = note: `SharedPtr` counts its owners without synchronisation</i>
+    <i class="c">//           = help: use `SyncSharedPtr&lt;Atomic&lt;Int&gt;&gt;` for a counter shared between tasks</i>
     <i class="c">// }</i>
 }
 
 <i class="k">test</i> <i class="s">&quot;results from several tasks are collected safely&quot;</i> {
-    <i class="k">val</i> total = <i class="t">Arc</i>.<i class="f">new</i>(<i class="t">Atomic</i>&lt;<i class="t">Int</i>&gt;.<i class="f">new</i>(<i class="n">0</i>));
+    <i class="k">val</i> total = <i class="t">SyncSharedPtr</i>.<i class="f">new</i>(<i class="t">Atomic</i>&lt;<i class="t">Int</i>&gt;.<i class="f">new</i>(<i class="n">0</i>));
     <i class="k">scope</i> {
         <i class="k">for</i> n <i class="k">in</i> [<i class="n">1</i>, <i class="n">2</i>, <i class="n">3</i>, <i class="n">4</i>] {
             <i class="k">spawn</i> { total.<i class="f">add</i>(n); }

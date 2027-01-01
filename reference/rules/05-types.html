@@ -105,9 +105,9 @@
 <li>Error: E1301</li>
 </ul>
 <h3 id="r0521-the-number-of-a-variant">R0521 The number of a variant</h3>
-<p>A variant can give its number: <code>Low = 1</code> or <code>Below = -1</code>. It is written out, so no other expression stands there. Otherwise it is the number of the variant before it plus one, and 0 for the first one.</p>
+<p>A variant can give its number: <code>Low = 1</code> or <code>Below = -1</code>. It is written out, so no other expression stands there. Otherwise it is the number of the variant before it plus one, and 0 for the first one. It fits into an <code>Int</code>.</p>
 <ul>
-<li>Error: E0002</li>
+<li>Error: E0002, E0202</li>
 </ul>
 <h3 id="r0522-variants-have-different-numbers">R0522 Variants have different numbers</h3>
 <ul>
@@ -120,7 +120,7 @@
 <h3 id="r0524-a-number-can-become-a-variant-again">R0524 A number can become a variant again</h3>
 <p>An enum with <code>@repr(Int)</code> has the functions <code>fn from_int(n: Int) -&gt; Option&lt;Self&gt;</code>, which gives <code>none</code> for a number that no variant has, and <code>fn to_int(self) -&gt; Int</code>.</p>
 <h3 id="r0525-a-type-cant-contain-itself">R0525 A type can't contain itself</h3>
-<p>A recursive struct or enum reaches itself only through a type that stores its value elsewhere, such as <code>Box&lt;T&gt;</code>, <code>List&lt;T&gt;</code> or <code>Map&lt;K, V&gt;</code>.</p>
+<p>A recursive struct or enum reaches itself only through a type that stores its value elsewhere, such as <code>SinglePtr&lt;T&gt;</code>, <code>List&lt;T&gt;</code> or <code>Map&lt;K, V&gt;</code>.</p>
 <ul>
 <li>Error: E0216</li>
 <li>Why: its size would have no end.</li>

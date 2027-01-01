@@ -208,6 +208,7 @@
 <i class="c">// 3</i></code></pre></figure>
 <p>Loop variables can't be reassigned. <code>for x in coll</code> borrows <code>coll</code> read-only for the whole loop. Mutating <code>coll</code> inside the loop is a compile error (law of exclusivity, see <a href="06-memory.html#the-law-of-exclusivity">06</a>). <code>for mut</code> borrows it exclusively, one element at a time.</p>
 <p><code>for x in own coll</code> consumes the collection and moves each element out.</p>
+<p>A loop also consumes an iterator, such as a range that you keep in a variable. Write <code>for n in r.copy()</code> to use <code>r</code> again.</p>
 <h3 id="while"><code>while</code></h3>
 <figure class="code"><pre tabindex="0"><code><i class="k">while</i> retries &lt; <i class="n">3</i> &amp;&amp; !done {
     done = <i class="f">attempt</i>();

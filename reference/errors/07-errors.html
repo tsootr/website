@@ -22,12 +22,12 @@
 <li>Example: <a href="../../book/08-errors.html#propagating-with-try">chapter 8</a></li>
 </ul>
 <h3 id="e0702">E0702</h3>
-<p>An error can't leave the function: <code>fail e</code>, <code>try</code> or a <code>catch</code> arm produces an error whose type isn't in the function's error set and converts through <code>From</code> to none of its types, or to more than one. A function without a <code>fails</code> clause has an empty error set. It is also the error for <code>context</code> in a function that fails with something else than <code>Error</code>.</p>
+<p>An error can't leave the function: <code>fail e</code>, <code>try</code> or a <code>catch</code> arm produces an error whose type isn't in the function's error set and converts through <code>From</code> to none of its types, or to more than one. A function without a <code>fails</code> clause has an empty error set. It is also the error for <code>context</code> in a function that fails with something else than <code>Error</code>, for an error that leaves a default value, and for a type that stands twice in a <code>fails</code>.</p>
 <figure class="code"><pre tabindex="0"><code><b class="e">error[E0702]</b>: `ParseError` isn&#x27;t in the error set of `load_config`
   note: `load_config` fails with `IoError`
   help: add it to the `fails` clause, or implement `From&lt;ParseError&gt;` for `IoError`</code></pre></figure>
 <ul>
-<li>Rules: R0429, R0710, R0711, R0713, R0719, R0729, R0751, R0936, R0937</li>
+<li>Rules: R0429, R0707, R0710, R0711, R0713, R0716, R0719, R0729, R0751, R0936, R0937</li>
 </ul>
 <h3 id="e0703">E0703</h3>
 <p><code>fail .Variant</code> names a variant that no type of the error set has, or that two of them have.</p>

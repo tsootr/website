@@ -78,7 +78,7 @@
 <tr>
 <td></td>
 <td><code>comptime_steps</code></td>
-<td>R1305; 10000000 without it</td>
+<td>R1305; without it 100000000 in <code>lang</code>, whose steps are smaller, and 10000000 in <code>bootstrap</code></td>
 </tr>
 <tr>
 <td><code>[image]</code></td>
@@ -176,7 +176,7 @@
 <h3 id="r2923-tsootr-run-checks-and-runs-a-program">R2923 <code>tsootr run</code> checks and runs a program</h3>
 <p>What stands after <code>--</code> is for the program, whose exit status it gives.</p>
 <h3 id="r2924-tsootr-run-and-a-built-program-do-the-same">R2924 <code>tsootr run</code> and a built program do the same</h3>
-<p><code>run</code> uses the interpreter, which is slower, except for system code and calls of C.</p>
+<p>In <code>lang</code>, <code>run</code> builds the program and starts it. <code>bootstrap</code> uses its interpreter, which is slower, except for system code and calls of C.</p>
 <h3 id="r2925---contracts-chooses-the-contracts-that-are-checked">R2925 <code>--contracts</code> chooses the contracts that are checked</h3>
 <p><code>all</code> is the default for <code>build</code>, <code>run</code> and <code>test</code>; <code>pub</code> and <code>none</code> check fewer.</p>
 <ul>
@@ -410,7 +410,7 @@
 <td><code>unused-label</code></td>
 <td>warn</td>
 <td>a label that nothing names</td>
-<td>R0258</td>
+<td>R0264</td>
 </tr>
 <tr>
 <td><code>deprecated</code></td>
@@ -423,6 +423,18 @@
 <td>warn</td>
 <td>a <code>catch</code> that nothing needs</td>
 <td>R0731</td>
+</tr>
+<tr>
+<td><code>needless-try</code></td>
+<td>warn</td>
+<td>a <code>try</code> that nothing needs</td>
+<td>R0716</td>
+</tr>
+<tr>
+<td><code>needless-errdefer</code></td>
+<td>warn</td>
+<td>an <code>errdefer</code> in code that can't fail</td>
+<td>R2023</td>
 </tr>
 <tr>
 <td><code>unnamed-literal-arg</code></td>

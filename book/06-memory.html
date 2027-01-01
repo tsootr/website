@@ -24,7 +24,7 @@
 <li><strong>The last use of a value moves it, and any other use that needs ownership must copy it explicitly</strong> (<code>.copy()</code>). Plain types (numbers, <code>Bool</code>, small <code>@derive(Plain)</code> structs) and texts (<code>Str</code>) are copied implicitly.</li>
 <li><strong>When the owner goes out of scope, the value is destroyed</strong> in reverse declaration order. A <code>defer</code> statement in that scope takes its turn in the same order.</li>
 </ol>
-<p>Shared ownership exists (<code>Rc</code>, <code>Arc</code>), but you must ask for it explicitly, and shared data is read-only unless it sits behind a synchronisation type.</p>
+<p>Shared ownership exists (<code>SharedPtr</code>, <code>SyncSharedPtr</code>), but you must ask for it explicitly, and shared data is read-only unless it sits behind a synchronisation type.</p>
 <blockquote>
 <p>The exact rules of this chapter are in the reference: <a href="../reference/memory.html">memory</a>. Error codes are explained in <a href="../reference/errors/index.html">diagnostics</a>.</p>
 </blockquote>
@@ -233,15 +233,15 @@ m[<i class="n">1</i>, <i class="n">2</i>] = <i class="n">3.0</i>;       <i class
 </tr>
 <tr>
 <td>A parent/child graph, a tree with back-links</td>
-<td><code>Arena&lt;T&gt;</code> + <code>Id&lt;T&gt;</code> handles (preferred) or <code>Rc&lt;T&gt;</code> + <code>Weak&lt;T&gt;</code></td>
+<td><code>Arena&lt;T&gt;</code> + <code>Id&lt;T&gt;</code> handles (preferred) or <code>SharedPtr&lt;T&gt;</code> + <code>WeakPtr&lt;T&gt;</code></td>
 </tr>
 <tr>
 <td>Shared configuration read by many tasks</td>
-<td><code>Arc&lt;Config&gt;</code></td>
+<td><code>SyncSharedPtr&lt;Config&gt;</code></td>
 </tr>
 <tr>
 <td>Shared mutable state between tasks</td>
-<td><code>Arc&lt;Mutex&lt;T&gt;&gt;</code>, <code>Arc&lt;Atomic&lt;Int&gt;&gt;</code>, or (often better) a channel</td>
+<td><code>SyncSharedPtr&lt;Mutex&lt;T&gt;&gt;</code>, <code>SyncSharedPtr&lt;Atomic&lt;Int&gt;&gt;</code>, or (often better) a channel</td>
 </tr>
 </tbody>
 </table></div><h2 id="raii-and-drop">RAII and <code>drop</code></h2>
@@ -288,34 +288,34 @@ m[<i class="n">1</i>, <i class="n">2</i>] = <i class="n">3.0</i>;       <i class
 }</code></pre></figure>
 <p>Use <code>defer</code> for one-off cleanup. Use <code>Drop</code> when the cleanup belongs to a type.</p>
 <h2 id="shared-ownership">Shared ownership</h2>
-<h3 id="boxt-a-single-owner-on-the-heap"><code>Box&lt;T&gt;</code>: a single owner on the heap</h3>
-<p><code>Box&lt;T&gt;</code> owns a heap-allocated <code>T</code>. You need it mainly for recursive types:</p>
+<h3 id="singleptrt-a-single-owner-on-the-heap"><code>SinglePtr&lt;T&gt;</code>: a single owner on the heap</h3>
+<p><code>SinglePtr&lt;T&gt;</code> owns a heap-allocated <code>T</code>. You need it mainly for recursive types:</p>
 <figure class="code"><pre tabindex="0"><code><i class="k">enum</i> <i class="t">Expr</i> {
     <i class="t">Num</i>(<i class="t">Float</i>),
-    <i class="t">Add</i>(<i class="t">Box</i>&lt;<i class="t">Expr</i>&gt;, <i class="t">Box</i>&lt;<i class="t">Expr</i>&gt;),
+    <i class="t">Add</i>(<i class="t">SinglePtr</i>&lt;<i class="t">Expr</i>&gt;, <i class="t">SinglePtr</i>&lt;<i class="t">Expr</i>&gt;),
 }</code></pre></figure>
-<p>Where the value is only read, a <code>Box&lt;T&gt;</code> works like a <code>T</code>. A pattern looks into it, and a function that takes an <code>Expr</code> accepts a <code>Box&lt;Expr&gt;</code>:</p>
+<p>Where the value is only read, a <code>SinglePtr&lt;T&gt;</code> works like a <code>T</code>. A pattern looks into it, and a function that takes an <code>Expr</code> accepts a <code>SinglePtr&lt;Expr&gt;</code>:</p>
 <figure class="code"><pre tabindex="0"><code><i class="k">fn</i> <i class="f">eval</i>(e: <i class="t">Expr</i>) -&gt; <i class="t">Float</i> {
     <i class="k">match</i> e {
         .<i class="t">Num</i>(n) =&gt; n,
-        .<i class="t">Add</i>(a, b) =&gt; <i class="f">eval</i>(a) + <i class="f">eval</i>(b),   <i class="c">// `a` and `b` are boxes</i>
+        .<i class="t">Add</i>(a, b) =&gt; <i class="f">eval</i>(a) + <i class="f">eval</i>(b),   <i class="c">// `a` and `b` are `SinglePtr`s</i>
     }
 }
 
-<i class="f">println</i>(<i class="f">eval</i>(.<i class="t">Add</i>(<i class="t">Box</i>.<i class="f">new</i>(.<i class="t">Num</i>(<i class="n">1.5</i>)), <i class="t">Box</i>.<i class="f">new</i>(.<i class="t">Num</i>(<i class="n">2.0</i>)))));
+<i class="f">println</i>(<i class="f">eval</i>(.<i class="t">Add</i>(<i class="t">SinglePtr</i>.<i class="f">new</i>(.<i class="t">Num</i>(<i class="n">1.5</i>)), <i class="t">SinglePtr</i>.<i class="f">new</i>(.<i class="t">Num</i>(<i class="n">2.0</i>)))));
 <i class="c">// Output: 3.5</i></code></pre></figure>
-<p>To give the value away, take it out of the box with <code>b.into_inner()</code>.</p>
-<p><code>Box</code> behaves like a value: <code>.copy()</code> deep-copies, and it is never shared.</p>
-<h3 id="rct-and-arct-shared-immutable"><code>Rc&lt;T&gt;</code> and <code>Arc&lt;T&gt;</code>: shared, immutable</h3>
-<p><code>Rc&lt;T&gt;</code> (single task) and <code>Arc&lt;T&gt;</code> (any task, atomic counts) give <strong>shared read-only</strong> access to a heap value, which is read as directly as the value in a <code>Box</code>. Assigning or passing one increments a count, which is implicit as for a <code>Str</code>: what gets copied is the handle, not the data.</p>
-<figure class="code"><pre tabindex="0"><code><i class="k">val</i> config = <i class="t">Arc</i>.<i class="f">new</i>(<i class="f">load_config</i>());
+<p>To give the value away, take it out of the pointer with <code>b.into_inner()</code>.</p>
+<p><code>SinglePtr</code> behaves like a value: <code>.copy()</code> deep-copies, and it is never shared.</p>
+<h3 id="sharedptrt-and-syncsharedptrt-shared-immutable"><code>SharedPtr&lt;T&gt;</code> and <code>SyncSharedPtr&lt;T&gt;</code>: shared, immutable</h3>
+<p><code>SharedPtr&lt;T&gt;</code> (single task) and <code>SyncSharedPtr&lt;T&gt;</code> (any task, atomic counts) give <strong>shared read-only</strong> access to a heap value, which is read as directly as the value in a <code>SinglePtr</code>. Assigning or passing one increments a count, which is implicit as for a <code>Str</code>: what gets copied is the handle, not the data.</p>
+<figure class="code"><pre tabindex="0"><code><i class="k">val</i> config = <i class="t">SyncSharedPtr</i>.<i class="f">new</i>(<i class="f">load_config</i>());
 <i class="k">scope</i> {                          <i class="c">// `scope` and `spawn` run work concurrently, see chapter 13</i>
     <i class="k">for</i> i <i class="k">in</i> <i class="n">0..4</i> {
         <i class="k">val</i> cfg = config;        <i class="c">// shares, count + 1</i>
         <i class="k">spawn</i> <i class="f">worker</i>(i, cfg)
     }
 }</code></pre></figure>
-<p>You cannot mutate through <code>Rc</code>/<code>Arc</code>. That would let two owners observe each other's changes, which breaks rule 1. For shared mutation, wrap the value in a type that enforces exclusivity at run time:</p>
+<p>You cannot mutate through <code>SharedPtr</code>/<code>SyncSharedPtr</code>. That would let two owners observe each other's changes, which breaks rule 1. For shared mutation, wrap the value in a type that enforces exclusivity at run time:</p>
 <div class="tw"><table><thead>
 <tr>
 <th>Type</th>
@@ -324,26 +324,26 @@ m[<i class="n">1</i>, <i class="n">2</i>] = <i class="n">3.0</i>;       <i class
 </thead>
 <tbody>
 <tr>
-<td><code>Rc&lt;Cell&lt;T&gt;&gt;</code></td>
-<td>single-task shared mutation. <code>cell.update(fn(mut v) =&gt; ...)</code> panics on re-entrant access</td>
+<td><code>SharedPtr&lt;CheckedPtr&lt;T&gt;&gt;</code></td>
+<td>single-task shared mutation. <code>checked.update(fn(mut v) =&gt; ...)</code> panics on re-entrant access</td>
 </tr>
 <tr>
-<td><code>Arc&lt;Mutex&lt;T&gt;&gt;</code></td>
+<td><code>SyncSharedPtr&lt;Mutex&lt;T&gt;&gt;</code></td>
 <td>multi-task shared mutation. <code>m.lock(fn(mut v) =&gt; ...)</code></td>
 </tr>
 <tr>
-<td><code>Arc&lt;RwLock&lt;T&gt;&gt;</code></td>
+<td><code>SyncSharedPtr&lt;RwLock&lt;T&gt;&gt;</code></td>
 <td>many readers, few writers</td>
 </tr>
 <tr>
-<td><code>Arc&lt;Atomic&lt;Int&gt;&gt;</code></td>
+<td><code>SyncSharedPtr&lt;Atomic&lt;Int&gt;&gt;</code></td>
 <td>counters, flags</td>
 </tr>
 </tbody>
 </table></div><p>The closure-based API means a lock guard can never escape its critical section, so unlocking cannot be forgotten.</p>
-<p><code>rc.make_mut(fn(mut v) =&gt; …)</code> (on <code>Rc</code> and <code>Arc</code>) gives copy-on-write access: the closure modifies the value in place when this is the only handle, and works on a fresh copy otherwise (<a href="../std/sync.html#rct-and-arct">std/sync</a>).</p>
-<h3 id="weakt"><code>Weak&lt;T&gt;</code></h3>
-<p><code>Weak&lt;T&gt;</code> is a non-owning handle to an <code>Rc</code> allocation, used to break cycles. <code>weak.get()</code> returns <code>Option&lt;Rc&lt;T&gt;&gt;</code>. Cycles of strong <code>Rc</code>s leak. The <code>tsootr test --leaks</code> mode (<em>planned</em>) reports them.</p>
+<p><code>shared.make_mut(fn(mut v) =&gt; …)</code> (on <code>SharedPtr</code> and <code>SyncSharedPtr</code>) gives copy-on-write access: the closure modifies the value in place when this is the only handle, and works on a fresh copy otherwise (<a href="../std/sync.html#sharedptrt-and-syncsharedptrt">std/sync</a>).</p>
+<h3 id="weakptrt"><code>WeakPtr&lt;T&gt;</code></h3>
+<p><code>WeakPtr&lt;T&gt;</code> is a non-owning handle to a <code>SharedPtr</code> allocation, used to break cycles. <code>weak.get()</code> returns <code>Option&lt;SharedPtr&lt;T&gt;&gt;</code>. Cycles of strong <code>SharedPtr</code>s leak. The <code>tsootr test --leaks</code> mode (<em>planned</em>) reports them.</p>
 <h3 id="prefer-arenas-for-graphs">Prefer arenas for graphs</h3>
 <figure class="code"><pre tabindex="0"><code><i class="k">struct</i> <i class="t">Graph</i> {
     nodes: <i class="t">Arena</i>&lt;<i class="t">Node</i>&gt;,
@@ -357,7 +357,7 @@ m[<i class="n">1</i>, <i class="n">2</i>] = <i class="n">3.0</i>;       <i class
 <i class="k">mut</i> g = <i class="t">Graph</i> { nodes: <i class="t">Arena</i>.<i class="f">new</i>() };
 <i class="k">val</i> a = g.nodes.<i class="f">add</i>(<i class="t">Node</i> { name: <i class="s">&quot;a&quot;</i>, edges: [] });
 <i class="k">val</i> b = g.nodes.<i class="f">add</i>(<i class="t">Node</i> { name: <i class="s">&quot;b&quot;</i>, edges: [a] });
-g.nodes[a].edges.<i class="f">push</i>(b);       <i class="c">// cycle, no Rc, no leak</i></code></pre></figure>
+g.nodes[a].edges.<i class="f">push</i>(b);       <i class="c">// cycle, no SharedPtr, no leak</i></code></pre></figure>
 <p><code>Id&lt;T&gt;</code> is plain (an index plus a generation). Indexing a removed node panics with a clear message, and <code>g.nodes.get(id)</code> returns <code>Option&lt;Node&gt;</code>.</p>
 <h2 id="zero-initialisation-no-definite-initialisation">Zero-initialisation? No: definite initialisation</h2>
 <p>Tsootr has no implicit zero values (the previous draft had them). Every variable must be definitely assigned before use, and the compiler checks it:</p>
@@ -369,7 +369,7 @@ g.nodes[a].edges.<i class="f">push</i>(b);       <i class="c">// cycle, no Rc, n
 <h2 id="allocation">Allocation</h2>
 <ul>
 <li>Locals, struct fields and plain values live inline (on the stack or inside their owner).</li>
-<li><code>Str</code>, <code>List</code>, <code>Map</code>, <code>Set</code>, <code>Box</code>, <code>Rc</code> and <code>Arc</code> allocate on the heap.</li>
+<li><code>Str</code>, <code>List</code>, <code>Map</code>, <code>Set</code>, <code>SinglePtr</code>, <code>SharedPtr</code> and <code>SyncSharedPtr</code> allocate on the heap.</li>
 <li>The default allocator is a per-thread, size-class allocator tuned for request/response workloads (see <a href="https://github.com/tsootr/reference/blob/main/runtime.md#allocator">Runtime</a>).</li>
 <li>There is no <code>new</code>/<code>delete</code>, no <code>malloc</code>/<code>free</code> and no pointer arithmetic.</li>
 </ul>

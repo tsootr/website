@@ -42,7 +42,10 @@
 </ul>
 <h2 id="failing-functions">Failing functions</h2>
 <h3 id="r0707-a-function-lists-its-errors-in-fails">R0707 A function lists its errors in <code>fails</code></h3>
-<p>The types in the clause are the <em>error set</em> of the function. Their order doesn't matter.</p>
+<p>The types in the clause are the <em>error set</em> of the function. Their order doesn't matter, and no type stands twice. Two type parameters can still become the same type.</p>
+<ul>
+<li>Error: E0702</li>
+</ul>
 <h3 id="r0708-the-return-type-describes-success-only">R0708 The return type describes success only</h3>
 <p>The end of a function <code>-&gt; () fails E</code> is a success.</p>
 <h3 id="r0709-fail-e-ends-the-function-with-an-error">R0709 <code>fail e</code> ends the function with an error</h3>
@@ -79,11 +82,15 @@
 <p>It stands after <code>try</code>, or its error is handled with <code>catch</code>.</p>
 <ul>
 <li>Error: E0701</li>
-<li>Except: R0717</li>
+<li>Except: R0717, R0733</li>
 </ul>
 <h3 id="r0716-try-passes-the-error-on">R0716 <code>try</code> passes the error on</h3>
 <p><code>try e</code> is the value of <code>e</code>. When <code>e</code> fails, the enclosing function fails with this error. That is so inside a block too: a <code>catch</code> after the block doesn't get the error.</p>
+<p>The default value of a parameter or of a field has no enclosing function, so no error can leave it. For a constant, see R1309. <code>try e is p</code> means <code>(try e) is p</code>.</p>
+<p>A <code>try</code> before something that can't fail and isn't an <code>Option</code> is reported.</p>
 <ul>
+<li>Error: E0702</li>
+<li>Lint: <code>needless-try</code></li>
 <li>See: R0710</li>
 </ul>
 <h3 id="r0717-an-assertion-about-a-result-takes-a-failing-call">R0717 An assertion about a result takes a failing call</h3>
@@ -106,8 +113,10 @@
 <p><code>default</code> is evaluated only when <code>e</code> fails. It has the type of <code>e</code>, or <code>Never</code>.</p>
 <ul>
 <li>Error: E0201</li>
+<li>Except: R0763</li>
 </ul>
 <h3 id="r0722-e-catch-name----names-the-error">R0722 <code>e catch name { … }</code> names the error</h3>
+<p>The name has the type of the error, or <code>Error</code> when <code>e</code> can fail with several types.</p>
 <p>The value of the block has the type of <code>e</code>, or the block leaves the place.</p>
 <ul>
 <li>Error: E0201</li>
@@ -135,6 +144,10 @@
 <td>the same, and binds the error</td>
 </tr>
 <tr>
+<td><code>io.Low</code>, <code>io.Low { missing }</code></td>
+<td>the same for an error of another module</td>
+</tr>
+<tr>
 <td><code>.NotFound</code></td>
 <td>the variant of the one type in the set that has it; <code>Db.NotFound</code> when several do</td>
 </tr>
@@ -144,7 +157,7 @@
 </tr>
 <tr>
 <td><code>e</code>, <code>_</code></td>
-<td>every remaining error</td>
+<td>every remaining error; <code>e</code> has the type that R0722 says</td>
 </tr>
 </tbody>
 </table></div><p>A name is a binding only when it isn't a type of the set or one of their variants. An arm that names anything outside the set is an error.</p>
@@ -162,6 +175,7 @@
 <li>See: R0223</li>
 </ul>
 <h3 id="r0727-an-arm-of-catch-that-can-never-run-is-an-error">R0727 An arm of <code>catch</code> that can never run is an error</h3>
+<p>So is an alternative of a pattern that the ones before it in this pattern match.</p>
 <ul>
 <li>Error: E0220</li>
 <li>See: R0225</li>
@@ -176,6 +190,8 @@
 <ul>
 <li>Error: E0702</li>
 </ul>
+<h3 id="r0763-if-there-is-never-a-value-the-handler-says-the-type">R0763 If there is never a value, the handler says the type</h3>
+<p>In <code>timeout(1s) { loop { … } } catch { TimedOut =&gt; 1 }</code>, the block has the type <code>Never</code>, so the <code>catch</code> gives an <code>Int</code>.</p>
 <h3 id="r0730-e-catch--ignores-every-error">R0730 <code>e catch {}</code> ignores every error</h3>
 <p><code>e</code> has the type <code>()</code>.</p>
 <ul>
@@ -189,6 +205,7 @@
 <h3 id="r0732-a-result-stores-a-success-or-a-failure">R0732 A <code>Result</code> stores a success or a failure</h3>
 <p><code>Result&lt;T, E&gt;</code> is an enum with the variants <code>ok(T)</code> and <code>err(E)</code>.</p>
 <h3 id="r0733-resultoff-calls-f-and-stores-what-happened">R0733 <code>Result.of(f)</code> calls <code>f</code> and stores what happened</h3>
+<p>When <code>f</code> is a closure that is written there, the calls in it need no mark: in <code>Result.of(fn() =&gt; load(path))</code>, the closure fails with the errors of <code>load</code>.</p>
 <h3 id="r0734-rget-is-a-failing-call-again">R0734 <code>r.get()</code> is a failing call again</h3>
 <p>It gives the value of <code>ok</code>, or fails with the error of <code>err</code>.</p>
 <ul>
@@ -273,10 +290,10 @@
 <tr>
 <td><code>source</code></td>
 <td>no</td>
-<td>the field with the cause; it also gives <code>From</code> for the type of this field</td>
+<td>the field with the cause; when the struct or the variant has no other field, it also gives <code>From</code> for its type</td>
 </tr>
 </tbody>
-</table></div><p>In an enum, each variant has its own.</p>
+</table></div><p>In an enum, each variant has its own. No <code>From</code> is written for a type that is the <code>source</code> of two variants, nor for an error that <a href="10-capabilities.html#r1022-making-such-a-value-requires-the-capabilities">keeps capabilities</a>.</p>
 <h3 id="r0742-deriveerror-doesnt-write-debug">R0742 <code>@derive(Error)</code> doesn't write <code>Debug</code></h3>
 <p>The type gets it from <code>@derive(Debug)</code> or an <code>impl</code>.</p>
 <ul>
@@ -302,7 +319,7 @@
 <li>Error: E0604</li>
 </ul>
 <h3 id="r0747-the-attributes-of-an-error-stand-on-the-struct-or-the-variant">R0747 The attributes of an error stand on the struct or the variant</h3>
-<p>On a field they are an error.</p>
+<p>On a field or on a whole enum they are an error.</p>
 <ul>
 <li>Error: E1301</li>
 </ul>
@@ -317,7 +334,7 @@
 <li>See: R0641</li>
 </ul>
 <h3 id="r0750-context-says-what-the-program-was-doing">R0750 <code>context</code> says what the program was doing</h3>
-<p><code>try e context &quot;text&quot;</code> fails with a new error. Its message is the text, and its <code>source()</code> is the error of <code>e</code>.</p>
+<p><code>try e context &quot;text&quot;</code> fails with a new error. Its message is the text, and its <code>source()</code> is the error of <code>e</code>. A failing call in the text has a mark of its own.</p>
 <h3 id="r0751-context-needs-error-as-the-only-error">R0751 <code>context</code> needs <code>Error</code> as the only error</h3>
 <p>The enclosing function fails with <code>Error</code> and nothing else.</p>
 <ul>

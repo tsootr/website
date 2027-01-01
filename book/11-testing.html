@@ -264,7 +264,7 @@ not checked    shop/orders.place          needs capability `Payments`</code></pr
 </ul>
 <figure class="code"><pre tabindex="0"><code><i class="k">@deterministic</i>
 <i class="k">test</i> <i class="s">&quot;two concurrent withdrawals never overdraw&quot;</i> {
-    <i class="k">val</i> acct = <i class="t">Arc</i>.<i class="f">new</i>(<i class="t">Mutex</i>.<i class="f">new</i>(<i class="t">Account</i> { balance: <i class="n">100</i> }));
+    <i class="k">val</i> acct = <i class="t">SyncSharedPtr</i>.<i class="f">new</i>(<i class="t">Mutex</i>.<i class="f">new</i>(<i class="t">Account</i> { balance: <i class="n">100</i> }));
     <i class="k">scope</i> {
         <i class="k">spawn</i> <i class="f">withdraw</i>(acct, <i class="n">80</i>);
         <i class="k">spawn</i> <i class="f">withdraw</i>(acct, <i class="n">80</i>)
@@ -309,7 +309,7 @@ not checked    shop/orders.place          needs capability `Payments`</code></pr
 <ul>
 <li><code>tsootr test --coverage</code> gives line and branch coverage (lcov/HTML).</li>
 <li><code>tsootr test --mutate</code> mutates operators and constants and reports mutants that survive, i.e. code your tests don't really check.</li>
-<li><code>tsootr test --leaks</code> reports <code>Rc</code> cycles and tasks still alive at the end of a test.</li>
+<li><code>tsootr test --leaks</code> reports <code>SharedPtr</code> cycles and tasks still alive at the end of a test.</li>
 </ul>
 <h2 id="design-rationale">Design rationale</h2>
 <ul>

@@ -68,7 +68,7 @@
     }
 }
 
-<i class="k">fn</i> <i class="f">routes</i>(store: <i class="t">Arc</i>&lt;<i class="t">Mutex</i>&lt;<i class="t">Store</i>&gt;&gt;) -&gt; http.<i class="t">Router</i> {
+<i class="k">fn</i> <i class="f">routes</i>(store: <i class="t">SyncSharedPtr</i>&lt;<i class="t">Mutex</i>&lt;<i class="t">Store</i>&gt;&gt;) -&gt; http.<i class="t">Router</i> {
     http.<i class="t">Router</i>.<i class="f">new</i>()
         .<i class="f">get</i>(<i class="s">&quot;/todos/:id&quot;</i>, <i class="k">fn</i>(req) =&gt; {
             <i class="k">val</i> id = <i class="k">try</i> req.<i class="f">param_int</i>(<i class="s">&quot;id&quot;</i>);                <i class="c">// 400 if not an integer</i>
@@ -83,7 +83,7 @@
 }
 
 <i class="k">fn</i> <i class="f">main</i>() -&gt; () <i class="k">fails</i> <i class="t">Error</i> {
-    <i class="k">val</i> store = <i class="t">Arc</i>.<i class="f">new</i>(<i class="t">Mutex</i>.<i class="f">new</i>(<i class="t">Store</i> {}));
+    <i class="k">val</i> store = <i class="t">SyncSharedPtr</i>.<i class="f">new</i>(<i class="t">Mutex</i>.<i class="f">new</i>(<i class="t">Store</i> {}));
     <i class="k">val</i> server = <i class="k">try</i> <i class="t">Server</i>.<i class="f">bind</i>(<i class="s">&quot;0.0.0.0:8080&quot;</i>);
     log.<i class="f">info</i>(<i class="s">&quot;listening on </i>{server.<i class="f">local_addr</i>()}<i class="s">&quot;</i>);
     <i class="k">try</i> server.<i class="f">serve</i>(<i class="f">routes</i>(store))       <i class="c">// each request runs in its own task</i>
@@ -105,7 +105,7 @@
 }
 
 <i class="k">test</i> <i class="s">&quot;GET unknown todo returns 404&quot;</i> {
-    <i class="k">val</i> app = http.<i class="t">TestClient</i>.<i class="f">new</i>(<i class="f">routes</i>(<i class="t">Arc</i>.<i class="f">new</i>(<i class="t">Mutex</i>.<i class="f">new</i>(<i class="t">Store</i> {}))));
+    <i class="k">val</i> app = http.<i class="t">TestClient</i>.<i class="f">new</i>(<i class="f">routes</i>(<i class="t">SyncSharedPtr</i>.<i class="f">new</i>(<i class="t">Mutex</i>.<i class="f">new</i>(<i class="t">Store</i> {}))));
     <i class="k">val</i> res = app.<i class="f">get</i>(<i class="s">&quot;/todos/42&quot;</i>);
     <i class="f">expect</i>(res.status == <i class="t">Status</i>.<i class="t">NotFound</i>);
     <i class="f">expect</i>(res.<i class="f">json</i>()[<i class="s">&quot;title&quot;</i>].<i class="f">as_str</i>() == <i class="f">some</i>(<i class="s">&quot;todo 42 not found&quot;</i>))
@@ -121,7 +121,7 @@
 <li><strong>Moves are implicit, copies are explicit.</strong> Returning <code>todo</code> on its last use moves it. Putting it in the map <em>and</em> returning it requires <code>.copy()</code>, so the cost is visible (<a href="06-memory.html#moves-implicit-on-last-use">06</a>).</li>
 <li><strong>Errors are declared, and they are data.</strong> <code>-&gt; Todo fails ApiError</code> returns a <code>Todo</code> or fails with an <code>ApiError</code>. <code>fail</code> returns an error, and <code>try</code> propagates one up to the router, where <code>@derive(Problem)</code> turns it into a JSON response with the right status (<code>404</code>, <code>422</code>) without any mapping code in the handlers (<a href="08-errors.html">08</a>).</li>
 <li><strong>Absence is explicit.</strong> <code>self.items[id]</code> returns an <code>Option&lt;Todo&gt;</code>, and the code must say what happens when it is missing (<code>?? fail .NotFound(…)</code>). There is no unwrap to crash the server (<a href="08-errors.html#optionals-optiont">08</a>).</li>
-<li><strong>Concurrency without ceremony.</strong> The HTTP server runs every request in its own lightweight task. Shared state must be wrapped in <code>Arc&lt;Mutex&lt;...&gt;&gt;</code>, otherwise the program would not compile (<a href="13-concurrency.html">13</a>).</li>
+<li><strong>Concurrency without ceremony.</strong> The HTTP server runs every request in its own lightweight task. Shared state must be wrapped in <code>SyncSharedPtr&lt;Mutex&lt;...&gt;&gt;</code>, otherwise the program would not compile (<a href="13-concurrency.html">13</a>).</li>
 <li><strong>Tests are part of the file.</strong> <code>http.TestClient</code> runs the router in memory, with no sockets (<a href="11-testing.html">11</a>).</li>
 </ul>
 <h2 id="the-modules-of-a-service">The modules of a service</h2>

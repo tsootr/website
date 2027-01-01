@@ -34,7 +34,7 @@
     <i class="k">spawn</i> { total += <i class="n">2</i>; };      <i class="c">// changed by two tasks</i>
 }</code></pre></figure>
 <p>Instead, let each task return its part, or share an <code>Atomic</code> or a <code>Mutex</code> (R0975).</p>
-<p>Only a value whose type is <code>Send</code> goes from one task to another (R0926). Nearly all are. <code>Rc</code> and <code>Cell</code> aren't, because they count and change without protection (R0927); <code>Arc</code> is the one to share.</p>
+<p>Only a value whose type is <code>Send</code> goes from one task to another (R0926). Nearly all are. <code>SharedPtr</code> and <code>CheckedPtr</code> aren't, because they count and change without protection (R0927); <code>SyncSharedPtr</code> is the one to share.</p>
 <h2 id="when-a-task-fails">When a task fails</h2>
 <p>An error goes to <code>join()</code> if the block surely calls it (R0935, R0936), and otherwise to the scope (R0937). Then the other tasks are cancelled (R0938), and the scope fails when all have ended (R0940):</p>
 <figure class="code"><pre tabindex="0"><code><i class="k">@derive</i>(<i class="t">Error</i>, <i class="t">Debug</i>) @{ msg: <i class="s">&quot;no </i>{name}<i class="s">&quot;</i> }

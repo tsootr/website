@@ -16,14 +16,20 @@
 <div class="doc"><div class="side"><button class="menu" aria-expanded="false" aria-controls="side">All of reference</button><nav id="side" aria-label="Reference"><h2>The language</h2><ul><li><a href="../names.html">Names</a></li><li><a href="../expressions.html">Expressions and control flow</a></li><li><a href="../functions.html">Functions and closures</a></li><li><a href="../types.html">Structs, enums and methods</a></li><li><a href="../traits.html">Traits</a></li><li><a href="../generics.html">Generics</a></li><li><a href="../memory.html">Memory</a></li><li><a href="../errors.html">Errors</a></li><li><a href="../modules.html">Modules and packages</a></li><li><a href="../capabilities.html">Capabilities</a></li><li><a href="../tasks.html">Tasks</a></li><li><a href="../compile-time.html">Compile-time code and attributes</a></li><li><a href="../contracts.html">Contracts</a></li><li><a href="../tests.html">Tests</a></li></ul><h2>Syntax, types and tools</h2><ul><li><a href="../grammar.html">Grammar</a></li><li><a href="../operators.html">Literals, numbers and operators</a></li><li><a href="../built-in-types.html">Built-in types</a></li><li><a href="../runtime.html">The runtime</a></li><li><a href="../tool.html">The tool <code>tsootr</code></a></li><li><a href="../calling-c.html">Calling C</a></li><li><a href="../system-layer.html">The system layer</a></li><li><a href="../programs-without-a-system.html">Programs without an operating system</a></li><li><a href="../glossary.html">Glossary</a></li></ul><h2>Rules</h2><ul><li><a href="index.html">Overview</a></li><li><a href="01-names.html">Names: files, statements, variables and scopes</a></li><li><a href="02-expressions.html">Expressions and control flow</a></li><li><a href="03-memory.html">Memory: owning and borrowing</a></li><li><a href="04-functions.html">Functions and closures</a></li><li><a href="05-types.html">Structs, enums and methods</a></li><li><a href="06-traits.html">Traits</a></li><li><a href="07-errors.html">Errors</a></li><li><a href="09-tasks.html">Tasks</a></li><li><a href="10-capabilities.html">Capabilities</a></li><li><a href="12-modules.html">Modules and packages</a></li><li><a href="13-compile-time.html">Compile-time code and attributes</a></li><li><a href="17-contracts.html">Contracts</a></li><li><a href="19-system-layer.html">The system layer</a></li><li><a href="20-life-of-a-value.html">Memory: the life of a value</a></li><li><a href="21-numbers-and-operators.html">Literals, numbers and operators</a></li><li><a href="22-built-in-types.html">Built-in types</a></li><li><a href="23-generics.html">Generics</a></li><li><a href="24-tests.html" aria-current=page>Tests</a></li><li><a href="25-calling-c.html">Calling C</a></li><li><a href="26-programs-without-a-system.html">Programs without an operating system</a></li><li><a href="27-grammar.html">Grammar</a></li><li><a href="28-runtime.html">Runtime</a></li><li><a href="29-tool.html">The tool <code>tsootr</code></a></li><li><a href="30-versions.html">Versions</a></li><li><a href="31-layout.html">Layout</a></li></ul><h2>Error codes</h2><ul><li><a href="../errors/index.html">Overview</a></li><li><a href="../errors/00-general.html">General errors</a></li><li><a href="../errors/01-names.html">Errors about names</a></li><li><a href="../errors/02-expressions.html">Errors about types, expressions and patterns</a></li><li><a href="../errors/03-memory.html">Errors about memory</a></li><li><a href="../errors/04-functions.html">Errors about functions</a></li><li><a href="../errors/06-traits.html">Errors about traits and generics</a></li><li><a href="../errors/07-errors.html">Errors about failing functions</a></li><li><a href="../errors/09-tasks.html">Errors about tasks</a></li><li><a href="../errors/10-capabilities.html">Errors about capabilities</a></li><li><a href="../errors/12-modules.html">Errors about modules and packages</a></li><li><a href="../errors/13-compile-time.html">Errors about compile-time code and attributes</a></li><li><a href="../errors/14-formats.html">Errors about texts of a format</a></li><li><a href="../errors/17-contracts.html">Errors about contracts</a></li><li><a href="../errors/19-system-layer.html">Errors about system code and calls of C</a></li></ul></nav></div>
 <main id="main" class="text"><p class="intro">How a package tests itself: <code>test</code>, assertions, tables, properties and snapshots. The <a href="../tests.html">reference</a> explains these rules with examples. The functions are in <a href="../../std/testing.html">std/testing</a>.</p><h2 id="declaring-a-test">Declaring a test</h2>
 <h3 id="r2401-test-name----declares-a-test">R2401 <code>test &quot;name&quot; { … }</code> declares a test</h3>
-<p>It stands in any file, and sees the private items of its module.</p>
+<p>It stands in any file, and sees the private items of its module. Its name isn't empty.</p>
+<ul>
+<li>Error: E0002</li>
+</ul>
 <h3 id="r2402-a-program-doesnt-contain-its-tests">R2402 A program doesn't contain its tests</h3>
 <h3 id="r2403-test-group-name----holds-tests">R2403 <code>test group &quot;name&quot; { … }</code> holds tests</h3>
-<p>It can also have functions and other groups.</p>
-<h3 id="r2404-the-functions-of-a-group-are-visible-only-in-it">R2404 The functions of a group are visible only in it</h3>
-<p>The groups inside it see them, too.</p>
+<p>It can also have functions and other groups, but nothing else. Its name isn't empty.</p>
 <ul>
-<li>Error: E0124</li>
+<li>Error: E0002</li>
+</ul>
+<h3 id="r2404-the-functions-of-a-group-are-visible-only-in-it">R2404 The functions of a group are visible only in it</h3>
+<p>The groups inside it see them, too. Two functions of the same group have different names.</p>
+<ul>
+<li>Error: E0124, E1210</li>
 </ul>
 <h3 id="r2405-the-full-name-of-a-test-has-the-names-of-its-groups">R2405 The full name of a test has the names of its groups</h3>
 <p>They are joined with <code>/</code>: <code>cart / total sums item prices</code>.</p>
@@ -113,6 +119,7 @@
 </ul>
 <h2 id="attributes-of-tests">Attributes of tests</h2>
 <h3 id="r2434-the-value-of-an-attribute-of-a-test-is-a-literal">R2434 The value of an attribute of a test is a literal</h3>
+<p>A number and a duration in it are greater than 0.</p>
 <ul>
 <li>Error: E1301</li>
 </ul>

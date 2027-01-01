@@ -147,7 +147,7 @@
 <li>Except: R0126</li>
 </ul>
 <h3 id="r0126-a-type-that-guards-its-value-changes-it-through-a-val">R0126 A type that guards its value changes it through a <code>val</code></h3>
-<p>The methods of <code>Mutex</code>, <code>RwLock</code>, <code>Atomic</code> and <code>Cell</code> that change the value take <code>self</code> read-only, so they work on a <code>val</code>.</p>
+<p>The methods of <code>Mutex</code>, <code>RwLock</code>, <code>Atomic</code> and <code>CheckedPtr</code> that change the value take <code>self</code> read-only, so they work on a <code>val</code>.</p>
 <ul>
 <li>See: R2028</li>
 </ul>
@@ -180,6 +180,17 @@
 <ul>
 <li>Error: E0218</li>
 </ul>
+<h3 id="r0152-the-parts-of-an-expression-are-looked-at-from-left-to-right">R0152 The parts of an expression are looked at from left to right</h3>
+<p>What is known about a type at a part comes from the expected type and from the parts before it. So <code>app(&quot;abc&quot;, fn(x) =&gt; x.len())</code> is right, and <code>app(fn(x) =&gt; x.len(), &quot;abc&quot;)</code> isn't, because the type of <code>x</code> isn't known yet at <code>x.len()</code>. The first item of a list decides its type.</p>
+<ul>
+<li>Error: E0218, E0201</li>
+<li>Why: with one simple order, the reader finds the types as the compiler does.</li>
+</ul>
+<h3 id="r0153-a-result-that-nothing-uses-can-be-">R0153 A result that nothing uses can be <code>()</code></h3>
+<p>When a call is a statement, its result is a type parameter, and nothing decides this parameter, then it is <code>()</code>. So <code>make();</code> is right for <code>fn make&lt;T: Default&gt;() -&gt; T</code>. For a result such as <code>List&lt;T&gt;</code> it is an error.</p>
+<ul>
+<li>Error: E0218</li>
+</ul>
 <h3 id="r0134-signatures-and-fields-write-their-types">R0134 Signatures and fields write their types</h3>
 <p>The types of parameters, results and struct fields are always written.</p>
 <ul>
@@ -193,7 +204,7 @@
 <li>Error: E0121</li>
 </ul>
 <h3 id="r0136-a-visible-name-of-the-function-cant-be-declared-again">R0136 A visible name of the function can't be declared again</h3>
-<p>A name that is visible from an enclosing block of the same function can't be declared a second time, by any declaration, parameter, loop or pattern.</p>
+<p>A name that is visible from an enclosing block of the same function can't be declared a second time, by any declaration, parameter, loop or pattern. A name that starts with <code>_</code> can.</p>
 <ul>
 <li>Error: E0123</li>
 <li>Why: a name means one thing in a place, and <code>val x = …</code> can't be mistaken for an assignment.</li>

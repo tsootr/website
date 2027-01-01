@@ -88,16 +88,19 @@
 <li>Error: E0207</li>
 </ul>
 <h3 id="r2023-errdefer-runs-only-after-an-error">R2023 <code>errdefer</code> runs only after an error</h3>
-<p>It runs when <code>fail</code>, or an error that <code>try</code> passes on, leaves the scope.</p>
+<p>It runs when <code>fail</code> leaves the scope, or <code>try</code> with an error or a <code>none</code>. Where neither can happen, it never runs.</p>
+<ul>
+<li>Lint: <code>needless-errdefer</code></li>
+</ul>
 <h3 id="r2024-deferred-actions-run-in-reverse-order">R2024 Deferred actions run in reverse order</h3>
 <p>The last <code>defer</code> that was reached runs first.</p>
 <h3 id="r2025-a-deferred-action-sees-the-variables-before-it">R2025 A deferred action sees the variables before it</h3>
 <p>The variables that are declared before a <code>defer</code> still exist when it runs. Those declared after it are already destroyed.</p>
 <h2 id="shared-values">Shared values</h2>
-<h3 id="r2026-rc-and-arc-share-a-value">R2026 <code>Rc</code> and <code>Arc</code> share a value</h3>
-<p><code>Rc&lt;T&gt;</code> and <code>Arc&lt;T&gt;</code> give several owners access to one value on the heap.</p>
+<h3 id="r2026-sharedptr-and-syncsharedptr-share-a-value">R2026 <code>SharedPtr</code> and <code>SyncSharedPtr</code> share a value</h3>
+<p><code>SharedPtr&lt;T&gt;</code> and <code>SyncSharedPtr&lt;T&gt;</code> give several owners access to one value on the heap.</p>
 <h3 id="r2027-a-shared-value-cant-change">R2027 A shared value can't change</h3>
-<p>Nothing can be changed through an <code>Rc</code> or an <code>Arc</code>.</p>
+<p>Nothing can be changed through a <code>SharedPtr</code> or a <code>SyncSharedPtr</code>.</p>
 <ul>
 <li>Error: E0120</li>
 <li>Except: R2058</li>
@@ -105,38 +108,38 @@
 <li>Why: one owner would see the changes of another one, against R0301.</li>
 </ul>
 <h3 id="r2028-a-shared-value-changes-only-through-a-type-that-guards-it">R2028 A shared value changes only through a type that guards it</h3>
-<p><code>Cell</code>, <code>Mutex</code>, <code>RwLock</code> and <code>Atomic</code> make sure, while the program runs, that only one access at a time changes the value (<a href="../../std/sync.html">std/sync</a>).</p>
+<p><code>CheckedPtr</code>, <code>Mutex</code>, <code>RwLock</code> and <code>Atomic</code> make sure, while the program runs, that only one access at a time changes the value (<a href="../../std/sync.html">std/sync</a>).</p>
 <h3 id="r2058-make_mut-changes-the-value-of-one-owner">R2058 <code>make_mut</code> changes the value of one owner</h3>
-<p><code>r.make_mut(f)</code> lets <code>f</code> change the value of an <code>Rc</code> or an <code>Arc</code> that can change itself. The value is changed in place when <code>r</code> is its only handle, weak ones included. Otherwise it is copied first, and <code>r</code> gets the copy, so its type must implement <code>Copy</code>. The other owners don't see the change.</p>
+<p><code>r.make_mut(f)</code> lets <code>f</code> change the value of a <code>SharedPtr</code> or a <code>SyncSharedPtr</code> that can change itself. The value is changed in place when <code>r</code> is its only handle, weak ones included. Otherwise it is copied first, and <code>r</code> gets the copy, so its type must implement <code>Copy</code>. The other owners don't see the change.</p>
 <ul>
 <li>Error: E0120, E0604</li>
 </ul>
-<h3 id="r2029-rc-isnt-send">R2029 <code>Rc</code> isn't <code>Send</code></h3>
+<h3 id="r2029-sharedptr-isnt-send">R2029 <code>SharedPtr</code> isn't <code>Send</code></h3>
 <ul>
 <li>Error: E0604</li>
 <li>Why: two tasks could count its owners at the same time.</li>
 </ul>
-<h3 id="r2030-arct-is-send-when-t-is">R2030 <code>Arc&lt;T&gt;</code> is <code>Send</code> when <code>T</code> is</h3>
+<h3 id="r2030-syncsharedptrt-is-send-when-t-is">R2030 <code>SyncSharedPtr&lt;T&gt;</code> is <code>Send</code> when <code>T</code> is</h3>
 <ul>
 <li>Error: E0604</li>
 </ul>
-<h2 id="reading-through-box-rc-and-arc">Reading through <code>Box</code>, <code>Rc</code> and <code>Arc</code></h2>
+<h2 id="reading-through-singleptr-sharedptr-and-syncsharedptr">Reading through <code>SinglePtr</code>, <code>SharedPtr</code> and <code>SyncSharedPtr</code></h2>
 <p>These three are called <em>wrappers</em> here.</p>
 <h3 id="r2031-a-wrapper-is-read-like-the-value-inside">R2031 A wrapper is read like the value inside</h3>
-<p>Where a value of type <code>T</code> is only read, a <code>Box&lt;T&gt;</code>, <code>Rc&lt;T&gt;</code> or <code>Arc&lt;T&gt;</code> is accepted, and the value inside is read. This holds for the access to a field, a method call, an index, an operator, the value of a <code>for</code> loop, a default parameter, and a pattern that looks into the value.</p>
+<p>Where a value of type <code>T</code> is only read, a <code>SinglePtr&lt;T&gt;</code>, <code>SharedPtr&lt;T&gt;</code> or <code>SyncSharedPtr&lt;T&gt;</code> is accepted, and the value inside is read. This holds for the access to a field, a method call, an index, an operator, the value of a <code>for</code> loop, a default parameter, and a pattern that looks into the value.</p>
 <ul>
 <li>Except: R2033, R2035, R2040</li>
 </ul>
 <h3 id="r2032-the-value-inside-may-also-be-converted">R2032 The value inside may also be converted</h3>
-<p>For a default parameter, the value inside may convert to the type of the parameter: a <code>Box&lt;Circle&gt;</code> is accepted for <code>s: Shape</code>, and an <code>Rc&lt;Str&gt;</code> for <code>s: Option&lt;Str&gt;</code>.</p>
+<p>For a default parameter, the value inside may convert to the type of the parameter: a <code>SinglePtr&lt;Circle&gt;</code> is accepted for <code>s: Shape</code>, and a <code>SharedPtr&lt;Str&gt;</code> for <code>s: Option&lt;Str&gt;</code>.</p>
 <h3 id="r2033-a-pattern-that-is-only-a-name-matches-the-wrapper">R2033 A pattern that is only a name matches the wrapper</h3>
-<p><code>x</code> and <code>_</code> match the <code>Box</code>, <code>Rc</code> or <code>Arc</code> itself.</p>
+<p><code>x</code> and <code>_</code> match the <code>SinglePtr</code>, <code>SharedPtr</code> or <code>SyncSharedPtr</code> itself.</p>
 <h3 id="r2034-each-part-of-a-pattern-is-read-through">R2034 Each part of a pattern is read through</h3>
-<p><code>.Add(.Num(a), rest)</code> matches a variant with two <code>Box</code> fields.</p>
+<p><code>.Add(.Num(a), rest)</code> matches a variant with two <code>SinglePtr</code> fields.</p>
 <h3 id="r2035-a-method-of-the-wrapper-comes-first">R2035 A method of the wrapper comes first</h3>
-<p>A method that <code>Box</code>, <code>Rc</code> or <code>Arc</code> has itself, such as <code>copy</code>, is chosen before one of the value inside.</p>
-<h3 id="r2036-the-value-in-a-box-can-be-changed-in-place">R2036 The value in a <code>Box</code> can be changed in place</h3>
-<p>This needs a <code>Box</code> that can change: <code>b.field = v</code>, <code>f(&amp;b)</code>, or a call of a <code>mut self</code> method.</p>
+<p>A method that <code>SinglePtr</code>, <code>SharedPtr</code> or <code>SyncSharedPtr</code> has itself, such as <code>copy</code>, is chosen before one of the value inside.</p>
+<h3 id="r2036-the-value-in-a-singleptr-can-be-changed-in-place">R2036 The value in a <code>SinglePtr</code> can be changed in place</h3>
+<p>This needs a <code>SinglePtr</code> that can change: <code>b.field = v</code>, <code>f(&amp;b)</code>, or a call of a <code>mut self</code> method.</p>
 <ul>
 <li>Error: E0120</li>
 </ul>
@@ -146,11 +149,11 @@
 <li>See: R2039</li>
 </ul>
 <h3 id="r2038-an-own-parameter-doesnt-accept-a-wrapper">R2038 An <code>own</code> parameter doesn't accept a wrapper</h3>
-<p>A <code>Box&lt;T&gt;</code>, <code>Rc&lt;T&gt;</code> or <code>Arc&lt;T&gt;</code> can't be given to a parameter <code>own x: T</code>.</p>
+<p>A <code>SinglePtr&lt;T&gt;</code>, <code>SharedPtr&lt;T&gt;</code> or <code>SyncSharedPtr&lt;T&gt;</code> can't be given to a parameter <code>own x: T</code>.</p>
 <ul>
 <li>Error: E0201</li>
 </ul>
-<h3 id="r2039-into_inner-takes-the-value-out-of-a-box">R2039 <code>into_inner</code> takes the value out of a <code>Box</code></h3>
+<h3 id="r2039-into_inner-takes-the-value-out-of-a-singleptr">R2039 <code>into_inner</code> takes the value out of a <code>SinglePtr</code></h3>
 <h3 id="r2040-a-type-that-isnt-known-yet-gets-the-wrapper">R2040 A type that isn't known yet gets the wrapper</h3>
 <p>When the type that a place expects isn't known yet, as for a parameter <code>x: T</code> of a generic function, the wrapper itself is passed.</p>
 <h2 id="functions-that-dont-allocate">Functions that don't allocate</h2>
@@ -174,7 +177,7 @@
 <h3 id="r2045-giving-memory-back-doesnt-count">R2045 Giving memory back doesn't count</h3>
 <p>This holds although the end of a very long chain of values can ask for a little memory, when the stack is nearly used up.</p>
 <h3 id="r2046-an-implicit-copy-doesnt-count">R2046 An implicit copy doesn't count</h3>
-<p>A copy of a <code>Str</code>, an <code>Rc</code> or an <code>Arc</code> shares the memory.</p>
+<p>A copy of a <code>Str</code>, a <code>SharedPtr</code> or a <code>SyncSharedPtr</code> shares the memory.</p>
 <ul>
 <li>See: R0317</li>
 </ul>
@@ -221,6 +224,6 @@
 <h3 id="r2057-the-answer-doesnt-depend-on-an-optimisation">R2057 The answer doesn't depend on an optimisation</h3>
 <p>A call that would never happen counts, unless <code>if comptime</code> leaves it out.</p>
 <p class="edit"><a href="https://github.com/tsootr/lang/blob/main/docs/rules/20-life-of-a-value.md">See this page on GitHub</a></p><nav class="step" aria-label="Previous and next"><a href="19-system-layer.html"><span>Previous</span>The system layer</a><a class="nx" href="21-numbers-and-operators.html" style="background:#63bcda"><span>Next</span>Literals, numbers and operators</a></nav></main>
-<aside class="toc"><nav aria-label="On this page"><h2>On this page</h2><ul><li><a href="#destruction">Destruction</a></li><li><a href="#drop">drop</a></li><li><a href="#defer">defer</a></li><li><a href="#shared-values">Shared values</a></li><li><a href="#reading-through-box-rc-and-arc">Reading through Box, Rc and Arc</a></li><li><a href="#functions-that-dont-allocate">Functions that don&#x27;t allocate</a></li></ul></nav></aside></div>
+<aside class="toc"><nav aria-label="On this page"><h2>On this page</h2><ul><li><a href="#destruction">Destruction</a></li><li><a href="#drop">drop</a></li><li><a href="#defer">defer</a></li><li><a href="#shared-values">Shared values</a></li><li><a href="#reading-through-singleptr-sharedptr-and-syncsharedptr">Reading through SinglePtr, SharedPtr and SyncSharedPtr</a></li><li><a href="#functions-that-dont-allocate">Functions that don&#x27;t allocate</a></li></ul></nav></aside></div>
 <footer class="g ink"><span>Tsootr is open source under MIT or Apache 2.0, as you choose.</span><a href="https://github.com/tsootr/" aria-label="Tsootr on GitHub" title="Tsootr on GitHub"><svg width="28" height="28" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/></svg></a><a class="pv" href="../../privacy.html">Privacy</a></footer>
 </body></html>

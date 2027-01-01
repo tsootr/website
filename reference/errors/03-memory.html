@@ -19,7 +19,7 @@
 <figure class="code"><pre tabindex="0"><code><b class="e">error[E0301]</b>: `file` was moved on line 3</code></pre></figure>
 <p>Move the value at its last use, or let both uses borrow it. The other use can be in the same call.</p>
 <ul>
-<li>Rules: R0323, R0324, R0325, R0330, R0333, R0379, R0942, R1725</li>
+<li>Rules: R0278, R0323, R0324, R0325, R0330, R0333, R0379, R0942, R1725</li>
 <li>Example: <a href="../../book/06-memory.html#moves-implicit-on-last-use">chapter 6</a></li>
 </ul>
 <h3 id="e0302">E0302</h3>
@@ -28,7 +28,7 @@
   help: write `names.copy()` to keep an independent copy</code></pre></figure>
 <p>The other use can be in the same call. The message is then <code>`names` is also lent to this call</code>.</p>
 <ul>
-<li>Rules: R0313, R0319, R0322, R0324, R0379, R0440, R0453, R0507, R0918, R2205</li>
+<li>Rules: R0278, R0313, R0319, R0322, R0324, R0379, R0440, R0453, R0507, R0918, R2205</li>
 <li>Example: <a href="../../book/06-memory.html#moves-implicit-on-last-use">chapter 6</a></li>
 </ul>
 <h3 id="e0303">E0303</h3>
@@ -36,7 +36,7 @@
 <figure class="code"><pre tabindex="0"><code><b class="e">error[E0303]</b>: cannot move out of `user`: it is borrowed
   help: write `user.copy()`, or declare the parameter as `own user`</code></pre></figure>
 <ul>
-<li>Rules: R0303, R0326, R0327, R0328, R0331, R0335, R0349, R0453, R0920, R1713, R1723, R2037, R2421</li>
+<li>Rules: R0278, R0303, R0326, R0327, R0328, R0331, R0335, R0349, R0453, R0920, R1713, R1719, R1720, R1723, R2037, R2421</li>
 <li>Example: <a href="../../book/06-memory.html#only-an-owner-can-give-a-value-away">chapter 6</a></li>
 </ul>
 <h3 id="e0304">E0304</h3>
@@ -49,7 +49,7 @@
 <h3 id="e0305">E0305</h3>
 <p>A closure that escapes, or one in a chain of iterators, changes a variable of the enclosing function, or a task changes its own copy of a variable.</p>
 <figure class="code"><pre tabindex="0"><code><b class="e">error[E0305]</b>: this closure outlives the call, so it can&#x27;t change `total`</code></pre></figure>
-<p>Return the value from the closure, or share it with <code>Rc&lt;Cell&lt;T&gt;&gt;</code>. In a chain of iterators, write a <code>for</code> loop or use <code>fold</code>. A task returns the value to its <code>join()</code>.</p>
+<p>Return the value from the closure, or share it with <code>SharedPtr&lt;CheckedPtr&lt;T&gt;&gt;</code>. In a chain of iterators, write a <code>for</code> loop or use <code>fold</code>. A task returns the value to its <code>join()</code>.</p>
 <ul>
 <li>Rules: R0441, R0452, R0921</li>
 <li>Example: <a href="../../book/04-functions.html#capture">chapter 4</a></li>

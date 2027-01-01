@@ -136,23 +136,23 @@
 <i class="c">// Output: 3</i></code></pre></figure>
 <h3 id="send"><code>Send</code></h3>
 <p>A value <strong>crosses into another task</strong> when a task uses it: it is captured by a <code>spawn</code> body, passed to a function started with <code>spawn</code>, sent through a channel, or returned from a task through <code>join()</code>. Such a value must be <code>Send</code>, which means &quot;safe to use from another task&quot;.</p>
-<p>You almost never think about it, because almost every type is <code>Send</code> automatically: numbers, strings, lists, maps, your own structs and enums, <code>Arc</code>, <code>Mutex</code>, channels. The compiler works it out from the fields: a struct is <code>Send</code> when all its fields are.</p>
+<p>You almost never think about it, because almost every type is <code>Send</code> automatically: numbers, strings, lists, maps, your own structs and enums, <code>SyncSharedPtr</code>, <code>Mutex</code>, channels. The compiler works it out from the fields: a struct is <code>Send</code> when all its fields are.</p>
 <figure class="code"><pre tabindex="0"><code><i class="k">struct</i> <i class="t">Order</i> { id: <i class="t">Int</i>, items: <i class="t">List</i>&lt;<i class="t">Str</i>&gt; }       <i class="c">// Send: every field is Send</i>
 
 <i class="k">val</i> order = <i class="t">Order</i> { id: <i class="n">1</i>, items: [<i class="s">&quot;book&quot;</i>] };
-<i class="k">val</i> config = <i class="t">Arc</i>.<i class="f">new</i>(<i class="f">load_config</i>());              <i class="c">// Arc: shared, read-only, Send</i>
+<i class="k">val</i> config = <i class="t">SyncSharedPtr</i>.<i class="f">new</i>(<i class="f">load_config</i>());              <i class="c">// SyncSharedPtr: shared, read-only, Send</i>
 
 <i class="k">scope</i> {
     <i class="k">spawn</i> <i class="f">ship</i>(order);                           <i class="c">// OK: `order` moves into the task</i>
     <i class="k">spawn</i> <i class="f">audit</i>(config);                         <i class="c">// OK: `config` is shared between tasks</i>
 }</code></pre></figure>
-<p>The exceptions are the types built for sharing <strong>inside one task only</strong>: <code>Rc&lt;T&gt;</code>, its handle <code>Weak&lt;T&gt;</code>, and <code>Cell&lt;T&gt;</code>, plus any type that contains one of them. They keep their bookkeeping (a reference count, or a &quot;currently borrowed&quot; flag) without any protection against two tasks updating it at the same moment. That makes them fast, but only correct when a single task uses them. The compiler therefore refuses to let them cross:</p>
-<figure class="code"><figcaption class="bad">Does not compile: <a href="../reference/errors/09-tasks.html#e0902">E0902</a></figcaption><pre tabindex="0"><code><i class="k">val</i> cache = <i class="t">Rc</i>.<i class="f">new</i>(<i class="t">Cache</i> {});                    <i class="c">// Rc: shared within this task only</i>
+<p>The exceptions are the types built for sharing <strong>inside one task only</strong>: <code>SharedPtr&lt;T&gt;</code>, its handle <code>WeakPtr&lt;T&gt;</code>, and <code>CheckedPtr&lt;T&gt;</code>, plus any type that contains one of them. They keep their bookkeeping (a reference count, or a &quot;currently borrowed&quot; flag) without any protection against two tasks updating it at the same moment. That makes them fast, but only correct when a single task uses them. The compiler therefore refuses to let them cross:</p>
+<figure class="code"><figcaption class="bad">Does not compile: <a href="../reference/errors/09-tasks.html#e0902">E0902</a></figcaption><pre tabindex="0"><code><i class="k">val</i> cache = <i class="t">SharedPtr</i>.<i class="f">new</i>(<i class="t">Cache</i> {});                    <i class="c">// SharedPtr: shared within this task only</i>
 <i class="k">scope</i> {
     <i class="k">spawn</i> <i class="f">refresh</i>(cache);
-    <i class="c">//            ^^^^^ error[E0902]: `Rc&lt;Cache&gt;` can&#x27;t be sent to another task</i>
-    <i class="c">//                  = note: `Rc` counts its owners without synchronisation</i>
-    <i class="c">//                  = help: use `Arc&lt;Cache&gt;` to share it between tasks</i>
+    <i class="c">//            ^^^^^ error[E0902]: `SharedPtr&lt;Cache&gt;` can&#x27;t be sent to another task</i>
+    <i class="c">//                  = note: `SharedPtr` counts its owners without synchronisation</i>
+    <i class="c">//                  = help: use `SyncSharedPtr&lt;Cache&gt;` to share it between tasks</i>
 }</code></pre></figure>
 <p>The fix is to use the version made for several tasks:</p>
 <div class="tw"><table><thead>
@@ -163,38 +163,38 @@
 </thead>
 <tbody>
 <tr>
-<td><code>Rc&lt;T&gt;</code> (shared, read-only)</td>
-<td><code>Arc&lt;T&gt;</code></td>
+<td><code>SharedPtr&lt;T&gt;</code> (shared, read-only)</td>
+<td><code>SyncSharedPtr&lt;T&gt;</code></td>
 </tr>
 <tr>
-<td><code>Rc&lt;Cell&lt;T&gt;&gt;</code> (shared, mutable)</td>
-<td><code>Arc&lt;Mutex&lt;T&gt;&gt;</code>, <code>Arc&lt;RwLock&lt;T&gt;&gt;</code></td>
+<td><code>SharedPtr&lt;CheckedPtr&lt;T&gt;&gt;</code> (shared, mutable)</td>
+<td><code>SyncSharedPtr&lt;Mutex&lt;T&gt;&gt;</code>, <code>SyncSharedPtr&lt;RwLock&lt;T&gt;&gt;</code></td>
 </tr>
 <tr>
-<td><code>Rc&lt;Cell&lt;Int&gt;&gt;</code> used as a counter</td>
-<td><code>Arc&lt;Atomic&lt;Int&gt;&gt;</code></td>
+<td><code>SharedPtr&lt;CheckedPtr&lt;Int&gt;&gt;</code> used as a counter</td>
+<td><code>SyncSharedPtr&lt;Atomic&lt;Int&gt;&gt;</code></td>
 </tr>
 </tbody>
-</table></div><figure class="code"><pre tabindex="0"><code><i class="k">val</i> cache = <i class="t">Arc</i>.<i class="f">new</i>(<i class="t">Cache</i>.<i class="f">new</i>());                <i class="c">// Arc: shared between tasks</i>
-<i class="k">val</i> hits = <i class="t">Arc</i>.<i class="f">new</i>(<i class="t">Atomic</i>&lt;<i class="t">Int</i>&gt;.<i class="f">new</i>(<i class="n">0</i>));          <i class="c">// a counter every task can increment</i>
+</table></div><figure class="code"><pre tabindex="0"><code><i class="k">val</i> cache = <i class="t">SyncSharedPtr</i>.<i class="f">new</i>(<i class="t">Cache</i>.<i class="f">new</i>());                <i class="c">// SyncSharedPtr: shared between tasks</i>
+<i class="k">val</i> hits = <i class="t">SyncSharedPtr</i>.<i class="f">new</i>(<i class="t">Atomic</i>&lt;<i class="t">Int</i>&gt;.<i class="f">new</i>(<i class="n">0</i>));          <i class="c">// a counter every task can increment</i>
 
 <i class="k">scope</i> {
     <i class="k">for</i> url <i class="k">in</i> urls {
         <i class="k">spawn</i> {
-            <i class="f">refresh</i>(cache, url);                 <i class="c">// OK: Arc is Send</i>
+            <i class="f">refresh</i>(cache, url);                 <i class="c">// OK: SyncSharedPtr is Send</i>
             hits.<i class="f">add</i>(<i class="n">1</i>);                         <i class="c">// OK: Atomic updates are safe across tasks</i>
         }
     }
 }
 <i class="f">println</i>(<i class="s">&quot;</i>{hits.<i class="f">load</i>()}<i class="s"> pages refreshed&quot;</i>);</code></pre></figure>
-<p>A struct that holds an <code>Rc</code> is not <code>Send</code> either, and the error names the field responsible:</p>
-<figure class="code"><figcaption class="bad">Does not compile: <a href="../reference/errors/09-tasks.html#e0902">E0902</a></figcaption><pre tabindex="0"><code><i class="k">struct</i> <i class="t">Session</i> { user: <i class="t">Rc</i>&lt;<i class="t">User</i>&gt; }
-<i class="k">val</i> s = <i class="t">Session</i> { user: <i class="t">Rc</i>.<i class="f">new</i>(current_user) };
+<p>A struct that holds a <code>SharedPtr</code> is not <code>Send</code> either, and the error names the field responsible:</p>
+<figure class="code"><figcaption class="bad">Does not compile: <a href="../reference/errors/09-tasks.html#e0902">E0902</a></figcaption><pre tabindex="0"><code><i class="k">struct</i> <i class="t">Session</i> { user: <i class="t">SharedPtr</i>&lt;<i class="t">User</i>&gt; }
+<i class="k">val</i> s = <i class="t">Session</i> { user: <i class="t">SharedPtr</i>.<i class="f">new</i>(current_user) };
 <i class="k">scope</i> {
     <i class="k">spawn</i> <i class="f">handle</i>(s);
     <i class="c">//           ^ error[E0902]: `Session` can&#x27;t be sent to another task</i>
-    <i class="c">//             = note: field `user` has type `Rc&lt;User&gt;`, which is not `Send`</i>
-    <i class="c">//             = help: change the field to `Arc&lt;User&gt;`</i>
+    <i class="c">//             = note: field `user` has type `SharedPtr&lt;User&gt;`, which is not `Send`</i>
+    <i class="c">//             = help: change the field to `SyncSharedPtr&lt;User&gt;`</i>
 }</code></pre></figure>
 <h4 id="functions-and-tasks">Functions and tasks</h4>
 <p>A stored function can be used by several tasks, for example a request handler:</p>
@@ -217,11 +217,11 @@
 <figure class="code"><figcaption class="bad">Does not compile: <a href="../reference/errors/09-tasks.html#e0902">E0902</a></figcaption><pre tabindex="0"><code><i class="k">struct</i> <i class="t">Button</i> { on_click: <i class="k">fn</i>() -&gt; <i class="t">Int</i> }
 
 <i class="k">fn</i> <i class="f">main</i>() -&gt; () {
-    <i class="k">val</i> clicks = <i class="t">Rc</i>.<i class="f">new</i>(<i class="t">Cell</i>.<i class="f">new</i>(<i class="n">0</i>));
+    <i class="k">val</i> clicks = <i class="t">SharedPtr</i>.<i class="f">new</i>(<i class="t">CheckedPtr</i>.<i class="f">new</i>(<i class="n">0</i>));
     <i class="k">val</i> b = <i class="t">Button</i> { on_click: <i class="k">fn</i>() =&gt; clicks.<i class="f">replace</i>(<i class="n">1</i>) };
     <i class="c">//                                 ^^^^^^ error[E0902]: this closure can&#x27;t be kept: it captured `clicks`</i>
 }</code></pre></figure>
-<p>A closure that isn't kept may capture anything. <code>xs.map(fn(x) =&gt; …)</code> works with an <code>Rc</code>, and so does a closure in a local variable. For the same reason, a function that uses a parameter <code>f: fn() -&gt; Int</code> in a task has to declare it <code>own</code>: without <code>own</code>, the caller may pass a closure that holds an <code>Rc</code>.</p>
+<p>A closure that isn't kept may capture anything. <code>xs.map(fn(x) =&gt; …)</code> works with a <code>SharedPtr</code>, and so does a closure in a local variable. For the same reason, a function that uses a parameter <code>f: fn() -&gt; Int</code> in a task has to declare it <code>own</code>: without <code>own</code>, the caller may pass a closure that holds a <code>SharedPtr</code>.</p>
 <p>Tsootr needs only this one rule for tasks. A second rule about <em>sharing</em> a value between tasks is unnecessary, because the <a href="06-memory.html#the-law-of-exclusivity">law of exclusivity</a> already guarantees that a value is never changed by one task while another can see it.</p>
 <h2 id="errors-and-cancellation">Errors and cancellation</h2>
 <p>A scope is a <strong>failure domain</strong>:</p>
@@ -311,10 +311,10 @@
 <p>Work parallel enough for thousands of threads, such as matrix products or model inference, runs on the GPU instead (<a href="19-gpu-programming.html">19</a>). Waiting for the GPU is a suspension point: the task parks and the worker runs other tasks.</p>
 <h2 id="shared-state">Shared state</h2>
 <p>When state really must be shared, use the synchronisation types from <code>std/sync</code>. All of them use closures, so a lock can never be held past its block:</p>
-<figure class="code"><pre tabindex="0"><code><i class="k">val</i> hits = <i class="t">Arc</i>.<i class="f">new</i>(<i class="t">Atomic</i>&lt;<i class="t">Int</i>&gt;.<i class="f">new</i>(<i class="n">0</i>));
-<i class="k">val</i> cache = <i class="t">Arc</i>.<i class="f">new</i>(<i class="t">Mutex</i>.<i class="f">new</i>(<i class="t">Map</i>&lt;<i class="t">Str</i>, <i class="t">Page</i>&gt;.<i class="f">new</i>()));
+<figure class="code"><pre tabindex="0"><code><i class="k">val</i> hits = <i class="t">SyncSharedPtr</i>.<i class="f">new</i>(<i class="t">Atomic</i>&lt;<i class="t">Int</i>&gt;.<i class="f">new</i>(<i class="n">0</i>));
+<i class="k">val</i> cache = <i class="t">SyncSharedPtr</i>.<i class="f">new</i>(<i class="t">Mutex</i>.<i class="f">new</i>(<i class="t">Map</i>&lt;<i class="t">Str</i>, <i class="t">Page</i>&gt;.<i class="f">new</i>()));
 
-<i class="k">fn</i> <i class="f">get_page</i>(cache: <i class="t">Arc</i>&lt;<i class="t">Mutex</i>&lt;<i class="t">Map</i>&lt;<i class="t">Str</i>, <i class="t">Page</i>&gt;&gt;&gt;, url: <i class="t">Str</i>) -&gt; <i class="t">Page</i> <i class="k">fails</i> <i class="t">HttpError</i> <i class="k">with</i> <i class="t">Net</i> {
+<i class="k">fn</i> <i class="f">get_page</i>(cache: <i class="t">SyncSharedPtr</i>&lt;<i class="t">Mutex</i>&lt;<i class="t">Map</i>&lt;<i class="t">Str</i>, <i class="t">Page</i>&gt;&gt;&gt;, url: <i class="t">Str</i>) -&gt; <i class="t">Page</i> <i class="k">fails</i> <i class="t">HttpError</i> <i class="k">with</i> <i class="t">Net</i> {
     <i class="k">if</i> cache.<i class="f">lock</i>(<i class="k">fn</i>(m) =&gt; m[url]?.<i class="f">copy</i>()) <i class="k">is</i> <i class="f">some</i>(page) {
         <i class="k">return</i> page
     }
@@ -371,7 +371,7 @@
 <h2 id="long-lived-background-tasks">Long-lived background tasks</h2>
 <p>Services need tasks that live as long as the process (metrics flushers, cache refreshers). These belong in a scope owned by <code>main</code> or by the server:</p>
 <figure class="code"><pre tabindex="0"><code><i class="k">fn</i> <i class="f">main</i>() -&gt; () <i class="k">fails</i> <i class="t">Error</i> {
-    <i class="k">val</i> cache = <i class="t">Arc</i>.<i class="f">new</i>(<i class="t">Cache</i>.<i class="f">new</i>());
+    <i class="k">val</i> cache = <i class="t">SyncSharedPtr</i>.<i class="f">new</i>(<i class="t">Cache</i>.<i class="f">new</i>());
     <i class="k">scope</i> {
         <i class="k">spawn</i> <i class="f">refresh_loop</i>(cache);                 <i class="c">// runs until shutdown</i>
         <i class="k">val</i> server = <i class="k">try</i> http.<i class="t">Server</i>.<i class="f">bind</i>(<i class="s">&quot;:8080&quot;</i>);

@@ -24,8 +24,8 @@
 </ul>
 <h3 id="e0902">E0902</h3>
 <p>A value whose type isn't <code>Send</code> would cross into another task, or a closure that captured one is stored, returned or given away as a function value, which any task may use.</p>
-<figure class="code"><pre tabindex="0"><code><b class="e">error[E0902]</b>: `Rc&lt;Cache&gt;` can&#x27;t be sent to another task
-  help: use `Arc&lt;Cache&gt;` to share it between tasks</code></pre></figure>
+<figure class="code"><pre tabindex="0"><code><b class="e">error[E0902]</b>: `SharedPtr&lt;Cache&gt;` can&#x27;t be sent to another task
+  help: use `SyncSharedPtr&lt;Cache&gt;` to share it between tasks</code></pre></figure>
 <ul>
 <li>Rules: R0445, R0455, R0926, R0929, R0931, R0932, R0933, R0934, R0970, R1925</li>
 <li>Example: <a href="../../book/13-concurrency.html#send">chapter 13</a></li>

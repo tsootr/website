@@ -40,7 +40,7 @@
 <h3 id="r2307-the-bound-says-which-associated-type-is-meant">R2307 The bound says which associated type is meant</h3>
 <p>When a type implements a trait with several type arguments, <code>T.Out</code> is the one of the implementation that the bound of <code>T</code> names. In an <code>impl</code> block, <code>Self.Out</code> is the one that the block gives.</p>
 <h3 id="r2308-two-bounds-with-the-same-associated-type-are-ambiguous">R2308 Two bounds with the same associated type are ambiguous</h3>
-<p>Writing <code>T.Out</code> is then an error, and so is a call of a method that uses it.</p>
+<p>Writing <code>T.Out</code> is then an error, and so is a call of a method that uses it. An operator says which trait it means, so with <code>T: Add + Sub</code>, <code>a + b</code> and <code>a - b</code> are allowed. Their results have two different types.</p>
 <ul>
 <li>Error: E0601</li>
 </ul>

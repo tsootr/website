@@ -98,14 +98,14 @@
 <li>Error: E0604</li>
 </ul>
 <h3 id="r0315-texts-and-shared-values-are-copied-implicitly">R0315 Texts and shared values are copied implicitly</h3>
-<p>A <code>Str</code>, a <code>Bytes</code>, an <code>Rc</code> or an <code>Arc</code> is copied wherever a use needs ownership and isn't the last one.</p>
+<p>A <code>Str</code>, a <code>Bytes</code>, a <code>SharedPtr</code> or a <code>SyncSharedPtr</code> is copied wherever a use needs ownership and isn't the last one.</p>
 <ul>
 <li>Why: such a copy is cheap (R0317), and written copies of texts never pointed at a mistake in the programs that tried it.</li>
 </ul>
 <h3 id="r0316-an-option-or-a-tuple-is-copied-implicitly-like-its-parts">R0316 An <code>Option</code> or a tuple is copied implicitly like its parts</h3>
 <p>An <code>Option</code> or a tuple is copied implicitly when it is made only of plain types and the types of R0315.</p>
 <h3 id="r0317-an-implicit-copy-shares-what-is-on-the-heap">R0317 An implicit copy shares what is on the heap</h3>
-<p>Copying a <code>Str</code>, a <code>Bytes</code>, an <code>Rc</code> or an <code>Arc</code> counts one more owner. It takes the same short time whatever the size.</p>
+<p>Copying a <code>Str</code>, a <code>Bytes</code>, a <code>SharedPtr</code> or a <code>SyncSharedPtr</code> counts one more owner. It takes the same short time whatever the size.</p>
 <h3 id="r0318-a-shared-text-is-copied-when-an-owner-changes-it">R0318 A shared text is copied when an owner changes it</h3>
 <p>When one of several owners changes a <code>Str</code> or a <code>Bytes</code>, it gets the content for itself first. The others don't see the change.</p>
 <h3 id="r0319-no-other-type-is-copied-implicitly">R0319 No other type is copied implicitly</h3>
@@ -139,7 +139,7 @@
 <li>Error: E0301, E0302</li>
 </ul>
 <h3 id="r0325-a-value-moved-in-one-branch-is-moved-after-it">R0325 A value moved in one branch is moved after it</h3>
-<p>A value that one branch of an <code>if</code> or <code>match</code> moves counts as moved after the whole expression, whichever branch ran.</p>
+<p>A value that one branch of an <code>if</code> or <code>match</code> moves counts as moved after the whole expression, whichever branch ran. If a branch without the move ran, the value is destroyed at the end of its scope.</p>
 <ul>
 <li>Error: E0301</li>
 </ul>
@@ -313,13 +313,13 @@
 <li>Error: E0212</li>
 </ul>
 <h3 id="r0362-what-a-subscript-lends-can-change-when-its-base-can">R0362 What a <code>subscript</code> lends can change when its base can</h3>
-<p>It can be read, and assigned to when the value before the <code>[</code> can change.</p>
+<p>It can be read, and assigned to when the value before the <code>[</code> can change. A <code>subscript</code> with <code>mut self</code> needs such a value also to read, like a method with <code>mut self</code>, because the code around its <code>yield</code> can change it.</p>
 <ul>
 <li>Error: E0120</li>
 <li>Except: R0363</li>
 </ul>
 <h3 id="r0363-a-subscript-lends-no-right-that-it-doesnt-have">R0363 A <code>subscript</code> lends no right that it doesn't have</h3>
-<p>Nothing can be changed through it when what it lends is a part of a parameter that the <code>subscript</code> only reads, or of a value in an <code>Rc</code> or an <code>Arc</code>.</p>
+<p>Nothing can be changed through it when what it lends is a part of a parameter that the <code>subscript</code> only reads, or of a value in a <code>SharedPtr</code> or a <code>SyncSharedPtr</code>.</p>
 <ul>
 <li>Error: E0120</li>
 </ul>
@@ -363,9 +363,10 @@
 <h3 id="r0373-different-fields-are-different-values">R0373 Different fields are different values</h3>
 <p>The fields of a struct may be borrowed independently.</p>
 <h3 id="r0374-two-elements-of-a-collection-count-as-the-same-value">R0374 Two elements of a collection count as the same value</h3>
+<p><code>xs[i]</code> and <code>xs[j]</code> are the same value for these checks. The names of one pattern are not: in <code>[mut a, .., mut b]</code>, <code>a</code> and <code>b</code> stand for different elements.</p>
 <ul>
 <li>Error: E0310, E0311</li>
-<li>Why: in general, the compiler doesn't know that two indices are different.</li>
+<li>Why: in general, the compiler doesn't know that two indices are different. A pattern shows it.</li>
 </ul>
 <h3 id="r0375-exclusivity-is-checked-within-one-function">R0375 Exclusivity is checked within one function</h3>
 <p>The checks are made during compilation. They need only the function itself and the signatures that it uses.</p>

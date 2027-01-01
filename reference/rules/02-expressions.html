@@ -109,7 +109,8 @@
 <li>Error: E0202</li>
 </ul>
 <h3 id="r0225-an-arm-that-can-never-run-is-an-error">R0225 An arm that can never run is an error</h3>
-<p>This is an arm whose values are all matched by the arms before it. For a literal or a range, the ranges of the earlier arms are taken together.</p>
+<p>This is an arm whose values are all matched by the arms before it. For a literal or a range, the ranges of the earlier arms are taken together. The same holds within one pattern, for an alternative (<code>p1 | p2</code>) whose values are all matched by the ones before it, and for a range without values, such as <code>5..1</code>.</p>
+<p>An arm <code>_</code> at the end is allowed when the arms before it match all numbers or characters of the type.</p>
 <ul>
 <li>Error: E0220</li>
 </ul>
@@ -193,13 +194,14 @@
 <td>what <code>p</code> matches, and <code>name</code> stands for the whole value</td>
 </tr>
 </tbody>
-</table></div><ul>
-<li>Error: E0002, for a range without one of its ends</li>
+</table></div><p>The pattern of a list has at most one <code>..</code>. A variant without fields is written without parentheses: <code>Cash</code>, not <code>Cash()</code>.</p>
+<ul>
+<li>Error: E0002, for a range without one of its ends and for a second <code>..</code>; E0201, for a pattern of another type and for <code>Cash()</code></li>
 </ul>
 <h3 id="r0231-a-pattern-names-every-field-or-ends-with-">R0231 A pattern names every field or ends with <code>..</code></h3>
-<p><code>..</code> skips the other fields of a struct or a variant. Without it, every field has a pattern.</p>
+<p><code>..</code> skips the other fields of a struct or a variant, and stands after the fields that the pattern names. Without it, every field has a pattern. No field has two patterns.</p>
 <ul>
-<li>Error: E0210</li>
+<li>Error: E0210; E0002, for a <code>..</code> before other fields</li>
 <li>Why: a new field shows every place that takes the value apart.</li>
 </ul>
 <h3 id="r0232-the-fields-in-a-pattern-are-visible">R0232 The fields in a pattern are visible</h3>
@@ -230,7 +232,7 @@
 <li>Why: <code>LOW =&gt; …</code> looks like a comparison, but would match everything.</li>
 </ul>
 <h3 id="r0238-some-places-need-a-pattern-that-always-matches">R0238 Some places need a pattern that always matches</h3>
-<p><code>val</code>, <code>mut</code>, <code>for</code> and the parameter of a closure accept only a pattern that every value of the type matches. <code>is</code>, <code>match</code> and <code>catch</code> accept every pattern.</p>
+<p><code>val</code>, <code>mut</code>, <code>for</code>, also behind the name of a test, and the parameter of a closure accept only a pattern that every value of the type matches. <code>is</code>, <code>match</code> and <code>catch</code> accept every pattern.</p>
 <ul>
 <li>Error: E0208</li>
 </ul>
@@ -267,6 +269,11 @@
 </ul>
 <h3 id="r0245-for-x-in-own-xs-takes-the-elements-out">R0245 <code>for x in own xs</code> takes the elements out</h3>
 <p>Each element of a list or an array is moved out, and each entry of a map, with its key. The elements that the loop doesn't reach are destroyed when it ends.</p>
+<h3 id="r0278-for-x-in-it-takes-an-iterator">R0278 <code>for x in it</code> takes an iterator</h3>
+<p>An iterator is used up by the loop, so it is moved into it. A range such as <code>a..b</code> is an iterator too. <code>it.copy()</code> keeps it.</p>
+<ul>
+<li>Error: E0301, E0302, E0303</li>
+</ul>
 <h3 id="r0246-for-mut-over-another-value-has-a-variable">R0246 <code>for mut</code> over another value has a variable</h3>
 <p>When the value after <code>in</code> isn't a collection of R0244, or stands after <code>own</code>, each <code>x</code> is a variable of the loop, and changing it changes nothing else.</p>
 <h3 id="r0247-the-variable-of-a-loop-is-assigned-only-with-mut">R0247 The variable of a loop is assigned only with <code>mut</code></h3>

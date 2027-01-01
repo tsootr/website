@@ -104,6 +104,31 @@
 <li>Why: a number doesn't say its unit.</li>
 </ul>
 <h3 id="r2129-an-integer-times-a-duration-scales-it">R2129 An integer times a <code>Duration</code> scales it</h3>
+<h3 id="r2161-what-can-be-computed-with-a-duration">R2161 What can be computed with a <code>Duration</code></h3>
+<div class="tw"><table><thead>
+<tr>
+<th>Expression</th>
+<th>Type</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>d + d</code>, <code>d - d</code>, <code>-d</code>, <code>d % d</code></td>
+<td><code>Duration</code></td>
+</tr>
+<tr>
+<td><code>d / d</code></td>
+<td><code>Float</code></td>
+</tr>
+<tr>
+<td><code>d * n</code>, <code>d / n</code>, where <code>n</code> is an integer or a float</td>
+<td><code>Duration</code></td>
+</tr>
+</tbody>
+</table></div><p>On the left of <code>*</code>, only an integer can stand before a <code>Duration</code> (R2129).</p>
+<ul>
+<li>Error: E0201</li>
+</ul>
 <h3 id="r2130-float-follows-ieee-754">R2130 <code>Float</code> follows IEEE 754</h3>
 <p>So <code>NaN</code> isn't equal to itself, and a division by zero gives an infinity or <code>NaN</code>.</p>
 <h3 id="r2131-a-comparison-with-nan-is-false">R2131 A comparison with <code>NaN</code> is false</h3>

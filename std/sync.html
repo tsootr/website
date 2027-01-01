@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Sharing and synchronisation: std/sync · Tsootr</title>
-<meta name="description" content="Types for sharing a value between several owners and between tasks. Box, Rc, Arc, Weak and Cell are in the prelude; the others come from std/sync:">
+<meta name="description" content="Types for sharing a value between several owners and between tasks. SinglePtr, SharedPtr, SyncSharedPtr, WeakPtr and CheckedPtr are in the prelude; the others come from std/sync:">
 <link rel="icon" href="../assets/favicon.ico">
 <link rel="preload" href="../assets/fonts/familjen-grotesk-v11-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/style.151df075.css">
@@ -14,10 +14,10 @@
 <a class="skip" href="#main">Skip to content</a>
 <header class="bar g" style="background:#6db351"><a class="brand" href="../index.html"><svg class="word" viewBox="281 863 684 127" role="img" aria-label="Tsootr" fill="currentColor" fill-rule="evenodd"><path d="M281 865.3H421.1L403.5 886.9H359.5V988.7H331.9V886.9H281Z"/><path d="M508.4 891.4H437C421 891.4 404.9 900 404.9 921C404.9 937 415 946.3 434 948.6L470 953.2C478 954.2 482 956.5 482 961C482 966 478 968.8 470 968.8H405.2V988.7H474C492 988.7 512.1 979 512.1 961C512.1 946.5 497 937.6 484 935.9L443 930.4C436 929.4 432.9 926 432.9 921C432.9 915 437 911 446 911H498.1Z"/><path d="M558.6 889.9H608.3a36 36 0 0 1 36 36V952.9a36 36 0 0 1-36 36H558.6a36 36 0 0 1-36-36V925.9a36 36 0 0 1 36-36ZM565.9 910.7a16 16 0 0 0-16 16V952.9a16 16 0 0 0 16 16H601.5a16 16 0 0 0 16-16V926.7a16 16 0 0 0-16-16Z"/><path d="M695.4 889.9H745.1a36 36 0 0 1 36 36V952.9a36 36 0 0 1-36 36H695.4a36 36 0 0 1-36-36V925.9a36 36 0 0 1 36-36ZM702.7 910.7a16 16 0 0 0-16 16V952.9a16 16 0 0 0 16 16H738.3a16 16 0 0 0 16-16V926.7a16 16 0 0 0-16-16Z"/><path d="M803.1 863.7H830.8V890.4H876V911H830.8V952.5a16 16 0 0 0 16 16H876V988.7H837.1a34 34 0 0 1-34-34Z"/><path d="M964.2 889.9V910.7H937.5a16 16 0 0 0-16 16V988.7H893.9V925.9a36 36 0 0 1 36-36Z"/></svg></a><nav aria-label="Main"><a href="../book/index.html">Book</a><a href="../reference/index.html">Reference</a><a href="index.html" class=in>Standard library</a><a href="../examples/index.html">Examples</a><a href="https://github.com/tsootr/">GitHub</a></nav></header><div class="title" style="background:#6db351"><div class="g"><a class="up" href="index.html">Standard library</a><h1>Sharing and synchronisation: <code>std/sync</code></h1></div><svg preserveAspectRatio="xMidYMid slice" viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" fill="#f3d559"/><path d="M18 24V78A32 13 0 0 0 82 78V24Z" fill="#3a9bc8"/><path d="M18 42A32 13 0 0 0 82 42V60A32 13 0 0 1 18 60Z" fill="#fff"/><ellipse cx="50" cy="24" rx="32" ry="13" fill="#f4813e"/></svg></div>
 <div class="doc"><div class="side"><button class="menu" aria-expanded="false" aria-controls="side">All of standard library</button><nav id="side" aria-label="Standard library"><h2>Always there</h2><ul><li><a href="prelude.html">prelude</a></li><li><a href="str.html">str</a></li><li><a href="list.html">list</a></li><li><a href="map.html">map</a></li><li><a href="set.html">set</a></li><li><a href="iter.html">iter</a></li><li><a href="option-result.html">option-result</a></li><li><a href="task.html">task</a></li><li><a href="sync.html" aria-current=page>sync</a></li></ul><h2>With an import</h2><ul><li><a href="collections.html">std/collections <small>planned</small></a></li><li><a href="time.html">std/time <small>planned</small></a></li><li><a href="time-locale.html">std/time/locale <small>planned</small></a></li><li><a href="fs.html">std/fs</a></li><li><a href="io.html">std/io</a></li><li><a href="cli.html">std/cli</a></li><li><a href="term.html">std/term</a></li><li><a href="tui.html">std/tui <small>planned</small></a></li><li><a href="os.html">std/os</a></li><li><a href="net.html">std/net</a></li><li><a href="tls.html">std/tls <small>planned</small></a></li><li><a href="http.html">std/http</a></li><li><a href="json.html">std/json</a></li><li><a href="toml.html">std/toml</a></li><li><a href="yaml.html">std/yaml <small>planned</small></a></li><li><a href="html.html">std/html <small>planned</small></a></li><li><a href="xml.html">std/xml <small>planned</small></a></li><li><a href="sql.html">std/sql <small>planned</small></a></li><li><a href="redis.html">std/redis <small>planned</small></a></li><li><a href="mail.html">std/mail <small>planned</small></a></li><li><a href="log.html">std/log <small>planned</small></a></li><li><a href="metrics.html">std/metrics <small>planned</small></a></li><li><a href="config.html">std/config <small>planned</small></a></li><li><a href="crypto.html">std/crypto <small>planned</small></a></li><li><a href="crypto-raw.html">std/crypto/raw <small>planned</small></a></li><li><a href="hash.html">std/hash</a></li><li><a href="uuid.html">std/uuid <small>planned</small></a></li><li><a href="image.html">std/image <small>planned</small></a></li><li><a href="compress.html">std/compress <small>planned</small></a></li><li><a href="archive.html">std/archive <small>planned</small></a></li><li><a href="wire.html">std/wire <small>planned</small></a></li><li><a href="encoding.html">std/encoding <small>planned</small></a></li><li><a href="math.html">std/math <small>planned</small></a></li><li><a href="simd.html">std/simd <small>planned</small></a></li><li><a href="gpu.html">std/gpu <small>planned</small></a></li><li><a href="gpu-ops.html">std/gpu/ops <small>planned</small></a></li><li><a href="unicode.html">std/unicode <small>planned</small></a></li><li><a href="regex.html">std/regex <small>planned</small></a></li><li><a href="interop.html">std/interop</a></li><li><a href="template.html">std/template</a></li><li><a href="testing.html">std/testing</a></li></ul></nav></div>
-<main id="main" class="text"><p class="intro">Types for sharing a value between several owners and between tasks. <code>Box</code>, <code>Rc</code>, <code>Arc</code>, <code>Weak</code> and <code>Cell</code> are in the prelude; the others come from <code>std/sync</code>:</p><figure class="code"><pre tabindex="0"><code><i class="k">import</i> std/sync.{<i class="t">Mutex</i>, <i class="t">RwLock</i>, <i class="t">Atomic</i>, <i class="t">Semaphore</i>, <i class="t">Once</i>, <i class="t">Lazy</i>, <i class="t">WorkQueue</i>};</code></pre></figure>
+<main id="main" class="text"><p class="intro">Types for sharing a value between several owners and between tasks. <code>SinglePtr</code>, <code>SharedPtr</code>, <code>SyncSharedPtr</code>, <code>WeakPtr</code> and <code>CheckedPtr</code> are in the prelude; the others come from <code>std/sync</code>:</p><figure class="code"><pre tabindex="0"><code><i class="k">import</i> std/sync.{<i class="t">Mutex</i>, <i class="t">RwLock</i>, <i class="t">Atomic</i>, <i class="t">Semaphore</i>, <i class="t">Once</i>, <i class="t">Lazy</i>, <i class="t">WorkQueue</i>};</code></pre></figure>
 <p><code>Mutex</code> and <code>Atomic</code> exist today. The other types of <code>std/sync</code> on this page are <em>planned</em>.</p>
-<figure class="code"><pre tabindex="0"><code><i class="k">val</i> hits = <i class="t">Arc</i>.<i class="f">new</i>(<i class="t">Atomic</i>&lt;<i class="t">Int</i>&gt;.<i class="f">new</i>(<i class="n">0</i>));
-<i class="k">val</i> seen = <i class="t">Arc</i>.<i class="f">new</i>(<i class="t">Mutex</i>.<i class="f">new</i>(<i class="t">Set</i>&lt;<i class="t">Str</i>&gt;.<i class="f">new</i>()));
+<figure class="code"><pre tabindex="0"><code><i class="k">val</i> hits = <i class="t">SyncSharedPtr</i>.<i class="f">new</i>(<i class="t">Atomic</i>&lt;<i class="t">Int</i>&gt;.<i class="f">new</i>(<i class="n">0</i>));
+<i class="k">val</i> seen = <i class="t">SyncSharedPtr</i>.<i class="f">new</i>(<i class="t">Mutex</i>.<i class="f">new</i>(<i class="t">Set</i>&lt;<i class="t">Str</i>&gt;.<i class="f">new</i>()));
 <i class="k">scope</i> {
     <i class="k">for</i> page <i class="k">in</i> <i class="k">own</i> [<i class="s">&quot;/&quot;</i>, <i class="s">&quot;/about&quot;</i>, <i class="s">&quot;/&quot;</i>] {
         <i class="k">spawn</i> {
@@ -40,29 +40,30 @@
 <tbody>
 <tr>
 <td>shared, read-only</td>
-<td><code>Rc&lt;T&gt;</code></td>
-<td><code>Arc&lt;T&gt;</code></td>
+<td><code>SharedPtr&lt;T&gt;</code></td>
+<td><code>SyncSharedPtr&lt;T&gt;</code></td>
 </tr>
 <tr>
 <td>shared, modifiable</td>
-<td><code>Rc&lt;Cell&lt;T&gt;&gt;</code></td>
-<td><code>Arc&lt;Mutex&lt;T&gt;&gt;</code>, <code>Arc&lt;RwLock&lt;T&gt;&gt;</code></td>
+<td><code>SharedPtr&lt;CheckedPtr&lt;T&gt;&gt;</code></td>
+<td><code>SyncSharedPtr&lt;Mutex&lt;T&gt;&gt;</code>, <code>SyncSharedPtr&lt;RwLock&lt;T&gt;&gt;</code></td>
 </tr>
 <tr>
 <td>a shared counter or flag</td>
-<td><code>Rc&lt;Cell&lt;Int&gt;&gt;</code></td>
-<td><code>Arc&lt;Atomic&lt;Int&gt;&gt;</code></td>
+<td><code>SharedPtr&lt;CheckedPtr&lt;Int&gt;&gt;</code></td>
+<td><code>SyncSharedPtr&lt;Atomic&lt;Int&gt;&gt;</code></td>
 </tr>
 <tr>
 <td>a non-owning handle</td>
-<td><code>Weak&lt;T&gt;</code></td>
+<td><code>WeakPtr&lt;T&gt;</code></td>
 <td>none yet</td>
 </tr>
 </tbody>
-</table></div><p>The single-task types are not <code>Send</code>: the compiler refuses to let them cross into another task (<a href="../book/13-concurrency.html#send">13</a>).</p>
+</table></div><p>All of them are safe: the compiler or the running program stops every wrong use. They have nothing to do with <code>Ptr</code> and <code>PtrMut</code> of <a href="../reference/rules/19-system-layer.html">std/sys</a>, which are plain addresses for system code.</p>
+<p>The single-task types are not <code>Send</code>: the compiler refuses to let them cross into another task (<a href="../book/13-concurrency.html#send">13</a>).</p>
 <p>Mutation always goes through a closure (<code>m.lock(fn(mut v) =&gt; …)</code>), so a lock can't be held by mistake after the closure ends, and an unlock can't be forgotten.</p>
-<h2 id="boxt"><code>Box&lt;T&gt;</code></h2>
-<p>A value stored on the heap with a single owner. Needed for recursive types (<code>enum Expr { Num(Int), Add(Box&lt;Expr&gt;, Box&lt;Expr&gt;) }</code>).</p>
+<h2 id="singleptrt"><code>SinglePtr&lt;T&gt;</code></h2>
+<p>A value stored on the heap with a single owner. Needed for recursive types (<code>enum Expr { Num(Int), Add(SinglePtr&lt;Expr&gt;, SinglePtr&lt;Expr&gt;) }</code>).</p>
 <div class="tw"><table><thead>
 <tr>
 <th>Signature</th>
@@ -71,7 +72,7 @@
 </thead>
 <tbody>
 <tr>
-<td><code>Box.new(own x: T) -&gt; Box&lt;T&gt;</code></td>
+<td><code>SinglePtr.new(own x: T) -&gt; SinglePtr&lt;T&gt;</code></td>
 <td>moves <code>x</code> to the heap</td>
 </tr>
 <tr>
@@ -83,8 +84,8 @@
 <td>takes the value out, consuming the wrapper</td>
 </tr>
 </tbody>
-</table></div><h2 id="rct-and-arct"><code>Rc&lt;T&gt;</code> and <code>Arc&lt;T&gt;</code></h2>
-<p>Shared, <strong>read-only</strong> ownership: the value is freed when the last handle is dropped. <code>Arc</code> uses an atomic count, so it can be shared between tasks; <code>Rc</code> is faster but stays in one task.</p>
+</table></div><h2 id="sharedptrt-and-syncsharedptrt"><code>SharedPtr&lt;T&gt;</code> and <code>SyncSharedPtr&lt;T&gt;</code></h2>
+<p>Shared, <strong>read-only</strong> ownership: the value is freed when the last handle is dropped. <code>SyncSharedPtr</code> uses an atomic count, so it can be shared between tasks; <code>SharedPtr</code> is faster but stays in one task.</p>
 <div class="tw"><table><thead>
 <tr>
 <th>Signature</th>
@@ -93,11 +94,11 @@
 </thead>
 <tbody>
 <tr>
-<td><code>Rc.new(own x: T) -&gt; Rc&lt;T&gt;</code> / <code>Arc.new(own x: T) -&gt; Arc&lt;T&gt;</code></td>
+<td><code>SharedPtr.new(own x: T) -&gt; SharedPtr&lt;T&gt;</code> / <code>SyncSharedPtr.new(own x: T) -&gt; SyncSharedPtr&lt;T&gt;</code></td>
 <td>the first handle to a new shared value</td>
 </tr>
 <tr>
-<td><code>fn copy(self) -&gt; Rc&lt;T&gt;</code></td>
+<td><code>fn copy(self) -&gt; SharedPtr&lt;T&gt;</code></td>
 <td>a new handle to the same value (O(1), no deep copy)</td>
 </tr>
 <tr>
@@ -109,19 +110,19 @@
 <td>copy-on-write: <code>f</code> modifies the value in place if this is the only handle, weak ones included; otherwise the value is copied first and this handle gets the copy</td>
 </tr>
 <tr>
-<td><code>fn downgrade(self) -&gt; Weak&lt;T&gt;</code></td>
-<td>a handle that doesn't keep the value alive (<code>Rc</code> only)</td>
+<td><code>fn downgrade(self) -&gt; WeakPtr&lt;T&gt;</code></td>
+<td>a handle that doesn't keep the value alive (<code>SharedPtr</code> only)</td>
 </tr>
 <tr>
 <td><code>fn count(self) -&gt; Int</code></td>
 <td>number of strong handles</td>
 </tr>
 <tr>
-<td><code>fn ptr_eq(self, other: Rc&lt;T&gt;) -&gt; Bool</code></td>
+<td><code>fn ptr_eq(self, other: SharedPtr&lt;T&gt;) -&gt; Bool</code></td>
 <td>same allocation</td>
 </tr>
 </tbody>
-</table></div><figure class="code"><pre tabindex="0"><code><i class="k">val</i> a = <i class="t">Rc</i>.<i class="f">new</i>([<i class="n">1</i>, <i class="n">2</i>, <i class="n">3</i>]);
+</table></div><figure class="code"><pre tabindex="0"><code><i class="k">val</i> a = <i class="t">SharedPtr</i>.<i class="f">new</i>([<i class="n">1</i>, <i class="n">2</i>, <i class="n">3</i>]);
 <i class="k">mut</i> b = a;                                <i class="c">// a second handle, not a copy of the list</i>
 <i class="f">println</i>(a.<i class="f">count</i>());
 b.<i class="f">make_mut</i>(<i class="k">fn</i>(<i class="k">mut</i> xs) =&gt; xs.<i class="f">push</i>(<i class="n">4</i>));     <i class="c">// shared, so `b` gets its own copy first</i>
@@ -130,15 +131,15 @@ b.<i class="f">make_mut</i>(<i class="k">fn</i>(<i class="k">mut</i> xs) =&gt; x
 <i class="c">// 2</i>
 <i class="c">// 1 3 4</i></code></pre></figure>
 <h3 id="reading-the-value-inside">Reading the value inside</h3>
-<p><code>Box&lt;T&gt;</code>, <code>Rc&lt;T&gt;</code> and <code>Arc&lt;T&gt;</code> are accepted wherever a <code>T</code> is only read, so the value inside needs no extra step (<a href="../reference/rules/20-life-of-a-value.html#reading-through-box-rc-and-arc">memory</a>):</p>
+<p><code>SinglePtr&lt;T&gt;</code>, <code>SharedPtr&lt;T&gt;</code> and <code>SyncSharedPtr&lt;T&gt;</code> are accepted wherever a <code>T</code> is only read, so the value inside needs no extra step (<a href="../reference/rules/20-life-of-a-value.html#reading-through-singleptr-sharedptr-and-syncsharedptr">memory</a>):</p>
 <figure class="code"><pre tabindex="0"><code><i class="k">fn</i> <i class="f">total</i>(xs: <i class="t">List</i>&lt;<i class="t">Int</i>&gt;) -&gt; <i class="t">Int</i> =&gt; xs.<i class="f">sum</i>();
 
-<i class="k">val</i> shared = <i class="t">Rc</i>.<i class="f">new</i>([<i class="n">1</i>, <i class="n">2</i>, <i class="n">3</i>]);
+<i class="k">val</i> shared = <i class="t">SharedPtr</i>.<i class="f">new</i>([<i class="n">1</i>, <i class="n">2</i>, <i class="n">3</i>]);
 <i class="f">println</i>(<i class="s">&quot;</i>{shared[<i class="n">0</i>]}<i class="s"> </i>{shared.<i class="f">len</i>()}<i class="s"> </i>{<i class="f">total</i>(shared)}<i class="s">&quot;</i>);
 <i class="c">// Output: 1 3 6</i></code></pre></figure>
-<p>They implement <code>Eq</code>, <code>Ord</code>, <code>Hash</code>, <code>Show</code> and <code>Debug</code> when <code>T</code> does, and show the value inside. <code>Box&lt;T&gt;</code> implements <code>Copy</code> when <code>T</code> does, and its copy is independent.</p>
-<h2 id="weakt"><code>Weak&lt;T&gt;</code></h2>
-<p>A handle to the value of an <code>Rc</code> that doesn't keep it alive, used to break cycles (a child pointing back to its parent).</p>
+<p>They implement <code>Eq</code>, <code>Ord</code>, <code>Hash</code>, <code>Show</code> and <code>Debug</code> when <code>T</code> does, and show the value inside. <code>SinglePtr&lt;T&gt;</code> implements <code>Copy</code> when <code>T</code> does, and its copy is independent.</p>
+<h2 id="weakptrt"><code>WeakPtr&lt;T&gt;</code></h2>
+<p>A handle to the value of a <code>SharedPtr</code> that doesn't keep it alive, used to break cycles (a child pointing back to its parent).</p>
 <div class="tw"><table><thead>
 <tr>
 <th>Signature</th>
@@ -147,12 +148,12 @@ b.<i class="f">make_mut</i>(<i class="k">fn</i>(<i class="k">mut</i> xs) =&gt; x
 </thead>
 <tbody>
 <tr>
-<td><code>fn get(self) -&gt; Option&lt;Rc&lt;T&gt;&gt;</code></td>
+<td><code>fn get(self) -&gt; Option&lt;SharedPtr&lt;T&gt;&gt;</code></td>
 <td><code>none</code> if the value was freed</td>
 </tr>
 </tbody>
-</table></div><h2 id="cellt"><code>Cell&lt;T&gt;</code></h2>
-<p>Modification of a shared value inside one task. The cell checks at run time that two modifications never overlap.</p>
+</table></div><h2 id="checkedptrt"><code>CheckedPtr&lt;T&gt;</code></h2>
+<p>Modification of a shared value inside one task. This runtime checked pointer makes sure that two modifications never overlap.</p>
 <div class="tw"><table><thead>
 <tr>
 <th>Signature</th>
@@ -161,8 +162,8 @@ b.<i class="f">make_mut</i>(<i class="k">fn</i>(<i class="k">mut</i> xs) =&gt; x
 </thead>
 <tbody>
 <tr>
-<td><code>Cell.new(own x: T) -&gt; Cell&lt;T&gt;</code></td>
-<td>a cell holding <code>x</code></td>
+<td><code>CheckedPtr.new(own x: T) -&gt; CheckedPtr&lt;T&gt;</code></td>
+<td>a runtime checked pointer to <code>x</code></td>
 </tr>
 <tr>
 <td><code>fn update(self, f: fn(mut T) -&gt; ()) -&gt; ()</code></td>
@@ -177,7 +178,7 @@ b.<i class="f">make_mut</i>(<i class="k">fn</i>(<i class="k">mut</i> xs) =&gt; x
 <td>stores <code>x</code> and returns the previous value</td>
 </tr>
 </tbody>
-</table></div><figure class="code"><pre tabindex="0"><code><i class="k">val</i> counter = <i class="t">Rc</i>.<i class="f">new</i>(<i class="t">Cell</i>.<i class="f">new</i>(<i class="n">0</i>));
+</table></div><figure class="code"><pre tabindex="0"><code><i class="k">val</i> counter = <i class="t">SharedPtr</i>.<i class="f">new</i>(<i class="t">CheckedPtr</i>.<i class="f">new</i>(<i class="n">0</i>));
 <i class="k">val</i> other = counter;
 other.<i class="f">update</i>(<i class="k">fn</i>(<i class="k">mut</i> n) =&gt; n += <i class="n">5</i>);
 <i class="f">println</i>(counter.<i class="f">read</i>(<i class="k">fn</i>(n) =&gt; n));        <i class="c">// both handles see the change</i>
@@ -292,8 +293,8 @@ other.<i class="f">update</i>(<i class="k">fn</i>(<i class="k">mut</i> n) =&gt; 
 </tbody>
 </table></div><p><code>Semaphore</code> is <code>Copy</code>: copies share the same permits, so one semaphore created in <code>main</code> can be handed to every request handler.</p>
 <figure class="code"><pre tabindex="0"><code><i class="k">val</i> api = <i class="t">Semaphore</i>.<i class="f">new</i>(<i class="n">2</i>);
-<i class="k">val</i> peak = <i class="t">Arc</i>.<i class="f">new</i>(<i class="t">Atomic</i>&lt;<i class="t">Int</i>&gt;.<i class="f">new</i>(<i class="n">0</i>));
-<i class="k">val</i> now = <i class="t">Arc</i>.<i class="f">new</i>(<i class="t">Atomic</i>&lt;<i class="t">Int</i>&gt;.<i class="f">new</i>(<i class="n">0</i>));
+<i class="k">val</i> peak = <i class="t">SyncSharedPtr</i>.<i class="f">new</i>(<i class="t">Atomic</i>&lt;<i class="t">Int</i>&gt;.<i class="f">new</i>(<i class="n">0</i>));
+<i class="k">val</i> now = <i class="t">SyncSharedPtr</i>.<i class="f">new</i>(<i class="t">Atomic</i>&lt;<i class="t">Int</i>&gt;.<i class="f">new</i>(<i class="n">0</i>));
 <i class="k">scope</i> {
     <i class="k">for</i> _ <i class="k">in</i> <i class="n">0..5</i> {
         <i class="k">spawn</i> api.<i class="f">acquire</i>(<i class="k">fn</i>() =&gt; {
@@ -325,7 +326,7 @@ other.<i class="f">update</i>(<i class="k">fn</i>(<i class="k">mut</i> n) =&gt; 
 </tr>
 <tr>
 <td><code>Once.new() -&gt; Once&lt;T&gt;</code></td>
-<td>an empty cell, set at most once</td>
+<td>an empty place, set at most once</td>
 </tr>
 <tr>
 <td><code>fn get_or_init(self, f: fn() -&gt; T) -&gt; T</code></td>
@@ -375,7 +376,7 @@ other.<i class="f">update</i>(<i class="k">fn</i>(<i class="k">mut</i> n) =&gt; 
 </tbody>
 </table></div><p><code>WorkQueue&lt;T&gt;</code> is iterable: <code>for job in queue { … }</code> ends when the queue is closed and drained. Channels, the other way to pass values between tasks, are on the <a href="task.html#channels">task</a> page.</p>
 <figure class="code"><pre tabindex="0"><code><i class="k">val</i> queue: <i class="t">WorkQueue</i>&lt;<i class="t">Int</i>&gt; = <i class="t">WorkQueue</i>.<i class="f">new</i>(<i class="n">10</i>);
-<i class="k">val</i> done = <i class="t">Arc</i>.<i class="f">new</i>(<i class="t">Atomic</i>&lt;<i class="t">Int</i>&gt;.<i class="f">new</i>(<i class="n">0</i>));
+<i class="k">val</i> done = <i class="t">SyncSharedPtr</i>.<i class="f">new</i>(<i class="t">Atomic</i>&lt;<i class="t">Int</i>&gt;.<i class="f">new</i>(<i class="n">0</i>));
 <i class="k">scope</i> {
     <i class="k">for</i> _ <i class="k">in</i> <i class="n">0..3</i> {
         <i class="k">val</i> q = queue.<i class="f">copy</i>();
@@ -398,10 +399,10 @@ other.<i class="f">update</i>(<i class="k">fn</i>(<i class="k">mut</i> n) =&gt; 
 <ul>
 <li><strong>Locks take a closure.</strong> A lock guard that can be stored can also be kept by mistake across a long operation or never released. Passing the critical section as a closure ends the lock with the closure, always.</li>
 <li><strong>Shared values are read-only unless wrapped.</strong> Shared ownership would otherwise let two owners see each other's changes, which value semantics rule out (<a href="../book/06-memory.html#shared-ownership">06</a>). The wrapper type says how concurrent changes are kept apart.</li>
-<li><strong>One type per need.</strong> <code>Rc</code>/<code>Arc</code>, <code>Cell</code>/<code>Mutex</code> and the rest differ in cost and in whether they cross tasks; the compiler's <code>Send</code> check stops the single-task version from being used across tasks by accident.</li>
+<li><strong>One type per need.</strong> <code>SharedPtr</code>/<code>SyncSharedPtr</code>, <code>CheckedPtr</code>/<code>Mutex</code> and the rest differ in cost and in whether they cross tasks; the compiler's <code>Send</code> check stops the single-task version from being used across tasks by accident.</li>
 <li><strong>Sequentially consistent atomics only.</strong> Weaker memory orderings are faster on some processors but are a common source of subtle bugs; services rarely need them.</li>
 </ul>
 <p class="edit"><a href="https://github.com/tsootr/lang/blob/main/docs/std/sync.md">See this page on GitHub</a></p><nav class="step" aria-label="Previous and next"><a href="task.html"><span>Previous</span>task</a><a class="nx" href="collections.html" style="background:#6db351"><span>Next</span>std/collections</a></nav></main>
-<aside class="toc"><nav aria-label="On this page"><h2>On this page</h2><ul><li><a href="#boxt">Box&lt;T&gt;</a></li><li><a href="#rct-and-arct">Rc&lt;T&gt; and Arc&lt;T&gt;</a></li><li><a href="#weakt">Weak&lt;T&gt;</a></li><li><a href="#cellt">Cell&lt;T&gt;</a></li><li><a href="#mutext">Mutex&lt;T&gt;</a></li><li><a href="#rwlockt">RwLock&lt;T&gt;</a></li><li><a href="#atomict">Atomic&lt;T&gt;</a></li><li><a href="#semaphore">Semaphore</a></li><li><a href="#oncet-and-lazyt">Once&lt;T&gt; and Lazy&lt;T&gt;</a></li><li><a href="#workqueuet">WorkQueue&lt;T&gt;</a></li><li><a href="#testing">Testing</a></li><li><a href="#see-also">See also</a></li><li><a href="#design-rationale">Design rationale</a></li></ul></nav></aside></div>
+<aside class="toc"><nav aria-label="On this page"><h2>On this page</h2><ul><li><a href="#singleptrt">SinglePtr&lt;T&gt;</a></li><li><a href="#sharedptrt-and-syncsharedptrt">SharedPtr&lt;T&gt; and SyncSharedPtr&lt;T&gt;</a></li><li><a href="#weakptrt">WeakPtr&lt;T&gt;</a></li><li><a href="#checkedptrt">CheckedPtr&lt;T&gt;</a></li><li><a href="#mutext">Mutex&lt;T&gt;</a></li><li><a href="#rwlockt">RwLock&lt;T&gt;</a></li><li><a href="#atomict">Atomic&lt;T&gt;</a></li><li><a href="#semaphore">Semaphore</a></li><li><a href="#oncet-and-lazyt">Once&lt;T&gt; and Lazy&lt;T&gt;</a></li><li><a href="#workqueuet">WorkQueue&lt;T&gt;</a></li><li><a href="#testing">Testing</a></li><li><a href="#see-also">See also</a></li><li><a href="#design-rationale">Design rationale</a></li></ul></nav></aside></div>
 <footer class="g ink"><span>Tsootr is open source under MIT or Apache 2.0, as you choose.</span><a href="https://github.com/tsootr/" aria-label="Tsootr on GitHub" title="Tsootr on GitHub"><svg width="28" height="28" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/></svg></a><a class="pv" href="../privacy.html">Privacy</a></footer>
 </body></html>

@@ -85,7 +85,7 @@
 <td>no (R0127)</td>
 </tr>
 </tbody>
-</table></div><p><code>val</code> covers everything that can be reached from the variable. The exceptions are the types that guard their value while the program runs, such as <code>Mutex</code> and <code>Cell</code> (R0126).</p>
+</table></div><p><code>val</code> covers everything that can be reached from the variable. The exceptions are the types that guard their value while the program runs, such as <code>Mutex</code> and <code>CheckedPtr</code> (R0126).</p>
 <p>An assignment never declares anything, so a mistyped name is an error (R0128).</p>
 <figure class="code"><figcaption class="bad">Does not compile: <a href="errors/01-names.html#e0122">E0122</a></figcaption><pre tabindex="0"><code><i class="k">mut</i> total = <i class="n">1</i>;
 totl = <i class="n">2</i>;</code></pre></figure>

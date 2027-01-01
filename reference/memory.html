@@ -37,7 +37,7 @@ b.<i class="f">push</i>(<i class="n">2</i>);
 <td>R0304 to R0309</td>
 </tr>
 <tr>
-<td><code>Str</code>, <code>Bytes</code>, <code>Rc</code>, <code>Arc</code>, and an <code>Option</code> or a tuple of them</td>
+<td><code>Str</code>, <code>Bytes</code>, <code>SharedPtr</code>, <code>SyncSharedPtr</code>, and an <code>Option</code> or a tuple of them</td>
 <td>copies it, and shares what is on the heap</td>
 <td>R0315 to R0318</td>
 </tr>
@@ -120,7 +120,7 @@ q.x = <i class="n">9</i>;
 <i class="f">println</i>(sum);
 <i class="c">// Output: 3</i></code></pre></figure>
 <h2 id="borrows">Borrows</h2>
-<p>A borrow is temporary: it ends with the call, the loop or the block that made it (R0348), and nothing can keep it (R0349). So a struct has no field that refers to a value of somebody else. It owns the value, shares it with <code>Rc</code> or <code>Arc</code>, or keeps a position.</p>
+<p>A borrow is temporary: it ends with the call, the loop or the block that made it (R0348), and nothing can keep it (R0349). So a struct has no field that refers to a value of somebody else. It owns the value, shares it with <code>SharedPtr</code> or <code>SyncSharedPtr</code>, or keeps a position.</p>
 <p>A call borrows its arguments until it returns, so it can't also take one of them (R0379).</p>
 <h3 id="projections">Projections</h3>
 <p>A field <code>v.f</code> and an element <code>v[i]</code> are borrows of a part of <code>v</code>. They are read, changed, lent and gone through in place (R0350, R0351).</p>
@@ -195,9 +195,9 @@ grid[<i class="n">1</i>, <i class="n">1</i>] = <i class="n">9</i>;
 <i class="f">println</i>(<i class="f">sign</i>(<i class="n">3</i>));
 <i class="c">// Output: +</i></code></pre></figure>
 <h2 id="shared-ownership">Shared ownership</h2>
-<p><code>Rc&lt;T&gt;</code> shares a value within a task, <code>Arc&lt;T&gt;</code> also between tasks (R2026, R2029, R2030). Neither lets anyone change the value (R2027). For that, a <code>Cell</code>, a <code>Mutex</code>, a <code>RwLock</code> or an <code>Atomic</code> goes inside (R2028). <code>make_mut</code> changes the value for one owner only, which gets a copy when there are others (R2058).</p>
-<h3 id="reading-through-box-rc-and-arc">Reading through <code>Box</code>, <code>Rc</code> and <code>Arc</code></h3>
-<p>Reading needs no special syntax: <code>b.field</code>, <code>b.method()</code> and a pattern all look at the value inside (R2031, R2034). Changing it works for a <code>Box</code> only (R2036). Giving it away doesn't work through a wrapper (R2037): <code>into_inner()</code> takes it out of a <code>Box</code> (R2039).</p>
+<p><code>SharedPtr&lt;T&gt;</code> shares a value within a task, <code>SyncSharedPtr&lt;T&gt;</code> also between tasks (R2026, R2029, R2030). Neither lets anyone change the value (R2027). For that, a <code>CheckedPtr</code>, a <code>Mutex</code>, a <code>RwLock</code> or an <code>Atomic</code> goes inside (R2028). <code>make_mut</code> changes the value for one owner only, which gets a copy when there are others (R2058).</p>
+<h3 id="reading-through-singleptr-sharedptr-and-syncsharedptr">Reading through <code>SinglePtr</code>, <code>SharedPtr</code> and <code>SyncSharedPtr</code></h3>
+<p>Reading needs no special syntax: <code>b.field</code>, <code>b.method()</code> and a pattern all look at the value inside (R2031, R2034). Changing it works for a <code>SinglePtr</code> only (R2036). Giving it away doesn't work through a wrapper (R2037): <code>into_inner()</code> takes it out of a <code>SinglePtr</code> (R2039).</p>
 <h2 id="functions-that-dont-allocate">Functions that don't allocate</h2>
 <p>Some code must not ask for memory: code that an interrupt enters, code that holds a lock of the allocator, or a loop that has to take the same time in every round. <code>@no_alloc</code> on a function makes the compiler check this (R2041).</p>
 <figure class="code"><pre tabindex="0"><code><i class="c">/// The place for the next item. The scheduler calls it with a lock held.</i>

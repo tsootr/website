@@ -77,7 +77,7 @@
 }
 
 <i class="k">test</i> <i class="s">&quot;drop runs when the scope ends&quot;</i> {
-    <i class="k">val</i> drops = <i class="t">Arc</i>.<i class="f">new</i>(<i class="t">Atomic</i>&lt;<i class="t">Int</i>&gt;.<i class="f">new</i>(<i class="n">0</i>));
+    <i class="k">val</i> drops = <i class="t">SyncSharedPtr</i>.<i class="f">new</i>(<i class="t">Atomic</i>&lt;<i class="t">Int</i>&gt;.<i class="f">new</i>(<i class="n">0</i>));
     {
         <i class="k">val</i> _t = <i class="t">Tracker</i> { drops: drops.<i class="f">copy</i>() };   <i class="c">// a second handle to the same counter</i>
         <i class="f">expect_eq</i>(drops.<i class="f">load</i>(), <i class="n">0</i>);
@@ -88,7 +88,7 @@
 <i class="c">// A helper for the test: it counts its own destruction.</i>
 <i class="c">// (A struct can&#x27;t hold a borrow, so it holds a shared handle instead.)</i>
 <i class="k">struct</i> <i class="t">Tracker</i> {
-    drops: <i class="t">Arc</i>&lt;<i class="t">Atomic</i>&lt;<i class="t">Int</i>&gt;&gt;,
+    drops: <i class="t">SyncSharedPtr</i>&lt;<i class="t">Atomic</i>&lt;<i class="t">Int</i>&gt;&gt;,
 }
 
 <i class="k">impl</i> <i class="t">Drop</i> <i class="k">for</i> <i class="t">Tracker</i> {

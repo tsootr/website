@@ -500,7 +500,7 @@ code = true</code></pre></figure><h2 id="src-device-device-tsr">src/device/devic
 }
 
 <i class="c">/// A type with one value: `impl Single for ReadyQueue {}`. It is `Send`, because</i>
-<i class="c">/// interrupts and every flow use the value: an `Rc` that is copied out of it</i>
+<i class="c">/// interrupts and every flow use the value: a `SharedPtr` that is copied out of it</i>
 <i class="c">/// could be counted wrongly.</i>
 <i class="k">pub</i> <i class="k">trait</i> <i class="t">Single</i>: <i class="t">Send</i> {
     <i class="k">type</i> <i class="t">On</i>: <i class="t">Cpu</i> = <i class="t">Processor</i>;

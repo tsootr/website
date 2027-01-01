@@ -59,7 +59,7 @@
   help: add `where I.Item: Debug`</code></pre></figure>
 <p>Implement the trait (<code>impl Ord for Money { … }</code>), or derive it when a derive exists.</p>
 <ul>
-<li>Rules: R0241, R0242, R0250, R0267, R0269, R0273, R0304, R0307, R0313, R0314, R0355, R0604, R0605, R0608, R0639, R0649, R0652, R0653, R0735, R0736, R0738, R0739, R0742, R0744, R0746, R0927, R0962, R1010, R1333, R1360, R1704, R1951, R2029, R2030, R2058, R2122, R2134, R2157, R2213, R2215, R2216, R2218, R2227, R2229, R2230, R2231, R2232, R2320, R2321, R2322, R2323, R2324, R2423, R2636</li>
+<li>Rules: R0241, R0242, R0250, R0267, R0269, R0273, R0304, R0307, R0313, R0314, R0355, R0604, R0605, R0608, R0639, R0649, R0652, R0653, R0735, R0736, R0738, R0739, R0742, R0744, R0746, R0927, R0962, R1010, R1049, R1333, R1358, R1360, R1704, R1951, R2029, R2030, R2058, R2122, R2134, R2157, R2213, R2215, R2216, R2218, R2227, R2229, R2230, R2231, R2232, R2320, R2321, R2322, R2323, R2324, R2423, R2636</li>
 </ul>
 <h3 id="e0605">E0605</h3>
 <p>An <code>impl Trait for Type</code> block doesn't match the trait: it leaves out a method that has no default body, an associated type that has no default or a constant that has no value, it defines a method, an associated type or a constant that the trait doesn't declare, a constant has another type than the trait declares, or one of its methods has another signature than the trait declares: a different receiver, parameter, convention (<code>own</code>, <code>mut</code>), return type, <code>fails</code> clause or number of type parameters, a bound that the trait's method doesn't have, a default for a parameter or a type parameter, or a capability in its <code>with</code> clause that the trait's method doesn't declare. Or an <code>impl</code> of <code>Iterator</code> defines a method other than <code>next</code>. A call uses the default values that the trait declares. Such a capability belongs on the block: <code>impl Drop for TempFile with Stdio</code>.</p>
@@ -94,7 +94,7 @@
 <b class="e">error[E0608]</b>: `next` can&#x27;t be called on `Iterator`: the type doesn&#x27;t say what `Item` is
   help: give it in the type: `Iterator&lt;Item = …&gt;`</code></pre></figure>
 <ul>
-<li>Rules: R0645, R0647, R0651</li>
+<li>Rules: R0645, R0647, R0651, R1002</li>
 </ul>
 <h3 id="e0609">E0609</h3>
 <p><code>@derive(Plain)</code> on a type with a field that isn't plain, such as a <code>Str</code> or a <code>List</code>; or on a type whose values keep an implementation of a capability (R0306); or <code>Plain</code> implemented by hand. A plain value is copied bit by bit, so it can't own memory. Also <code>Send</code> implemented by hand: the compiler finds out from the fields which types are <code>Send</code>. Only <a href="../rules/19-system-layer.html#addresses-and-tasks">system code</a> can write <code>@system impl Send</code>, for every type with that name, and when everything but its addresses is <code>Send</code>.</p>

@@ -27,7 +27,7 @@
 <h3 id="r0904-scope-as-s-names-the-spawner-of-the-scope">R0904 <code>scope as s</code> names the <code>Spawner</code> of the scope</h3>
 <p>A function that gets it as an argument can start tasks in the scope.</p>
 <h3 id="r0905-a-spawner-cant-be-kept">R0905 A <code>Spawner</code> can't be kept</h3>
-<p>It is passed as an argument, but not stored or returned.</p>
+<p>It is passed as an argument, but not stored or returned. No type of a parameter has one inside, such as <code>List&lt;Spawner&gt;</code>.</p>
 <ul>
 <li>Error: E0903</li>
 </ul>
@@ -40,7 +40,7 @@
 <li>Error: E0701</li>
 </ul>
 <h3 id="r0909-a-task-cant-leave-its-scope">R0909 A <code>Task</code> can't leave its scope</h3>
-<p>It can't be stored in a type, returned, or put into a variable from outside.</p>
+<p>It can't be stored in a type, returned, or put into a variable from outside. A parameter can be a <code>Task</code>, but not something with one inside, such as <code>List&lt;Task&lt;Int, Never&gt;&gt;</code>.</p>
 <ul>
 <li>Error: E0903</li>
 </ul>
@@ -107,12 +107,13 @@
 <p>Each task of a <code>for mut</code> loop changes its own item.</p>
 <h2 id="send"><code>Send</code></h2>
 <h3 id="r0926-only-a-send-value-goes-from-one-task-to-another">R0926 Only a <code>Send</code> value goes from one task to another</h3>
-<p>This holds for what a task captures, for the arguments of a function that is started as a task, for what is sent through a channel, and for the result of a task. The error names the type, and the field that is the reason.</p>
+<p>This holds for what a task captures, and for its result. A <code>Sender</code> or a <code>Receiver</code> is <code>Send</code> only if its values are. The error names the type, and the field that is the reason.</p>
+<p>What a task makes itself and keeps can have any type, as the argument in <code>spawn f(SharedPtr.new(1))</code> (<a href="#r0902-the-whole-expression-runs-in-the-task">R0902</a>). So can the values of a channel that only one task uses.</p>
 <ul>
 <li>Error: E0902</li>
 </ul>
 <h3 id="r0927-most-types-are-send">R0927 Most types are <code>Send</code></h3>
-<p>These aren't: <code>Rc</code>, <code>Weak</code>, <code>Cell</code>, the <a href="19-system-layer.html#addresses-and-tasks">addresses</a> of system code, and every type that contains one of them.</p>
+<p>These aren't: <code>SharedPtr</code>, <code>WeakPtr</code>, <code>CheckedPtr</code>, the <a href="19-system-layer.html#addresses-and-tasks">addresses</a> of system code, and every type that contains one of them.</p>
 <ul>
 <li>Error: E0604</li>
 </ul>
@@ -148,7 +149,7 @@
 </ul>
 <h2 id="errors-in-tasks">Errors in tasks</h2>
 <h3 id="r0935-when-a-task-is-surely-joined">R0935 When a task is surely joined</h3>
-<p>The block of the scope calls <code>join()</code> on it in a statement that isn't in an <code>if</code>, an arm, a loop or a closure, and nothing before it leaves the scope.</p>
+<p>The block of the scope calls <code>join()</code> on it in a statement that isn't in an <code>if</code>, an arm, a loop or a closure, and nothing before it leaves the scope. A <code>return</code> in another task, in a closure, in the block of a <code>timeout</code> or in a <code>parallel for</code> leaves only that.</p>
 <h3 id="r0936-the-errors-of-a-task-that-is-surely-joined-go-to-its-join">R0936 The errors of a task that is surely joined go to its <code>join</code></h3>
 <ul>
 <li>Error: E0702</li>
@@ -313,7 +314,7 @@
 <li>Planned: that they have an effect. So far, both are only evaluated.</li>
 </ul>
 <h2 id="shared-values">Shared values</h2>
-<h3 id="r0974-tasks-share-a-value-through-an-arc">R0974 Tasks share a value through an <code>Arc</code></h3>
+<h3 id="r0974-tasks-share-a-value-through-a-syncsharedptr">R0974 Tasks share a value through a <code>SyncSharedPtr</code></h3>
 <p>It can't be changed through it.</p>
 <ul>
 <li>Error: E0120</li>

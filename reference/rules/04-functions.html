@@ -43,9 +43,9 @@
 <li>Why: a call says which function it means without a search through the types of its arguments.</li>
 </ul>
 <h3 id="r0406-functions-can-be-declared-inside-functions">R0406 Functions can be declared inside functions</h3>
-<p>Such a function is visible in the block that declares it.</p>
+<p>Such a function is visible from its declaration to the end of the block.</p>
 <ul>
-<li>Error: E0124</li>
+<li>Error: E0121, E0124</li>
 </ul>
 <h3 id="r0464-no-other-declaration-can-be-inside-a-function">R0464 No other declaration can be inside a function</h3>
 <p>This means types, traits, <code>impl</code>, constants, contracts, derives and tests.</p>
@@ -53,7 +53,7 @@
 <li>Error: E0002</li>
 </ul>
 <h3 id="r0407-a-nested-function-doesnt-see-the-variables-around-it">R0407 A nested function doesn't see the variables around it</h3>
-<p>It sees the names of the file. Values come in as arguments, or a closure is used.</p>
+<p>It sees the names of the file and the functions declared before it, but not the type parameters of the function around it, nor its <code>Self</code>. Values come in as arguments, or a closure is used.</p>
 <ul>
 <li>Error: E0124</li>
 </ul>
@@ -147,8 +147,8 @@
 <h2 id="closures">Closures</h2>
 <h3 id="r0428-the-forms-of-a-closure">R0428 The forms of a closure</h3>
 <p>The full form is <code>fn(params) -&gt; R fails E { … }</code>. The short forms are <code>fn(params) =&gt; expr</code> and <code>fn(params) { … }</code>.</p>
-<h3 id="r0429-the-full-form-writes-every-type">R0429 The full form writes every type</h3>
-<p>Only the clause <code>fails</code> is optional. What the closure gives and how it fails must agree with the written types.</p>
+<h3 id="r0429-the-full-form-writes-what-the-closure-gives">R0429 The full form writes what the closure gives</h3>
+<p>What it gives and how it fails must agree with the written types. The clause <code>fails</code> is optional. The type of a parameter may be left out where a function type is expected, as in <code>apply(fn(n) -&gt; Int { n + 1 })</code>. Elsewhere it is written.</p>
 <ul>
 <li>Error: E0201, E0218, E0702</li>
 </ul>
@@ -226,7 +226,7 @@
 <li>Why: a function type doesn't say what a closure captured, so every value of it must be safe to send to a task.</li>
 </ul>
 <h3 id="r0446-a-closure-is-never-copy">R0446 A closure is never <code>Copy</code></h3>
-<p>Several owners can share a struct that holds one, in an <code>Rc</code>.</p>
+<p>Several owners can share a struct that holds one, in a <code>SharedPtr</code>.</p>
 <ul>
 <li>Error: E0204</li>
 <li>Why: its type doesn't say what it captured.</li>
@@ -278,10 +278,12 @@
 </ul>
 <h2 id="function-types">Function types</h2>
 <h3 id="r0457-how-a-function-type-is-written">R0457 How a function type is written</h3>
-<p>It is <code>fn(T1, T2) -&gt; R</code>, always with the return type. It can have conventions and a <code>fails</code> clause: <code>fn(mut List&lt;Int&gt;) -&gt; ()</code>, <code>fn(Str) -&gt; Int fails ParseError</code>.</p>
+<p>It is <code>fn(T1, T2) -&gt; R</code>, always with the return type. It can have conventions and a <code>fails</code> clause: <code>fn(mut List&lt;Int&gt;) -&gt; ()</code>, <code>fn(Str) -&gt; Int fails ParseError</code>. It has no <code>with</code>, because a closure keeps the capabilities that it needs (<a href="10-capabilities.html#r1034-a-closure-keeps-the-implementations-that-it-needs">R1034</a>).</p>
 <ul>
-<li>Error: E0002</li>
+<li>Error: E0002, E1002</li>
 </ul>
+<h3 id="r0465-behind-a-function-type-as-a-result-with-belongs-to-the-function">R0465 Behind a function type as a result, <code>with</code> belongs to the function</h3>
+<p>In <code>fn f() -&gt; fn() -&gt; () with Stdio { … }</code>, <code>f</code> requires <code>Stdio</code>. The type has no <code>with</code> (R0457). A <code>fails</code> there belongs to the type.</p>
 <h3 id="r0458-when-a-function-fits-a-function-type">R0458 When a function fits a function type</h3>
 <p>A function or a closure converts to a function type when its conventions, its parameter types and its return type match.</p>
 <ul>

@@ -911,12 +911,12 @@ main = &quot;src/main.tsr&quot;</code></pre></figure><h2 id="src-main-tsr">src/m
     );
 }
 
-<i class="k">test</i> <i class="s">&quot;text that isn&#x27;t bytes&quot;</i> <i class="k">for</i> (text, line) <i class="k">in</i> [
-    (<i class="s">&quot;00E0\n00E&quot;</i>, <i class="n">2</i>),
-    (<i class="s">&quot;0x12&quot;</i>, <i class="n">1</i>),
-    (<i class="s">&quot;00\n\nhello&quot;</i>, <i class="n">3</i>),
+<i class="k">test</i> <i class="s">&quot;text that isn&#x27;t bytes&quot;</i> <i class="k">for</i> (text, line, word) <i class="k">in</i> [
+    (<i class="s">&quot;00E0\n00E&quot;</i>, <i class="n">2</i>, <i class="s">&quot;00E&quot;</i>),
+    (<i class="s">&quot;0x12&quot;</i>, <i class="n">1</i>, <i class="s">&quot;0x12&quot;</i>),
+    (<i class="s">&quot;00\n\nhello&quot;</i>, <i class="n">3</i>, <i class="s">&quot;hello&quot;</i>),
 ] {
-    <i class="f">expect_err</i>(<i class="f">from_hex</i>(text), .<i class="t">NotHex</i>(line: line, ..));
+    <i class="f">expect_eq</i>(<i class="t">Result</i>.<i class="f">of</i>(<i class="k">fn</i>() =&gt; <i class="f">from_hex</i>(text)), <i class="f">err</i>(.<i class="t">NotHex</i>(line: line, word: word)));
 }
 
 <i class="k">test</i> <i class="s">&quot;the listing shows addresses, code and instructions&quot;</i> {

@@ -19,7 +19,7 @@
 <figure class="code"><pre tabindex="0"><code><b class="e">error[E0201]</b>: expected `Float`, found an integer literal</code></pre></figure>
 <p>Write the value in the expected type (<code>3.0</code>) or convert it (<code>Float(n)</code>, <code>Path.from(name)</code>). Only a literal takes its type from context.</p>
 <ul>
-<li>Rules: R0107, R0139, R0209, R0211, R0213, R0229, R0235, R0254, R0255, R0265, R0276, R0341, R0368, R0429, R0431, R0458, R0459, R0461, R0512, R0640, R0643, R0644, R0702, R0703, R0706, R0721, R0722, R0724, R0725, R0752, R0956, R0978, R1308, R1330, R1363, R1701, R1948, R2038, R2103, R2113, R2114, R2115, R2128, R2144, R2147, R2148, R2149, R2160, R2306, R2310, R2317, R2318, R2319, R2331, R2333, R2335, R2416, R2422</li>
+<li>Rules: R0107, R0139, R0152, R0209, R0211, R0213, R0229, R0230, R0235, R0254, R0255, R0265, R0276, R0341, R0368, R0429, R0431, R0458, R0459, R0461, R0512, R0640, R0643, R0644, R0702, R0703, R0706, R0721, R0722, R0724, R0725, R0752, R0956, R0978, R1308, R1316, R1330, R1363, R1701, R1948, R2038, R2103, R2113, R2114, R2115, R2128, R2144, R2147, R2148, R2149, R2160, R2161, R2306, R2310, R2317, R2318, R2319, R2331, R2333, R2335, R2416, R2422</li>
 <li>Example: <a href="../../book/02-basics.html#bindings">chapter 2</a>, <a href="../../book/05-structs-and-enums.html#newtypes">chapter 5</a></li>
 </ul>
 <h3 id="e0202">E0202</h3>
@@ -27,20 +27,20 @@
 <figure class="code"><pre tabindex="0"><code><b class="e">error[E0202]</b>: this `match` doesn&#x27;t cover `.Square(_)`
   help: add an arm for it, or `_ =&gt; …` for every remaining case</code></pre></figure>
 <ul>
-<li>Rules: R0223, R0224, R0726, R0730</li>
+<li>Rules: R0223, R0224, R0521, R0726, R0730</li>
 </ul>
 <h3 id="e0203">E0203</h3>
 <p>The arguments of a call don't fit the parameters: one is missing, there is one too many, a name isn't a parameter, a parameter is given twice, or an argument that is neither named nor the name of a variable comes after one with a name.</p>
 <figure class="code"><pre tabindex="0"><code><b class="e">error[E0203]</b>: missing argument `name` in the call of `User.new`</code></pre></figure>
 <ul>
-<li>Rules: R0414, R0416, R0463, R0973</li>
+<li>Rules: R0414, R0416, R0463, R0973, R1006, R1009, R1720</li>
 </ul>
 <h3 id="e0204">E0204</h3>
 <p>A field, a variant or a method that the type doesn't have: <code>user.nmae</code>, <code>User { nmae: … }</code>, <code>Shape.Triangle</code>, <code>xs.lenght()</code>. A method without its <code>(…)</code>, <code>xs.len</code>, is no field either. A method of a trait counts when the trait is in scope. Also a method with <code>self</code> that is called on the name of a type, <code>User.rename()</code>, and a function without <code>self</code> that is called through its trait, <code>Default.default()</code>, where nothing says for which type.</p>
 <figure class="code"><pre tabindex="0"><code><b class="e">error[E0204]</b>: no field `nmae` on `User`
   help: did you mean `name`?</code></pre></figure>
 <ul>
-<li>Rules: R0139, R0446, R0515, R0518, R0531, R0532, R0630, R0631, R0636, R0648, R0657, R1332, R1948, R2320</li>
+<li>Rules: R0139, R0446, R0515, R0518, R0531, R0532, R0630, R0631, R0636, R0648, R0657, R1304, R1332, R1948, R2320</li>
 </ul>
 <h3 id="e0205">E0205</h3>
 <p>Something that isn't a function is called: a number, a struct with named fields, a variant without fields, an enum, a trait or a module.</p>
@@ -61,7 +61,7 @@
 <b class="e">error[E0207]</b>: `return` can&#x27;t leave a `comptime` expression
 <b class="e">error[E0207]</b>: an error can&#x27;t leave a `defer`</code></pre></figure>
 <ul>
-<li>Rules: R0257, R0262, R0266, R0911, R0969, R1715, R2022</li>
+<li>Rules: R0257, R0262, R0266, R0911, R0969, R1301, R1715, R2022</li>
 </ul>
 <h3 id="e0208">E0208</h3>
 <p>A refutable pattern, one that some values don't match, in <code>val</code>, in <code>for</code> or as a parameter of a closure. Or a pattern in a declaration without a value, which can only declare a name: <code>mut x: Int;</code>.</p>
@@ -77,7 +77,7 @@
 <li>Rules: R0239, R0241</li>
 </ul>
 <h3 id="e0210">E0210</h3>
-<p>A struct literal leaves out a field that has no default, or gives a field twice. Or a struct or variant pattern without <code>..</code> leaves out a field, or has a different number of positional fields than the variant. Or a value of a struct whose fields <a href="../rules/19-system-layer.html#layout">share their place</a> isn't written with exactly one field.</p>
+<p>A struct literal leaves out a field that has no default, or gives a field twice. Or a struct or variant pattern without <code>..</code> leaves out a field, has a different number of positional fields than the variant, or names a field twice. Or a value of a struct whose fields <a href="../rules/19-system-layer.html#layout">share their place</a> isn't written with exactly one field.</p>
 <figure class="code"><pre tabindex="0"><code><b class="e">error[E0210]</b>: missing field `email` in the literal of `User`
 <b class="e">error[E0210]</b>: missing field `y` in the pattern of `Point`
   help: add `..` to skip the other fields</code></pre></figure>
@@ -111,7 +111,7 @@
 <p>A type alias refers to itself, directly or through other aliases, so it names no type. Or a struct or an enum contains itself, directly or through other types, so its size has no end. Or the size of a struct is needed to find it, as the length of an array in it. Or an associated type is written with itself.</p>
 <figure class="code"><pre tabindex="0"><code><b class="e">error[E0216]</b>: type alias `Tree` refers to itself
 <b class="e">error[E0216]</b>: the associated type `Out` needs itself</code></pre></figure>
-<p>Use a struct or an enum for a recursive type: <code>enum Tree { Leaf, Node(Box&lt;Tree&gt;, Box&lt;Tree&gt;) }</code>. In a recursive type, <code>Box</code> or a collection holds the inner values.</p>
+<p>Use a struct or an enum for a recursive type: <code>enum Tree { Leaf, Node(SinglePtr&lt;Tree&gt;, SinglePtr&lt;Tree&gt;) }</code>. In a recursive type, <code>SinglePtr</code> or a collection holds the inner values.</p>
 <ul>
 <li>Rules: R0525, R0527, R0549, R0615</li>
 </ul>
@@ -131,7 +131,7 @@
 <b class="e">error[E0218]</b>: nothing says which enum `.Red` belongs to</code></pre></figure>
 <p>Each <code>_</code> is a part that isn't known. Later uses count too: after <code>mut xs = [];</code>, the call <code>xs.push(1)</code> says that <code>xs</code> is a <code>List&lt;Int&gt;</code>.</p>
 <ul>
-<li>Rules: R0121, R0132, R0133, R0429, R0430, R0517, R2316</li>
+<li>Rules: R0121, R0132, R0133, R0152, R0153, R0429, R0430, R0517, R2316</li>
 </ul>
 <h3 id="e0219">E0219</h3>
 <p>A number or a duration is too large or too small for its type. A number takes its type from the context; without one, it is an <code>Int</code> or a <code>Float</code>.</p>
@@ -142,7 +142,7 @@
 <li>Rules: R2105, R2107</li>
 </ul>
 <h3 id="e0220">E0220</h3>
-<p>An arm of a <code>match</code> or a <code>catch</code> can never run, because the arms before it match all of its values. For a literal or a range, those are the ranges of the earlier arms.</p>
+<p>An arm of a <code>match</code> or a <code>catch</code> can never run, because the arms before it match all of its values. For a literal or a range, those are the ranges of the earlier arms. Or an alternative of a pattern can never match, because the ones before it match all of its values. Or a range has no values, such as <code>5..1</code>.</p>
 <figure class="code"><pre tabindex="0"><code><b class="e">error[E0220]</b>: this arm can never run
   help: the arms before it match all of its values: remove it or move it up</code></pre></figure>
 <ul>

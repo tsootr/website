@@ -90,7 +90,7 @@
 <h3 id="r1215-no-import-is-relative-and-none-takes-everything">R1215 No import is relative, and none takes everything</h3>
 <p>There is no path from the current file, and no form that binds all items of a module.</p>
 <h3 id="r1216-an-import-that-the-file-doesnt-use-is-an-error">R1216 An import that the file doesn't use is an error</h3>
-<p>The import of a trait, or of a module with traits, is used when the file calls a method with the name of one of theirs. An import whose list is empty, <code>import ~/users.{};</code>, is never used.</p>
+<p>The import of a trait, or of a module with traits, is used when the file calls a method with the name of one of theirs. The same word as the name of something else, such as a field or a variable, isn't a use. An import whose list is empty, <code>import ~/users.{};</code>, is never used.</p>
 <ul>
 <li>Error: E1208</li>
 <li>Except: R1219</li>

@@ -96,6 +96,11 @@
 <td>moved out of the collection</td>
 <td>R0245</td>
 </tr>
+<tr>
+<td><code>for x in it</code>, with an iterator or a range</td>
+<td>what the iterator gives next. The loop takes the iterator</td>
+<td>R0278</td>
+</tr>
 </tbody>
 </table></div><p>A loop over a map gives the key and the value (R0248). The value can change with <code>mut</code>, the key never (R0249).</p>
 <figure class="code"><pre tabindex="0"><code><i class="k">mut</i> stock = [<i class="s">&quot;apples&quot;</i>: <i class="n">2</i>, <i class="s">&quot;pears&quot;</i>: <i class="n">5</i>];

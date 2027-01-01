@@ -18,7 +18,7 @@
 <p>A function calls code that requires a capability, without declaring it in <code>with</code> or providing it with <code>using</code>. The message shows the chain of calls.</p>
 <figure class="code"><pre tabindex="0"><code><b class="e">error[E1001]</b>: `fetch_rates` requires capability `Net`
   help: add `with Net` to the signature of `fetch_rates`</code></pre></figure>
-<p>A <code>subscript</code> can't have a <code>with</code> clause. Do the work that needs the capability in a method, or provide the capability with <code>using</code>.</p>
+<p>A <code>subscript</code> can't have a <code>with</code> clause. Do the work that needs the capability in a method, or provide the capability with <code>using</code>. A <code>comptime fn</code> can't have one either, because code that runs during compilation has no capabilities (R1303).</p>
 <p>Creating a value can require a capability too, when an <code>impl</code> block of its type has a <code>with</code> clause (R1022):</p>
 <figure class="code"><pre tabindex="0"><code><b class="e">error[E1001]</b>: creating `TempFile` requires capability `Stdio`
   help: add `with Stdio` to the signature of `create`</code></pre></figure>
@@ -34,7 +34,7 @@
 <figure class="code"><pre tabindex="0"><code><b class="e">error[E1002]</b>: `with` is written on an `impl` of a trait only
   help: write it on the functions that need it</code></pre></figure>
 <ul>
-<li>Rules: R1026</li>
+<li>Rules: R0457, R1001, R1026, R1049</li>
 <li>Example: <a href="../../book/12-capabilities.html#rules">chapter 12</a></li>
 </ul>
 <h3 id="e1003">E1003</h3>

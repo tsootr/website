@@ -142,7 +142,7 @@
 <p>These are variables, parameters and functions outside <code>impl</code> blocks and traits.</p>
 <h2 id="which-method-a-call-runs">Which method a call runs</h2>
 <h3 id="r0628-the-order-of-the-search">R0628 The order of the search</h3>
-<p>For <code>x.name(…)</code>, these are tried in order: the methods of the type (R0629), those of the traits in scope (R0631), and the same again for the value inside a <code>Box</code>, <code>Rc</code> or <code>Arc</code> (R2031).</p>
+<p>For <code>x.name(…)</code>, these are tried in order: the methods of the type (R0629), those of the traits in scope (R0631), and the same again for the value inside a <code>SinglePtr</code>, <code>SharedPtr</code> or <code>SyncSharedPtr</code> (R2031).</p>
 <h3 id="r0629-a-method-of-the-type-comes-first">R0629 A method of the type comes first</h3>
 <p>It is one that an <code>impl T</code> block declares, without a trait.</p>
 <h3 id="r0630-an-array-has-the-reading-methods-of-a-list">R0630 An array has the reading methods of a list</h3>

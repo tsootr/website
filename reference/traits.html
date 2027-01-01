@@ -54,7 +54,7 @@
 </tr>
 </tbody>
 </table></div><h2 id="which-method-runs">Which method runs</h2>
-<p>The search has a fixed order: the methods of the type, then those of the traits in scope, then the same for the value inside a <code>Box</code>, <code>Rc</code> or <code>Arc</code> (R0628). When two traits have the method, the call names one (R0633, R0634).</p>
+<p>The search has a fixed order: the methods of the type, then those of the traits in scope, then the same for the value inside a <code>SinglePtr</code>, <code>SharedPtr</code> or <code>SyncSharedPtr</code> (R0628). When two traits have the method, the call names one (R0633, R0634).</p>
 <figure class="code"><pre tabindex="0"><code><i class="k">trait</i> <i class="t">Metric</i> { <i class="k">fn</i> <i class="f">unit</i>(<i class="k">self</i>) -&gt; <i class="t">Str</i>; }
 <i class="k">trait</i> <i class="t">Imperial</i> { <i class="k">fn</i> <i class="f">unit</i>(<i class="k">self</i>) -&gt; <i class="t">Str</i>; }
 <i class="k">struct</i> <i class="t">Length</i>(<i class="t">Int</i>);
